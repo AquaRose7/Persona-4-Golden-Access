@@ -127,13 +127,14 @@ internal sealed class OverworldZones
             _lastAreaKey = key;
             _currentZone = _pendingZone = null;
             _firstOnMap = true;
+            RepeatGate.Clear();
         }
         if (area == null) return;
 
         var (px, _, pz, ok) = FieldTracker.WorldPlayerPos();
         if (!ok) return;
 
-        string zone = MatchZone(area, px, pz);
+        string zone = MatchZone(area, px, pz, _currentZone);
 
         // Two-poll debounce so a step exactly on a boundary can't flap.
         if (zone != (_pendingZone ?? _currentZone)) { _pendingZone = zone; return; }
@@ -146,14 +147,28 @@ internal sealed class OverworldZones
         // QUIET WHILE AUTO-WALKING (2026-09-29 playtest): every zone the walk passes through was
         // spoken ("Shopping district. Save point. Shopping district. Bus stop.") on top of the walk's
         // own arrival line. The zone is still tracked; manual walking speaks as before.
-        if (!OverworldNav.IsWalking && !AutoWalk.AutoWalker.IsActive)
+        // NO RE-SAYING (2026-12-21 playtests: "Bus stop. Exit. Bus stop." while shuffling beside the stop): a name said
+        // in the last RepeatGate.ZoneMs, or just said as a Check line, is tracked but not said again (the map's first
+        // name always is).
+        if (!OverworldNav.IsWalking && !AutoWalk.AutoWalker.IsActive && RepeatGate.AllowZone(zone, force: _firstOnMap))
             Speech.Say($"{zone}.", interrupt: !_firstOnMap);
         _firstOnMap = false;
     }
 
-    private static string MatchZone(Area a, float x, float z)
+    // STICKY ZONES (2026-12-21): the zone you're in holds until you're StickyUnits past its edge, so standing on a
+    // boundary, or turning on it, doesn't flip between two names.
+    private const float StickyUnits = 40f;
+
+    private static string MatchZone(Area a, float x, float z, string? current = null)
     {
         int today = CurrentOrdinal();
+        if (current != null)
+            foreach (var zn in a.Zones)
+            {
+                if (zn.Name != current || (zn.FromOrd >= 0 && (today < 0 || today < zn.FromOrd))) continue;
+                if (x >= zn.X0 - StickyUnits && x <= zn.X1 + StickyUnits && z >= zn.Z0 - StickyUnits && z <= zn.Z1 + StickyUnits)
+                    return zn.Name;
+            }
         foreach (var zn in a.Zones)
         {
             // Date-gated zone not reached yet (or date unknown) → treat as absent.

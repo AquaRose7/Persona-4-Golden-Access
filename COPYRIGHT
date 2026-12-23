@@ -21,6 +21,35 @@ This program is distributed in the hope that it will be useful, but WITHOUT ANY
 WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
 PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
+Code and sounds ported from other access mods (zlib licence, compatible with the
+GPL; the full texts are in LICENSES/). These are altered versions, not the
+original software, and each ported file says so at its top:
+
+    Arcana (Persona 3 Reload access mod) — Copyright (c) 2026 ChipsAhoiMcCoy
+        https://github.com/ChipsAhoiMcCoy/arcana — zlib (LICENSES/arcana-zlib.txt)
+        The sonar, the top-down mode and the right-stick scan
+        (p4g64.accessibility/Components/Navigation/TopDown/), and
+        database/tools/render_sonar_cues.py, which renders Arcana's own door,
+        person and shop sounds (database/sounds/sonar_door/person/shop.wav), its
+        signals (signal_ambush/layer/reach/spotted/lost.wav) and its Shadow drone
+        (shadow_drone.wav); the Shadow sight zones in EnemyRadar.cs (after
+        Arcana's sight.cpp); the voiced-line check (Native/Text/VoicedPage.cs,
+        after Arcana's declares_voice).
+
+    Grim Dark (GD Access) — Copyright (c) 2026 Austin Hicks — zlib
+        (LICENSES/grim-dark-zlib.txt)
+        The sonar field (SonarField.cs, through Arcana) and the sounds
+        database/sounds/sonar_exit, sonar_object, sonar_event, sonar_fragment,
+        sonar_shadow, sonar_route_straight/path/unreachable.wav and
+        sight_zone, sight_hidden_left/right.wav, byte for byte as Arcana ships
+        them.
+
+    database/sounds/sonar_stairs.wav — Arcana's ladder sound, made from Kenney's
+        Impact Sounds (https://kenney.nl/assets/impact-sounds), CC0 1.0.
+
+    LICENSES/dark-vision-zlib.txt is included because Arcana's notices name
+    Dark Vision (Bradley Renshaw) as the origin of parts of Grim Dark.
+
 Bundled third-party software keeps its own licence and copyright: Reloaded II,
 File Emulation Framework and CRI FS Hook (Sewer56 and contributors), Persona
 Essentials, Custom Sub Menu (AnimatedSwine37, Tekka, ShrineFox), Tolk, and

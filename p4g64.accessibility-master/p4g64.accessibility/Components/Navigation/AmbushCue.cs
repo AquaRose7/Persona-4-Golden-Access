@@ -26,6 +26,12 @@ internal sealed class AmbushCue
     private const int PollMs = 20;
     private const float ReachNear = 140f, ReachFar = 430f;
     private const float FaceDeg = 30f;
+    // Arcana's signals (2026-12-21: P4G uses the P3R mod's sounds; database/tools/render_sonar_cues.py): the sneak tick is
+    // its Reach ting, the turning warning its Spotted alarm, the swing-now chime its Ambush tick. The gains keep each cue
+    // as loud as the file it replaced (Arcana's cues share one loudness, 0.13 K-weighted; P4G's were 0.24 / 0.71 / 0.94),
+    // the swing's capped so its peak stays under 0.9.
+    internal const string TickWav = "signal_reach.wav", TurnWav = "signal_spotted.wav", StrikeWav = "signal_ambush.wav";
+    internal const float TickGain = 0.41f, TurnGain = 2.4f, StrikeGain = 2.4f;
     private const float BackMax = -0.7f;        // squarely behind (within ~45° of its rear axis)
     private const float SneakRange = 1500f;
     private const float SneakBack = -0.5f;      // outside its 120° view cone (cos 60° = 0.5) on the rear side
@@ -107,7 +113,7 @@ internal sealed class AmbushCue
         float px = FieldTracker.LivePlayerX, pz = FieldTracker.LivePlayerZ;
         var (fx, fz) = FieldTracker.PlayerForwardViaGaze();
         if (float.IsNaN(px) || float.IsNaN(pz) || (fx == 0 && fz == 0)) { SetReady(false, now); return; }
-        var (camFx, camFz) = FieldTracker.CameraForward3D();
+        var (camFx, camFz) = Compass.ListenerForward();   // north in top-down (Compass)
 
         bool anyReady = false;
         int near = -1;
@@ -123,7 +129,8 @@ internal sealed class AmbushCue
             float face = MathF.Abs(RouteSpeech.SignedAngleDeg(fx, fz, dx, dz));
             float back = (s.fx * -dx + s.fz * -dz) / d;   // its facing . direction to you: +1 = looking at you
             float far = ReachFar + (i == _sneakSlot ? _runLead : 0f);
-            if (d >= ReachNear && d <= far && back <= BackMax && face <= FaceDeg) anyReady = true;
+            // With strike assist the swing turns to it, so any side is in reach (Arcana's ring, 2026-11-19).
+            if (d >= ReachNear && d <= far && back <= BackMax && (face <= FaceDeg || StrikeAssist.Enabled)) anyReady = true;
             if (d < nearD)
             {
                 near = i; nearD = d; nearBack = back; nearFace = face;
@@ -159,7 +166,7 @@ internal sealed class AmbushCue
             else if (_sneaking && nearBack > TurnBack)
             {
                 _sneaking = false;
-                ToneCue.PlayCueAt("ambush_turn.wav", 0.45f * SoundSettings.AmbushTurnVol, nearPan, nearAz, (520f, 70), (0f, 30), (390f, 110));
+                ToneCue.PlayCueAt(TurnWav, TurnGain * SoundSettings.AmbushTurnVol, nearPan, nearAz, (520f, 70), (0f, 30), (390f, 110));
 #if DEBUG
                 Log($"[AmbushDiag] TURNING d={nearD:F0} back={nearBack:F2}");
 #endif
@@ -170,13 +177,13 @@ internal sealed class AmbushCue
             {
                 float k = Math.Clamp((nearD - 300f) / 1200f, 0f, 1f);
                 _nextTickMs = now + (long)(140f + 660f * k);
-                ToneCue.PlayCueAt("ambush_tick.wav", 0.22f * SoundSettings.AmbushTickVol, nearPan, nearAz, (1100f, 14));
+                ToneCue.PlayCueAt(TickWav, TickGain * SoundSettings.AmbushTickVol, nearPan, nearAz, (1100f, 14));
             }
         }
 
         if (anyReady && !_ready && now - _notReadySince >= RearmMs)
         {
-            ToneCue.PlayCueAt("ambush_strike.wav", 0.5f * SoundSettings.AmbushStrikeVol, nearPan, nearAz, (2093f, 45), (0f, 15), (2637f, 70));
+            ToneCue.PlayCueAt(StrikeWav, StrikeGain * SoundSettings.AmbushStrikeVol, nearPan, nearAz, (2093f, 45), (0f, 15), (2637f, 70));
 #if DEBUG
             _chimeMs = now;
             Log($"[AmbushDiag] chime d={nearD:F0} face={nearFace:F0} back={nearBack:F2}");
@@ -239,7 +246,7 @@ internal sealed class AmbushCue
     }
 
     // Same wall test as the radar: a minimap wall cell on the straight line = blocked.
-    private static bool ClearPath(float ax, float az, float bx, float bz)
+    internal static bool ClearPath(float ax, float az, float bx, float bz)
     {
         float dx = bx - ax, dz = bz - az;
         float len = MathF.Sqrt(dx * dx + dz * dz);

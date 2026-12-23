@@ -68,6 +68,24 @@ internal static class PrismOutput
         }
     }
 
+    /// <summary>Silences the screen reader and drops what it had queued (a controller press: <see cref="Speech.InterruptForInput"/>).
+    /// A backend without a stop call is left alone: the next interrupting line cuts it anyway.</summary>
+    internal static void Stop()
+    {
+        if (_api is null) return;
+        lock (_lock)
+        {
+            if (_backend == 0) return;
+            int error = _api.Stop(_backend);
+            if (error != 0 && !_stopErrLogged)
+            {
+                _stopErrLogged = true;
+                Log($"[Speech] {Using} can't be stopped ({_api.ErrorName(error)})");
+            }
+        }
+    }
+    private static bool _stopErrLogged;
+
     /// <summary>The first backend that starts, from the top of the order down to the one in use (kept when none above it starts).</summary>
     private static void Pick()
     {

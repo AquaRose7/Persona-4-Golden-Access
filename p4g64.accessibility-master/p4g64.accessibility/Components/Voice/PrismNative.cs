@@ -44,6 +44,7 @@ internal sealed class PrismNative : IDisposable
     [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)] private static extern nint prism_backend_name(nint backend);
     [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)] private static extern int prism_backend_output(nint backend, byte[] text, byte interrupt);
     [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)] private static extern int prism_backend_speak(nint backend, byte[] text, byte interrupt);
+    [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)] private static extern int prism_backend_stop(nint backend);
     [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)] private static extern void prism_backend_free(nint backend);
     [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)] private static extern nint prism_error_string(int error);
     [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)] private static extern nint prism_version_string();
@@ -108,6 +109,9 @@ internal sealed class PrismNative : IDisposable
         int error = prism_backend_output(backend, utf8, interrupt ? (byte)1 : (byte)0);
         return error == NotImplemented ? prism_backend_speak(backend, utf8, interrupt ? (byte)1 : (byte)0) : error;
     }
+
+    /// <summary>Silences the backend and drops its queued lines; a PrismError, 0 when it worked.</summary>
+    public int Stop(nint backend) => prism_backend_stop(backend);
 
     public void Free(nint backend) => prism_backend_free(backend);
 

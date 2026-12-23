@@ -135,7 +135,7 @@ internal sealed class NavBeacon
         float dist = MathF.Sqrt(dx * dx + dz * dz);
 
         // CAMERA-relative: forward = the way the camera faces (= the way W moves).
-        var (fx, fz) = FieldTracker.CameraForward3D();
+        var (fx, fz) = Compass.ListenerForward();   // north in top-down (Compass)
         float pan = 0f, openness = 1f;
         if ((fx != 0f || fz != 0f) && dist > 1f)
         {

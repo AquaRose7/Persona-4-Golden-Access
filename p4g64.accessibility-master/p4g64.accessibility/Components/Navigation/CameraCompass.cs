@@ -56,7 +56,7 @@ internal sealed class CameraCompass
     public void Stop() => _stopped = true;
 
     /// <summary>Degrees clockwise from north, 0..360, of a ground direction (north = +Z, east = −X).</summary>
-    private static float Bearing(float fx, float fz) => (MathF.Atan2(-fx, fz) * 180f / MathF.PI + 360f) % 360f;
+    private static float Bearing(float fx, float fz) => Compass.Bearing(fx, fz);   // this field's frame (2026-12-21)
 
     private static int Sector(float bearing) => (int)MathF.Round(bearing / 45f) % 8;
 
@@ -64,7 +64,9 @@ internal sealed class CameraCompass
     /// camera turn input and, when it starts a new turn, the direction the camera faced before it moved.</summary>
     internal static unsafe void OnInputFrame()
     {
-        if (!Enabled) return;
+        // The top-down mode holds the camera north: there is no turn to tell, and the game's own swings in a scene or a
+        // conversation (when the mode lets go) are not the player's (2026-12-21, "announced in story and cutscenes").
+        if (!Enabled || TopDown.TopDownMode.Enabled) return;
         if (!_inputChecked)
         {
             _inputChecked = true;
@@ -110,7 +112,7 @@ internal sealed class CameraCompass
             _sector = Sector(_startBearing);   // the turn starts from here, silently
         }
         if (_sector < 0 || Environment.TickCount64 > Interlocked.Read(ref _turnUntilMs)) return;
-        if (!Enabled || !GameHasFocus() || SettingsMenu.IsOpen) return;
+        if (!Enabled || TopDown.TopDownMode.Enabled || !GameHasFocus() || SettingsMenu.IsOpen) return;
         if (!FieldTracker.InFieldLive || FieldTracker.InBattle || FieldTracker.InAreaTransition) return;
         int major = FieldTracker.CurrentMajor;
         if (major <= 0 || major >= 220) return;

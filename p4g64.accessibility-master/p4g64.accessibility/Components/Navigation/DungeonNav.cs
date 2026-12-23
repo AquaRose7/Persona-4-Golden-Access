@@ -384,6 +384,18 @@ internal class DungeonNav
             var cats = Categories;
             _selIsDoor = _catIndex < cats.Length && cats[_catIndex] is Cat.Doors or Cat.AllDoors;
             _selHasPos = true;
+            // The sonar's selected point (Arcana: its route ping and a moment alone; the Plays setting), the same id the
+            // feed publishes it under (2026-12-21).
+            if (_catIndex < cats.Length)
+            {
+                var c = cats[_catIndex] == Cat.AllDoors ? Cat.Doors : cats[_catIndex];
+                var e = _entries[_cursor];
+                var kind = ScanKindOf(c, e);
+                string name = e.Label ?? e.Say;
+                var kinds = _entries.Where(x => x.HasPos).Select(x => ScanKindOf(c, x)).Distinct().ToArray();
+                TopDown.ScanFeed.Select(new TopDown.ScanPoint(name, kind, e.TX, e.TZ, TopDown.ScanFeed.MakeId(kind, name, e.TX, e.TZ),
+                                                              Overworld: false, Handle: new ScanRef(c, e)), kinds);
+            }
         }
         else _selHasPos = false;
     }
@@ -392,6 +404,7 @@ internal class DungeonNav
     {
         LoadMarks();
         LoadFloorItems();
+        TopDown.ScanFeed.DungeonRoute = ScanRoute;   // the sonar's route ping, from the floor's room planner
         _thread = new Thread(PollLoop) { IsBackground = true, Name = "DungeonNav" };
         _thread.Start();
         Log("[DungeonNav] ready (-/= category Doors/Chests/Shadows/Exits [+Interactables in lobby only], [ ] step entries live, \\ act, Backspace walk)");
@@ -447,6 +460,11 @@ internal class DungeonNav
         }
 
         DetectDoorPassThrough();   // SPIKE A: announce when the player crosses a door
+        PublishScan();             // the sonar / right-stick scan's points (only while one of them wants them)
+
+        // The right stick's scan asked for a walk (RT on a point): select it and walk, as [ ] then Backspace would.
+        if (TopDown.ScanFeed.TakeWalk(overworld: false, out var scanWalk) && scanWalk.Handle is ScanRef scanRef)
+            WalkToScanned(scanRef);
 
         // Refresh the door snapshot for the wall hum (throttled; this poll is the
         // only writer, so the audio thread can read it without a scene walk).
@@ -708,6 +726,84 @@ internal class DungeonNav
         Speech.Say($"{e.Say}.", true);
     }
 
+    // ── the Arcana features' points (TopDown.ScanFeed: the sonar and the right-stick scan) ───────────────────
+
+    private sealed record ScanRef(Cat Cat, Entry Entry);
+    private long _scanPublishedAt;
+
+    private static TopDown.ScanKind ScanKindOf(Cat cat, in Entry e) => cat switch
+    {
+        Cat.Doors or Cat.AllDoors => TopDown.ScanKind.Door,
+        Cat.Chests => TopDown.ScanKind.Thing,
+        Cat.Shadows => TopDown.ScanKind.Shadow,
+        Cat.Exits => InLobby() ? TopDown.ScanKind.Exit : TopDown.ScanKind.Stairs,
+        Cat.Places => e.Label != null && e.Label.Contains("save", StringComparison.OrdinalIgnoreCase)
+            ? TopDown.ScanKind.Thing : TopDown.ScanKind.Person,
+        Cat.Events => e.Label == "Dropped item" ? TopDown.ScanKind.Fragment : TopDown.ScanKind.Event,
+        _ => TopDown.ScanKind.Thing,
+    };
+
+    /// <summary>Every routable entry of every category on this floor, four times a second while wanted (no route
+    /// distances: the straight line is enough for sound, and planning each entry would cost a frame's worth).</summary>
+    private void PublishScan()
+    {
+        if (!TopDown.ScanFeed.Wanted) return;
+        long now = Environment.TickCount64;
+        if (now - _scanPublishedAt < TopDown.ScanFeed.RefreshMs) return;
+        _scanPublishedAt = now;
+        var pts = new List<TopDown.ScanPoint>();
+        foreach (var cat in Categories)
+        {
+            if (cat == Cat.AllDoors) continue;   // the same doors as Doors, farther afield
+            foreach (var e in BuildCategory(cat, routeDistances: false))
+            {
+                if (!e.HasPos) continue;
+                var kind = ScanKindOf(cat, e);
+                string name = e.Label ?? e.Say;
+                pts.Add(new TopDown.ScanPoint(name, kind, e.TX, e.TZ, TopDown.ScanFeed.MakeId(kind, name, e.TX, e.TZ),
+                                              Overworld: false, Handle: new ScanRef(cat, e)));
+            }
+        }
+        TopDown.ScanFeed.Publish(pts.ToArray());
+    }
+
+    private void WalkToScanned(ScanRef r)
+    {
+        if (AutoWalk.AutoWalker.IsActive) { AutoWalk.AutoWalker.Cancel(); return; }   // RT again then goes to the new point
+        var cats = Categories;
+        int ci = Array.IndexOf(cats, r.Cat);
+        if (ci < 0) { Speech.Say("That can't be walked to here.", true); return; }
+        _catIndex = ci;
+        _entries = BuildCategory(r.Cat);
+        int best = -1; float bestD = float.MaxValue;
+        for (int i = 0; i < _entries.Count; i++)
+        {
+            var e = _entries[i];
+            if (!e.HasPos || e.Label != r.Entry.Label) continue;
+            float d = (e.TX - r.Entry.TX) * (e.TX - r.Entry.TX) + (e.TZ - r.Entry.TZ) * (e.TZ - r.Entry.TZ);
+            if (d < bestD) { bestD = d; best = i; }
+        }
+        if (best < 0) { Speech.Say("It's gone.", true); return; }
+        _cursor = best;
+        RememberStick();
+        UpdateSelectionTarget();
+        StartWalk();
+    }
+
+    /// <summary>The route ping's answer from the floor's room planner (the walk's own); null in a lobby (no floor grid).</summary>
+    private static string? ScanRoute(TopDown.ScanPoint p, float px, float pz)
+    {
+        if (InLobby()) return null;
+        var res = AutoWalk.StairsPlan.TryPlanTo(px, pz, p.X, p.Z, new HashSet<int>(), stopAtTargetRoomDoor: false,
+            doorTarget: p.Kind == TopDown.ScanKind.Door, out var wps, out bool sameRoom);
+        if (res == AutoWalk.StairsPlan.Result.NoRoute) return "unreachable";
+        if (res != AutoWalk.StairsPlan.Result.Ok) return null;
+        float len = 0, lx = px, lz = pz;
+        foreach (var (x, z) in wps) { len += MathF.Sqrt((x - lx) * (x - lx) + (z - lz) * (z - lz)); lx = x; lz = z; }
+        float straight = MathF.Sqrt((p.X - px) * (p.X - px) + (p.Z - pz) * (p.Z - pz));
+        return TopDown.ScanFeed.RouteFromLength(len, straight, sameRoom);   // same room = in sight, as near as the map tells
+    }
+
     private void StartWalk()
     {
         // DIALOGUE GUARD (2026-09-30, nav pt2 item 11): a walk started while a message window is up
@@ -934,7 +1030,7 @@ internal class DungeonNav
 
     // ── Category builders ──
 
-    private List<Entry> BuildCategory(Cat cat)
+    private List<Entry> BuildCategory(Cat cat, bool routeDistances = true)
     {
         var list = cat switch
         {
@@ -952,7 +1048,7 @@ internal class DungeonNav
         // distance along the prefab corridors (TileGrid), not the straight line — "Chest, 10 steps"
         // used to be a 44-waypoint walk. Nearest-first then means nearest to WALK to. Entries with no
         // known route (unexplored, planner off) keep the straight-line figure.
-        if (!InLobby()) ApplyRouteDistances(list);
+        if (routeDistances && !InLobby()) ApplyRouteDistances(list);
         // Alphabetical sorting applies in LOBBIES only (user call 2026-08-31): dungeon
         // floors stay nearest-first, lobbies are browsy places with named people.
         if (InLobby() && ModSettings.GetInt("nav_sort", Defaults.NavSort) == 1)
@@ -960,7 +1056,7 @@ internal class DungeonNav
         return list;
     }
 
-    private static readonly System.Text.RegularExpressions.Regex StepsRx = new(@"\b(\d+) steps?\b");
+    private static readonly System.Text.RegularExpressions.Regex StepsRx = new(@"\b(less than 1 metre|\d+ metres?)\b");
 
     private static void ApplyRouteDistances(List<Entry> list)
     {
@@ -978,8 +1074,7 @@ internal class DungeonNav
         {
             if (float.IsNaN(len[k])) continue;
             var e = list[idx[k]];
-            int steps = Math.Max(1, (int)MathF.Round(len[k] / WorldPerStep));
-            e.Say = StepsRx.Replace(e.Say, $"{steps} step{(steps == 1 ? "" : "s")}", 1);
+            e.Say = StepsRx.Replace(e.Say, Metres.Words(len[k]), 1);
             e.Dist = len[k];
             list[idx[k]] = e;
             any = true;
@@ -1057,11 +1152,11 @@ internal class DungeonNav
                 continue;
             }
             float dist = havePos ? MathF.Sqrt((m.X - px) * (m.X - px) + (m.Z - pz) * (m.Z - pz)) : 0;
-            int steps = AutoWalk.RouteSpeech.StepsFromUnits(dist);
+            string metres = Metres.Words(dist);
             string mdir = havePos ? " " + WorldDirection(m.X - px, m.Z - pz) : "";
             list.Add(new Entry
             {
-                Say = $"{m.Label}{mdir}, {steps} step{(steps == 1 ? "" : "s")}",
+                Say = $"{m.Label}{mdir}, {metres}",
                 Dist = dist, FloorDir = 0, Label = m.Label,
                 HasPos = true, TX = m.X, TZ = m.Z
             });
@@ -1092,9 +1187,9 @@ internal class DungeonNav
                      { ("Dungeon entrance", -70.6f, -882.0f), ("Exit", -177.0f, -3899.0f) })
             {
                 float dist = havePos ? MathF.Sqrt((x - px) * (x - px) + (z - pz) * (z - pz)) : 0;
-                int steps = AutoWalk.RouteSpeech.StepsFromUnits(dist);
+                string metres = Metres.Words(dist);
                 string dir = havePos ? " " + WorldDirection(x - px, z - pz) : "";
-                list.Add(new Entry { Say = $"{lbl}{dir}, {steps} steps", Dist = dist, FloorDir = 0,
+                list.Add(new Entry { Say = $"{lbl}{dir}, {metres}", Dist = dist, FloorDir = 0,
                                      Label = lbl, HasPos = true, TX = x, TZ = z });
             }
             return list;
@@ -1114,9 +1209,9 @@ internal class DungeonNav
                     if (e.Label == lbl && (e.TX - x) * (e.TX - x) + (e.TZ - z) * (e.TZ - z) < 600f * 600f) { dup = true; break; }
                 if (dup) continue;
                 float dist = havePos ? MathF.Sqrt((x - px) * (x - px) + (z - pz) * (z - pz)) : 0;
-                int steps = AutoWalk.RouteSpeech.StepsFromUnits(dist);
+                string metres = Metres.Words(dist);
                 string dir = havePos ? " " + WorldDirection(x - px, z - pz) : "";
-                list.Add(new Entry { Say = $"{lbl}{dir}, {steps} step{(steps == 1 ? "" : "s")}", Dist = dist, FloorDir = 0,
+                list.Add(new Entry { Say = $"{lbl}{dir}, {metres}", Dist = dist, FloorDir = 0,
                                      Label = lbl, HasPos = true, TX = x, TZ = z });
             }
             list.Sort((a, b) => a.Dist.CompareTo(b.Dist));
@@ -1156,9 +1251,9 @@ internal class DungeonNav
         {
             var (x, z) = uniq[i];
             float dist = havePos ? MathF.Sqrt((x - px) * (x - px) + (z - pz) * (z - pz)) : 0;
-            int steps = AutoWalk.RouteSpeech.StepsFromUnits(dist);
+            string metres = Metres.Words(dist);
             string dir = havePos ? " " + WorldDirection(x - px, z - pz) : "";   // same fixed compass as chests / the H cursor
-            string say = uniq.Count > 1 ? $"Stairs {i + 1}{dir}, {steps} steps" : $"Stairs{dir}, {steps} steps";
+            string say = uniq.Count > 1 ? $"Stairs {i + 1}{dir}, {metres}" : $"Stairs{dir}, {metres}";
             list.Add(new Entry { Say = say, Dist = dist, FloorDir = 0,
                                  Label = "Stairs", HasPos = true, TX = x, TZ = z });
         }
@@ -1179,12 +1274,12 @@ internal class DungeonNav
         {
             float dx = x - px, dz = z - pz;
             float dist = MathF.Sqrt(dx * dx + dz * dz);
-            int steps = Math.Max(1, (int)MathF.Round(dist / WorldPerStep));
+            string metres = Metres.Words(dist);
             string dir = WorldDirection(dx, dz);   // fixed compass (same as the H cursor)
             // Golden (locked) chests are told apart — a sighted player sees the difference
             // (player request 2026-10-18).
             string label = locked ? "Locked chest" : "Chest";
-            list.Add(new Entry { Say = $"{label} {dir}, {steps} step{(steps == 1 ? "" : "s")}", Dist = dist,
+            list.Add(new Entry { Say = $"{label} {dir}, {metres}", Dist = dist,
                                  Label = label, HasPos = true, TX = x, TZ = z });
         }
         list.Sort((a, b) => a.Dist.CompareTo(b.Dist));
@@ -1202,7 +1297,7 @@ internal class DungeonNav
         {
             float dx = x - px, dz = z - pz;
             float dist = MathF.Sqrt(dx * dx + dz * dz);
-            int steps = Math.Max(1, (int)MathF.Round(dist / WorldPerStep));
+            string metres = Metres.Words(dist);
             string dir = WorldDirection(dx, dz);   // fixed compass (same as the H cursor)
             // Shadow forward · (player − shadow): >0 faces you (danger), <0 faces
             // away (hit it from behind for the advantage). (px−x, pz−z) = dx,dz.
@@ -1216,7 +1311,7 @@ internal class DungeonNav
                 face = fdot > 0 ? ", facing you" : ", facing away";
             }
             string kind = ShadowTypeName(stype);
-            list.Add(new Entry { Say = $"{kind} {dir}, {steps} step{(steps == 1 ? "" : "s")}{face}", Dist = dist,
+            list.Add(new Entry { Say = $"{kind} {dir}, {metres}{face}", Dist = dist,
                                  Label = kind, HasPos = true, TX = x, TZ = z });
         }
         list.Sort((a, b) => a.Dist.CompareTo(b.Dist));
@@ -1234,12 +1329,12 @@ internal class DungeonNav
             if (kind != want) continue;
             float dx = x - px, dz = z - pz;
             float dist = MathF.Sqrt(dx * dx + dz * dz);
-            int steps = Math.Max(1, (int)MathF.Round(dist / WorldPerStep));
+            string metres = Metres.Words(dist);
             string dir = WorldDirection(dx, dz);   // fixed compass (same as the H cursor)
             // A door the player/auto-walker has walked THROUGH reads "Open door".
             string label = want != Kind.Door ? noun
                          : IsDoorOpenMarked(x, z) ? "Open door" : noun;
-            list.Add(new Entry { Say = $"{label} {dir}, {steps} step{(steps == 1 ? "" : "s")}", Dist = dist,
+            list.Add(new Entry { Say = $"{label} {dir}, {metres}", Dist = dist,
                                  Label = label, HasPos = true, TX = x, TZ = z, NX = nx, NZ = nz });
         }
         list.Sort((a, b) => a.Dist.CompareTo(b.Dist));
@@ -1276,10 +1371,10 @@ internal class DungeonNav
             // Skip the player's own node (it sits exactly at the player — e.g.
             // the lobby's cat=9 id=0x0102 read at d=0). Not a walk target.
             if (dist < 120f) continue;
-            int steps = Math.Max(1, (int)MathF.Round(dist / WorldPerStep));
+            string metres = Metres.Words(dist);
             string dir = WorldDirection(dx, dz);   // fixed compass (same as the H cursor)
             string label = PlaceLabel(cat, id, node);
-            list.Add(new Entry { Say = $"{label} {dir}, {steps} step{(steps == 1 ? "" : "s")}", Dist = dist,
+            list.Add(new Entry { Say = $"{label} {dir}, {metres}", Dist = dist,
                                  Label = label, HasPos = true, TX = x, TZ = z });
         }
         // LOBBY fixed objects from the catalog (2026-09-29): the hub's Velvet Room door is not in
@@ -1296,8 +1391,8 @@ internal class DungeonNav
                 if (dup) continue;
                 float dx = x - px, dz = z - pz;
                 float dist = MathF.Sqrt(dx * dx + dz * dz);
-                int steps = Math.Max(1, (int)MathF.Round(dist / WorldPerStep));
-                list.Add(new Entry { Say = $"{label} {WorldDirection(dx, dz)}, {steps} step{(steps == 1 ? "" : "s")}",
+                string metres = Metres.Words(dist);
+                list.Add(new Entry { Say = $"{label} {WorldDirection(dx, dz)}, {metres}",
                                      Dist = dist, Label = label, HasPos = true, TX = x, TZ = z });
             }
         }
@@ -1318,8 +1413,8 @@ internal class DungeonNav
             if (present) continue;
             float cdx = kv.Value.x - px, cdz = kv.Value.z - pz;
             float cdist = MathF.Sqrt(cdx * cdx + cdz * cdz);
-            int csteps = Math.Max(1, (int)MathF.Round(cdist / WorldPerStep));
-            list.Add(new Entry { Say = $"{kv.Key} {WorldDirection(cdx, cdz)}, {csteps} step{(csteps == 1 ? "" : "s")}",
+            string cmetres = Metres.Words(cdist);
+            list.Add(new Entry { Say = $"{kv.Key} {WorldDirection(cdx, cdz)}, {cmetres}",
                                  Dist = cdist, Label = kv.Key, HasPos = true, TX = kv.Value.x, TZ = kv.Value.z });
         }
         list.Sort((a, b) => a.Dist.CompareTo(b.Dist));

@@ -1743,7 +1743,6 @@ internal unsafe class Battle
             var command = _commandNames[selectedCommand];
 
             Log($"Outputting currently selected battle command \"{command}\"");
-            TitleMenu.GameEventFired();
             Speech.Say(command, true);
 
             _lastSelectedCommand = selectedCommand;

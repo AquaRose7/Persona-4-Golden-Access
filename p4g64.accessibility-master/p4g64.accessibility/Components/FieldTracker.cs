@@ -426,25 +426,32 @@ internal unsafe class FieldTracker
     // world XZ at xform +0x360/+0x368). Returns the world XZ of the nearest such actor = exactly what a press
     // would hit. This is the reliable "which interactable is the game focused on" signal — the 0x140FFDE70
     // global that looked like it (snapshot) is actually a GPU instance buffer (decompiled FUN_1405979B0).
+    /// <summary>Why the last <see cref="TryFacedInteractable"/> found nothing (2026-12-21: it never matched in a town
+    /// test, so the talk prompt's naming logs this).</summary>
+    internal static string FacedDiag = "";
+
     internal static unsafe bool TryFacedInteractable(out float ox, out float oz)
     {
         ox = oz = 0;
-        if (!TryPlayerPose(out float px, out float pz, out float fx, out float fz)) return false;
-        if (!IsReadable((nint)0x140AA8098L, 8)) return false;
+        if (!TryPlayerPose(out float px, out float pz, out float fx, out float fz)) { FacedDiag = "no pose"; return false; }
+        if (!IsReadable((nint)0x140AA8098L, 8)) { FacedDiag = "root unreadable"; return false; }
         nint root = *(nint*)0x140AA8098L;
-        if (root <= 0x10000 || !IsReadable(root + 0x08, 8)) return false;
+        if (root <= 0x10000 || !IsReadable(root + 0x08, 8)) { FacedDiag = $"root 0x{root:X}"; return false; }
         nint scene = *(nint*)(root + 0x08);
-        if (scene <= 0x10000 || !IsReadable(scene + 0x50, 8)) return false;
+        if (scene <= 0x10000 || !IsReadable(scene + 0x50, 8)) { FacedDiag = $"scene 0x{scene:X}"; return false; }
         nint cur = *(nint*)(scene + 0x50);
-        float best = float.MaxValue; int n = 0;
+        float best = float.MaxValue; int n = 0, flagged = 0, shown = 0, near = 0;
         while (cur > 0x10000 && n++ < 384)
         {
             if (IsReadable(cur + 0x28, 4) && (*(int*)(cur + 0x28) & 2) != 0 && IsReadable(cur + 0x168, 8))
             {
+                flagged++;
                 nint xf = *(nint*)(cur + 0x168);
                 if (xf > 0x10000 && IsReadable(xf + 0xf88, 4) && (*(int*)(xf + 0xf88) & 1) != 0
                     && IsReadable(xf + 0x360, 12))
                 {
+                    shown++;
+                    { float qx = *(float*)(xf + 0x360) - px, qz = *(float*)(xf + 0x368) - pz; if (qx * qx + qz * qz < 350f * 350f) near++; }
                     float x = *(float*)(xf + 0x360), z = *(float*)(xf + 0x368);
                     float dx = x - px, dz = z - pz; float d = MathF.Sqrt(dx * dx + dz * dz);
                     // within 350u (DAT_14096585c) AND inside the ±75° view cone (cos75°≈0.26), nearest wins.
@@ -456,6 +463,7 @@ internal unsafe class FieldTracker
             if (!IsReadable(cur + 0x150, 8)) break;
             cur = *(nint*)(cur + 0x150);
         }
+        FacedDiag = $"{n - 1} actors, {flagged} flagged, {shown} shown, {near} within 350";
         return best < float.MaxValue;
     }
 
@@ -1890,9 +1898,7 @@ internal unsafe class FieldTracker
 
         var (gfx, gfz) = PlayerForwardViaGaze();
         string? facing = (gfx == 0 && gfz == 0) ? null
-            : (MathF.Abs(gfz) > MathF.Abs(gfx)
-                ? (gfz > 0 ? "north" : "south")
-                : (gfx > 0 ? "west"  : "east"));   // world +X is physically west
+            : Navigation.Compass.Word4(gfx, gfz);   // this field's frame (town: north = −Z; dungeon: +Z), 2026-12-21
 
         var sb = new System.Text.StringBuilder();
         if (facing != null) sb.Append($"You face {facing}. ");
@@ -1901,9 +1907,7 @@ internal unsafe class FieldTracker
         {
             if (c.dist > NearRadius) continue;
             int steps = Math.Max(1, (int)MathF.Round(c.dist / StepUnits));
-            string dir = MathF.Abs(c.dz) > MathF.Abs(c.dx)
-                ? (c.dz > 0 ? "north" : "south")
-                : (c.dx > 0 ? "west"  : "east");   // world +X is physically west
+            string dir = Navigation.Compass.Word4(c.dx, c.dz);
             sb.Append($"Cat {c.cat}: {steps} step{(steps == 1 ? "" : "s")} {dir}, id {(ushort)c.nearestId}. ");
             if (++spoken >= 4) break;
         }
@@ -3504,13 +3508,42 @@ internal unsafe class FieldTracker
                     if (!Navigation.OverworldNav.IsWalking && !Navigation.AutoWalk.AutoWalker.IsActive)
                     {
                         if (SoundSettings.CheckSoundOn) PlayCheckCue(SoundSettings.CheckVol);
-                        Speech.Say(lbl != null ? $"Check: {lbl}" : "Check", interrupt: false);
+                        // LATE LABEL (2026-12-21: "Check" at the bookstore door just after its travel choice closed). The
+                        // label bar draws while the prompt is up, but CheckLabel ignores draws within 300 ms of a dialogue
+                        // (its choices draw through the same function), so a prompt that comes back as a window closes
+                        // has no label yet. Such a rise waits up to LateLabelMs for the redraw before settling.
+                        if (lbl == null && Environment.TickCount64 - Dialogue.LastDialogTick < 1500)
+                            _riseWaitSince = Environment.TickCount64;
+                        else
+                            SayRise(lbl);
                     }
                 }
                 else
+                {
+                    _riseWaitSince = 0;
                     CheckLabel.OnPromptGone();
+                }
+            }
+            else if (flag != 0 && _riseWaitSince != 0)
+            {
+                string? late = CheckLabel.LateLabel(_riseWaitSince, out bool said);
+                if (said) _riseWaitSince = 0;                                    // the label hook spoke it itself
+                else if (late != null) { _riseWaitSince = 0; SayRise(late); }
+                else if (Environment.TickCount64 - _riseWaitSince >= LateLabelMs) { _riseWaitSince = 0; SayRise(null); }
             }
         }
+    }
+
+    private long _riseWaitSince;            // a label-less rise just after a dialogue, waiting for its label (0: none)
+    private const int LateLabelMs = 500;
+
+    /// <summary>The CHECK rise's line: the game's label, else the person the talk goes to, else plain "Check".</summary>
+    private static void SayRise(string? lbl)
+    {
+        // A talk prompt has no label: the person the game's press would talk to names it (2026-12-21).
+        string line = lbl != null ? $"Check: {lbl}"
+            : Navigation.OverworldNav.Instance?.PersonAtPrompt() is string who ? $"Talk: {who}" : "Check";
+        if (Navigation.RepeatGate.AllowCheck(line)) Speech.Say(line, interrupt: false);   // no repeats (RepeatGate)
     }
 
     // On every CHECK rising edge, dump bytes around the global flag and key sub_obj

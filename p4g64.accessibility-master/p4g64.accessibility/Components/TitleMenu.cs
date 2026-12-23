@@ -9,7 +9,7 @@ namespace p4g64.accessibility.Components;
 ///
 /// Cursor is a single value 0-5:
 ///   0 = New Game   3 = Config
-///   1 = Load Game  4 = TV Listing
+///   1 = Load Game  4 = TV Listings
 ///   2 = Continue   5 = Exit
 ///
 /// No F1 or scanning needed — works automatically and with gamepad.
@@ -20,15 +20,21 @@ internal unsafe class TitleMenu : IDisposable
     private static readonly string[] MenuItems =
     {
         "New Game", "Load Game", "Continue",
-        "Config", "TV Listing", "Exit"
+        "Config", "TV Listings", "Exit"
     };
+
+    // The line under each option (2026-12-22). They are PICTURES, not text: sprites New / Load / RESUME / Config / TV List /
+    // Finsh of p4g_menu01spr.spr in title/title.bin (data_e.cpk), read off the English sheet word for word.
+    private static readonly string[] MenuSubText =
+    {
+        "Begin your adventure.", "Return to Inaba.", "Continue from quick save.",
+        "Adjust various options.", "View various TV shows.", "Finish.",
+    };
+    private static string ItemText(int i) => $"{MenuItems[i]}. {MenuSubText[i]}";
 
     private IHook<TitleMenuRenderDelegate>? _hook;
 
-    // Initialised to 0 so the cursor-at-New-Game state during the "Press Start"
-    // screen doesn't trigger a false announcement. Resets to -1 when in-game
-    // events fire so the option is re-announced when returning to this menu.
-    private static short _lastCursor = 0;
+    private short _lastCursor = -1;   // the option last spoken (-1: none since the title came up)
 
     [StructLayout(LayoutKind.Explicit)]
     private struct TitleMenuStruct
@@ -47,7 +53,18 @@ internal unsafe class TitleMenu : IDisposable
     // Press-to-continue never sets it; the live menu toggles it every frame.
     private bool _menuActive;
     private bool _promptedContinue;
-    private bool _describeMenu;
+    private bool _pressDescribed, _menuDescribed;   // what the two screens look like: once a session
+
+    // THE TITLE COMING BACK (2026-12-22, user: "press any button and start screens don't read"). Both latches above were
+    // set once per session, so after the opening movie looped (it starts again ~20 s into the start screen) or after a
+    // game, the start screen was silent. The title draws every frame while it is up: a gap in its frames, or a movie that
+    // just ended over it, is a new arrival, and both latches start again.
+    private const int ReturnGapMs = 700;
+    // The live menu's bit shows within a frame or two; only a title without it this long is the start screen (coming back
+    // from Load Game or TV Listings must not say "press any button" first).
+    private const int StartScreenMs = 300;
+    private long _lastRenderMs, _arrivedMs;
+    private bool _movieWas, _afterSettings;
 
     // What the two title screens look like (Haru 2026-10-15: "they both are a little different").
     internal const string PressScreenText =
@@ -71,12 +88,6 @@ internal unsafe class TitleMenu : IDisposable
             });
     }
 
-    /// <summary>
-    /// Called by other components when in-game events fire.
-    /// Resets the cursor so the option is re-announced when returning to the title menu.
-    /// </summary>
-    internal static void GameEventFired() => _lastCursor = -1;
-
     // ── Render hook ───────────────────────────────────────────────────────
 
     private void OnRender(nint param1, TitleMenuStruct* pMenu)
@@ -87,36 +98,53 @@ internal unsafe class TitleMenu : IDisposable
         var cursor = pMenu->Cursor;
         var state = pMenu->State;
 
-        // Latch active on the first 0x02 frame. On that transition reset the
-        // cursor so the highlighted option announces as the menu slides in.
-        if ((state & 2) != 0 && !_menuActive) { _menuActive = true; _lastCursor = -1; _describeMenu = true; }
+        long now = Environment.TickCount64;
+        bool movie = MovieDescription.MoviePlaying;
+        if (now - _lastRenderMs > ReturnGapMs || (_movieWas && !movie))
+        {
+            _arrivedMs = now;
+            _menuActive = _promptedContinue = false;
+            _lastCursor = -1;
+        }
+        _lastRenderMs = now;
+        _movieWas = movie;
+
+        if ((state & 2) != 0) _menuActive = true;   // the first 0x02 frame: the options take input from here
 
         // Not navigable yet: the options are drawn but input does nothing
         // ("Press to continue"). Announce a prompt, not a misleading option.
         if (!_menuActive)
         {
-            if (!_promptedContinue)
+            // The mod's settings opened over the start screen: the opening loops behind them, and this line must not cut the
+            // reading off. It waits, then follows "Settings closed."
+            if (SettingsMenu.IsOpen) { _afterSettings = true; return; }
+            if (!_promptedContinue && now - _arrivedMs >= StartScreenMs)
             {
                 _promptedContinue = true;
-                Speech.Say("Press any button to continue", true);
-                Speech.Say(PressScreenText, false);
+                Speech.Say("Press any button to continue", !_afterSettings);
+                if (!_pressDescribed) { _pressDescribed = true; Speech.Say(PressScreenText, false); }
             }
+            _afterSettings = false;
             return;
         }
 
         if (cursor < 0 || cursor > 5) return;
         if (cursor == _lastCursor)    return;
 
+        // The menu keeps drawing UNDER the Config screen and its messages. In-game events used to clear _lastCursor, so
+        // each message there made this say "Config" over it ("Settings have been changed." was never heard, 2026-12-22).
+        // Only a new arrival (above) clears it now.
+        bool arrived = _lastCursor < 0;
         _lastCursor = cursor;
         LogDebug($"Title menu: cursor={cursor} -> {MenuItems[cursor]}");
-        if (_describeMenu)
+        if (arrived && _promptedContinue && !_menuDescribed)
         {
-            _describeMenu = false;
+            _menuDescribed = true;
             Speech.Say(MenuScreenText, true);
-            Speech.Say(MenuItems[cursor], false);
+            Speech.Say(ItemText(cursor), false);
             return;
         }
-        Speech.Say(MenuItems[cursor], true);
+        Speech.Say(ItemText(cursor), !arrived);   // on arrival, after whatever is being said
     }
 
     public void Dispose() { }

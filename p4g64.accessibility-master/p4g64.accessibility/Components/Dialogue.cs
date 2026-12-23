@@ -38,8 +38,9 @@ internal unsafe class Dialogue
         });
     }
 
-    /// <summary>When false, dialogue NARRATION is recorded to history but NOT spoken, so the
-    /// game's voice acting is audible; the player pulls the text on demand via Shift+P / history.
+    /// <summary>When false (voice mode), a page the game VOICES is recorded to history but NOT spoken, so the
+    /// voice acting is audible; the player pulls the text on demand via Shift+P / history. A page no actor
+    /// voices (field NPCs, narration, shops: <see cref="VoicedPage"/>) is spoken either way (2026-12-21).
     /// Interactive selection lists are always spoken regardless. Toggled by Shift+M / LT+RT+D-pad
     /// Down (HistoryKeys / ControllerInput).</summary>
     internal static bool ReaderEnabled = true;
@@ -58,7 +59,7 @@ internal unsafe class Dialogue
     {
         ReaderEnabled = !ReaderEnabled;
         ModSettings.SetBool("dialogue_reader", ReaderEnabled);
-        Speech.Say(ReaderEnabled ? "Dialogue reader on." : "Dialogue reader off, voice mode.", true);
+        Speech.Say(ReaderEnabled ? "Dialogue reader on." : "Dialogue reader off, voice mode. Lines without a voice are still read.", true);
     }
 
     private uint StartDialog(int executionId, int messageId)
@@ -75,6 +76,7 @@ internal unsafe class Dialogue
         }
         _selectionObj = 0;   // any selection list from a prior dialog is gone
         _lastSelected = -1;
+        if (dialog != null) _msgIndex[(nint)dialog] = messageId;   // which BMD message this window shows (voiced check)
 
         return res;
     }
@@ -135,15 +137,71 @@ internal unsafe class Dialogue
         if (!string.IsNullOrWhiteSpace(text))
         {
             LogDebug($"Outputting dialog \"{text}\"");
-            TitleMenu.GameEventFired();
-            if (ReaderEnabled) Speech.Say(text, true);
-            else Speech.Record(text);   // voice mode: keep it in history but let the voice play
+            if (ReaderEnabled || !IsVoiced(dialogInfo)) Speech.Say(text, true);
+            else Speech.Record(text);   // voice mode, voiced page: keep it in history but let the voice play
 
         }
 
         _lastDialog = dialogInfo;
         _lastPage = _lastDialog->CurrentPage;
         _lastSpeaker = speakerName;
+    }
+
+    // The BMD message index each dialog window was started with (StartDialog's messageId), by window. Game thread only
+    // (both hooks run there). A window reused for another message is re-stamped by its next StartDialog.
+    private readonly Dictionary<nint, int> _msgIndex = new();
+    private int _unknownLogged;
+
+    /// <summary>Whether the page on screen is voice-acted (<see cref="VoicedPage"/>). A page that can't be classified
+    /// counts as unvoiced: reading over a voice loses nothing, a line never read does.</summary>
+    private bool IsVoiced(Dialog.DialogExecutionInfo* info)
+    {
+        nint bmd = (nint)info->Bmd;
+        int page = info->CurrentPage, pages = info->PageCount;
+        var r = VoicedPage.Result.Unknown;
+        if (_msgIndex.TryGetValue((nint)info, out int idx))
+            r = VoicedPage.Classify(bmd, idx, page, pages);
+        if (r == VoicedPage.Result.Unknown)
+            r = ClassifyByText(info, bmd, page, pages);
+        if (r == VoicedPage.Result.Unknown && _unknownLogged++ < 20)
+            Log($"[VoicedPage] page {page}/{pages} of message {(_msgIndex.TryGetValue((nint)info, out int m) ? m : -1)} not classified: read");
+        return r == VoicedPage.Result.Voiced;
+    }
+
+    /// <summary>Fallback when StartDialog didn't stamp the window: the message of the BMD whose page decodes to the text shown.</summary>
+    private static VoicedPage.Result ClassifyByText(Dialog.DialogExecutionInfo* info, nint bmd, int page, int pages)
+    {
+        if (bmd == 0 || info->DialogText == null) return VoicedPage.Result.Unknown;
+        string shown = Letters(info->DialogText->ToString());
+        if (shown.Length < 4) return VoicedPage.Result.Unknown;
+        int count;
+        if (!TryReadRaw(bmd + 0x18, &count, 4) || count <= 0 || count > 8192) return VoicedPage.Result.Unknown;
+        int best = -1, bestLen = 0;
+        for (int i = 0; i < count; i++)
+        {
+            nint run = VoicedPage.PagePointer(bmd, i, page, pages);   // only messages with the shown page count get this far
+            if (run == 0) continue;
+            string raw = Letters(GameText.DecodeMsg(run, 512));
+            // The shown text has names filled in that the raw page holds as functions: the raw letters are a
+            // subsequence of the shown ones. The longest such page wins (a short one could match by chance).
+            if (raw.Length > bestLen && raw.Length >= 4 && raw.Length <= shown.Length && IsSubsequence(raw, shown))
+                (best, bestLen) = (i, raw.Length);
+        }
+        return best >= 0 && bestLen * 2 >= shown.Length ? VoicedPage.Classify(bmd, best, page, pages) : VoicedPage.Result.Unknown;
+    }
+
+    private static string Letters(string s)
+    {
+        var sb = new StringBuilder(s.Length);
+        foreach (char c in s) if (char.IsLetterOrDigit(c)) sb.Append(char.ToLowerInvariant(c));
+        return sb.ToString();
+    }
+
+    private static bool IsSubsequence(string a, string b)
+    {
+        int i = 0;
+        for (int j = 0; j < b.Length && i < a.Length; j++) if (a[i] == b[j]) i++;
+        return i == a.Length;
     }
 
     private void SpeakSelection(Dialog.DialogExecutionInfo* dialogInfo)

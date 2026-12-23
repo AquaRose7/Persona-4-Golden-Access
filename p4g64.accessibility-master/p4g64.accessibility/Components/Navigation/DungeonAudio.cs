@@ -45,7 +45,7 @@ internal static class DungeonAudio
 
     private static readonly object _lock = new();
     private static MixingSampleProvider? _mixer;
-    private static WaveOutEvent? _out;
+    private static IWavePlayer? _out;   // WasapiOut for the short delay, else WaveOutEvent
     private static readonly HashSet<object> _wanters = new();
 
     private static MixingSampleProvider Mixer()
@@ -96,10 +96,34 @@ internal static class DungeonAudio
         // queued, so a busy game frame can't starve the continuous wall/door loops into an audible gap
         // (2026-09-29 stutter fix).
         bool low = _lowLatency.Count > 0;
+        // SHORT DELAY = WASAPI (2026-12-21, second playtest: the scanner "still laggy"). The legacy waveOut path adds the
+        // system's own mixing delay on top of its 60 ms of buffers; Arcana plays through WASAPI's shared low-latency
+        // mode (~22 ms). Shared mode with event sync and LowLatencyMs of buffer, Windows converting 44.1 kHz to the
+        // device's rate. If the device won't open that way, the old output, logged once.
+        if (low && !_wasapiFailed)
+        {
+            try
+            {
+                var w = new NAudio.Wave.WasapiOut(NAudio.CoreAudioApi.AudioClientShareMode.Shared, true, LowLatencyMs);
+                w.Init(Mixer());
+                w.Play();
+                _out = w;
+                if (!_wasapiLogged) { _wasapiLogged = true; Utils.Log($"[Audio] short-delay output: WASAPI shared, {LowLatencyMs} ms"); }
+                return;
+            }
+            catch (Exception ex)
+            {
+                _wasapiFailed = true;
+                Utils.Log($"[Audio] WASAPI would not open ({ex.GetType().Name}: {ex.Message}); short-delay output stays on waveOut 60 ms");
+            }
+        }
         _out = new WaveOutEvent { DesiredLatency = low ? 60 : 160, NumberOfBuffers = low ? 3 : 4 };
         _out.Init(Mixer());
         _out.Play();
     }
+
+    private const int LowLatencyMs = 30;
+    private static bool _wasapiFailed, _wasapiLogged;
 
     private static void Close()
     {

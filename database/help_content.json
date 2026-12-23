@@ -13,6 +13,14 @@
               "text": "Opens and closes this accessibility settings menu."
             },
             {
+              "name": "F3",
+              "text": "Turns the sonar on or off. While you explore, the exits, stairs, doors, people, shops, chests and events around you each repeat their own sound from where they are, faster as you get near; a thing behind you plays a little lower. The sonar's settings are in the Sonar section of this menu."
+            },
+            {
+              "name": "F4",
+              "text": "Turns the top-down mode on or off. While you explore, the camera is held facing north wherever it can turn, the mod's sounds are heard with north ahead, and the controller's right stick becomes a scanner."
+            },
+            {
               "name": "H",
               "text": "Opens and closes the mapping cursor in dungeons. I, K, J and L then move it: I ahead, K behind, J left, L right."
             },
@@ -50,7 +58,7 @@
             },
             {
               "name": "P",
-              "text": "Sound beacon that guides you along the walking route to the selected navigation target, in dungeons and in town."
+              "text": "Sound beacon that guides you along the walking route to the selected navigation target, in dungeons and in town. In town with the top-down mode on, it sounds from the target itself."
             },
             {
               "name": "Minus and Equals",
@@ -98,7 +106,7 @@
             },
             {
               "name": "Shift M",
-              "text": "Dialogue reader on or off."
+              "text": "Dialogue reader on or off. Off, the lines an actor voices are left to the voice; lines without a voice are still read."
             },
             {
               "name": "Shift Comma",
@@ -156,7 +164,7 @@
             },
             {
               "name": "Both triggers and D-pad down",
-              "text": "Dialogue reader on or off."
+              "text": "Dialogue reader on or off. Off, the lines an actor voices are left to the voice; lines without a voice are still read."
             },
             {
               "name": "Both triggers and right stick click",
@@ -212,7 +220,7 @@
             },
             {
               "name": "Left trigger and B",
-              "text": "Sound beacon that guides you along the walking route to the selected target."
+              "text": "Sound beacon that guides you along the walking route to the selected target. In town with the top-down mode on, it sounds from the target itself."
             },
             {
               "name": "Left trigger and Y",
@@ -233,6 +241,18 @@
             {
               "name": "Left trigger and right stick click",
               "text": "Mapping cursor Compass or Camera directions."
+            },
+            {
+              "name": "Right stick, in the top-down mode",
+              "text": "Push it toward a direction, up is north, to snap to the nearest point of interest that way, at any distance. Its name and distance are spoken, and its sound repeats alone from where it is while you hold the stick, after a short ping: one for straight ahead in the open, another when the way goes round, a low one when there is no way there. Press the right trigger while on a point to walk to it."
+            },
+            {
+              "name": "Left trigger and right shoulder",
+              "text": "Turns the sonar on or off, like F3."
+            },
+            {
+              "name": "Left trigger and left shoulder",
+              "text": "Turns the top-down mode on or off, like F4."
             }
           ]
         }
@@ -260,7 +280,7 @@
         },
         {
           "name": "Beacons",
-          "text": "The stairs beacon, the chest beacon and the navigation beacon each loop a sound toward their target. The navigation beacon, P, follows the same route an auto walk would take: the sound sits a little ahead of you on that route, so follow it around corners and through doors. Closer means louder and faster ticks. When the target is behind you the sound is muffled and slightly lower. The stairs beacon needs the stairs discovered on your map first, so explore a little if it is silent."
+          "text": "The stairs beacon, the chest beacon and the navigation beacon each loop a sound toward their target. In town with the top-down mode on, the navigation beacon, P, sounds from the target itself. Otherwise it follows the same route an auto walk would take: the sound sits a little ahead of you on that route, so follow it around corners and through doors. Closer means louder and faster ticks. When the target is behind you the sound is muffled and slightly lower. The stairs beacon needs the stairs discovered on your map first, so explore a little if it is silent."
         },
         {
           "name": "The mapping cursor",

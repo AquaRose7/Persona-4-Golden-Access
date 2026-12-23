@@ -1469,6 +1469,7 @@ internal class AutoWalker
 
     private static void Walk(string label, float tx, float tz, (float x, float z)? approach)
     {
+        UseOnArrival.WalkStarted();
         int startMajor = FieldTracker.CurrentMajor, startMinor = FieldTracker.CurrentMinor;
         float pitch = GridRouter.CellPitch();
         // GRIDLESS (the TV hub, dungeon lobbies): no cell pitch → the old 1250u fallback made the
@@ -1488,12 +1489,11 @@ internal class AutoWalker
         if (pts == null) { if (!_travelMode) Speech.Say("No mapped path to walk.", true); return; }
 
         float px = FieldTracker.LivePlayerX, pz = FieldTracker.LivePlayerZ;
-        int totalSteps = RouteSpeech.StepsFromUnits(
-            MathF.Sqrt((tx - px) * (tx - px) + (tz - pz) * (tz - pz)));
+        float totalUnits = MathF.Sqrt((tx - px) * (tx - px) + (tz - pz) * (tz - pz));
         Log($"[AutoWalker] start {label} target=({tx:F0},{tz:F0}) pts={pts.Count} pitch={pitch:F0}");
         // Lower-case only the GENERIC kind words ("door", "stairs"); a name keeps its capitals
         // (NVDA read "Walking to yukiko" — 2026-09-29).
-        if (!_travelMode) Speech.Say($"Walking to {SpokenTarget(label)}, {totalSteps} step{(totalSteps == 1 ? "" : "s")}.", true);
+        if (!_travelMode) Speech.Say($"Walking to {SpokenTarget(label)}, {Metres.Words(totalUnits)}.", true);
 
         CalibrateSign();
 
@@ -1755,12 +1755,14 @@ internal class AutoWalker
 
     arrived:
         ReleaseAll();
+        UseOnArrival.Arrived();   // an RT walk presses once the prompt has settled
         if (!_travelMode) Speech.Say($"Arrived. {label}.", true);
         Log($"[AutoWalker] arrived at {label} ({tx:F0},{tz:F0})");
         return;
 
     closeStop:
         ReleaseAll();
+        UseOnArrival.Arrived();
         if (!_travelMode) Speech.Say($"{label} is right there, a step ahead.", true);
         Log($"[AutoWalker] stopped at {label} without CHECK ({tx:F0},{tz:F0})");
     }
@@ -2094,10 +2096,9 @@ internal class AutoWalker
 
         float px = FieldTracker.LivePlayerX, pz = FieldTracker.LivePlayerZ;
         if (float.IsNaN(px)) { Speech.Say("Position unavailable.", true); return; }
-        int steps0 = RouteSpeech.StepsFromUnits(
-            MathF.Sqrt((sx - px) * (sx - px) + (sz - pz) * (sz - pz)));
-        Log($"[AutoWalker] hunt start shadow=({sx:F0},{sz:F0}) steps={steps0}");
-        Speech.Say($"Walking to shadow, {steps0} step{(steps0 == 1 ? "" : "s")}.", true);
+        float units0 = MathF.Sqrt((sx - px) * (sx - px) + (sz - pz) * (sz - pz));
+        Log($"[AutoWalker] hunt start shadow=({sx:F0},{sz:F0}) d={units0:F0}");
+        Speech.Say($"Walking to shadow, {Metres.Words(units0)}.", true);
 
         CalibrateSign();
 
@@ -2599,8 +2600,7 @@ internal class AutoWalker
     private static string RemainingSpeech(float px, float pz, float tx, float tz)
     {
         float dx = tx - px, dz = tz - pz;
-        int steps = RouteSpeech.StepsFromUnits(MathF.Sqrt(dx * dx + dz * dz));
-        return $"{steps} step{(steps == 1 ? "" : "s")} remaining.";
+        return $"{Metres.Words(MathF.Sqrt(dx * dx + dz * dz))} remaining.";
     }
 
     private static float Dist(float px, float pz, (float x, float z) p)
@@ -3076,7 +3076,8 @@ internal class AutoWalker
     private static void KeyUp(byte scan) => keybd_event(0, scan, KEYEVENTF_SCANCODE | KEYEVENTF_KEYUP, UIntPtr.Zero);
 
     // Tap the field ACTION/confirm key (Enter) — opens a door when its prompt is up.
-    private static void PressConfirm() { KeyDown(SC_ENTER); Thread.Sleep(60); KeyUp(SC_ENTER); }
+    // The walk used its target itself (a door opened on the way): no second press on arrival (Arcana's can_use false).
+    private static void PressConfirm() { UseOnArrival.Missed(); KeyDown(SC_ENTER); Thread.Sleep(60); KeyUp(SC_ENTER); }
 
     private static void ReleaseAll()
     {

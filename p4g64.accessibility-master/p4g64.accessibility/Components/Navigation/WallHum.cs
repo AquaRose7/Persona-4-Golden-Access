@@ -173,13 +173,16 @@ internal sealed class WallHum
         // the hum itself covers it. FieldTracker.RequestCardinalProbe stays for
         // any future on-demand use.)
 
-        bool active = _enabled && _loaded && focused && inDungeon
+        // In town (2026-12-21) the hum reads the area's walk grid instead of the game's collision (OverworldNav), and only
+        // while the player has the field (no conversation, menu or scene).
+        bool inTown = !inDungeon && FieldTracker.CurrentMajor is > 0 and < 20 && TopDown.TopDownMode.InControl();
+        bool active = _enabled && _loaded && focused && (inDungeon || inTown)
                       && !FieldTracker.InAreaTransition
                       && !CommandMenus.PlayerMenu.IsMenuOpen;
         // Turn the GAME-THREAD native wall scan on/off with the hum. We can't call
         // the collision from THIS background thread (it races the game and crashes)
         // — the move-tick pump scans and publishes the distances; we just read them.
-        FieldTracker.SetWallSense(active);
+        FieldTracker.SetWallSense(active && inDungeon);
         DungeonAudio.SetWant(this, active);
         if (!active) { StopVoices(); return; }
 
@@ -189,15 +192,26 @@ internal sealed class WallHum
         // RangeU, corridors) and the coarse minimap boundary (longer GridRangeU, so
         // Heaven's open edges are heard from farther). Collision dominates when a
         // real wall is close; the grid fills the open-area gap collision can't see.
-        var (dF, dR, dL, dB) = FieldTracker.WallSense();
-        var (gF, gR, gL, gB) = FieldTracker.WallSenseGrid();
+        float dF, dR, dL, dB, gF, gR, gL, gB;
+        if (inDungeon)
+        {
+            (dF, dR, dL, dB) = FieldTracker.WallSense();
+            (gF, gR, gL, gB) = FieldTracker.WallSenseGrid();
+        }
+        else
+        {
+            var (tfx, tfz) = Compass.ListenerForward();
+            if (OverworldNav.Instance is not { } nav || !nav.TownWallDistances(tfx, tfz, RangeU, out dF, out dR, out dL, out dB))
+            { StopVoices(); DungeonAudio.SetWant(this, false); return; }
+            gF = gR = gL = gB = float.PositiveInfinity;
+        }
 
         // Door detection: from the mod's real door positions (not guessed from
         // collision). Nearest door aligned with each camera direction, if any. A
         // door in a direction plays the DOOR sound there instead of the wall sound.
-        var (cfx, cfz) = FieldTracker.CameraForward3D();
+        var (cfx, cfz) = Compass.ListenerForward();   // north in top-down (Compass)
         float px = FieldTracker.LivePlayerX, pz = FieldTracker.LivePlayerZ;
-        var doors = DungeonNav.DoorSnapshot();
+        var doors = inDungeon ? DungeonNav.DoorSnapshot() : Array.Empty<(float, float)>();   // town: no door sounds (a floor's doors could linger)
         (float dist, bool open) DoorDir(int slot, float ux, float uz)
         {
             if (!_doorLoaded || doors.Length == 0 || float.IsNaN(px) || float.IsNaN(pz) || (cfx == 0 && cfz == 0))
