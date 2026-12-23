@@ -59,7 +59,6 @@ internal unsafe class CommandMenu
         {
             var menuName = _subMenuNames[subMenu];
             LogDebug($"Outputting selected command menu \"{menuName}\"");
-            TitleMenu.GameEventFired();
             Speech.Say(menuName, true);
             _lastSubMenu = subMenu;
         }

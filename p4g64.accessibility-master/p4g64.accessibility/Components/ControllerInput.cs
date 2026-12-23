@@ -36,6 +36,9 @@ namespace p4g64.accessibility.Components;
 ///   LT + L3         → auto-walk            (Backspace)
 ///   LT + R3         → cursor Compass/Camera frame (Shift+N) — absolute vs camera-relative
 ///   LT + X          → room "Quick interact" menu (same as Shift+F; X is suppressed while LT held)
+///   LT + LB         → top-down mode on/off (F4)   — camera north + right-stick scan (from Arcana)
+///   LT + RB         → sonar on/off (F3)            — (from Arcana)
+///   right stick     → in the top-down mode, the radial SCAN (up = north); RT while on a point walks there
 ///
 /// ## Stopping the GAME from also reacting (the hard part — solved at P4G's own input layer)
 /// P4G assembles its button presses into an internal bitfield in <c>FUN_140505D50</c> (found via
@@ -103,6 +106,10 @@ internal class ControllerInput
     private bool _bL3Was;                                    // LT+RT + L3 edge state (description toggle)
     private bool _ltXWas;                                    // LT + X edge state (room Quick interact menu)
     private bool _ltR3Was;                                   // LT + R3 edge state (cursor Compass/Camera frame, Shift+N)
+    private bool _ltLbWas, _ltRbWas;                         // LT + LB / RB edge state (top-down mode, sonar)
+    private bool _rtWas;                                     // RT edge (the scan's walk-to)
+    private bool _bothWas;                                   // LT+RT together: the layer tick's edge
+    private static volatile bool _rtPress;
     private bool _rtL3Was, _rtLbWas, _rtRbWas;               // RT + L3 / shoulders edge state (battle character keys)
     private bool _connectedLogged;
 
@@ -142,6 +149,7 @@ internal class ControllerInput
         // Bug #1 focus gate: only act when the game is focused AND a pad is present.
         if (GameHasFocus() && TryGetState(out XInputState st))
         {
+            _padSlot = _slot;   // the game-thread press check reads this slot only
             MenuPadHeld = (st.Gamepad.Buttons & (DPAD_UP | DPAD_DOWN | DPAD_LEFT | DPAD_RIGHT | A | B)) != 0;
             ComputeDesired(st, desired);
             // Publish the movement vector (-1..1 each axis) for WallBump's intent/direction check —
@@ -158,9 +166,18 @@ internal class ControllerInput
             }
             LeftStickX = Math.Clamp(mvx, -1f, 1f);
             LeftStickY = Math.Clamp(mvy, -1f, 1f);
+            // The right stick for the top-down mode's scan (-1..1, +Y up); RT's press edge for its walk-to.
+            RightStickX = Math.Clamp(st.Gamepad.ThumbRX / 32767f, -1f, 1f);
+            RightStickY = Math.Clamp(st.Gamepad.ThumbRY / 32767f, -1f, 1f);
+            if (_rtHeld && !_rtWas) _rtPress = true;
+            _rtWas = _rtHeld;
         }
         else
-            { _rtHeld = _ltHeld = false; _modHeldShared = false; MenuPadHeld = false; LeftStickX = 0f; LeftStickY = 0f; }
+        {
+            _rtHeld = _ltHeld = false; _modHeldShared = false; MenuPadHeld = false; LeftStickX = 0f; LeftStickY = 0f;
+            RightStickX = RightStickY = 0f; _rtWas = false;
+            _padSlot = -1; _pollPrevButtons = 0;
+        }
 
         // Diff desired vs currently-synthesized; press/release the delta.
         foreach (int vk in AllVks)
@@ -179,11 +196,16 @@ internal class ControllerInput
         _ltHeld = _ltHeld ? lt >= TrigOff : lt >= TrigOn;
         _modHeldShared = _rtHeld || _ltHeld;   // published for the per-frame OnInputFn (no per-frame XInput)
         bool both = _rtHeld && _ltHeld;
+        // Arcana's Layer tick (2026-12-21): the full mod layer (both triggers) just opened. Cursor-beeps volume.
+        if (both && !_bothWas)
+            Navigation.ToneCue.PlayCue("signal_layer.wav", 1.1f * SoundSettings.CursorBeepVol, (1245f, 30));
+        _bothWas = both;
         if (!both) _bUpWas = _bDownWas = _bLeftWas = _bRightWas = _bR3Was = _bL3Was = _bYWas = _bStartWas = _bBackWas = false;  // reset edges off-combo
-        if (!_ltHeld) _ltXWas = _ltR3Was = false;                                             // reset LT+X / LT+R3 edges off-LT
+        if (!_ltHeld) _ltXWas = _ltR3Was = _ltLbWas = _ltRbWas = false;                       // reset LT+X / R3 / LB / RB edges off-LT
         if (!_rtHeld) _rtL3Was = _rtLbWas = _rtRbWas = false;                                  // reset RT character-key edges off-RT
 
         ushort b = st.Gamepad.Buttons;
+        InterruptOnComboPress(b);   // a press inside a trigger combo stops speech before the combo speaks
 
         // SETTINGS MENU (2026-07-19): while open, the pad drives ONLY the menu —
         // d-pad = arrows, A = Enter, B = Escape (synth keys, auto-hidden from the
@@ -274,7 +296,43 @@ internal class ControllerInput
 
             // LT + R3 = grid-cursor Compass/Camera FRAME toggle (Shift+N), one-shot.
             EdgeFire(b, R3, ref _ltR3Was, static () => Navigation.DungeonCursor.ToggleFrameFromController());
+
+            // LT + LB / RB = the Arcana features: top-down mode (F4) and the sonar (F3), one-shot.
+            EdgeFire(b, LB, ref _ltLbWas, static () => Navigation.TopDown.TopDownMode.Toggle());
+            EdgeFire(b, RB, ref _ltRbWas, static () => Navigation.TopDown.Sonar.Toggle());
         }
+    }
+
+    // ── Button presses interrupt speech (2026-12-21; Speech.InterruptForInput) ───────────────────────
+    // A press with no trigger held reaches the game: it's caught on the game's input frame (OnInputFn →
+    // InterruptOnPress), before the game reacts and speaks its answer. A press while LT/RT is held is a mod
+    // combo: it's caught here on the poll thread, right before the combo acts (InterruptOnComboPress).
+    private static volatile int _padSlot = -1;
+    private ushort _pollPrevButtons;
+    private static ushort _framePrevButtons;
+    private static bool _frameTrigWas;
+
+    private void InterruptOnComboPress(ushort buttons)
+    {
+        ushort pressed = (ushort)(buttons & ~_pollPrevButtons);
+        _pollPrevButtons = buttons;
+        if (pressed != 0 && (_ltHeld || _rtHeld)) Speech.InterruptForInput();
+    }
+
+    /// <summary>Game thread, once per frame: a new button or trigger press with no trigger held stops speech.
+    /// One XInputGetState on the known slot (cheap; only empty slots are slow, and the poll thread finds the slot).</summary>
+    private static void InterruptOnPress()
+    {
+        int slot = _padSlot;
+        if (slot < 0 || !Speech.ButtonsInterrupt) { _framePrevButtons = 0; _frameTrigWas = false; return; }
+        if (XInputGetState((uint)slot, out XInputState st) != 0) return;
+        ushort b = st.Gamepad.Buttons;
+        ushort pressed = (ushort)(b & ~_framePrevButtons);
+        bool trigHeld = st.Gamepad.LeftTrigger >= TrigOff || st.Gamepad.RightTrigger >= TrigOff;
+        bool trigPress = (st.Gamepad.LeftTrigger >= TrigOn || st.Gamepad.RightTrigger >= TrigOn) && !_frameTrigWas;
+        _framePrevButtons = b;
+        if (trigPress) _frameTrigWas = true; else if (!trigHeld) _frameTrigWas = false;
+        if (trigPress || (pressed != 0 && !trigHeld)) Speech.InterruptForInput();
     }
 
     private static void EdgeFire(ushort buttons, ushort mask, ref bool was, Action act)
@@ -359,6 +417,30 @@ internal class ControllerInput
     /// XInput itself.</summary>
     internal static volatile float LeftStickX, LeftStickY;
 
+    /// <summary>Right analog stick (-1..1 per axis; +X right, +Y up), published each poll — the top-down mode's scan.</summary>
+    internal static volatile float RightStickX, RightStickY;
+
+    /// <summary>The right stick (-1..1, +Y up) and whether RT is down, read from the pad NOW (2026-12-21: the scan read the
+    /// 33 ms poll's copy, a frame or two late). One XInputGetState on the slot the poll found; false with no pad.</summary>
+    internal static bool ReadScanPad(out float rx, out float ry, out bool rt)
+    {
+        rx = ry = 0f; rt = false;
+        int slot = _padSlot;
+        if (slot < 0 || XInputGetState((uint)slot, out XInputState st) != 0) return false;
+        rx = Math.Clamp(st.Gamepad.ThumbRX / 32767f, -1f, 1f);
+        ry = Math.Clamp(st.Gamepad.ThumbRY / 32767f, -1f, 1f);
+        rt = st.Gamepad.RightTrigger >= TrigOn;
+        return true;
+    }
+
+    /// <summary>Was RT pressed since the last call? (The scan's walk-to; taken every tick by the top-down mode.)</summary>
+    internal static bool TakeRtPress()
+    {
+        if (!_rtPress) return false;
+        _rtPress = false;
+        return true;
+    }
+
     private void TrySetupInputSuppression(IReloadedHooks hooks)
     {
         try
@@ -395,7 +477,10 @@ internal class ControllerInput
             *(byte*)(nint)0x15E3FD671L = (byte)(ds >> 8);
         }
         FishingReader.OnInputFrame();     // keyboard → virtual stick while reeling (no-op otherwise)
+        Navigation.StrikeAssist.OnInputFrame();          // the attack held back while the hero turns to a Shadow (before the walk lock turns the stick)
+        Navigation.TopDown.TopDownMode.OnInputFrame();   // camera held north: the player's turn inputs cleared (before the compass reads them)
         Navigation.CameraCompass.OnInputFrame();   // notes the player's camera-turn inputs (v2.2.1)
+        InterruptOnPress();                        // a button press stops speech before the game answers it (2026-12-21)
         if (!_modHeldShared && !SettingsMenu.CaptureKeys) return;   // cheap volatile reads; the poll thread does the XInput work
         // While an auto-walk is running, DON'T clear — the walker drives the player with
         // synthesized W/A/S/D, which feeds this same unified bitfield. Clearing it (because the

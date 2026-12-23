@@ -29,6 +29,22 @@ internal unsafe class LoadScreenTracker : IDisposable
     // 48 8B CB = MOV rcx, rbx
     private const string CursorWritePattern = "0F B7 4D ?? 66 89 8B 36 35 00 00 48 8B CB";
 
+    // THE SLOT THE SCREEN OPENS ON (2026-12-21, user: "the selected save slot doesn't read when choosing to load"). The
+    // write above runs only when the cursor MOVES, so the opening slot was never read. The list's update function
+    // (0x1403E4BD0, rbx = the screen) copies the top row (+0x3534) and the cursor (+0x3536) into locals at its start, every
+    // frame the list runs, before its navigation helper (0x1403E4C59) and the write-back (two of them: cx at 0x1403E4C90,
+    // ax at 0x1403E4D64, the second never hooked). This hook copies both out at that first read:
+    //   0x1403E4BFB: movsx eax, word [rbx+3534]   0F BF 83 34 35 00 00 | lea r9,[rbp+30] 4C 8D 4D 30 | mov [rbp-0C],eax 89 45 F4
+    // The slot is top + cursor (the game's own index, 0x1403E4E78: movsx eax,[rbx+3534]; movsx r8d,[rbx+3536]; add r8d,eax),
+    // so a scrolled list reads right too (the write hook took the cursor alone). Flags are dead there (a call before,
+    // xor r14d after). Read from the game file's .shared section (file 0x600 = 0x140001000), unique match.
+    private const string FrameReadPattern = "0F BF 83 34 35 00 00 4C 8D 4D 30 89 45 F4";
+    private IAsmHook? _frameHook;
+    private short* _frameTop    => (short*)(_shared + 8);
+    private short* _frameCursor => (short*)(_shared + 10);
+    private int*   _frameCount  => (int*)(_shared + 12);
+    private int _lastFrames;
+
     private readonly string? _savePath;
     private IAsmHook? _cursorHook;
 
@@ -52,9 +68,10 @@ internal unsafe class LoadScreenTracker : IDisposable
         else
             Log("[LoadScreenTracker] WARNING: save folder not found");
 
-        _shared = (byte*)Marshal.AllocHGlobal(8);
+        _shared = (byte*)Marshal.AllocHGlobal(16);
         *_cursorSlot = -1;
         *_writeFlag  =  0;
+        *_frameTop = 0; *_frameCursor = 0; *_frameCount = 0;
 
         ulong slotAddr = (ulong)_cursorSlot;
         ulong flagAddr = (ulong)_writeFlag;
@@ -86,6 +103,27 @@ internal unsafe class LoadScreenTracker : IDisposable
                                .Activate();
         });
 
+        ulong frameBase = (ulong)_shared;
+        SigScan(FrameReadPattern, "SaveScreen::FrameRead", address =>
+        {
+            var asm = new[]
+            {
+                "use64",
+                "push rax",
+                "push rcx",
+                $"mov rax, 0x{frameBase:X16}",
+                "movzx ecx, word [rbx+0x3534]",
+                "mov word [rax+8], cx",
+                "movzx ecx, word [rbx+0x3536]",
+                "mov word [rax+10], cx",
+                "add dword [rax+12], 1",
+                "pop rcx",
+                "pop rax"
+            };
+            _frameHook = hooks.CreateAsmHook(asm, address, AsmHookBehaviour.ExecuteFirst).Activate();
+            Log($"[LoadScreenTracker] Frame read found at 0x{address:X}: the opening slot is read");
+        });
+
         _pollThread = new Thread(Poll) { IsBackground = true, Name = "LoadScreenTracker" };
         _pollThread.Start();
     }
@@ -96,10 +134,39 @@ internal unsafe class LoadScreenTracker : IDisposable
     {
         while (_running)
         {
-            Thread.Sleep(50);
-            try   { CheckCursor(); }
+            Thread.Sleep(PollMs);
+            try   { if (_frameHook != null) CheckFrame(); else CheckCursor(); }
             catch (Exception ex) { Log($"[LoadScreenTracker] Poll error: {ex.Message}"); }
         }
+    }
+
+    private const int PollMs = 25;
+
+    /// <summary>The list ran a frame since the last poll: its slot, said when the screen opens and whenever it changes.</summary>
+    private void CheckFrame()
+    {
+        *_writeFlag = 0;   // the write hook's flag, unused on this path
+        int frames = *_frameCount;
+        if (frames == _lastFrames)
+        {
+            // No frame of the list for 2 s: closed (or a dialog over it). The next frame reads its slot again.
+            if (++_idlePolls >= IdleResetThreshold * 50 / PollMs) { _lastAnnounced = -1; _idlePolls = 0; }
+            return;
+        }
+        _lastFrames = frames;
+        _idlePolls = 0;
+        int index = *_frameTop + *_frameCursor;
+        if (index < 0 || index > 98) return;
+        if (index == _lastAnnounced) return;
+        _lastAnnounced = (short)index;
+        Announce(index + 1);
+    }
+
+    private void Announce(int slotNum)
+    {
+        var msg = $"Save slot {slotNum}: {GetSlotDescription(slotNum)}";
+        Log($"[LoadScreenTracker] {msg}");
+        Speech.Say(msg, true);
     }
 
     private void CheckCursor()
@@ -110,7 +177,7 @@ internal unsafe class LoadScreenTracker : IDisposable
         if (fired == 0)
         {
             // No cursor write this tick — count idle time
-            if (++_idlePolls >= IdleResetThreshold)
+            if (++_idlePolls >= IdleResetThreshold * 50 / PollMs)
             {
                 // Screen has been closed long enough; reset so next open re-announces
                 _lastAnnounced = -1;
@@ -126,12 +193,7 @@ internal unsafe class LoadScreenTracker : IDisposable
         if (cursor == _lastAnnounced)  return;
 
         _lastAnnounced = cursor;
-        var slotNum = cursor + 1;   // 0-indexed → 1-indexed
-        var desc    = GetSlotDescription(slotNum);
-        var msg     = $"Save slot {slotNum}: {desc}";
-
-        Log($"[LoadScreenTracker] {msg}");
-        Speech.Say(msg, true);
+        Announce(cursor + 1);   // 0-indexed → 1-indexed
     }
 
     // ── Slot description ──────────────────────────────────────────────────
@@ -307,6 +369,7 @@ internal unsafe class LoadScreenTracker : IDisposable
     {
         _running = false;
         _cursorHook?.Disable();
+        _frameHook?.Disable();
         if (_shared != null)
         {
             Marshal.FreeHGlobal((IntPtr)_shared);

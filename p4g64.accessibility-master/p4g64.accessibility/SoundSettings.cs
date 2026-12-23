@@ -42,6 +42,13 @@ internal static class Defaults
     public const bool WindowsVoice = true;      // Prism falls back to a Windows voice when no screen reader runs (v2.2.1)
     public const bool CameraCompass = true;     // turning the camera speaks the direction it faces (v2.2.1)
     public const bool Hrtf3D = false;           // 3D sound through the measured head — OFF (Haru 2026-10-18: an old mod, players must not find it changed)
+    // From Arcana (the P3R access mod): the sonar and the top-down mode (camera north + right-stick scan).
+    public const bool SonarOn = true;
+    public const int SonarRange = 10;           // metres (Arcana's default)
+    public const int SonarVol = 100;
+    public const bool TopDown = true;
+    public const bool StrikeAssist = true;     // the attack turns the hero to a Shadow in reach on any side (Arcana's default)
+    public const bool ButtonInterrupt = true;   // any controller button press stops speech (2026-12-21)
 }
 
 /// <summary>

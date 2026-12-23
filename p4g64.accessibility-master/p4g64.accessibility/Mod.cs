@@ -113,6 +113,8 @@ public class Mod : ModBase // <= Do not Remove.
     private WallBump? _wallBump;
     private WallHum? _wallHum;
     private DungeonNav? _dungeonNav;
+    private Components.Navigation.TopDown.Sonar? _sonar;
+    private Components.Navigation.TopDown.TopDownMode? _topDown;
     private PersonaReleaseMenu? _personaReleaseMenu;
     private ControllerInput? _controllerInput;
     private Components.HistoryKeys? _historyKeys;
@@ -167,6 +169,7 @@ public class Mod : ModBase // <= Do not Remove.
         Components.Dialogue.ReaderEnabled = ModSettings.GetBool("dialogue_reader", Defaults.DialogueReader);
         Components.SubtitleReader.ReaderEnabled = ModSettings.GetBool("subtitle_reader", Defaults.SubtitleReader);
         Components.MovieDescription.Enabled = ModSettings.GetBool("movie_descriptions", Defaults.MovieDescriptions);
+        Speech.ButtonsInterrupt = ModSettings.GetBool("button_interrupt", Defaults.ButtonInterrupt);
         SoundSettings.Load();
         // 3D sound (2026-10-18, from P5R Access): the head first — every BeaconVoice and ToneCue voice built after this
         // makes its own Spatializer from it. Only data is read here; no audio device opens (audio stays lazy).
@@ -174,6 +177,7 @@ public class Mod : ModBase // <= Do not Remove.
         Components.Navigation.BeaconVoice.Hrtf3D = Components.Navigation.DungeonAudio.Hrtf != null
             && ModSettings.GetBool(Components.Navigation.DungeonAudio.Hrtf3DKey, Defaults.Hrtf3D);
         Components.Navigation.ToneCue.Init();
+        Components.Navigation.TopDown.SonarCues.Init();   // the sonar's voice pool (mixer inputs: startup only)
         {
             int choice = ModSettings.GetInt("text_language", Defaults.TextLanguage);
             string table = Native.Text.GameLanguage.ResolveTable(choice);
@@ -326,6 +330,7 @@ public class Mod : ModBase // <= Do not Remove.
         //   , (comma)  = chest beacon toward the nearest chest.
         _enemyRadar = new EnemyRadar();
         _ambushCue = new AmbushCue(_hooks!);
+        Components.Navigation.StrikeAssist.Start();   // Arcana's strike assist: the swing turns to a Shadow in reach
         _cameraNorth = new Components.Navigation.CameraNorth();
         _cameraCompass = new Components.Navigation.CameraCompass();   // turning the camera speaks its direction (v2.2.1)
         _exitBeacon = new ExitBeacon();
@@ -342,6 +347,13 @@ public class Mod : ModBase // <= Do not Remove.
         // (shadow hunt for Shadows). Add new floors in DungeonNav._floors AND
         // in FEmulator/BF/field.flow.
         _dungeonNav = new DungeonNav();
+
+        // From Arcana (the P3R access mod, 2026-12-21): the SONAR (F3 / LT+RB) — the points both browsers list,
+        // each repeating its own sound from where it is — and the TOP-DOWN MODE (F4 / LT+LB): camera held north
+        // while exploring, the right stick a radial scanner (RT walks to the scanned point). See
+        // database/SONAR_AND_TOPDOWN.md and Components/Navigation/TopDown/.
+        _sonar = new Components.Navigation.TopDown.Sonar();
+        _topDown = new Components.Navigation.TopDown.TopDownMode();
 
         // "Personas full — release one" menu reader (Shuffle Time persona card /
         // fusion when stock is full). Signature-scans for the menu; see

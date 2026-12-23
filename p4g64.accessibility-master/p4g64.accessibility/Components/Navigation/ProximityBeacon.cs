@@ -121,7 +121,7 @@ internal abstract class ProximityBeacon
             // physically WEST — memory/world_x_axis_is_west.md). Same math + pan
             // sign as NavBeacon (already user-calibrated): pan = left/right of the
             // camera forward; behind = muffled + ~3 semitones lower, ahead = bright.
-            var (fx, fz) = FieldTracker.CameraForward3D();
+            var (fx, fz) = Compass.ListenerForward();   // north in top-down (Compass)
             float pan = 0f, openness = 1f;
             if ((fx != 0f || fz != 0f) && dist > 1f)
             {

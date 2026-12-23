@@ -109,6 +109,40 @@ internal sealed class MeshGrid
         }
         return d;
     }
+    /// <summary>Walking distance in WORLD UNITS from the free cell nearest (px,pz) to every cell, 8-way (a diagonal step
+    /// costs √2 cells, never cutting a blocked corner); -1 = unreachable. One sweep answers every point at once (the
+    /// sonar and the right-stick scan, 2026-12-21: a route search per point held the sound back, longer the farther the
+    /// point). Read-only on the grid, so safe beside a walk's planner. Null when the start has no free cell nearby.</summary>
+    public float[]? PathDistancesOctile(float px, float pz)
+    {
+        WorldToCell(px, pz, out int r0, out int c0);
+        if (!NearestFree(r0, c0, out r0, out c0)) return null;
+        int n = Rows * Cols;
+        var d = new float[n];
+        System.Array.Fill(d, -1f);
+        var q = new PriorityQueue<int, float>();
+        int s = r0 * Cols + c0;
+        d[s] = 0f; q.Enqueue(s, 0f);
+        const float Diag = 1.41421356f;
+        while (q.TryDequeue(out int cur, out float dc))
+        {
+            if (dc > d[cur]) continue;   // a stale entry
+            int r = cur / Cols, c = cur % Cols;
+            for (int dr = -1; dr <= 1; dr++)
+                for (int dcol = -1; dcol <= 1; dcol++)
+                {
+                    if (dr == 0 && dcol == 0) continue;
+                    int nr = r + dr, nc = c + dcol;
+                    if (!InBounds(nr, nc) || _blocked[nr * Cols + nc]) continue;
+                    if (dr != 0 && dcol != 0 && (_blocked[r * Cols + nc] || _blocked[nr * Cols + c])) continue;
+                    int ni = nr * Cols + nc;
+                    float nd = dc + (dr != 0 && dcol != 0 ? Diag : 1f) * Cell;
+                    if (d[ni] < 0f || nd < d[ni]) { d[ni] = nd; q.Enqueue(ni, nd); }
+                }
+        }
+        return d;
+    }
+
     public bool Blocked(int r, int c) => !InBounds(r, c) || _blocked[r * Cols + c];
     private void Mark(int r, int c) { if (InBounds(r, c)) _blocked[r * Cols + c] = true; }
 

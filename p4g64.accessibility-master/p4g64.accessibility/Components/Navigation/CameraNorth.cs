@@ -18,7 +18,8 @@ internal sealed class CameraNorth
 {
     private const int PollMs = 40;
     private const int VK_B = 0x42;
-    private const float NorthWorldDeg = 90f;    // atan2(fz,fx): north = +Z → 90°
+    // atan2(fz, fx) of a camera facing north: −90° in town and school (north = −Z), 90° in the dungeons (Compass).
+    private static float NorthWorldDeg => Compass.NorthYawDeg;
     private const float TolDeg = 5f;
     private const float ProbeDeg = 30f;         // the units/sign probe rotation
     private const float MaxStepDeg = 22f;       // per-tick chunk → a natural fast pan
@@ -34,8 +35,9 @@ internal sealed class CameraNorth
     private int _steps;
 
     /// <summary>Multiply a desired WORLD-degree delta by this to get the value FUN_1402d4c80
-    /// wants. Learned from the probe: ±1 (degrees) or ±π/180 (radians). 0 = unknown.</summary>
-    private float Factor
+    /// wants. Learned from the probe: ±1 (degrees) or ±π/180 (radians). 0 = unknown.
+    /// Shared with the top-down mode's continuous hold (TopDown.TopDownMode), which learns it the same way.</summary>
+    internal static float Factor
     {
         get => ModSettings.GetInt("cam_rot_factor_x1000", 0) / 1000f;
         set => ModSettings.SetInt("cam_rot_factor_x1000", (int)MathF.Round(value * 1000f));

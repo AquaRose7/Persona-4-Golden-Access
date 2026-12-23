@@ -34,6 +34,10 @@ internal static class Speech
     private static readonly HashSet<string> ProtectedSources = new(StringComparer.Ordinal)
         { "OverworldZones", "CheckLabel", "DamageMonitor", "EnemyActionHook" };
     private static long _protectedUntilMs;
+    // What the player just asked for is never held behind a protected line (2026-12-21: the right-stick scan's
+    // answers sat queued behind "Shopping district." — the scanner felt laggy). These sources keep their interrupt.
+    private static readonly HashSet<string> PlayerSources = new(StringComparer.Ordinal)
+        { "TopDownMode", "OverworldNav", "DungeonNav", "SettingsMenu" };
     private static readonly Dictionary<string, long> _recentSaid = new();
 
     // The game's text separates words with the Japanese IDEOGRAPHIC SPACE (U+3000),
@@ -65,6 +69,30 @@ internal static class Speech
         return s;
     }
 
+    // ── Controller presses interrupt speech (2026-12-21) ─────────────────────────────────────────────
+    // Every controller button press silences the screen reader and drops its queue, so lines from earlier
+    // events never pile up behind what the player is doing now. ControllerInput detects the press on the
+    // game's own input frame (before the game reacts to it), or on its poll thread for the mod's trigger
+    // combos (right before the combo acts). A line that began within ReactionMs is taken to be the answer
+    // to this very press (another thread got there first) and is left alone. Setting "button_interrupt".
+    internal static volatile bool ButtonsInterrupt = true;
+    private const long ReactionMs = 40;
+    private static long _lastOutputMs;
+
+    /// <summary>A controller button was pressed: stop speech (see the note above).</summary>
+    internal static void InterruptForInput()
+    {
+        if (!ButtonsInterrupt) return;
+        lock (_lock)
+        {
+            if (Environment.TickCount64 - _lastOutputMs < ReactionMs) return;
+            _protectedUntilMs = 0;   // the grace window's line was just cut: don't queue the next one behind it
+        }
+        Components.Voice.PrismOutput.Stop();
+    }
+
+    private static void MarkOutput() { lock (_lock) _lastOutputMs = Environment.TickCount64; }
+
     /// <summary>Speak a line AND record it to history. Drop-in for the old <c>Tolk.Output</c>; the screen reader is reached through <see cref="Components.Voice.PrismOutput"/>.</summary>
     internal static void Say(string text, bool interrupt = true,
         [System.Runtime.CompilerServices.CallerFilePath] string callerFile = "")
@@ -82,12 +110,21 @@ internal static class Speech
             bool downgraded = false;
             lock (_lock)
             {
-                if (interrupt && now < _protectedUntilMs) { interrupt = false; downgraded = true; }
+                if (interrupt && now < _protectedUntilMs && !PlayerSources.Contains(src)) { interrupt = false; downgraded = true; }
                 if (ProtectedSources.Contains(src))
                     _protectedUntilMs = now + Math.Clamp(400 + text.Length * 55L, 1200L, 3500L);
             }
+            // Spoken FIRST, logged after (2026-12-21): the console write is the slowest step here, and the scanner's
+            // answers should reach the screen reader before it.
+            Speak(text, interrupt);
             Utils.Log($"[Speech] {src}: {text}{(downgraded ? "  (queued: grace)" : interrupt ? "" : "  (queued)")}");
+            return;
         }
+        Speak(text, interrupt);
+    }
+
+    private static void Speak(string text, bool interrupt)
+    {
         // TEMP perf shim (heaviness diag 2026-07-27): measures the full cost incl. the screen-reader IPC.
         long t0 = Components.PerfDiag.Begin();
         try { SayCore(text, interrupt); }
@@ -118,6 +155,7 @@ internal static class Speech
             }
         }
         Record(text);
+        MarkOutput();
         Components.Voice.PrismOutput.Output(text, interrupt);
     }
 
@@ -140,9 +178,9 @@ internal static class Speech
     {
         lock (_lock)
         {
-            if (_hist.Count == 0) { Components.Voice.PrismOutput.Output("No history.", true); return; }
+            if (_hist.Count == 0) { _lastOutputMs = Environment.TickCount64; Components.Voice.PrismOutput.Output("No history.", true); return; }
             _navIdx = _hist.Count;
-            Components.Voice.PrismOutput.Output(_hist[^1], true);
+            _lastOutputMs = Environment.TickCount64; Components.Voice.PrismOutput.Output(_hist[^1], true);
         }
     }
 
@@ -151,13 +189,13 @@ internal static class Speech
     {
         lock (_lock)
         {
-            if (_hist.Count == 0) { Components.Voice.PrismOutput.Output("No history.", true); return; }
+            if (_hist.Count == 0) { _lastOutputMs = Environment.TickCount64; Components.Voice.PrismOutput.Output("No history.", true); return; }
             if (_navIdx < 0 || _navIdx > _hist.Count - 1) _navIdx = _hist.Count;  // start from newest
             int next = _navIdx + dir;
-            if (next < 0) { _navIdx = 0; Components.Voice.PrismOutput.Output("Start of history. " + _hist[0], true); return; }
-            if (next > _hist.Count - 1) { _navIdx = _hist.Count - 1; Components.Voice.PrismOutput.Output("Newest. " + _hist[^1], true); return; }
+            if (next < 0) { _navIdx = 0; _lastOutputMs = Environment.TickCount64; Components.Voice.PrismOutput.Output("Start of history. " + _hist[0], true); return; }
+            if (next > _hist.Count - 1) { _navIdx = _hist.Count - 1; _lastOutputMs = Environment.TickCount64; Components.Voice.PrismOutput.Output("Newest. " + _hist[^1], true); return; }
             _navIdx = next;
-            Components.Voice.PrismOutput.Output(_hist[_navIdx], true);
+            _lastOutputMs = Environment.TickCount64; Components.Voice.PrismOutput.Output(_hist[_navIdx], true);
         }
     }
 }

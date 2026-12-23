@@ -28,7 +28,7 @@ internal sealed class SettingsMenu
     /// press leaks to the game and closes ITS menu too (user report 2026-07-19).</summary>
     internal static volatile bool CaptureKeys;
 
-    private enum Kind { Percent, Hertz, Toggle, Choice, Action }
+    private enum Kind { Percent, Hertz, Toggle, Choice, Action, Metres }
 
     private sealed class Row
     {
@@ -73,8 +73,8 @@ internal sealed class SettingsMenu
     {
         ToneCue.TryLoadWav("wallNorth.wav", out _wavWall);
         ToneCue.TryLoadWav("wallDoor.wav", out _wavDoor);
-        ToneCue.TryLoadWav("stares.wav", out _wavStairs);
-        ToneCue.TryLoadWav("chest.wav", out _wavChest);
+        ToneCue.TryLoadWav("sonar_stairs.wav", out _wavStairs);
+        ToneCue.TryLoadWav("sonar_object.wav", out _wavChest);
         ToneCue.TryLoadWav("choice.wav", out _wavChoice);
         _cats = BuildCategories();
         _restoreRow = new Row { Name = "Restore defaults", Kind = Kind.Action,
@@ -149,7 +149,7 @@ internal sealed class SettingsMenu
                 new Row
                 {
                     Name = "Dialogue reader", Key = "dialogue_reader",
-                    Desc = "Automatic reading of dialogue text.",
+                    Desc = "Automatic reading of dialogue text. Off is voice mode: lines an actor voices are kept in history for repeat while the voice plays; lines without a voice are still read.",
                     Kind = Kind.Toggle, Options = new[] { "Off", "On" }, Def = Defaults.DialogueReader ? 1 : 0, Min = 0, Max = 1, Step = 1,
                     Get = () => Dialogue.ReaderEnabled ? 1 : 0,
                     Set = v => { Dialogue.ReaderEnabled = v == 1; ModSettings.SetBool("dialogue_reader", v == 1); },
@@ -177,6 +177,14 @@ internal sealed class SettingsMenu
                     Kind = Kind.Toggle, Options = new[] { "Off", "On" }, Def = Defaults.CameraCompass ? 1 : 0, Min = 0, Max = 1, Step = 1,
                     Get = () => Navigation.CameraCompass.Enabled ? 1 : 0,
                     Set = v => { Navigation.CameraCompass.Enabled = v == 1; ModSettings.SetBool("camera_compass", v == 1); },
+                },
+                new Row
+                {
+                    Name = "Buttons interrupt speech", Key = "button_interrupt",
+                    Desc = "Any controller button you press stops the current speech and drops the lines waiting behind it, so announcements never pile up. What the game says in answer to your press is still read.",
+                    Kind = Kind.Toggle, Options = new[] { "Off", "On" }, Def = Defaults.ButtonInterrupt ? 1 : 0, Min = 0, Max = 1, Step = 1,
+                    Get = () => Speech.ButtonsInterrupt ? 1 : 0,
+                    Set = v => { Speech.ButtonsInterrupt = v == 1; ModSettings.SetBool("button_interrupt", v == 1); },
                 },
                 new Row
                 {
@@ -255,17 +263,17 @@ internal sealed class SettingsMenu
                     () => SoundSettings.GoldVol, v => SoundSettings.GoldVol = v,
                     v => ToneCue.PlayTones(0.10f * v / 100f, (500f, 700))),
                 Vol("Sneak ticks volume", "vol_ambush_tick",
-                    "The soft ticks while a nearby shadow has its back to you.", Defaults.AmbushTickVol,
+                    "The quick steel tings while a nearby shadow has its back to you.", Defaults.AmbushTickVol,
                     () => SoundSettings.AmbushTickVol, v => SoundSettings.AmbushTickVol = v,
-                    v => ToneCue.PlayCue("ambush_tick.wav", 0.22f * v / 100f, (1100f, 14))),
+                    v => ToneCue.PlayCue(AmbushCue.TickWav, AmbushCue.TickGain * v / 100f, (1100f, 14))),
                 Vol("Turning warning volume", "vol_ambush_turn",
-                    "The low two notes when a shadow you are sneaking up on turns toward you.", Defaults.AmbushTurnVol,
+                    "The alarm, one buzzing note jumping up, when a shadow you are sneaking up on turns toward you.", Defaults.AmbushTurnVol,
                     () => SoundSettings.AmbushTurnVol, v => SoundSettings.AmbushTurnVol = v,
-                    v => ToneCue.PlayCue("ambush_turn.wav", 0.45f * v / 100f, (520f, 70), (0f, 30), (390f, 110))),
+                    v => ToneCue.PlayCue(AmbushCue.TurnWav, AmbushCue.TurnGain * v / 100f, (520f, 70), (0f, 30), (390f, 110))),
                 Vol("Swing chime volume", "vol_ambush_strike",
-                    "The bright double chime: swing now to hit a shadow from behind.", Defaults.AmbushStrikeVol,
+                    "The glassy tick flicking up: swing now to hit a shadow from behind.", Defaults.AmbushStrikeVol,
                     () => SoundSettings.AmbushStrikeVol, v => SoundSettings.AmbushStrikeVol = v,
-                    v => ToneCue.PlayCue("ambush_strike.wav", 0.5f * v / 100f, (2093f, 45), (0f, 15), (2637f, 70))),
+                    v => ToneCue.PlayCue(AmbushCue.StrikeWav, AmbushCue.StrikeGain * v / 100f, (2093f, 45), (0f, 15), (2637f, 70))),
                 Vol("Choice sound volume", "vol_choice",
                     "The chime when a dialogue choice appears.", Defaults.ChoiceVol,
                     () => SoundSettings.ChoiceVol, v => SoundSettings.ChoiceVol = v,
@@ -308,7 +316,78 @@ internal sealed class SettingsMenu
                     v => ToneCue.PlayCue("bug_chime.wav", 0.6f * v / 100f, (1760f, 70))),
             },
         },
+        // Sonar + top-down mode (ported from Arcana, the Persona 3 Reload access mod).
+        new Category
+        {
+            Name = "Sonar",
+            Desc = "The sonar: the exits, doors, people, shops and things around you each repeat their own sound from where they are, faster as you get near. And the top-down mode: the camera held north while you explore, and the right stick as a scanner.",
+            Rows = BuildSonarRows(),
+        },
     };
+
+    private static Row[] BuildSonarRows()
+    {
+        var rows = new List<Row>
+        {
+            new Row
+            {
+                Name = "Sonar", Key = "sonar_on",
+                Desc = "The sonar's sounds while you explore. F3, or LT plus RB on a controller, also toggles it.",
+                Kind = Kind.Toggle, Options = new[] { "Off", "On" }, Def = Defaults.SonarOn ? 1 : 0, Min = 0, Max = 1, Step = 1,
+                Get = () => Navigation.TopDown.Sonar.Enabled ? 1 : 0,
+                Set = v => { Navigation.TopDown.Sonar.Enabled = v == 1; ModSettings.SetBool("sonar_on", v == 1); },
+            },
+            new Row
+            {
+                Name = "Top-down mode", Key = "topdown_on",
+                Desc = "While you explore, the camera is held facing north where it can turn, the mod's sounds are heard with north ahead, and the right stick scans: push it toward a direction, up is north, to hear the nearest thing that way, and press RT to walk there and use it: check it, talk or open. F4, or LT plus LB on a controller, also toggles it.",
+                Kind = Kind.Toggle, Options = new[] { "Off", "On" }, Def = Defaults.TopDown ? 1 : 0, Min = 0, Max = 1, Step = 1,
+                Get = () => Navigation.TopDown.TopDownMode.Enabled ? 1 : 0,
+                Set = v => { Navigation.TopDown.TopDownMode.Enabled = v == 1; ModSettings.SetBool("topdown_on", v == 1); },
+            },
+            new Row
+            {
+                Name = "Strike assist", Key = "strike_assist",
+                Desc = "In a dungeon, attacking turns you to a shadow in reach on any side before the swing, so a strike from beside or behind it lands. The swing chime then sounds whichever way you face.",
+                Kind = Kind.Toggle, Options = new[] { "Off", "On" }, Def = Defaults.StrikeAssist ? 1 : 0, Min = 0, Max = 1, Step = 1,
+                Get = () => Navigation.StrikeAssist.Enabled ? 1 : 0,
+                Set = v => { Navigation.StrikeAssist.Enabled = v == 1; ModSettings.SetBool("strike_assist", v == 1); },
+            },
+            new Row
+            {
+                Name = "Sonar range", Key = "sonar_range",
+                Desc = "How far away a thing can be and still sound, in metres. Events sound from any distance.",
+                Kind = Kind.Metres, Def = Defaults.SonarRange, Min = 5, Max = 40, Step = 5,
+                Get = () => Navigation.TopDown.Sonar.RangeMetres,
+                Set = v => { Navigation.TopDown.Sonar.RangeMetres = v; ModSettings.SetInt("sonar_range", v); },
+            },
+            new Row
+            {
+                Name = "Sonar plays", Key = "sonar_plays",
+                Desc = "What the sonar plays: everything nearby; only the kind of thing the list's category holds; or only the point selected in the list, at any distance. The selected point always plays.",
+                Kind = Kind.Choice, Options = Navigation.TopDown.Sonar.PlaysNames, Def = Navigation.TopDown.Sonar.PlaysEverything, Min = 0, Max = 2, Step = 1,
+                Get = () => Navigation.TopDown.Sonar.Plays,
+                Set = v => { Navigation.TopDown.Sonar.Plays = v; ModSettings.SetInt("sonar_plays", v); },
+            },
+            Vol("Sonar volume", "vol_sonar", "The loudness of every sonar sound and the scanner's.", Defaults.SonarVol,
+                () => Navigation.TopDown.Sonar.Volume, v => Navigation.TopDown.Sonar.Volume = v,
+                v => Navigation.TopDown.SonarCues.Preview(Navigation.TopDown.ScanKind.Thing, 0.9f * v / 100f)),
+        };
+        foreach (var (kind, key, name) in Navigation.TopDown.Sonar.KindSettings)
+        {
+            var k = kind;
+            rows.Add(new Row
+            {
+                Name = $"Sonar: {name}", Key = key,
+                Desc = $"Whether {name.ToLowerInvariant()} sound in the sonar. Changing it plays the sound.",
+                Kind = Kind.Toggle, Options = new[] { "Off", "On" }, Def = 1, Min = 0, Max = 1, Step = 1,
+                Get = () => Navigation.TopDown.Sonar.KindOn[(int)k] ? 1 : 0,
+                Set = v => { Navigation.TopDown.Sonar.KindOn[(int)k] = v == 1; ModSettings.SetBool(key, v == 1); },
+                Preview = _ => Navigation.TopDown.SonarCues.Preview(k, 0.9f * Navigation.TopDown.Sonar.Volume),
+            });
+        }
+        return rows.ToArray();
+    }
 
     private void LoadHelp()
     {
@@ -560,6 +639,7 @@ internal sealed class SettingsMenu
     {
         Kind.Percent => $"{v} percent",
         Kind.Hertz => $"{v} hertz",
+        Kind.Metres => v == 1 ? "1 metre" : $"{v} metres",
         _ => row.Options != null && v >= 0 && v < row.Options.Length ? row.Options[v] : v.ToString(),
     };
 

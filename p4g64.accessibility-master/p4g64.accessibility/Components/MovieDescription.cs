@@ -56,6 +56,9 @@ internal unsafe class MovieDescription : IDisposable
     private bool _running = true;
     private nint _lastObj;
 
+    /// <summary>The game holds a movie object now (the title reader: the opening ended, the start screen is back).</summary>
+    internal static volatile bool MoviePlaying;
+
     // A cue is either spoken text OR an audio file, fired when the movie clock
     // reaches its time.
     private List<(double t, string? text, string? path)>? _cues;
@@ -85,6 +88,7 @@ internal unsafe class MovieDescription : IDisposable
     private void Tick()
     {
         nint obj = IsReadable(MovieObjPtrVA, 8) ? *(nint*)MovieObjPtrVA : 0;
+        MoviePlaying = obj != 0;
 
         if (obj == 0) { if (_lastObj != 0) { Stop(); _lastObj = 0; _cues = null; } return; }
 

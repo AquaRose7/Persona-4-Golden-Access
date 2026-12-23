@@ -59,10 +59,10 @@ internal class EnemyRadar
     private const float NearRange = 320f;         // swell + pulse start inside this
     private const float NearBoost = 1.6f;         // up to ×2.6 volume at contact
     private const float PulseMaxHz = 9f;          // pulse rate at contact (0 = steady beyond NearRange)
-    // ── The SHIPPED shadow sound (user sound design, adopted 2026-08-27): shadowsound-001.wav (mod folder /
-    // database/sounds in dev), looped per shadow; pitch = front/back factor,
-    // RAISED when the Shadow sees you. Delete the file to fall back to the synth.
-    private const string ShadowWav = "shadowsound-001.wav";
+    // ── The shadow sound: Arcana's held Shadow drone since 2026-12-21 (P4G uses the P3R mod's sounds; it was the user's
+    // shadowsound-001.wav from 2026-08-27). shadow_drone.wav (mod folder / database/sounds in dev), looped per shadow;
+    // pitch = front/back factor, RAISED when the Shadow sees you. Delete the file to fall back to the synth.
+    private const string ShadowWav = "shadow_drone.wav";
     private const string GoldWav = "goldhand-001.wav";   // golden hands (spawn type 3) get their own sound (2026-08-27)
     private const float SeesYouRate = 1.35f;      // pitch-up factor while it sees / chases you
     private const float WavBoost = 2.5f;          // wav-mode gain boost (the synth's amplitude IS vol; a wav's content is far below full scale)
@@ -111,6 +111,28 @@ internal class EnemyRadar
     private readonly CueVoice _cue;
     private int _updateAccum;
 
+    // ── Arcana's Shadow sight (2026-12-21, after Arcana's sight.cpp; its sounds are Grim Dark's, zlib) ──────────────
+    // Each nearby Shadow's view is a zone on the ground: the game's cone, 120° wide and 1800u deep (AmbushCue's
+    // measured table). While its edge is within ZoneHear of you it sizzles from the edge's point nearest you, louder
+    // and higher as you near it (Arcana's zone_level / zone_rate: -16 dB at the far end, rate 0.85..1.2, lower from
+    // behind); standing in it, in clear view, it sounds where you are. In its cone but behind a wall (the minimap
+    // line test), you are hidden: a soft hum in both ears. A chasing Shadow has no zone (it already has you).
+    private const string ZoneWav = "sight_zone.wav", BedLeftWav = "sight_hidden_left.wav", BedRightWav = "sight_hidden_right.wav";
+    private const int Zones = 3;                       // the nearest few zones sound at once
+    private const float SightCos = 0.5f;               // cos 60°: half of the 120° cone
+    private const float SightRange = 1800f;
+    private const float ZoneHear = 1800f;
+    private const float ZoneFloorDb = -16f;
+    private const float ZoneGain = 0.8f, BedGain = 0.45f;
+    private readonly BeaconVoice?[] _zoneVoices = new BeaconVoice?[Zones];
+    private BeaconVoice? _bedL, _bedR;
+
+    private void SilenceSight()
+    {
+        foreach (var z in _zoneVoices) z?.Set(0f, 0f);
+        _bedL?.Set(0f, 0f); _bedR?.Set(0f, 0f);
+    }
+
     private bool _oppArmed, _dangerArmed;
     private readonly List<Track> _tracks = new();
 
@@ -137,6 +159,14 @@ internal class EnemyRadar
             }
         }
         if (_wavMode) Log($"[EnemyRadar] WAV mode: {ShadowWav} drives the shadow voices");
+        if (BeaconVoice.TryLoadMono(ZoneWav, out var zoneMono) && zoneMono.Length > 0)
+            for (int i = 0; i < Zones; i++) { _zoneVoices[i] = new BeaconVoice(fmt, zoneMono); DungeonAudio.AddInput(_zoneVoices[i]!); }
+        if (BeaconVoice.TryLoadMono(BedLeftWav, out var bl) && bl.Length > 0 && BeaconVoice.TryLoadMono(BedRightWav, out var br) && br.Length > 0)
+        {
+            _bedL = new BeaconVoice(fmt, bl) { Openness = 0.25f };   // muffled, as Arcana's (tone 0.25)
+            _bedR = new BeaconVoice(fmt, br) { Openness = 0.25f };
+            DungeonAudio.AddInput(_bedL); DungeonAudio.AddInput(_bedR);
+        }
         _cue = new CueVoice(fmt);
         DungeonAudio.AddInput(_cue);
 
@@ -191,6 +221,7 @@ internal class EnemyRadar
         else
         {
             foreach (var v in _voices) v.TargetVolume = 0f;
+            SilenceSight();
             if (_active) { _pauseGrace += PollMs; if (_pauseGrace > 400) DungeonAudio.SetWant(this, false); }
             else DungeonAudio.SetWant(this, false);
         }
@@ -213,6 +244,7 @@ internal class EnemyRadar
     private void SilenceAll()
     {
         foreach (var v in _voices) v.TargetVolume = 0f;
+        SilenceSight();
         if (_wavMode) foreach (var v in _wavVoices) v.Set(0f, 0f);
         if (_goldMode) foreach (var v in _goldVoices) v.Set(0f, 0f);
     }
@@ -257,7 +289,7 @@ internal class EnemyRadar
         // compass, +X = WEST). Same math + sign as NavBeacon. The PITCH channel is
         // unchanged: it carries the facing-you (growl) / facing-away (soft) danger
         // info, not direction. Falls back to the old cardinal pan if no camera.
-        var (camFx, camFz) = FieldTracker.CameraForward3D();
+        var (camFx, camFz) = Compass.ListenerForward();   // north in top-down
         bool hasCam = camFx != 0f || camFz != 0f;
 
         float nearest = float.MaxValue; float nearX = 0, nearZ = 0, nearCos = -1f; bool nearHasFwd = false;
@@ -325,6 +357,83 @@ internal class EnemyRadar
 
         // ── chase events ──
         if (!float.IsNaN(px) && !float.IsNaN(pz)) UpdateChase(shadows, px, pz);
+
+        // ── sight zones + the hidden hum (after the chase pass: a chaser has no zone) ──
+        if (!float.IsNaN(px) && !float.IsNaN(pz)) UpdateSight(shadows, px, pz, camFx, camFz, hasCam);
+        else SilenceSight();
+    }
+
+    private void UpdateSight(List<(float x, float z, float fx, float fz, int type)> shadows, float px, float pz,
+                             float camFx, float camFz, bool hasCam)
+    {
+        var zones = new List<(float edge, float zx, float zz)>();
+        bool hidden = false;
+        foreach (var s in shadows)
+        {
+            float flen = MathF.Sqrt(s.fx * s.fx + s.fz * s.fz);
+            if (flen < 1e-4f) continue;
+            float fx = s.fx / flen, fz = s.fz / flen;
+            float dx = px - s.x, dz = pz - s.z, dist = MathF.Sqrt(dx * dx + dz * dz);
+            if (dist > SightRange + ZoneHear || IsChasing(s.x, s.z)) continue;
+            float cos = dist > 1f ? (fx * dx + fz * dz) / dist : 1f;
+            if (cos >= SightCos && dist <= SightRange)
+            {
+                if (ClearPath(s.x, s.z, px, pz)) zones.Add((0f, px, pz));   // in its view: the zone is where you stand
+                else hidden = true;
+                continue;
+            }
+            // The cone's point nearest you: straight out along your bearing when you're inside its angle (past its
+            // range), else along the nearer of its two edges.
+            float zx, zz;
+            if (cos >= SightCos) { zx = s.x + dx / dist * SightRange; zz = s.z + dz / dist * SightRange; }
+            else
+            {
+                float side = fx * dz - fz * dx >= 0f ? 1f : -1f;              // which side of its facing you're on
+                float c = SightCos, sn = MathF.Sqrt(1f - c * c) * side;      // rotate the facing 60° toward you
+                float rx = fx * c - fz * sn, rz = fx * sn + fz * c;
+                float t = Math.Clamp(dx * rx + dz * rz, 0f, SightRange);
+                zx = s.x + rx * t; zz = s.z + rz * t;
+            }
+            float ex = px - zx, ez = pz - zz, edge = MathF.Sqrt(ex * ex + ez * ez);
+            if (edge >= ZoneHear || !ClearPath(s.x, s.z, zx, zz)) continue;   // a wall cuts its view short of that point
+            zones.Add((edge, zx, zz));
+        }
+        zones.Sort((a, b) => a.edge.CompareTo(b.edge));
+        for (int i = 0; i < Zones; i++)
+        {
+            var v = _zoneVoices[i];
+            if (v == null) continue;
+            if (i >= zones.Count) { v.Set(0f, 0f); continue; }
+            var (edge, zx, zz) = zones[i];
+            float level = MathF.Pow(10f, ZoneFloorDb * (edge / ZoneHear) / 20f) * MathF.Min(1f, (ZoneHear - edge) / 125f);
+            float rate = 0.85f + 0.35f * (1f - edge / ZoneHear);
+            float pan = 0f, ahead = 1f;
+            float dx = zx - px, dz = zz - pz, d = MathF.Sqrt(dx * dx + dz * dz);
+            if (d > 1f && hasCam)
+            {
+                float ux = dx / d, uz = dz / d;
+                pan = Math.Clamp(-(ux * camFz + uz * (-camFx)), -1f, 1f);
+                ahead = Math.Clamp(ux * camFx + uz * camFz, -1f, 1f);
+            }
+            if (ahead < -0.2f) rate *= 0.84f;                            // behind: lower, as the sonar
+            v.Playing = true;
+            v.Aim(BeaconVoice.Azimuth(pan, ahead));
+            v.Set(level * ZoneGain * SoundSettings.RadarVol, pan, rate);
+        }
+        if (_bedL != null && _bedR != null)
+        {
+            float g = hidden ? BedGain * SoundSettings.RadarVol : 0f;
+            _bedL.Playing = _bedR.Playing = true;
+            _bedL.Aim(-30f); _bedR.Aim(30f);
+            _bedL.Set(g, -0.5f); _bedR.Set(g, 0.5f);
+        }
+    }
+
+    private bool IsChasing(float x, float z)
+    {
+        foreach (var t in _tracks)
+            if (t.Chasing && MathF.Abs(t.X - x) < 1f && MathF.Abs(t.Z - z) < 1f) return true;
+        return false;
     }
 
     private void FireCue(bool opportunity)
@@ -397,7 +506,10 @@ internal class EnemyRadar
             if (!tr.Chasing && tr.ApproachStreak >= ApproachStreakOn && dist < ChaseAwareRange && facingPlayer)
                 tr.Chasing = true;
             else if (tr.Chasing && tr.RecedeStreak >= RecedeStreakOff)
+            {
                 tr.Chasing = false;   // (was: "Shadow stopped." — removed per user, 2026-06-24)
+                PlayLost(s.x, s.z, px, pz);   // Arcana's Lost: one soft note sinking a fourth (2026-12-21)
+            }
 
             tr.X = s.x; tr.Z = s.z; tr.Dist = dist;
             next.Add(tr);
@@ -405,6 +517,21 @@ internal class EnemyRadar
 
         _tracks.Clear();
         _tracks.AddRange(next);
+    }
+
+    // Arcana's "it has lost you" note, from the Shadow's direction. 2.0: Arcana's cues share one quiet loudness (0.13);
+    // this puts it level with the radar's other cues.
+    private static void PlayLost(float sx, float sz, float px, float pz)
+    {
+        var (cx, cz) = Compass.ListenerForward();   // north in top-down
+        float dx = sx - px, dz = sz - pz, d = MathF.Sqrt(dx * dx + dz * dz), pan = 0f, ahead = 1f;
+        if (d > 1f && (cx != 0f || cz != 0f))
+        {
+            float ux = dx / d, uz = dz / d;
+            pan = Math.Clamp(-(ux * cz + uz * (-cx)), -1f, 1f);
+            ahead = Math.Clamp(ux * cx + uz * cz, -1f, 1f);
+        }
+        ToneCue.PlayCueAt("signal_lost.wav", 2.0f * SoundSettings.RadarVol, pan, BeaconVoice.Azimuth(pan, ahead), (587f, 60), (440f, 100));
     }
 
     private sealed class Track

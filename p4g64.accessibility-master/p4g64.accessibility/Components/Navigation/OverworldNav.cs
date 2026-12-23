@@ -276,6 +276,7 @@ internal class OverworldNav
         LoadWalkgrid();
         _voice = new BeaconVoice(DungeonAudio.Format, MakePing(), gapFrames: 6000);
         DungeonAudio.AddInput(_voice);   // persistent input; added once at startup
+        TopDown.ScanFeed.OverworldRoute = ScanRoute;   // the sonar's route ping, from the walk grid
         _thread = new Thread(PollLoop) { IsBackground = true, Name = "OverworldNav" };
         _thread.Start();
         Log($"[OverworldNav] ready ({_catalog.Count} areas; -/= category, [ ] entries, \\ brief, Backspace walk, P beacon)");
@@ -549,6 +550,63 @@ internal class OverworldNav
             return _npcLearned.TryGetValue($"{areaKey}:{id:X4}:{modelKey}", out var n) ? n : current;
     }
 
+    /// <summary>The person a label-less prompt belongs to (2026-12-21: a talk prompt has no label bar, so "Check" alone was
+    /// said beside people). Named only when one person stands within talking range and no other is near, as the name
+    /// learning matches a speaker; else null, and the plain "Check" stays (a guessed name misleads more than none).</summary>
+    internal string? PersonAtPrompt()
+    {
+        if (FieldTracker.CurrentMajor is <= 0 or >= 20) return null;
+        float px, pz, fx = 0f, fz = 0f;
+        if (!FieldTracker.TryPlayerPose(out px, out pz, out fx, out fz))
+        {
+            var (wx, _, wz, ok) = FieldTracker.WorldPlayerPos();
+            if (!ok) return null;
+            px = wx; pz = wz; fx = fz = 0f;
+        }
+        bool faced = fx * fx + fz * fz > 0.5f;
+        var people = EnumerateLivePeople(px, pz);
+        if (people.Count == 0) return null;
+        // 1. The game's own pick, read from its actor list (FieldTracker.TryFacedInteractable): a person standing there
+        //    is the one the talk goes to; any other actor there is a thing, and no person is named for it.
+        if (FieldTracker.TryFacedInteractable(out float ox, out float oz))
+        {
+            string? at = null; float bestD = 60f;
+            foreach (var t in people)
+            {
+                float d = MathF.Sqrt((t.X - ox) * (t.X - ox) + (t.Z - oz) * (t.Z - oz));
+                if (d < bestD && !string.IsNullOrEmpty(t.Name)) { bestD = d; at = t.Name; }
+            }
+            Log($"[OverworldNav] talk prompt: faced actor at ({ox:F0},{oz:F0}) is {(at ?? "no one listed")}");
+            return at;
+        }
+        // 2. That list unread (2026-12-21: it never matched in town): the SAME rule on the people list. The press goes to
+        //    the nearest within 350 units inside ±75° of the hero's facing (FUN_1402E7FD0: DAT_14096585c, cos 75° ≈ 0.26).
+        //    Nanako beside Dojima: one of them is nearer, and that one is named (the old "clearly nearest by a metre" rule
+        //    named neither, half the time).
+        if (faced)
+        {
+            string? best = null; float bestD = PressRange;
+            foreach (var t in people)
+            {
+                float dx = t.X - px, dz = t.Z - pz, d = MathF.Sqrt(dx * dx + dz * dz);
+                if (d <= 1f || d >= bestD || string.IsNullOrEmpty(t.Name)) continue;
+                if ((fx * dx + fz * dz) / d <= PressCone) continue;
+                bestD = d; best = t.Name;
+            }
+            Log($"[OverworldNav] talk prompt: {(best != null ? $"{best} in front, {bestD:F0}u" : "no one in front")} (actor list: {FieldTracker.FacedDiag})");
+            return best;
+        }
+        // 3. Facing unknown: one person clearly nearest in talking range.
+        string? n1 = null; float d1 = float.MaxValue, d2 = float.MaxValue;
+        foreach (var t in people)
+        {
+            float d = MathF.Sqrt((t.X - px) * (t.X - px) + (t.Z - pz) * (t.Z - pz));
+            if (d < d1) { d2 = d1; d1 = d; n1 = t.Name; } else if (d < d2) d2 = d;
+        }
+        return d1 <= 220f && d2 >= d1 + 100f && !string.IsNullOrEmpty(n1) ? n1 : null;
+    }
+    private const float PressRange = 350f, PressCone = 0.26f;
+
     private void LearnNpcNameFromTalk()
     {
         long now = Environment.TickCount64;
@@ -603,12 +661,22 @@ internal class OverworldNav
             _activeLast = active;
         }
         if (!active) return;
+        PublishScan();   // the sonar / right-stick scan's points (only while one of them wants them)
         LearnCheckSpot();
         try { LearnNpcNameFromTalk(); } catch (Exception ex) { Log($"[NpcLearn] error: {ex.Message}"); }
         if (!Utils.GameHasFocus()) return;   // don't process hotkeys while alt-tabbed
         if (SettingsMenu.IsOpen) return;     // settings menu owns input
         // no nav keys behind the camp menu (Haru 2026-10-18: Backspace started a walk with the menu open)
         if (CommandMenus.PlayerMenu.IsMenuOpen) { _bkWas = IsKeyDown(VK_BACK); return; }
+
+        // The right stick's scan asked for a walk (RT on a point): select it and walk, as [ ] then Backspace would.
+        if (TopDown.ScanFeed.TakeWalk(overworld: true, out var scanWalk) && scanWalk.Handle is Target scanT)
+        {
+            SetSelection(scanT);
+            // A walk already running stops first (its thread watches the flag); RT again then goes to the new point.
+            if (_walking) { _walking = false; Speech.Say("Walk cancelled.", true); }
+            else StartWalk();
+        }
 
         // Shift is the "speech history" modifier (handled by HistoryKeys); when it's
         // held our base [ ] / P shortcuts must NOT fire (Shift+[ = history, not entries).
@@ -954,10 +1022,26 @@ internal class OverworldNav
 
         if (cat == Cat.People)
         {
+            // ONLY WHO CAN BE TALKED TO (2026-12-22): "NPC 6" in Shopping District South stands 5 m behind the street's
+            // wall. The list offered them, the scanner left them out, a walk ground on the wall for 18 s. Both read this list
+            // now, and it holds the people a walk brings within the game's own talk range (PressRange).
+            MeshGrid? g = RouteGrid();
+            float[]? field = g != null ? SweepFrom(g, px, pz) : null;
+            string left = "";
             foreach (var t in EnumerateLivePeople(px, pz))
             {
                 float dx = t.X - px, dz = t.Z - pz;
-                list.Add((t, MathF.Sqrt(dx * dx + dz * dz)));
+                float dist = MathF.Sqrt(dx * dx + dz * dz);
+                // Within talking range already: listed whatever the sweep says (it starts at a free cell NEAR the hero, which
+                // beside a thin wall can be the wrong side of it).
+                if (dist > PressRange && field != null && !TalkSpot(g!, field, t.X, t.Z, out _, out _, out _))
+                { left += $"{(left.Length > 0 ? ", " : "")}{t.Name} at ({t.X:F0},{t.Z:F0})"; continue; }
+                list.Add((t, dist));
+            }
+            if (left != _peopleLeftOut)
+            {
+                _peopleLeftOut = left;
+                if (left.Length > 0) Log($"[OverworldNav] people out of reach, left out of the list and the scan: {left}");
             }
             FinishSort(list);
             return list;
@@ -999,6 +1083,27 @@ internal class OverworldNav
         }
         FinishSort(list);
         return list;
+    }
+
+    private string _peopleLeftOut = "";
+
+    /// <summary>The walkable cell to talk to somebody at (<paramref name="x"/>, <paramref name="z"/>) from: on the sweep, the
+    /// one with the least walking plus talking distance, within <see cref="PressRange"/>. False: no walk gets that near.</summary>
+    private static bool TalkSpot(MeshGrid g, float[] field, float x, float z, out float len, out int br, out int bc)
+    {
+        len = float.MaxValue; br = bc = 0;
+        g.WorldToCell(x - PressRange, z - PressRange, out int r0, out int c0);
+        g.WorldToCell(x + PressRange, z + PressRange, out int r1, out int c1);
+        for (int r = Math.Max(0, r0); r <= Math.Min(g.Rows - 1, r1); r++)
+            for (int c = Math.Max(0, c0); c <= Math.Min(g.Cols - 1, c1); c++)
+            {
+                float w = field[r * g.Cols + c];
+                if (w < 0f) continue;
+                g.CellToWorld(r, c, out float cx, out float cz);
+                float gap = MathF.Sqrt((cx - x) * (cx - x) + (cz - z) * (cz - z));
+                if (gap <= PressRange && w + gap < len) { len = w + gap; br = r; bc = c; }
+            }
+        return len < float.MaxValue;
     }
 
     /// <summary>Distance order by default; alphabetical (numeric-aware) when the
@@ -1285,8 +1390,7 @@ internal class OverworldNav
 
     private string Say((Target t, float dist) e)
     {
-        int steps = Math.Max(1, (int)MathF.Round(e.dist / UnitsPerStep));
-        return $"{e.t.Name}, {steps} step{(steps == 1 ? "" : "s")}";
+        return $"{e.t.Name}, {Metres.Words(e.dist)}";
     }
 
     /// <summary>
@@ -1357,6 +1461,7 @@ internal class OverworldNav
             return;
         }
         SetSelection(_entries[0].t);
+        PublishSelection(_entries[0].t, cat);
         Speech.Say($"{CatName(cat)}: {_entries.Count}. {Say(_entries[0])}.", true);
         WinBeep(1100, 30);
     }
@@ -1401,6 +1506,7 @@ internal class OverworldNav
         RememberStick();
 
         SetSelection(_entries[_cursor].t);
+        if (_catIndex >= 0) PublishSelection(_entries[_cursor].t, Categories[_catIndex]);
         Speech.Say($"{Say(_entries[_cursor])}. {_cursor + 1} of {_entries.Count}.", true);   // same format as the dungeon browser
         WinBeep(1000, 25);
     }
@@ -1412,10 +1518,9 @@ internal class OverworldNav
         if (!ok) { Speech.Say("Position unavailable.", true); return; }
         float dx = t.X - px, dz = t.Z - pz;
         float dist = MathF.Sqrt(dx * dx + dz * dz);
-        int steps = Math.Max(1, (int)MathF.Round(dist / UnitsPerStep));
         string dir = WorldDirection(dx, dz);
         // No keybind hint — it names keyboard keys (noise for controller players, messy with both schemes).
-        Speech.Say($"{t.Name}: {dir}, {steps} step{(steps == 1 ? "" : "s")}.", true);
+        Speech.Say($"{t.Name}: {dir}, {Metres.Words(dist)}.", true);
     }
 
     // Fixed-compass bearing to a target offset (dx = +X / east, dz = +Z / north),
@@ -1520,7 +1625,7 @@ internal class OverworldNav
             var (cfx, cfz) = FieldTracker.CameraForward3D();
             var (bpx, _, bpz, _) = FieldTracker.WorldPlayerPos();
             Log($"[OverworldNav] beacon on: {t.Name} at ({t.X:F0},{t.Z:F0}) player ({bpx:F0},{bpz:F0}) "
-                + $"frame=screen camera=({cfx:F2},{cfz:F2})");
+                + $"frame={(TopDown.TopDownMode.Enabled ? "north, at the target" : "screen, on the route")} camera=({cfx:F2},{cfz:F2})");
         }
         new Thread(BeaconLoop) { IsBackground = true, Name = "OverworldBeacon" }.Start();
     }
@@ -1541,7 +1646,8 @@ internal class OverworldNav
     /// ROUTE (v2.2.1, Haru: "other than pointing at the thing it routes you now"): the sound sits
     /// on the auto-walk's own route a little ahead of you (<see cref="RouteGuide"/>,
     /// <see cref="PlanBeaconRoute"/>), not on the target, and the tick rate follows the walking
-    /// distance left. Where the walk would go in a straight line (no walk grid), so does the beacon.
+    /// distance left. Where the walk would go in a straight line (no walk grid), so does the beacon. While the top-down
+    /// mode is on it sits on the target itself, north ahead (2026-12-22).
     /// </summary>
     private void BeaconLoop()
     {
@@ -1595,7 +1701,12 @@ internal class OverworldNav
                 var key = (t.PersonId, t.BX, t.BZ, t.Name);
                 if (key != routeFor) { route.Clear(); routeFor = key; }
                 long now = Environment.TickCount64;
-                if (!_walking && route.ShouldReplan(px, pz, t.X, t.Z, now))
+                // TOP-DOWN (2026-12-22, user: "west, 7 metres, but the beeps come from the right"): the route's first leg can
+                // lead away from the thing, while every other sound of the mode, and the spoken direction, is where the
+                // thing IS. The beacon is there too while the mode is on (Arcana has no routed beacon). Off: the route.
+                bool atThing = TopDown.TopDownMode.Enabled;
+                if (atThing) route.Clear();
+                if (!atThing && !_walking && route.ShouldReplan(px, pz, t.X, t.Z, now))
                 {
                     var pts = PlanBeaconRoute(t, px, pz);
                     if (pts != null)
@@ -1634,7 +1745,7 @@ internal class OverworldNav
                 // (−fz,fx) = right. No setting (Haru 09-30: "the Compass one is wrong anyway"); the fixed
                 // world frame below is only the fallback while the camera is unreadable.
                 float pan, openness;
-                var (cfx, cfz) = FieldTracker.CameraForward3D();
+                var (cfx, cfz) = Compass.ListenerForward();   // north in top-down, as every mod sound (2026-12-21)
                 if ((cfx != 0f || cfz != 0f) && aimDist > 1f)
                 {
                     float fwd = ux * cfx + uz * cfz;              // ahead(+1) … behind(-1)
@@ -1747,6 +1858,177 @@ internal class OverworldNav
 
     // ── auto-walk (Backspace) ────────────────────────────────────────────────
 
+    // ── the Arcana features' points (TopDown.ScanFeed: the sonar and the right-stick scan) ───────────────────
+
+    private long _scanPublishedAt;
+
+    // Shops by their trigger's proc (the catalog's: Aiya, Daidara, Shiroku, the bookstores, Croco Fur, the stand).
+    private static readonly HashSet<string> ShopProcs = new()
+    {
+        "tyuuka", "equip_shop", "item_shop", "bookstore", "city_bookstore", "city_clothshop", "farmshop",
+    };
+
+    /// <summary>Every point the browser lists (Places, Exits, People), four times a second while wanted — built on this
+    /// thread, whose reads of the live people are the guarded ones.</summary>
+    private void PublishScan()
+    {
+        if (!TopDown.ScanFeed.Wanted) return;
+        long now = Environment.TickCount64;
+        if (now - _scanPublishedAt < TopDown.ScanFeed.RefreshMs) return;
+        _scanPublishedAt = now;
+        var pts = new List<TopDown.ScanPoint>();
+        // THIS AREA ONLY (2026-12-21, Arcana: a thing counts only where the navmesh walks to it): one sweep of the area's
+        // walk grid from the player says, for every point at once, whether it can be walked to from here and how (the
+        // route ping). A thing walled off from here (reached only through another area) is left out; exits stay, they
+        // are the way on. Without a grid every point stays, routes unknown.
+        var (px, _, pz, ok) = FieldTracker.WorldPlayerPos();
+        MeshGrid? g = ok ? RouteGrid() : null;
+        float[]? field = g != null ? SweepFrom(g, px, pz) : null;
+        int dropped = 0;
+        foreach (var cat in new[] { Cat.Exits, Cat.Places, Cat.People })
+            foreach (var (t, _) in BuildCategory(cat))
+            {
+                var sp = ToScanPoint(t, cat);
+                if (field != null)
+                {
+                    string route = RouteOnSweep(g!, field, sp, px, pz);
+                    if (route == "unreachable" && sp.Kind != TopDown.ScanKind.Exit) { dropped++; continue; }
+                    sp = sp with { Route = route };
+                }
+                pts.Add(sp);
+            }
+        if (dropped != _scanDroppedLogged) { _scanDroppedLogged = dropped; Log($"[OverworldNav] scan: {dropped} point(s) walled off from here, left out"); }
+        TopDown.ScanFeed.Publish(pts.ToArray());
+    }
+    private int _scanDroppedLogged = -1;
+
+    /// <summary>The area's prebuilt walk grid, kept per area (null where there is none).</summary>
+    private MeshGrid? RouteGrid()
+    {
+        string area = $"{FieldTracker.CurrentMajor}_{FieldTracker.CurrentMinor}";
+        lock (_routeLock)
+        {
+            if (area != _routeArea) { _routeArea = area; _routeGrid = PrebuiltGrid(area); _sweep = null; }
+            return _routeGrid;
+        }
+    }
+
+    /// <summary>TOWN WALLS (2026-12-21: the wall hum was dungeon-only, so the shopping district had no wall tones; Arcana's
+    /// sound everywhere). The distance to the nearest wall of the area's walk grid ahead of <paramref name="fx"/>,
+    /// <paramref name="fz"/> (the listener's forward), right of it, left and behind, in world units; infinity: none within
+    /// <paramref name="maxU"/>. False where the area has no grid. Pure data: safe on the hum's thread.</summary>
+    internal bool TownWallDistances(float fx, float fz, float maxU, out float dF, out float dR, out float dL, out float dB)
+    {
+        dF = dR = dL = dB = float.PositiveInfinity;
+        if (FieldTracker.CurrentMajor is <= 0 or >= 20) return false;
+        var (px, _, pz, ok) = FieldTracker.WorldPlayerPos();
+        if (!ok || (fx == 0f && fz == 0f)) return false;
+        var g = RouteGrid();
+        if (g == null) return false;
+        float rx = -fz, rz = fx;   // right of forward, in both frames (Compass.StickFrame)
+        dF = March(g, px, pz, fx, fz, maxU); dB = March(g, px, pz, -fx, -fz, maxU);
+        dR = March(g, px, pz, rx, rz, maxU); dL = March(g, px, pz, -rx, -rz, maxU);
+        return true;
+    }
+
+    /// <summary>The first blocked cell along a ray. Blocked cells under the player's own feet (the grid's margin round a
+    /// wall he stands against) are passed over for the first 45 units.</summary>
+    private static float March(MeshGrid g, float px, float pz, float ux, float uz, float maxU)
+    {
+        bool clear = false;
+        for (float t = 0f; t <= maxU; t += 20f)
+        {
+            g.WorldToCell(px + ux * t, pz + uz * t, out int r, out int c);
+            if (!g.Blocked(r, c)) { clear = true; continue; }
+            if (clear || t > 45f) return t;
+        }
+        return float.PositiveInfinity;
+    }
+
+    private float[]? _sweep;
+    private int _sweepR = int.MinValue, _sweepC = int.MinValue;
+    private MeshGrid? _sweepGrid;
+
+    /// <summary>The walking distances from the player's cell, swept again only when the player changes cell.</summary>
+    private float[]? SweepFrom(MeshGrid g, float px, float pz)
+    {
+        g.WorldToCell(px, pz, out int r, out int c);
+        if (_sweep != null && _sweepGrid == g && r == _sweepR && c == _sweepC) return _sweep;
+        _sweep = g.PathDistancesOctile(px, pz); _sweepGrid = g; _sweepR = r; _sweepC = c;
+        return _sweep;
+    }
+
+    /// <summary>Reach and route of one point on the sweep: its nearest walkable cell within its body (or round its point)
+    /// and a step's leeway; Arcana's route rule on that walk.</summary>
+    private static string RouteOnSweep(MeshGrid g, float[] field, in TopDown.ScanPoint p, float px, float pz)
+    {
+        float Leeway = p.Kind == TopDown.ScanKind.Exit ? 150f : 90f;   // an exit: the exit list's own margin (ExitReachable)
+        float cx = p.HasBody ? p.BoxX : p.X, cz = p.HasBody ? p.BoxZ : p.Z;
+        float hx = (p.HasBody ? p.HalfX : 0f) + Leeway, hz = (p.HasBody ? p.HalfZ : 0f) + Leeway;
+        g.WorldToCell(cx - hx, cz - hz, out int r0, out int c0);
+        g.WorldToCell(cx + hx, cz + hz, out int r1, out int c1);
+        float best = float.MaxValue; int br = 0, bc = 0;
+        for (int r = Math.Max(0, r0); r <= Math.Min(g.Rows - 1, r1); r++)
+            for (int c = Math.Max(0, c0); c <= Math.Min(g.Cols - 1, c1); c++)
+            {
+                float w = field[r * g.Cols + c];
+                if (w >= 0f && w < best) { best = w; br = r; bc = c; }
+            }
+        // Somebody behind a counter: no floor beside them, but a spot to talk from.
+        if (best == float.MaxValue && p.Kind == TopDown.ScanKind.Person) TalkSpot(g, field, p.X, p.Z, out best, out br, out bc);
+        if (best == float.MaxValue) return "unreachable";
+        var (qx, qz, inside) = TopDown.ScanFeed.Place(p, px, pz);
+        if (inside) return "straight";
+        g.CellToWorld(br, bc, out float tx, out float tz);
+        float straight = MathF.Sqrt((qx - px) * (qx - px) + (qz - pz) * (qz - pz));
+        return TopDown.ScanFeed.RouteFromLength(best, straight, g.LineOfSight(px, pz, tx, tz));
+    }
+
+    private static TopDown.ScanPoint ToScanPoint(in Target t, Cat cat)
+    {
+        var kind = cat switch
+        {
+            Cat.Exits => TopDown.ScanKind.Exit,
+            Cat.People => TopDown.ScanKind.Person,
+            _ => t.Proc != null && ShopProcs.Contains(t.Proc) ? TopDown.ScanKind.Shop : TopDown.ScanKind.Thing,
+        };
+        string name = t.Name ?? "Unknown";
+        uint id = TopDown.ScanFeed.MakeId(kind, name, t.X, t.Z, kind == TopDown.ScanKind.Person ? t.PersonId : 0);
+        // The trigger box is the thing's body (Arcana's place_of): heard from its part nearest you, centred inside it,
+        // which is where Check comes up. People walk: a point (2026-12-21).
+        var (bbx, bbz, bhx, bhz) = kind == TopDown.ScanKind.Person && t.PersonId != 0 ? default
+            : TopDown.ScanFeed.Body(kind, t.BX, t.BZ, t.ExtX, t.ExtZ, TopDown.Sonar.UnitsPerMetre);
+        return new TopDown.ScanPoint(name, kind, t.X, t.Z, id, Overworld: true, Handle: t, bbx, bbz, bhx, bhz);
+    }
+
+    /// <summary>The list landed on <paramref name="t"/> in <paramref name="cat"/>: tell the sonar (its brief focus and
+    /// route ping, and the Plays setting; Arcana's selected point).</summary>
+    private static void PublishSelection(in Target t, Cat cat)
+    {
+        var kinds = cat switch
+        {
+            Cat.Exits => new[] { TopDown.ScanKind.Exit },
+            Cat.People => new[] { TopDown.ScanKind.Person },
+            _ => new[] { TopDown.ScanKind.Thing, TopDown.ScanKind.Shop },
+        };
+        TopDown.ScanFeed.Select(ToScanPoint(t, cat), kinds);
+    }
+
+    private readonly object _routeLock = new();
+    private string _routeArea = "";
+    private MeshGrid? _routeGrid;
+
+    /// <summary>The route ping's answer from the area's prebuilt walk grid (pure data: safe on the sonar's thread).
+    /// Null where the area has no grid.</summary>
+    private string? ScanRoute(TopDown.ScanPoint p, float px, float pz)
+    {
+        MeshGrid? g = RouteGrid();
+        if (g == null) return null;
+        // The scan's own rule (2026-12-22): PlanWorld goes to the nearest free cell of a walled-off point, so the list's
+        // ping said "path" for somebody no path reaches. A sweep of its own: the cached one belongs to the poll thread.
+        return g.PathDistancesOctile(px, pz) is { } field ? RouteOnSweep(g, field, p, px, pz) : "unreachable";
+    }
+
     private void StartWalk()
     {
         // DIALOGUE GUARD (2026-09-30, nav pt2 item 11): a walk started while a message window is up
@@ -1849,6 +2131,7 @@ internal class OverworldNav
     /// </summary>
     private void WalkLoop(Target t)
     {
+        UseOnArrival.WalkStarted();
         var held = new List<ushort>();
         string areaAtStart = $"{FieldTracker.CurrentMajor}_{FieldTracker.CurrentMinor}";
         // DISABLED 2026-06-21 (session 2): whole-walk position-drive drove the player OFF THE MAP and
@@ -2513,6 +2796,9 @@ internal class OverworldNav
                             doneKind = realCheck ? "check" : "at-place";
                         }
                         Log($"[OverworldNav] walk DONE ({doneKind}) at ({px:F0},{pz:F0}) target {t.Name} label='{CheckLabel.FreshLabel() ?? "-"}' 0x7F4={FieldTracker.CheckPromptActive} distArr={distArr:F0}");
+                        // An RT walk presses once the prompt has settled (before the follow: a person standing still is talked
+                        // to at once, not after the follow's 1.2 s look; one walking off makes the hero move, so no press).
+                        UseOnArrival.Arrived();
                         if (t.PersonId != 0 && doneKind == "check") FollowUntilTalk(t.PersonId, camLive, wAngle);
                         return;
                     }
@@ -2535,14 +2821,14 @@ internal class OverworldNav
                     else if (distArr > 160f)
                     {
                         // NOT at it — the old line said "You're at" from 319u (school desks, 2026-09-29).
-                        int shortSteps = Math.Max(1, (int)MathF.Round(distArr / 250f));
-                        Speech.Say($"Stopped short of {t.Name}, {shortSteps} step{(shortSteps == 1 ? "" : "s")} away.", true);
+                        Speech.Say($"Stopped short of {t.Name}, {Metres.Words(distArr)} away.", true);
                     }
                     else
                         // Reached the place but couldn't fire the REAL check (facing/geometry) → honest +
                         // actionable, NEVER a false "check available" (require 0x7F4, not just in-zone/learned).
                         Speech.Say(t.PersonId != 0 ? $"You're next to {t.Name}. Turn to face them to talk."
                                                    : $"You're at {t.Name}. Turn to face it to check.", true);
+                    if (distArr > 160f) UseOnArrival.Missed(); else UseOnArrival.Arrived();
                     Log($"[OverworldNav] walk DONE (arrive timeout) at ({px:F0},{pz:F0}) target {t.Name} 0x7F4={FieldTracker.CheckPromptActive} 0x720={FieldTracker.InInteractZone} calib={calib} distArr={distArr:F0}");
                     return;
                 }
@@ -2568,6 +2854,7 @@ internal class OverworldNav
                         { ArrivalChime(); Speech.Say($"{t.Name}. Check available.", true); }
                         else
                             Speech.Say($"At {t.Name}, but there's no check here right now.", true);
+                        UseOnArrival.Arrived();
                         Log($"[OverworldNav] walk DONE (no-check timeout) at ({px:F0},{pz:F0}) target {t.Name} 0x7F4={FieldTracker.CheckPromptActive} 0x720={FieldTracker.InInteractZone} calib={calib} distArr={distArr:F0}");
                         return;
                     }
@@ -3045,8 +3332,7 @@ internal class OverworldNav
                         if (++stalls > 14)   // too many = genuinely unreachable
                         {
                             ReleaseKeys(held); ControllerInput.ReleaseDriveStick();
-                            int steps = Math.Max(1, (int)MathF.Round(dist / UnitsPerStep));
-                            Speech.Say($"Couldn't reach {t.Name}. It's {steps} step{(steps == 1 ? "" : "s")} away.", true);
+                            Speech.Say($"Couldn't reach {t.Name}. It's {Metres.Words(dist)} away.", true);
                             Log($"[OverworldNav] gave up (too many stalls) at ({nx:F0},{nz:F0}) dist={dist:F0}");
                             return;
                         }

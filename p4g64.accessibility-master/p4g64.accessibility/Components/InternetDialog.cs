@@ -33,6 +33,8 @@ internal unsafe class InternetDialog : IDisposable
     private readonly Dictionary<int, long> _keySeen = new();     // message index → last render tick
     private readonly HashSet<int> _announced = new();            // boxes already handled this popup run
     private long _lastRenderTick;
+    /// <summary>When a Yes/No box last drew (any instance): the top-down walk lock and the sonar keep off it.</summary>
+    internal static long LastRenderMs;
 
     private bool _running = true;
     private readonly Thread _pollThread;
@@ -66,6 +68,7 @@ internal unsafe class InternetDialog : IDisposable
         _hook!.OriginalFunction(param1, param2, param3, pDialog);
 
         _lastRenderTick = Environment.TickCount64;
+        LastRenderMs = _lastRenderTick;
 
         if (pDialog == null) return;
 

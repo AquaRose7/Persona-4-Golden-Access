@@ -52,11 +52,11 @@ internal static class RouteSpeech
         }
 
         float lx = pathPts[end].x - px, lz = pathPts[end].z - pz;
-        int steps = Math.Max(1, StepsFromUnits(MathF.Sqrt(lx * lx + lz * lz)));
-        if (end == pathPts.Count - 1 && steps <= 1) return $"{label}: right here.";
+        float legUnits = MathF.Sqrt(lx * lx + lz * lz);
+        if (end == pathPts.Count - 1 && legUnits < 1.5f * WorldPerStep) return $"{label}: right here.";   // within a step and a half, as before
 
         string dir = (gazeX == 0 && gazeZ == 0) ? "" : RelativeDir8(gazeX, gazeZ, lx, lz) + ", ";
-        return $"{label}: {dir}{steps} step{(steps == 1 ? "" : "s")}.";
+        return $"{label}: {dir}{Metres.Words(legUnits)}.";
     }
 
     internal static int StepsFromUnits(float units)

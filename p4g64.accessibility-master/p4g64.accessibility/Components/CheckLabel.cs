@@ -104,7 +104,8 @@ internal sealed unsafe class CheckLabel
             {
                 _spoken = s;
                 _lastHookSayMs = Environment.TickCount64;
-                Speech.Say($"Check: {s}", interrupt: false);   // queues after a zone name (user request)
+                if (Navigation.RepeatGate.AllowCheck($"Check: {s}"))   // shared with the rise's line (2026-12-21)
+                    Speech.Say($"Check: {s}", interrupt: false);   // queues after a zone name (user request)
             }
         }
     }
@@ -157,6 +158,19 @@ internal sealed unsafe class CheckLabel
             bool fresh = _label != null && Environment.TickCount64 - _labelTick <= FreshMs;
             _spoken = fresh ? _label : null;
             return _spoken;
+        }
+    }
+
+    /// <summary>For a rise that had no label: the label drawn since <paramref name="sinceTick"/>, or null.
+    /// <paramref name="said"/>: this hook already spoke one for this prompt (nothing more to say).</summary>
+    internal static string? LateLabel(long sinceTick, out bool said)
+    {
+        lock (Lock)
+        {
+            said = _spoken != null;
+            if (said) return null;
+            if (_label != null && _labelTick >= sinceTick) { _spoken = _label; return _label; }
+            return null;
         }
     }
 

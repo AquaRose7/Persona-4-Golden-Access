@@ -118,9 +118,8 @@ internal sealed class WallBump
             sy = (IsKeyDown(0x57) || IsKeyDown(VK_UP) ? 1 : 0) - (IsKeyDown(0x53) || IsKeyDown(VK_DOWN) ? 1 : 0);      // W/↑ − S/↓
             if (sx == 0f && sy == 0f) return false;
         }
-        var (fx, fz) = FieldTracker.CameraForward3D();
-        if (fx == 0f && fz == 0f) return false;                          // no camera → skip
-        float rx = -fz, rz = fx;                                         // world "right" of camera forward
+        // Up walks camera-forward, or north while the top-down mode's walk lock holds (2026-12-21).
+        if (!Compass.StickFrame(out float fx, out float fz, out float rx, out float rz)) return false;
         ix = sy * fx + sx * rx; iz = sy * fz + sx * rz;                  // stick up = forward, right = right
         float m = MathF.Sqrt(ix * ix + iz * iz);
         if (m < 1e-3f) return false;
@@ -145,11 +144,11 @@ internal sealed class WallBump
     private void Thud()
     {
         float az = float.NaN;
-        var (fx, fz) = FieldTracker.CameraForward3D();
-        if (fx != 0f || fz != 0f)
+        // Heard against the listener: north ahead while the top-down mode is on (its sounds are), else the camera.
+        if (Compass.StickFrame(out float fx, out float fz, out float rx, out float rz))
         {
             float ahead = _hitDirX * fx + _hitDirZ * fz;
-            float right = _hitDirX * -fz + _hitDirZ * fx;   // world right of the camera = (-fz, fx), as in TryIntentWorld
+            float right = _hitDirX * rx + _hitDirZ * rz;
             az = BeaconVoice.Azimuth(right, ahead);
         }
         ToneCue.PlayTonesAt(0.5f * SoundSettings.BumpVol, 0f, az, (440f, 55), (300f, 85));
