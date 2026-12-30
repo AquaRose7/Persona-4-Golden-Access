@@ -1,0 +1,7 @@
+# E195_001 (0:09): the Dojima living room, May 13 evening; the family watches a news report on the small TV.
+0:00.2 The Dojima living room at night, dim: Dojima sits behind a wide-open newspaper, Nanako on a pink cushion, {player} kneeling at the low table.
+^The hell are you punks => On the small TV, a young man glares sideways, his face hidden by a mosaic blur: short pale-blond hair, a black jacket with a houndstooth collar, a white skull on his dark shirt.
+^That voice => Dojima lowers his newspaper and turns to the TV, brow furrowed.
+^Do you know him => Nanako turns toward her father, head tilted, big eyes on him.
+^Man, that blur sure is pointless => Dojima looks at Kanji's blurred face on the screen with a wry, weary frown.
+^Oh, the weather report => Nanako raises a hand toward the foot of the screen.

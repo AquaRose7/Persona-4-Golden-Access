@@ -1,0 +1,10 @@
+# E850_004 (0:14): Yomenaido Bookstore, a Sunday outing with Kou, Daisuke and Chie.
+@Yomenaido Bookstore => Three boys stand together on the pavement before the shop.
+@So what'd you buy => {player} stands on the left, Daisuke in the middle, Kou on the right.
+^A comic. I was feeling => Daisuke taps his chest as he answers.
+@Wait... this isn't what I => Daisuke stares ahead, brows drawn together.
+^You three, all together => Chie walks up from the left and looks at the three.
+0:07.9 Chie bends over the comic rack, back turned.
+0:09.1 A gray puff rises above Chie's head.
+@You're the man, Chie => Daisuke gives a broad smile.
+^You spend an afternoon => The screen fades to black.

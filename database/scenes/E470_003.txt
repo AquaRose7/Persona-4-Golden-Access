@@ -1,0 +1,8 @@
+# E470_003 (0:04): Class 2-2, June 8 morning; Mr. Kondo's lesson, and Yukiko asks {player} a question.
+^It's June already => Class 2-2 again, with the students in rows and a blackboard thick with chalk. Mr. Kondo stands at the teacher's desk, grinning at the class.
+^I know it's the rainy season => Mr. Kondo lifts one hand and shakes it cheerfully as he talks.
+^Hey, HUHU => Yukiko, her portrait filling the corner, tilts her head and looks at {player} with a puzzled frown.
+^Wow, I'm amazed => Mr. Kondo raises one finger and wags it, beaming, as he scolds Yukiko in a teasing way.
+^Oh, I never really thought => Yukiko's eyes widen and her lips part in pleasant surprise.
+^You're a smart guy => Yukiko smiles warmly and gives a small nod.
+^Oh, really => Yukiko's lips part and her brows lift in surprise.

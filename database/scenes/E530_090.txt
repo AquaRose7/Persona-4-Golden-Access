@@ -1,0 +1,8 @@
+# E530_090 (0:11): the hill overlooking the town, any day; Rise's rank 9 scene, she says she will stop running from herself.
+^The hill overlooking town => The hill overlooking the town. Rise and {player} sit side by side on one bench at the table.
+^Senpai... I thought about it => Rise looks straight ahead, her face troubled.
+^And yet... I felt so angry => Rise turns her head and looks at {player}.
+^There's no way to become someone else => Rise's gaze drifts down to the table.
+^I don't want to run away anymore => Rise lifts her head and looks at {player}, her face steady.
+^I'm glad to have met you => Rise smiles warmly at {player}, still seated beside him.
+^Let's go home, Senpai => Rise stands up from the bench and stands beside the table, smiling.

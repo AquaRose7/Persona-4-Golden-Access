@@ -1,0 +1,1908 @@
+# THE GAME'S WORDS DRAWN AS PICTURES, in each language (Components/ModWords.cs: ScreenWords; plan database/plans/2026-12-29-mod-words.md).
+# KEY <tab> LANG <tab> the words, read off that language's own picture (the language's archive: data.cpk = JP, data_k / c / ck / fr / de / it /
+# es.cpk; TMX textures drawn with tools/looks/bustup.py tmx()). English is the code's own copy. A word an Asian game draws in ENGLISH letters
+# has no line: the mod says it as drawn (Haru, P5R: "keep it like the real game so a sighted player and a blind read the same").
+# Ships FLAT in the mod folder.
+
+# the press screen's ribbon (title/title.bin texture 1): PRESS ANY BUTTON in English letters in JP / KR / TC / SC - TitleMenu
+title.press	FR	Appuyez sur une touche
+title.press	DE	Beliebige Taste drücken
+title.press	IT	Premi un pulsante
+title.press	ES	Pulsa cualquier botón
+
+# the title menu (title/title.bin texture menu01_j_0): each choice's name (English letters in JP / KR / TC / SC) and the line under it - TitleMenu
+# (Italian's drawn abbreviations "Programmaz. TV" and "salv. rapido" are written out: a voice reads an abbreviation as a broken word)
+title.newgame	FR	Nouvelle partie
+title.newgame	DE	Neues Spiel
+title.newgame	IT	Nuova partita
+title.newgame	ES	Nueva partida
+title.newgame.line	FR	Commencer l'aventure.
+title.newgame.line	DE	Starte dein Abenteuer.
+title.newgame.line	IT	Inizia la tua avventura.
+title.newgame.line	ES	Comienza tu aventura.
+title.newgame.line	JP	初めからゲームをプレイします
+title.newgame.line	KR	게임을 처음부터 플레이합니다.
+title.newgame.line	TC	從頭開始遊玩遊戲
+title.newgame.line	SC	从头开始游戏
+title.loadgame	FR	Charger
+title.loadgame	DE	Spiel laden
+title.loadgame	IT	Carica partita
+title.loadgame	ES	Cargar partida
+title.loadgame.line	FR	Retourner à Inaba.
+title.loadgame.line	DE	Kehre nach Inaba zurück.
+title.loadgame.line	IT	Torna a Inaba.
+title.loadgame.line	ES	Volver a Inaba.
+title.loadgame.line	JP	続きからゲームをプレイします
+title.loadgame.line	KR	게임을 이어서 플레이합니다.
+title.loadgame.line	TC	繼續遊玩遊戲
+title.loadgame.line	SC	继续之前的游戏
+title.continue	FR	Continuer
+title.continue	DE	Fortsetzen
+title.continue	IT	Continua
+title.continue	ES	Continuar
+title.continue.line	FR	Reprenez à partir de la sauvegarde rapide.
+title.continue.line	DE	Ab Schnellspeicherstand fortsetzen.
+title.continue.line	IT	Continua da salvataggio rapido.
+title.continue.line	ES	Continúa desde un archivo de guardado rápido.
+title.continue.line	JP	中断したところから再開します
+title.continue.line	KR	중단된 지점에서 게임을 재개합니다.
+title.continue.line	TC	從中斷的進度繼續遊戲
+title.continue.line	SC	从中断的位置继续游戏
+title.config	FR	Config
+title.config	DE	Konfig
+title.config	IT	Impostazioni
+title.config	ES	Ajustes
+title.config.line	FR	Régler différentes options.
+title.config.line	DE	Passe die Einstellungen an.
+title.config.line	IT	Regola le impostazioni.
+title.config.line	ES	Cambia varias opciones.
+title.config.line	JP	各種設定を変更します
+title.config.line	KR	각종 설정을 변경합니다.
+title.config.line	TC	變更各種設定
+title.config.line	SC	更改各种设定
+title.tv	FR	Programmes télé
+title.tv	DE	TV-Programm
+title.tv	IT	Programmazione TV
+title.tv	ES	Canales de TV
+title.tv.line	FR	Visionner différents programmes.
+title.tv.line	DE	Sieh dir verschiedene TV-Sendungen an.
+title.tv.line	IT	Guarda vari programmi TV.
+title.tv.line	ES	Ver varios programas de televisión.
+title.tv.line	JP	色々な番組を見ます
+title.tv.line	KR	다양한 프로그램을 봅니다.
+title.tv.line	TC	觀看各種節目
+title.tv.line	SC	观看各种影像
+title.exit	FR	Quitter
+title.exit	DE	Verlassen
+title.exit	IT	Esci
+title.exit	ES	Salir
+title.exit.line	FR	Terminer.
+title.exit.line	DE	Beenden.
+title.exit.line	IT	Fine.
+title.exit.line	ES	Terminar.
+title.exit.line	JP	終了します
+title.exit.line	KR	게임을 종료합니다.
+title.exit.line	TC	離開遊戲
+title.exit.line	SC	离开游戏
+
+# the Config tabs: the game's own table (init_free.bin init/cmpTable.bin, rows 52488 + 128 x i in the 62 KB layout); the Japanese, Korean and
+# Chinese games name them in English, as drawn - ConfigMenu (keys config.tab.0 - 5 = Audio, Game, Graphics, Display, Keyboard, Controller)
+config.tab.0	FR	Audio
+config.tab.1	FR	Jeu
+config.tab.2	FR	Graphismes
+config.tab.3	FR	Affichage
+config.tab.4	FR	Clavier
+config.tab.5	FR	Manette
+config.tab.0	DE	Audio
+config.tab.1	DE	Spiel
+config.tab.2	DE	Grafik
+config.tab.3	DE	Anzeige
+config.tab.4	DE	Tastatur
+config.tab.5	DE	Controller
+config.tab.0	IT	Audio
+config.tab.1	IT	Gioco
+config.tab.2	IT	Grafica
+config.tab.3	IT	Schermo
+config.tab.4	IT	Tastiera
+config.tab.5	IT	Controller
+config.tab.0	ES	Audio
+config.tab.1	ES	Juego
+config.tab.2	ES	Gráficos
+config.tab.3	ES	Visualización
+config.tab.4	ES	Teclado
+config.tab.5	ES	Mando
+
+# TV Listings: each program's description (and a lecture's own title, where the sheet draws one) as each language's guide sheets draw
+# them (title/channelMain.arc tv_listings02spr.spr, 11 text sheets a language; transcribed 2026-12-29 by one reader a language, checked:
+# 22 descriptions + 10 lecture titles in all eight). Programs 0, 35, 36, 37 have NO sheet outside English (16x16 placeholders): their
+# English stays. Ids = the catalog's (tvlistings_catalog.json) - TvListingsReader
+tv.prog.1.title	FR	Que sont les Ombres et les Personae ?
+tv.prog.1.desc	FR	Premier des dix cours élémentaires et éducatifs sur la psychologie jungienne, le thème central derrière la série de RPG Persona. Expliqués par M. Edogawa, l'illustre occultiste du lycée Gekkoukan.
+tv.prog.2.title	FR	L'inconscient : latent, il attend
+tv.prog.2.desc	FR	Deuxième d'une série de dix cours.
+tv.prog.3.title	FR	L'inconscient : au-delà de l'espace-temps
+tv.prog.3.desc	FR	Troisième d'une série de dix cours.
+tv.prog.4.title	FR	Archétypes : la structure psychique
+tv.prog.4.desc	FR	Quatrième d'une série de dix cours.
+tv.prog.5.title	FR	La nature de l'Ombre
+tv.prog.5.desc	FR	Cinquième d'une série de dix cours expliquant les bases de la psychologie jungienne, thème central derrière la série des Persona.
+tv.prog.6.title	FR	Personae et sociabilité
+tv.prog.6.desc	FR	Sixième d'une série de dix cours expliquant les bases de la psychologie jungienne, thème central derrière la série des Persona.
+tv.prog.7.title	FR	La vérité sur les complexes
+tv.prog.7.desc	FR	Septième d'une série de dix cours expliquant les bases de la psychologie jungienne, thème central derrière la série des Persona.
+tv.prog.8.title	FR	Types psychologiques pour débutants
+tv.prog.8.desc	FR	Huitième d'une série de dix cours expliquant les bases de la psychologie jungienne, thème central derrière la série des Persona.
+tv.prog.9.title	FR	L'interprétation des rêves
+tv.prog.9.desc	FR	Neuvième d'une série de dix cours expliquant les bases de la psychologie jungienne, thème central derrière la série des Persona.
+tv.prog.10.title	FR	Plongée dans la psychologie jungienne
+tv.prog.10.desc	FR	Dernier cours expliquant les bases de la psychologie jungienne, thème central derrière la série des Persona.
+tv.prog.11.desc	FR	Connaissances, concentration et les bonnes grâces de Teddie seront nécessaires dans ce quiz où tout peut arriver ! Qui passera les phases éliminatoires pour atteindre les barrages ? Avez-vous ce qu'il faut pour atteindre Yasoinaba ?
+tv.prog.12.desc	FR	Connaissances, concentration et les bonnes grâces de Teddie : qui restera en jeu ? Le quiz surnaturel est de retour pour les barrages ! Tandis que les perdants du dernier tour ruminent, tout est en place pour une confrontation entre les meilleurs ! Qui parviendra en phase finale ?
+tv.prog.13.desc	FR	Connaissances, concentration et les bonnes grâces de Teddie seront essentielles dans la finale de ce quiz légendaire ! La couronne de Roi du Quiz est en jeu ! À qui sourira la fortune ? L'année de conflit prend fin ici, avec un résultat final au-delà de toute attente !
+tv.prog.14.desc	FR	Les scènes les plus mémorables ! Et les moins mémorables ! Vous allez pouvoir regarder toutes les animations en boucle. Des rires, des pleurs et des surprises à revivre pour une séquence nostalgie de l'année passée à Inaba. ▽ Tout a commencé ici ▽ Bienvenue dans la Chambre de velours ▽ La Chaîne de minuit ▽ Mon éveil ▽ L'Ombre de Yosuke ▽ La chasse au prince de Yukiko ▽ L'espace intérieur de Teddie ▽ L'Ombre du tueur ? ▽ Et bien plus !
+tv.prog.27.desc	FR	D'étranges meurtres en série chamboulent une ville brumeuse ! Quel est le lien entre ces meurtres et la « Chaîne de minuit », vue à la télé les nuits pluvieuses ? Un groupe d'adolescents locaux utilise le pouvoir des Personae pour se remettre en question et chercher le meurtrier dans l'ombre !
+tv.prog.28.desc	FR	Un incident troublant attend le jeune homme à son retour dans la ville autrefois brumeuse ! Ses amis ont disparu et l'ambiance en ville a changé... Les huit se retrouvent pour l'épilogue de Persona 4 Golden !
+tv.prog.29.desc	FR	Vous voulez en savoir plus sur vos personnages préférés ? Ce programme est bourré d'images et de portraits des protagonistes venant d'histoires précédentes, dessinés de la main du maître Shigenori Soejima.
+tv.prog.30.desc	FR	Les masques aussi fabuleux qu'étranges, en sommeil dans nos cœurs, se révèlent à travers les illustrations de Shigenori Soejima.
+tv.prog.31.desc	FR	Nouvelles illustrations, galeries d'art et esquisses promotionnelles portant la touche Soejima, sélectionnées rien que pour vous ! Vous allez en prendre plein les yeux !
+tv.prog.32.desc	FR	Vous pouvez maintenant réécouter vos chansons préférées ! Si vous n'avez pas eu le temps de les apprécier à leur juste valeur, vous pouvez vous rattraper : poussez la chansonnette, personne ne vous en empêchera !
+tv.prog.33.desc	FR	Cette fois, nous jouons les titres gravés dans vos cœurs durant cette année inoubliable ! Rappelez-vous ces journées passées à traîner avec vos amis. C'était le bon vieux temps. Nous n'avons pas oublié, nous non plus.
+tv.prog.34.desc	FR	Préparez-vous à un flashback des intenses combats contre les Ombres dans des décors psycho-funestes accompagnés des meilleures musiques ! Quand même... Avec vos amis à vos côtés, c'était si affreux que ça ?
+tv.prog.1.title	DE	Was sind Schatten und Personas?
+tv.prog.1.desc	DE	Die erste von zehn informativen Lektionen zur Jungschen Psychologie, die für die "Persona"-Reihe zentral ist. Moderiert vom berühmten Okkultisten der Gekkoukan High: Herr Edogawa.
+tv.prog.2.title	DE	Das Unterbewusstsein: Es ist einfach da
+tv.prog.2.desc	DE	Die zweite von zehn Lektionen.
+tv.prog.3.title	DE	Das Unterbewusstsein: Jenseits von Zeit und Raum
+tv.prog.3.desc	DE	Die dritte von zehn Lektionen.
+tv.prog.4.title	DE	Archetypen: Die Struktur der Psyche
+tv.prog.4.desc	DE	Die vierte von zehn Lektionen.
+tv.prog.5.title	DE	Die Natur des Schattens
+tv.prog.5.desc	DE	Die fünfte von zehn Lektionen zu den Grundlagen der Jungschen Psychologie, die für die "Persona"-Reihe zentral ist.
+tv.prog.6.title	DE	Personas und Gesellschaft
+tv.prog.6.desc	DE	Die sechste von zehn Lektionen zu den Grundlagen der Jungschen Psychologie, die für die "Persona"-Reihe zentral ist.
+tv.prog.7.title	DE	Die Wahrheit über Komplexe
+tv.prog.7.desc	DE	Die siebte von zehn Lektionen zu den Grundlagen der Jungschen Psychologie, die für die "Persona"-Reihe zentral ist.
+tv.prog.8.title	DE	Psychologische Typen für Anfänger
+tv.prog.8.desc	DE	Die achte von zehn Lektionen zu den Grundlagen der Jungschen Psychologie, die für die "Persona"-Reihe zentral ist.
+tv.prog.9.title	DE	Traumdeutung
+tv.prog.9.desc	DE	Die neunte von zehn Lektionen zu den Grundlagen der Jungschen Psychologie, die für die "Persona"-Reihe zentral ist.
+tv.prog.10.title	DE	Noch mehr über die Jungsche Psychologie
+tv.prog.10.desc	DE	Die letzte Lektion zu den Grundlagen der Jungschen Psychologie, die für die "Persona"-Reihe zentral ist.
+tv.prog.11.desc	DE	Bei dieser brandneuen Quizsendung brauchst du Wissen, Konzentration und Teddies Gunst. Hier gilt "alles oder nichts"! Wer besteht die Vorrunde und schafft es in die Play-offs?! Hast du das Zeug für Yasoinaba?!
+tv.prog.12.desc	DE	Wissen, Konzentration und Teddies Gunst: Wer hat es drauf und bleibt im Spiel?! Die grandiose Quizsendung ist zurück mit den Play-offs! Während die Verlierer der letzten Runde ihre Wunden lecken, bereiten sich unsere stärksten Teilnehmer auf den ultimativen Showdown vor! Wer marschiert ins Finale?!
+tv.prog.13.desc	DE	Wissen, Konzentration und Teddies Gunst sind im Finale dieser legendären Quizsendung entscheidend! Heute geht es um die Krone des Quizkönigs! Wen wird der Teddie des Glücks heute krönen?! Die Strapazen eines Jahres enden hier. Und das Ergebnis? Wird alle überraschen!
+tv.prog.14.desc	DE	Die denkwürdigsten Szenen! Die weniger denkwürdigen Szenen! All jene Szenen kannst du dir hier immer wieder ansehen. Lachen, Weinen und Schockmomente sind vorprogrammiert, wenn du in deine Erinnerungen an dein Jahr in Inaba eintauchst. ▽ Wo alles begann ▽ Willkommen im Velvet Room ▽ Der Midnight Channel ▽ Mein Erwachen ▽ Schatten-Yosuke ▽ Yukikos Jagd auf ihren Prinzen ▽ Teddies Inneres ▽ Der Schatten des Mörders?! ▽ Und vieles mehr!
+tv.prog.27.desc	DE	Bizarre Serienmorde erschüttern eine Stadt im Nebel! Welche Verbindung gibt es zwischen den Morden und dem geheimnisvollen "Midnight Channel", der an regnerischen Nächten im Fernseher erscheint? Eine Gruppe Teenager entdeckt in einer Kleinstadt die Kraft der Personas, um ihr wahres Selbst zu erkennen und den unbekannten Mörder zu fassen!
+tv.prog.28.desc	DE	Ein schockierendes Erlebnis erwartet den Protagonisten, als er in die vom Nebel befreite Stadt zurückkehrt! Seine Freunde werden vermisst und die Stimmung in der Stadt hat sich gewandelt ... Ein letztes Mal versammeln sich alle acht zum finalen Akt in der Geschichte von Persona 4 Golden!
+tv.prog.29.desc	DE	Möchtest du mehr von deinen liebsten Persona-Charakteren sehen und erfahren? Dieses mit Bildern gefüllte Programm bietet Porträts der Charaktere aus den vorherigen Teilen, wundervoll illustriert von Shigenori Soejima.
+tv.prog.30.desc	DE	Shigenori Soejimas Illustrationen enthüllen die auf bizarre Weise wunderschönen Masken in den Herzen der Menschen.
+tv.prog.31.desc	DE	Neue Illustrationen, Galerien und Promo-Artwork von Shigenori Soejima in einer besonderen Zusammenstellung! Faszination garantiert!
+tv.prog.32.desc	DE	Hör dir all die Songs an, die du kennst und liebst! Warst du zu beschäftigt, das Spiel zu spielen, und konntest nicht lauschen? Jetzt kannst du sie rauf- und runterhören! Sing nach Herzenslust mit! Niemand hat was dagegen!
+tv.prog.33.desc	DE	Jetzt gibt es alle Hits, die sich in diesem einen Jahr in dein Herz gespielt haben! Weißt du noch, als du mit deinen Freunden rumgealbert hast? Was für schöne Zeiten. Auch wir erinnern uns daran.
+tv.prog.34.desc	DE	Stürze dich wieder in Schatten-Kämpfe und tödliche Geisteswelten! Dieser Soundtrack lässt deine größten Strapazen wieder aufleben! Doch immer waren deine Freunde an deiner Seite!
+tv.prog.1.title	IT	Cosa sono Ombre e Personae?
+tv.prog.1.desc	IT	La prima di dieci semplici e utili lezioni sulla filosofia junghiana, tema portante della serie Persona, presentate dal rinomato esperto occultista del liceo Gekkoukan, il professor Edogawa.
+tv.prog.2.title	IT	L'Inconscio: Esiste e basta
+tv.prog.2.desc	IT	La seconda di dieci lezioni.
+tv.prog.3.title	IT	L'Inconscio: Oltre lo spaziotempo
+tv.prog.3.desc	IT	La terza di dieci lezioni.
+tv.prog.4.title	IT	Archetipi: La struttura della psiche
+tv.prog.4.desc	IT	La quarta di dieci lezioni.
+tv.prog.5.title	IT	La natura dell'Ombra
+tv.prog.5.desc	IT	Quinta di dieci lezioni sulle basi della filosofia junghiana, tema centrale della serie Persona.
+tv.prog.6.title	IT	Personae e socievolezza
+tv.prog.6.desc	IT	Sesta di dieci lezioni sulle basi della filosofia junghiana, tema centrale della serie Persona.
+tv.prog.7.title	IT	La verità sui complessi
+tv.prog.7.desc	IT	Settima di dieci lezioni sulle basi della filosofia junghiana, tema centrale della serie Persona.
+tv.prog.8.title	IT	Tipologie psicologiche per principianti
+tv.prog.8.desc	IT	Ottava di dieci lezioni sulle basi della filosofia junghiana, tema centrale della serie Persona.
+tv.prog.9.title	IT	L'interpretazione dei sogni
+tv.prog.9.desc	IT	Nona di dieci lezioni sulle basi della filosofia junghiana, tema centrale della serie Persona.
+tv.prog.10.title	IT	Viaggio nella psicologia junghiana
+tv.prog.10.desc	IT	Decima e ultima lezione sulle basi della filosofia junghiana, tema centrale della serie Persona.
+tv.prog.11.desc	IT	Preparazione, concentrazione e un occhio di riguardo da parte di Teddie: ecco cosa serve per vincere in questo nuovo quiz dove tutto può succedere! Chi supererà le qualificazioni conquistando l'ambito posto alle eliminatorie? Hai la stoffa per raggiungere Yasoinaba?
+tv.prog.12.desc	IT	Preparazione, concentrazione e un occhio di riguardo da parte di Teddie: ecco cosa serve per sopravvivere in questo gioco! Il misterioso quiz è tornato per le eliminatorie! Mentre i perdenti si leccano le ferite, ci prepariamo a una nuova sfida fra concorrenti agguerritissimi! Chi si aggiudicherà un biglietto per la finale?
+tv.prog.13.desc	IT	Preparazione, concentrazione e un occhio di riguardo da parte di Teddie: ecco cosa serve per trionfare nella finale di questo gioco leggendario! Stanotte in palio c'è la corona di re dei quiz! A chi sorriderà la fortuna... e Teddie? Il risultato finale sarà imprevedibile!
+tv.prog.14.desc	IT	Le scene indimenticabili, ma anche quelle dimenticabili! Rivedi ogni animazione tutte le volte che vuoi. Ridi, piangi e sorprenditi ancora in un viaggio nei ricordi dell'anno trascorso a Inaba. ▽ Tutto è iniziato qui ▽ Benvenuti nella Stanza di Velluto ▽ Il Canale di mezzanotte ▽ Il mio risveglio ▽ L'Ombra di Yosuke ▽ La caccia al principe di Yukiko ▽ Lo spazio interiore di Teddie ▽ L'Ombra dell'assassino?!? ▽ E altro ancora!
+tv.prog.27.desc	IT	Strani omicidi in serie sconquassano una città nebbiosa! Cosa collega i delitti al misterioso "Canale di mezzanotte" che appare in TV nelle notti di pioggia? Un gruppo di ragazzi del luogo usa il potere delle Personae per affrontare i propri demoni e scovare il responsabile!
+tv.prog.28.desc	IT	Uno scioccante incidente attende il ragazzo al ritorno nella città liberata dalla nebbia! I suoi amici sono spariti e l'atmosfera del luogo è cambiata... Gli otto eroi si riuniscono per il finale della storia di Persona 4 Golden!
+tv.prog.29.desc	IT	Vuoi saperne di più sui tuoi personaggi preferiti della serie Persona? Questo programma ricco di immagini presenta i bozzetti dei protagonisti, sapientemente illustrati da Shigenori Soejima.
+tv.prog.30.desc	IT	Le splendide e bizzarre maschere sopite nel cuore degli uomini si rivelano nelle illustrazioni di Shigenori Soejima.
+tv.prog.31.desc	IT	Nuove illustrazioni, gallerie e immagini promozionali realizzate da Soejima e selezionate per te! Preparati a restare a bocca aperta!
+tv.prog.32.desc	IT	Ascolta le canzoni che hai imparato ad amare! Se il gioco ti aveva assorbito troppo per apprezzarle a dovere, qui puoi risentirle tutte le volte che vuoi, e anche cantarle! Non ci sono regole!
+tv.prog.33.desc	IT	Questa volta ti faremo ascoltare i pezzi che si sono guadagnati un posto nel tuo cuore durante quest'anno indimenticabile! Ricordi i giorni passati a scherzare con gli amici? Che bei tempi. Li ricordiamo anche noi.
+tv.prog.34.desc	IT	Preparati a un flashback delle intense battaglie con le Ombre e dei luoghi mentali più letali mentre ascolti la colonna sonora dei tuoi scontri più accesi! Non è stato poi così male con gli amici al tuo fianco, no?
+tv.prog.1.title	ES	¿Qué son las sombras y las Personas?
+tv.prog.1.desc	ES	La primera de las diez disertaciones simples e informativas sobre la psicología junguiana, el tema principal de la saga de los RPG de Persona. Presentado por el reconocido ocultista del Instituto Gekkoukan, el profesor Edogawa.
+tv.prog.2.title	ES	El subconsciente: Pues ahí está
+tv.prog.2.desc	ES	La segunda de las diez disertaciones.
+tv.prog.3.title	ES	El subconsciente: Más allá del espacio-tiempo
+tv.prog.3.desc	ES	La tercera de las diez disertaciones.
+tv.prog.4.title	ES	Arquetipos: La estructura de la psique
+tv.prog.4.desc	ES	La cuarta de las diez disertaciones.
+tv.prog.5.title	ES	La naturaleza de la sombra
+tv.prog.5.desc	ES	La quinta de las diez disertaciones que explican los fundamentos de la psicología junguiana, el tema principal de la saga de Persona.
+tv.prog.6.title	ES	Personas y sociabilidad
+tv.prog.6.desc	ES	La sexta de las diez disertaciones que explican los fundamentos de la psicología junguiana, el tema principal de la saga de Persona.
+tv.prog.7.title	ES	La verdad sobre los complejos
+tv.prog.7.desc	ES	La séptima de las diez disertaciones que explican los fundamentos de la psicología junguiana, el tema principal de la saga de Persona.
+tv.prog.8.title	ES	Tipos psicológicos para principiantes
+tv.prog.8.desc	ES	La octava de las diez disertaciones que explican los fundamentos de la psicología junguiana, el tema principal de la saga de Persona.
+tv.prog.9.title	ES	Interpretando los sueños
+tv.prog.9.desc	ES	La novena de las diez disertaciones que explican los fundamentos de la psicología junguiana, el tema principal de la saga de Persona.
+tv.prog.10.title	ES	La psicología de Jung en profundidad
+tv.prog.10.desc	ES	La última de las diez disertaciones que explican los fundamentos de la psicología junguiana, el tema principal de la saga de Persona.
+tv.prog.11.desc	ES	Necesitarás conocimiento, concentración y la ayuda de Teddie en este programa de preguntas completamente nuevo en el que todo vale. ¿Quién se clasificará para ocupar el codiciado puesto de la eliminatoria? ¿Tienes lo que hay que tener para llegar hasta Yasoinaba?
+tv.prog.12.desc	ES	Conocimiento, concentración y la ayuda de Teddie: ¡¿quién tiene lo que hay que tener para seguir jugando?! El programa de preguntas vuelve con la eliminatoria. Mientras los perdedores de la última ronda maldicen su suerte, el escenario está listo para un duelo entre concursantes fuertes. ¡¿Quién llegará a la última ronda?!
+tv.prog.13.desc	ES	¡El conocimiento, la concentración y la ayuda de Teddie son esenciales en la final de este legendario programa de preguntas! Esta noche, alguien se coronará como rey de las preguntas. ¿A quién le sonreirá Teddie? ¡La contienda de un año de duración acaba aquí, y nadie se espera el resultado final!
+tv.prog.14.desc	ES	¡Las escenas memorables! ¡Las que no lo son tanto! Aquí tienes todas las animaciones para verlas sin parar. Volverás a reír, llorar y sorprenderte cuando abras el baúl de los recuerdos de tu año en Inaba. ▽ Todo comenzó aquí ▽ Te doy la bienvenida a la Habitación Terciopelo ▽ El Canal de medianoche ▽ Mi despertar ▽ Sombra de Yosuke ▽ Yukiko busca a su príncipe ▽ El interior de Teddie ▽ ¡¿La sombra del asesino?! ▽ ¡Y mucho más!
+tv.prog.27.desc	ES	¡Unos extraños asesinatos en serie asolan un brumoso pueblo! ¿Qué relación tienen con el misterioso Canal de medianoche que aparece en televisión durante las noches de lluvia? Un grupo de adolescentes de este tranquilo pueblo usa el poder de las Personas para armarse de valor y buscar al asesino que acecha entre las sombras.
+tv.prog.28.desc	ES	¡Un impactante incidente aguarda al joven cuando regresa al pueblo en el que la niebla se ha despejado! Sus amigos han desaparecido y el ambiente ha cambiado... ¡Los ocho se reúnen de nuevo en este final de la historia de Persona 4 Golden!
+tv.prog.29.desc	ES	¿Quieres ver y saber más sobre tus personajes de Persona favoritos? Este programa de fotografías ofrece retratos de los protagonistas de entregas anteriores, dibujados con esmero por Shigenori Soejima.
+tv.prog.30.desc	ES	Las extrañas y hermosas máscaras que yacen latentes en los corazones de la gente aparecen en sus ilustraciones.
+tv.prog.31.desc	ES	Nuevas ilustraciones, galerías y arte promocional con el toque propio de Soejima que hemos seleccionado expresamente para ti. ¡Prepárate para que te cautiven!
+tv.prog.32.desc	ES	Ahora suenan las canciones que conoces y que tanto te gustan. Si te centrabas más en jugar y no las apreciaste como es debido, ¡ahora es el momento de escucharlas! ¡Canta si quieres! ¡Nadie te lo impedirá!
+tv.prog.33.desc	ES	En esta ocasión, van a sonar los temas que te calaron hondo durante ese año tan inolvidable. ¿Recuerdas los días que pasaste bromeando con tus amigos? Qué buenos tiempos. Nosotros también los recordamos.
+tv.prog.34.desc	ES	¡Prepárate para recordar las intensas batallas contra las sombras y los mortales escenarios mentales mientras reproducimos la banda sonora de tus peleas más increíbles! Plantéate si de verdad estuvo tan mal cuando tenías a tus amigos a tu lado.
+tv.prog.1.title	JP	ペルソナ、シャドウってなんのこと！？
+tv.prog.1.desc	JP	シリーズ初心者必見！人気RPGペルソナのモチーフとなったユング心理学について簡単かつ丁寧に解説する全10講義の第1回。講師に月光館学園きってのオカルティスト、江戸川教諭を迎える。
+tv.prog.2.title	JP	あるとしか言えない無意識
+tv.prog.2.desc	JP	「あるとしか言えない無意識」をテーマに送る全10講義の第2回。
+tv.prog.3.title	JP	時と場所を越える無意識
+tv.prog.3.desc	JP	「時と場所を越える無意識」をテーマに送る全10講義の第3回。
+tv.prog.4.title	JP	こころの基本となるしくみ・元型
+tv.prog.4.desc	JP	「こころの基本となるしくみ・元型」をテーマに送る全10講義の第4回。
+tv.prog.5.title	JP	嫌われシャドウの正体
+tv.prog.5.desc	JP	「嫌われシャドウの正体」をテーマにして、ペルソナシリーズ発想のモチーフとして取り上げられて来たユング心理学を分かりやすく解説する全10講義の第5回。
+tv.prog.6.title	JP	知って得するペルソナ交際術
+tv.prog.6.desc	JP	「知って得するペルソナ交際術」をテーマにペルソナシリーズ発想のモチーフとして取り上げられて来たユング心理学を分かりやすく解説する全10講義の第6回。
+tv.prog.7.title	JP	正しいコンプレックス
+tv.prog.7.desc	JP	「正しいコンプレックス」をテーマにして、ペルソナシリーズ発想のモチーフとして取り上げられて来たユング心理学を分かりやすく解説する全10講義の第7回。
+tv.prog.8.title	JP	あなたがわかるタイプ論
+tv.prog.8.desc	JP	「あなたがわかるタイプ論」をテーマにしてペルソナシリーズ発想のモチーフとして取り上げられて来たユング心理学を分かりやすく解説する全10講義の第8回。
+tv.prog.9.title	JP	夢と話そう・夢分析
+tv.prog.9.desc	JP	「夢と話そう・夢分析」をテーマにしてペルソナシリーズ発想のモチーフとして取り上げられて来たユング心理学を分かりやすく解説する全10講義の第9回。
+tv.prog.10.title	JP	終わらないユング心理学
+tv.prog.10.desc	JP	「終わらないユング心理学」をテーマにしてペルソナシリーズ発想のモチーフとして取り上げられて来たユング心理学を分かりやすく解説する全10講義の最終回。
+tv.prog.11.desc	JP	気力・能力・クマの気分、出場者本人の意思などまるで無視してお送りする空前絶後のクイズバトルがいよいよ開幕！笑いと涙の予選を勝ち抜き、見事本選出場の栄光をその手に掴むのは一体誰だ！？さあみんな、八十稲羽に行きたいか！
+tv.prog.12.desc	JP	気力・能力・クマの気分、全てを出し尽して勝ち残るのは誰だ！？稲羽市民必見、あの幻のクイズ番組がいよいよ本選へ突入！予選で涙した敗者の思いを胸に古今東西、強者VS強者の戦いの幕が今、切って落とされる！果たして決勝へと駒を進める真の強者は！？
+tv.prog.13.desc	JP	気力・能力・クマの気分、いよいよ頂上決戦クイズ王の栄光はもうすぐ目の前に！伝説のクイズ番組いよいよ決勝！勝利のクマ女神は一体誰に微笑むのか？本当に今夜で最後！一年間にわたる長き戦いに今夜、誰も予想し得なかった終止符が！
+tv.prog.14.desc	JP	名場面！珍場面！全て見せますP4G！あの思い出の映像が、今ここによみがえる。本編に収録された全てのアニメシーンを収録笑い、泣き、驚いて、友と一緒に過した日々を、もう一度見たい！そんな声にお応えする抱腹絶倒の総集編SP。必死に駆け抜けた1年を、今だから懐かしく笑って振り返ろう！▽全てはここからオープニングアニメ▽初めてのベルベットルーム▽さよなら都会、こんにちは田舎▽恐怖の都市伝説！？マヨナカテレビ▽いざテレビの中へ▽ペルソナを呼んでみた▽シャドウな陽介▽雪子姫の王子様探し▽衝撃クマの中身▽犯人の影！？乱れた部屋と怪しい人影▽THEカーチェイス など
+tv.prog.27.desc	JP	霧の町で突如発生した奇怪な連続殺人事件！雨夜に映る謎の番組、“マヨナカテレビ”と被害者の関係は一体！？平穏な田舎町を舞台に真実の己と向き合う力“ペルソナ”の能力を手に入れた少年たちが闇に潜む犯人を追う！
+tv.prog.28.desc	JP	霧の晴れた稲羽の町を再び訪れたあの少年に衝撃の事態が迫り来る！姿の見えない仲間たち変貌する町の人々の心…あの日の約束を胸に、再び集う八人の仲間！ペルソナ4 ザ・ゴールデンの大トリを飾る大団円ここに完結！
+tv.prog.29.desc	JP	お気に入りのペルソナキャラクターをもっと知りたいもっと見たい。そんなアナタの願いを叶える蔵出し画像満載。希代のイラストレーター副島成記の描くキャラたちのお宝画像を公開
+tv.prog.30.desc	JP	美しくも怪しい人の心に眠る仮面、ペルソナ絵師・副島成記の生み出した雄々しき異形の数々。今明かされる、仮面の真実とは
+tv.prog.31.desc	JP	描き下ろしイラスト、画集、販促物などから厳選した副島テイストを今夜あなたにお届け。普段とは違った、仲間たちの垣間見える一面が、あなたを虜にする
+tv.prog.32.desc	JP	ノれる曲そろい踏み！あなたもきっと好きになる、聞き覚えのあるあの曲を一挙公開中！馴染みはあるけれど、プレイ中じゃ集中して聞いていられなかった名曲たちを、あなたの好きな時に好きなだけ奇跡のプレイバック！歌えばあなたに蘇る、稲羽の思い出たち！
+tv.prog.33.desc	JP	稲羽で過した忘れ得ぬ1年間の日々から記憶に残る懐かしの風景と共に心に刻まれた名曲を全てピックアップ！何気なく過ぎた日々、たわいなく笑い合った仲間たち。夢中で駆け抜けた稲羽の青春が、暖かな言葉となって、あなたに語りかける。
+tv.prog.34.desc	JP	迫り来るシャドウと、一触即発の駆け引き！人間の心が生み出した不思議の迷宮とリンクする、高揚感に満ちた名曲の数々をあなたに忘れ得ぬあの戦いや、ダンジョン音楽の全てが、戦いに身を投じたあの日々を呼び起こす仲間と共に駆け抜けたあの感動をもう一度！
+tv.prog.1.title	KR	페르소나, 섀도우란 무엇인가!?
+tv.prog.1.desc	KR	시리즈 초심자라면 채널 고정! 인기 RPG 페르소나의 모티브가 된 융 심리학에 대해 간단명료하게 해설하는 제1강(총10강). 강사는 월광관학원 최고의 오컬티스트, 에도가와 선생님입니다.
+tv.prog.2.title	KR	마땅히 존재하는 무의식
+tv.prog.2.desc	KR	「마땅히 존재하는 무의식」을 주제로 보내드리는 제2강(총10강)
+tv.prog.3.title	KR	시간과 장소를 초월하는 무의식
+tv.prog.3.desc	KR	「시간과 장소를 초월하는 무의식」을 주제로 보내드리는 제3강(총10강)
+tv.prog.4.title	KR	마음의 기본이 되는 장치·원형
+tv.prog.4.desc	KR	「마음의 기본이 되는 장치·원형」을 주제로 보내드리는 제4강(총10강)
+tv.prog.5.title	KR	혐오의 대상, 섀도우의 정체
+tv.prog.5.desc	KR	「혐오의 대상, 섀도우의 정체」을 주제로, 페르소나 시리즈의 발상 모티브로 알려진 융 심리학을 알기 쉽게 해설하는 제5강(총10강)
+tv.prog.6.title	KR	알면 도움이 되는 페르소나 교류술
+tv.prog.6.desc	KR	「알면 도움이 되는 페르소나 교류술」을 주제로 페르소나 시리즈의 발상 모티브로 알려진 융 심리학을 알기 쉽게 해설하는 제6강(총10강)
+tv.prog.7.title	KR	올바른 콤플렉스
+tv.prog.7.desc	KR	「올바른 콤플렉스」를 주제로 페르소나 시리즈의 발상 모티브로 알려진 융 심리학을 알기 쉽게 해설하는 제7강(총10강)
+tv.prog.8.title	KR	당신이 아는 유형론
+tv.prog.8.desc	KR	「당신이 아는 유형론」을 주제로 페르소나 시리즈의 발상 모티브로 알려진 융 심리학을 알기 쉽게 해설하는 제8강(총10강)
+tv.prog.9.title	KR	꿈과 대화하자, 꿈의 분석
+tv.prog.9.desc	KR	「꿈과 대화하자, 꿈의 분석」을 주제로 페르소나 시리즈의 발상 모티브로 알려진 융 심리학을 알기 쉽게 해설하는 제9강(총10강)
+tv.prog.10.title	KR	끝나지 않은 융 심리학
+tv.prog.10.desc	KR	「끝나지 않은 융 심리학」을 주제로 페르소나 시리즈의 발상 모티브로 알려진 융 심리학을 알기 쉽게 해설하는 마지막 강의(총10강)
+tv.prog.11.desc	KR	기력·능력·곰의 기분, 참가자 본인의 의지 따위 완전 무시하고 보내드리는 전무후무한 퀴즈 배틀이 드디어 개막! 웃음과 눈물의 예선을 거쳐 본선 진출의 영광을 손에 넣는 것은 과연 누구!? 자, 여러분! 야소이나바로 갑시다!
+tv.prog.12.desc	KR	기력·능력·곰의 기분, 모든 것을 발휘하여 살아남은 것은 누구!? 이나바 시민이라면 반드시 시청해야 할 환상의 퀴즈쇼, 드디어 본선 돌입! 예선 탈락한 패배자들의 눈물을 가슴에 품고 동서고금, 강자VS약자의 싸움이 시작된다! 과연 결승 진출의 영광을 누릴 진정한 강자는 누구!?
+tv.prog.13.desc	KR	기력·능력·곰의 기분, 드디어 정상 결전! 퀴즈왕의 영광이 바로 눈앞에! 전설의 퀴즈쇼가 드디어 결승을 맞이한다! 승리의 곰 여신은 과연 누구를 향해 미소지을까? 오늘 밤이 진정한 최후! 일 년에 걸쳐 펼쳐진 싸움에 종지부를 찍는 것은 누구!
+tv.prog.14.desc	KR	명장면! 희귀 장면! 모두 보여드립니다 P4G! 기억 속에 선명한 추억의 영상이 지금 여기 되살아난다. 본편에 수록된 모든 애니매이션을 수록! 웃고, 울고, 놀라며 친구와 함께 보낸 나날을 다시 한번 보고 싶다! 그 성원에 힘입어 탄생한 포복절도 스페셜. 필사적으로 달려온 1년, 지금이기에 웃으며 회상할 수 있다! ・▽이것이 시작이다, 오프닝 애니메이션▽처음 찾은 벨벳룸 ▽안녕 도시! 안녕 시골? ▽공포의 도시 전설!? 심야 텔레비전▽드디어 TV 속으로 ▽페르소나를 불러 보다 ▽섀도우 요스케 ▽유키코 공주의 왕자님은 어디에 ▽충격, 곰의 속살 ▽범인의 그림자!? 어질러진 방과 수상한 그림자 ▽THE 카 체이스 등
+tv.prog.27.desc	KR	안개 낀 마을에서 갑자기 발생한 기괴한 연속 살인 사건! 비 내리는 밤에 TV에 비치는 수수께끼의 프로그램, "심야 텔레비전"과 피해자의 관계는 도대체 무엇!? 평온한 시골 마을을 무대로 진실된 자신과 마주하는, "페르소나" 능력을 손에 넣은 소년들이 어둠 뒤에 숨은 범인을 뒤쫓는다!
+tv.prog.28.desc	KR	안개 걷힌 이나바의 거리를 다시 방문한 그 소년에게 충격적인 사태가 닥쳐온다! 모습이 보이지 않는 동료, 변해가는 마을 사람들의 마음... 그날의 약속을 가슴에 품고, 다시 모이는 여덟 명의 친구들! 여신전생 페르소나4 더 골든의 대단원을 장식할 결말이 여기 펼쳐진다!
+tv.prog.29.desc	KR	마음에 드는 페르소나 캐릭터를 좀 더 알고 싶고 보고 싶다. 그런 당신의 소원을 이루어 주는 비장의 영상이 가득. 희대의 일러스트레이터 소에지마 시게노리가 그리는 보물과 같은 캐릭터 영상을 공개
+tv.prog.30.desc	KR	아름답고도 괴이한, 인간의 마음에 잠든 가면 페르소나. 일러스트레이터 소에지마 시게노리가 탄생시킨 웅장한 형상들, 지금 밝혀지는 가면의 진실은?
+tv.prog.31.desc	KR	일러스트, 화집, 판촉물 등에서 엄선한 소에지마의 작품을 오늘밤 당신에게 공개합니다. 평소와는 다른 동료들의 일면을 슬쩍 엿본다면, 이미 당신은 그들의 포로입니다.
+tv.prog.32.desc	KR	멋진 곡들이 총출동! 당신도 틀림없이 좋아할 귀에 익은 그 곡들을 한꺼번에 공개합니다! 들은 적은 있지만, 플레이 중에는 집중해서 들을 수 없었던 명곡들을, 당신이 듣고 싶을 때 마음껏 재생하세요! 따라 부르면 당신 마음 속에 되살아나는, 이나바의 추억들!
+tv.prog.33.desc	KR	이나바에서 보낸 잊을 수 없는 일 년 동안 기억에 남은 그리운 풍경과 함께 마음속에 각인된 명곡을 모두 선곡! 무심하게 지나간 날들, 꾸밈 없이 함께 웃고 떠들었던 친구들. 꿈속에서 빠져나온 이나바의 청춘이 따뜻한 말이 되어 당신에게 말을 건다.
+tv.prog.34.desc	KR	덮쳐오는 섀도우와 일촉 즉발의 대결! 인간의 마음이 빚어낸 불가사의의 미궁에 어울리는 고양감 가득한 수많은 명곡! 잊을 수 없는 그 전투와 던전 음악의 모든 것! 결전에 몸을 던졌던 날들을 떠올리게 하는 그 음악! 동료들과 함께 난관을 극복했던 그 감동을 지금 다시 한번 느껴보자!
+tv.prog.1.title	SC	何谓阴影、人格面具？
+tv.prog.1.desc	SC	首次接触本系列的人不容错过！深入简出讲解热门RPG《女神异闻录》。其灵感来源于荣格心理学。共10堂讲座中的第1集。很荣幸请到了月光馆学园的神秘学家江户川老师担任讲师。
+tv.prog.2.title	SC	看不见摸不着的潜意识
+tv.prog.2.desc	SC	以“看不见摸不着的潜意识”为主题，10堂讲座中的第2集。
+tv.prog.3.title	SC	超越时间与空间的潜意识
+tv.prog.3.desc	SC	以“超越时间与空间的潜意识”为主题，10堂讲座中的第3集。
+tv.prog.4.title	SC	构成心灵的基本元素・原型
+tv.prog.4.desc	SC	以“构成心灵的基本元素・原型”为主题，10堂讲座中的第4集。
+tv.prog.5.title	SC	惹人厌的阴影的真面目
+tv.prog.5.desc	SC	以“惹人厌的阴影的真面目”为主题，浅显易懂地讲解，《女神异闻录》系列构想之起源的荣格心理学，10堂讲座中的第5集。
+tv.prog.6.title	SC	与人格面具的实用沟通技巧
+tv.prog.6.desc	SC	以“与人格面具的实用沟通技巧”为主题，浅显易懂地讲解，《女神异闻录》系列构想之起源的荣格心理学，10堂讲座中的第6集。
+tv.prog.7.title	SC	带您正确认识情结
+tv.prog.7.desc	SC	以“带您正确认识情结”为主题，浅显易懂地讲解，《女神异闻录》系列构想之起源的荣格心理学，10堂讲座中的第7集。
+tv.prog.8.title	SC	简单易懂的类型论
+tv.prog.8.desc	SC	以“简单易懂的类型论”为主题，浅显易懂地讲解，《女神异闻录》系列构想之起源的荣格心理学，10堂讲座中的第8集。
+tv.prog.9.title	SC	与梦交谈・梦境分析
+tv.prog.9.desc	SC	以“与梦交谈・梦境分析”为主题，浅显易懂地讲解，《女神异闻录》系列构想之起源的荣格心理学，10堂讲座中的第9集。
+tv.prog.10.title	SC	浩瀚无垠的荣格心理学世界
+tv.prog.10.desc	SC	以“浩瀚无垠的荣格心理学世界”为主题，浅显易懂地讲解，《女神异闻录》系列构想之起源的荣格心理学，10堂讲座中的最后一集。
+tv.prog.11.desc	SC	精力、能力、小熊的心情，彻底无视参赛者本人意愿，空前绝后的问答大战即将拉开序幕！在充满欢笑与泪水的预赛中获胜，以出色表现荣获复赛资格的人究竟会是谁！？各位观众，想不想去八十稻羽啊！
+tv.prog.12.desc	SC	精力、能力、小熊的心情，不遗余力竭尽所能，最后能赢得胜利的人会是谁！？稻羽市民绝对不容错过的梦幻问答节目终于进入复赛！心怀预赛中含泪落败之人的念想，横跨古今中外，强者VS强者的对决即将打响！得以进军决赛的真正强者究竟会是谁！？
+tv.prog.13.desc	SC	精力、能力、小熊的心情，至尊决战一触即发，问答之王的荣耀已近在咫尺！传说中的问答节目终于进入决战！胜利的小熊女神到底会眷顾谁呢？今晚真的就是最后一战了！长达一年的漫长战斗将在今晚画下句号！结果无人能预料！
+tv.prog.14.desc	SC	著名场面！珍贵场面！全都可以在P4G中看到！充满回忆的影像即将在此重现。网罗本篇中收录的所有动画，“好想再次重温与朋友们一起度过的欢笑、哭泣、惊奇的每一天！”为回应各位的呼声，特此献上让大家捧腹大笑的总集篇特别节目。如今我们终于能抱着怀念的心情笑着回顾那拼命东奔西走的一年！▽一切由此开始　片头动画▽第一次进入天鹅绒房间▽再见了城市，乡村你好▽可怕的都市传说！？深夜电视▽进入电视之中▽尝试召唤人格面具▽暗影阳介▽雪子公主的寻找王子之旅▽小熊惊人的体内▽凶手的影子！？凌乱的房间与可疑的人影▽飞车追逐等
+tv.prog.27.desc	SC	在迷雾小镇中突然发生了离奇的连环杀人事件！在雨夜播出的神秘节目“深夜电视”与被害人究竟有何关联！？少年少女们获得了“人格面具”这一正视自我的力量，以平静的乡下小镇为舞台，追踪潜藏于暗处的凶手！
+tv.prog.28.desc	SC	再次到访浓雾散去后的稻羽市，等待那名少年的却是惊人的状况！不见了踪影的同伴们、居民们剧变的内心……心怀往日的约定，八名同伴再次集结！Persona4 The Golden倾情巨献，在此圆满落幕！
+tv.prog.29.desc	SC	想更加了解、看到更多喜欢的《女神异闻录》角色？这里充满了可以实现您愿望的珍藏图片。向您呈现知名插画家副岛成记笔下难得一见的珍贵角色原画！
+tv.prog.30.desc	SC	美艳而妖异，沉睡在人心中的面具，人格面具画师副岛成记笔下诞生了无数气魄逼人的异形造物。包含在面具下的真容，终将揭晓……
+tv.prog.31.desc	SC	网罗全新绘制的插画、画集以及商品等，从中严格挑选出的副岛力作，今夜将为您呈现。同伴们有别平日的另一面，必会让您看得目不转睛。
+tv.prog.32.desc	SC	网罗经典乐曲！定能让您满意，一举公开所有耳熟能详的乐曲！您可随时、尽情地欣赏那些虽觉耳熟，但在游戏中却无暇专心聆听的名曲，可谓奇迹般的大回顾！只要开口哼唱就能唤醒稻羽的无数回忆！
+tv.prog.33.desc	SC	在稻羽度过的无法忘怀的那一年里，伴随记忆中的怀念景色一同刻画在心中的名曲，经过精心挑选全部浓缩于此！悠闲度过的每一天、嬉笑打闹的同伴们。埋头东奔西走的稻羽青春将化为温暖的话语向您倾诉。
+tv.prog.34.desc	SC	步步逼近的暗影，一触即发的战斗！为您带来与人心衍生出的神奇迷宫环环相扣、激动人心的众多名曲。难忘的战斗与迷宫，那些乐曲将会唤醒您投身战场的那些日夜！重温与同伴们一同纵横驰骋的那份感动吧！
+tv.prog.1.title	TC	人格面具和陰影到底是什麼！？
+tv.prog.1.desc	TC	第一次遊玩本系列的人必看！深入簡出講解熱門ＲＰＧ　『PERSONA』概念來源的榮格心理學，共１０堂講座中的第１集。講師邀請到月光館學園的神祕學家江戶川老師。
+tv.prog.2.title	TC	看不見但確實存在的潛意識
+tv.prog.2.desc	TC	以「看不見但確實存在的潛意識」為主題，１０堂講座中的第２集。
+tv.prog.3.title	TC	超越時間與地點的潛意識
+tv.prog.3.desc	TC	以「超越時間與地點的潛意識」為主題，１０堂講座中的第３集。
+tv.prog.4.title	TC	構成心靈的基本要素　原型
+tv.prog.4.desc	TC	以「構成心靈的基本要素　原型」為主題，１０堂講座中的第４集。
+tv.prog.5.title	TC	惹人厭的陰影的真面目
+tv.prog.5.desc	TC	以「惹人厭的陰影的真面目」為主題，淺顯易懂地講解，『PERSONA』系列構想起源的榮格心理學，１０堂講座中的第５集。
+tv.prog.6.title	TC	知道的話肯定獲益良多的人格面具溝通技巧
+tv.prog.6.desc	TC	以「知道的話肯定獲益良多的人格面具溝通技巧」為主題，淺顯易懂地講解，『PERSONA』系列構想起源的榮格心理學，１０堂講座中的第６集。
+tv.prog.7.title	TC	帶您正確認識情結
+tv.prog.7.desc	TC	以「帶您正確認識情結」為主題，淺顯易懂地講解，『PERSONA』系列構想起源的榮格心理學，１０堂講座中的第７集。
+tv.prog.8.title	TC	簡單易懂的類型論
+tv.prog.8.desc	TC	以「簡單易懂的類型論」為主題，淺顯易懂地講解，『PERSONA』系列構想起源的榮格心理學，１０堂講座中的第８集。
+tv.prog.9.title	TC	與夢對談　夢境分析
+tv.prog.9.desc	TC	以「與夢對談　夢境分析」為主題，淺顯易懂地講解，『PERSONA』系列構想起源的榮格心理學，１０堂講座中的第９集。
+tv.prog.10.title	TC	浩瀚無垠的榮格心理學世界
+tv.prog.10.desc	TC	以「浩瀚無垠的榮格心理學世界」為主題，淺顯易懂地講解，『PERSONA』系列構想起源的榮格心理學，１０堂講座的最後一集。
+tv.prog.11.desc	TC	完全無視精神、能力、小熊的心情及參賽者本人意願，空前絕後的問答大戰終於揭開序幕！在充滿歡笑與淚水的預賽中獲勝，漂亮地贏得複賽參賽權榮耀的人到底會是誰！？各位觀衆，想不想去八十稻羽啊！
+tv.prog.12.desc	TC	將精神、能力和小熊的心情全都消耗殆盡，最後能贏得勝利的人會是誰！？稻羽市民絕對不能錯過的夢幻問答節目終於進入複賽！把在預賽中含淚落敗之人的悔恨藏在心底，古今中外強者ＶＳ強者的對決序幕即將揭曉！得以進軍決戰的眞正強者到底會是誰呢！？
+tv.prog.13.desc	TC	精神、能力、小熊的心情，至高決戰、問答之王的榮耀終於近在眼前了！傳說中的問答節目終於進入決戰！勝利的小熊女神到底會眷顧誰呢？今晚眞的就是最後一戰了！長達一年的漫長戰鬥將在今晚畫下休止符！結果無人能預料！
+tv.prog.14.desc	TC	知名場景！珍貴場景！全都可以在Ｐ４Ｇ裡看到！充滿回憶的影片即將在此重現。網羅在本篇中收錄的所有動畫，「好想再一次看到跟朋友們一起度過的歡笑、哭泣、驚奇的每一天！」實現各位如此願望，讓大家捧腹大笑的總集篇特別節目。如今我們終於能抱著懷念的心情笑著回顧那拚命東奔西跑的一年！▽一切由此開始　開頭動畫▽第一次進入天鵝絨房間▽再見了都市，鄉村你好▽可怕的都市傳說！？深夜電視▽進到電視裡▽嘗試召喚人格面具▽陰影陽介▽雪子公主的王子大探索▽小熊驚人的內部▽兇手的影子！？凌亂的房間與可疑的人影▽飛車追逐　等
+tv.prog.27.desc	TC	在迷霧小鎮突然發生奇怪的連續殺人事件！在雨夜播映的神祕節目“深夜電視”與被害人到底有什麼關係！？取得面對真正自己的力量“人格面具”的少年們，以平靜的鄉下小鎮為舞台，追蹤潛藏於暗處的兇手！
+tv.prog.28.desc	TC	再度造訪濃霧已散去的稻羽市，那名少年卻將面對驚人的事態！看不見的夥伴們、市民們改變的內心……心懷往日的約定，八名夥伴再次集結！ＰＥＲＳＯＮＡ４　Ｔｈｅ　Ｇｏｌｄｅｎ壓軸的圓滿大結局！
+tv.prog.29.desc	TC	想要更加了解、看到更多喜歡的『PERSONA』角色的風貌？此處充滿可以實現您願望的珍藏圖片。公開知名插畫家副島成記筆下難得一見的角色珍貴圖片！
+tv.prog.30.desc	TC	美艷而妖異，沉睡在人心中的面具，人格面具插畫家副島成記創造的許多凜然鬼神。面具背後的眞面目，如今終於揭曉……
+tv.prog.31.desc	TC	從至今描繪的插畫、畫集與宣傳品等當中嚴格挑選，今晚將獻給您最完整的副島風格。可以一窺夥伴跟平常不一樣的另一面，肯定讓您目不轉睛。
+tv.prog.32.desc	TC	網羅經典樂曲！您也一定會喜歡，一舉公開所有耳熟能詳的樂曲！您將可以隨時盡情地聽那些雖然熟悉，但遊戲中無法專心聆聽的名曲，可謂奇蹟的大回顧！只要開口一唱就能讓稻羽的回憶復甦！
+tv.prog.33.desc	TC	精心挑選所有在稻羽度過無法忘懷的那一年內，與留在記憶中的懷念景色一起刻劃在心中的名曲！悠哉度過的每一天、嘻笑打鬧的夥伴們。埋頭東奔西跑的稻羽青春將化爲溫暖的話語向您傾訴。
+tv.prog.34.desc	TC	與緊逼而來的陰影一觸即發的交鬥！跟人心衍生出的神奇迷宮環環相扣，充滿刺激感的各首名曲，那場忘不了的戰鬥及所有的迷宮音樂將喚醒投身戰場的那些日子，讓您重新體會與夥伴們一同東奔西跑的那份感動！
+
+# TV Listings: the art gallery's captions are GAME TEXT in every language (title/artCh.arc CH_ART_DETAIL001-062) - generated by
+# tools/lang/tv_game_words.py from each language's own archive (a caption's drawn lines joined by " / "; its anime lines are not
+# shipped: the episode list reads the text the game draws). TvListingsReader
+tv.art.0	JP	主人公 / 初期デザイン案
+tv.art.1	JP	主人公 / 決定稿
+tv.art.2	JP	花村陽介 / 決定稿
+tv.art.3	JP	花村陽介 / 女装ラフデザイン
+tv.art.4	JP	里中千枝 / 初期デザイン案
+tv.art.5	JP	里中千枝 / 決定稿
+tv.art.6	JP	天城雪子 / 初期デザイン案1
+tv.art.7	JP	天城雪子 / 初期デザイン案2
+tv.art.8	JP	巽完二 / 決定稿
+tv.art.9	JP	巽完二 / 初期デザイン案
+tv.art.10	JP	クマ / 決定稿
+tv.art.11	JP	クマ / 初期デザイン案
+tv.art.12	JP	久慈川りせ / 決定稿
+tv.art.13	JP	久慈川りせ / 初期デザイン案
+tv.art.14	JP	白鐘直斗 / 決定稿
+tv.art.15	JP	白鐘直斗 / 初期デザイン案
+tv.art.16	JP	堂島菜々子 / 決定稿
+tv.art.17	JP	堂島菜々子 / 初期デザイン案
+tv.art.18	JP	堂島菜々子 / 初期デザイン案
+tv.art.19	JP	堂島遼太郎 / 決定稿
+tv.art.20	JP	堂島遼太郎 / 初期デザイン案
+tv.art.21	JP	足立透 / 決定稿
+tv.art.22	JP	足立透 / 初期デザイン案
+tv.art.23	JP	マリー / 決定稿
+tv.art.24	JP	イザナギ / 主人公専用初期ペルソナ
+tv.art.25	JP	伊邪那岐大神 / 主人公専用転生ペルソナ
+tv.art.26	JP	ジライヤ / 花村陽介専用初期ペルソナ
+tv.art.27	JP	スサノオ / 花村陽介専用転生ペルソナ
+tv.art.28	JP	トモエ / 里中千枝専用初期ペルソナ
+tv.art.29	JP	スズカゴンゲン / 里中千枝専用転生ペルソナ
+tv.art.30	JP	コノハナサクヤ / 天城雪子専用初期ペルソナ
+tv.art.31	JP	アマテラス / 天城雪子専用転生ペルソナ
+tv.art.32	JP	タケミカヅチ / 巽完二専用初期ペルソナ
+tv.art.33	JP	ロクテンマオウ / 巽完二専用転生ペルソナ
+tv.art.34	JP	ヒミコ / 久慈川りせ専用初期ペルソナ
+tv.art.35	JP	カンゼオン / 久慈川りせ専用転生ペルソナ
+tv.art.36	JP	キントキドウジ / クマ専用初期ペルソナ
+tv.art.37	JP	カムイ / クマ専用転生ペルソナ
+tv.art.38	JP	スクナヒコナ / 白鐘直斗専用初期ペルソナ
+tv.art.39	JP	ヤマトタケル / 白鐘直斗専用転生ペルソナ
+tv.art.40	JP	ソフト「ペルソナ4」 / メインビジュアル
+tv.art.41	JP	ソフト「ペルソナ4」 / パッケージ
+tv.art.42	JP	ペルソナ4 公式HP / ダウンロード専用壁紙
+tv.art.43	JP	ファミ通 / 表紙 / 発行:エンターブレイン
+tv.art.44	JP	ファミ通 / 表4 / 発行:エンターブレイン
+tv.art.45	JP	電撃PlayStation / 表紙 / 発行:アスキー・ / メディアワークス
+tv.art.46	JP	電撃マ王 / 表紙 / 発行:アスキー・ / メディアワークス
+tv.art.47	JP	PlayMagazine / 表紙
+tv.art.48	JP	ペルソナ4キリノアムネジア / カバー / 発行:エンターブレイン
+tv.art.49	JP	ペルソナ4 / YourAffection / カバー / 発行:エンターブレイン
+tv.art.50	JP	ペルソナ4 公式設定画集 / カバー / 発行:エンターブレイン
+tv.art.51	JP	ペルソナ倶楽部P4 / カバー / 発行:エンターブレイン
+tv.art.52	JP	P4オリジナル店舗特典 / 店舗:ゲオ
+tv.art.53	JP	P4オリジナル店舗特典 / 店舗:メッセサンオー
+tv.art.54	JP	P4オリジナル店舗特典 / 店舗:メディアランド
+tv.art.55	JP	P4オリジナル店舗特典 / 店舗:Wonder Goo
+tv.art.56	JP	P4オリジナル店舗特典 / 店舗:セブン－イレブン
+tv.art.57	JP	ペルソナ4 / トレーディングカード / プレゼントカード / 発売:フロンティアワークス
+tv.art.58	JP	ヴァイス・シュヴァルツ / ペルソナ4 / 発売:ブシロード
+tv.art.59	JP	ファミ通.Com特設ページ / ブログ用イラスト
+tv.art.60	JP	ドラマCD「ペルソナ4」 / Vol.3 ジャケット / 発売:フロンティアワークス
+tv.art.61	JP	ドラマCD「ペルソナ4」 / Vol.1,Vol.2 / ジャケット / 発売:フロンティアワークス
+tv.art.0	KR	주인공 / 초기 디자인안
+tv.art.1	KR	주인공 / 결정안
+tv.art.2	KR	하나무라 요스케 / 결정안
+tv.art.3	KR	하나무라 요스케 / 여장 러프 디자인
+tv.art.4	KR	사토나카 치에 / 초기 디자인안
+tv.art.5	KR	사토나카 치에 / 결정안
+tv.art.6	KR	아마기 유키코 / 초기 디자인안 1
+tv.art.7	KR	아마기 유키코 / 초기 디자인안 2
+tv.art.8	KR	타츠미 칸지 / 결정안
+tv.art.9	KR	타츠미 칸지 / 초기 디자인안
+tv.art.10	KR	곰 / 결정안
+tv.art.11	KR	곰 / 초기 디자인안
+tv.art.12	KR	쿠지카와 리세 / 결정안
+tv.art.13	KR	쿠지카와 리세 / 초기 디자인안
+tv.art.14	KR	시로가네 나오토 / 결정안
+tv.art.15	KR	시로가네 나오토 / 초기 디자인안
+tv.art.16	KR	도지마 나나코 / 결정안
+tv.art.17	KR	도지마 나나코 / 초기 디자인안 1
+tv.art.18	KR	도지마 나나코 / 초기 디자인안 2
+tv.art.19	KR	도지마 료타로 / 결정안
+tv.art.20	KR	도지마 료타로 / 초기 디자인안
+tv.art.21	KR	아다치 토오루 / 결정안
+tv.art.22	KR	아다치 토오루 / 초기 디자인안
+tv.art.23	KR	마리 / 결정안
+tv.art.24	KR	이자나기 / 주인공 전용 초기 페르소나
+tv.art.25	KR	이자나기 오오카미 / 주인공 전용 전생 페르소나
+tv.art.26	KR	지라이야 / 하나무라 요스케 전용 / 초기 페르소나
+tv.art.27	KR	스사노오 / 하나무라 요스케 전용 / 전생 페르소나
+tv.art.28	KR	토모에 / 사토나카 치에 전용 / 초기 페르소나
+tv.art.29	KR	스즈카곤겐 / 사토나카 치에 전용 / 전생 페르소나
+tv.art.30	KR	코노하나사쿠야 / 아마기 유키코 전용 / 초기 페르소나
+tv.art.31	KR	아마테라스 / 아마기 유키코 전용 / 전생 페르소나
+tv.art.32	KR	타케미카즈치 / 타츠미 칸지 전용 / 초기 페르소나
+tv.art.33	KR	육천마왕 / 타츠미 칸지 전용 / 전생 페르소나
+tv.art.34	KR	히미코 / 쿠지카와 리세 전용 / 초기 페르소나
+tv.art.35	KR	관세음 / 쿠지카와 리세 전용 / 전생 페르소나
+tv.art.36	KR	킨토키도우지 / 곰 전용 초기 페르소나
+tv.art.37	KR	카무이 / 곰 전용 전생 페르소나
+tv.art.38	KR	스쿠나히코나 / 시로가네 나오토 전용 / 초기 페르소나
+tv.art.39	KR	야마토타케루 / 시로가네 나오토 전용 / 전생 페르소나
+tv.art.40	KR	소프트웨어 Ⓓ페르소나4Ⓔ의 / 메인 비주얼
+tv.art.41	KR	소프트웨어 Ⓓ페르소나4Ⓔ의 / 패키지
+tv.art.42	KR	페르소나⒋ 공식 홈페이지 / 다운로드 전용 월페이퍼
+tv.art.43	KR	패미통 표지 / 발행: 엔터브레인
+tv.art.44	KR	패미통 뒤표지 / 발행: 엔터브레인
+tv.art.45	KR	DENGEKI PLAYSTATION / 표지 / 발행: 아스키 미디어 윅스
+tv.art.46	KR	DENGEKI MAOH 표지 / 발행: 아스키 미디어 윅스
+tv.art.47	KR	◘⟤❒⍠▯❒▩❒⍁⊡⧈❚ 표지
+tv.art.48	KR	페르소나4 안개의 암네시아 / 커버 / 발행: 엔터브레인
+tv.art.49	KR	페르소나4 Your Affection / 커버 / 발행: 엔터브레인
+tv.art.50	KR	페르소나4 공식 설정 화보집 / 커버 / 발행: 엔터브레인
+tv.art.51	KR	PERSONA CLUB P4 커버 / 발행: 엔터브레인
+tv.art.52	KR	◘⒋ 오리지널 매장 특전 / 매장: GEO
+tv.art.53	KR	◘⒋ 오리지널 매장 특전 / 매장: 멧세산오
+tv.art.54	KR	◘⒋ 오리지널 매장 특전 / 매장: 미디어 랜드
+tv.art.55	KR	◘⒋ 오리지널 매장 특전 / 매장 ④ ☗⧇⧈❙❚⧯ ⒛⧇⧇
+tv.art.56	KR	◘⒋ 오리지널 매장 특전 / 매장: 세븐일레븐
+tv.art.57	KR	페르소나4 / 트레이딩 카드 / 프레젠트 카드 / 발매: 프론티어웍스
+tv.art.58	KR	바이스 슈발츠 페르소나4 / 발매: 부시로드
+tv.art.59	KR	Famitsu.com 특설 페이지 / 블로그용 일러스트
+tv.art.60	KR	드라마 ⒗⒘ Ⓓ페르소나⒋Ⓔ / ☖⧇⟤②⒊ 재킷 / 발매: 프론티어웍스
+tv.art.61	KR	드라마 ⒗⒘ Ⓓ페르소나⒋Ⓔ / ☖⧇⟤②⒈①☖⧇⟤②⒉ 재킷 / 발매: 프론티어웍스
+tv.art.0	TC	主角 / 初期設計稿
+tv.art.1	TC	主角 / 定稿
+tv.art.2	TC	花村陽介 / 定稿
+tv.art.3	TC	花村陽介 / 女裝設計草圖
+tv.art.4	TC	里中千枝 / 初期設計稿
+tv.art.5	TC	里中千枝 / 定稿
+tv.art.6	TC	天城雪子 / 初期設計稿1
+tv.art.7	TC	天城雪子 / 初期設計稿2
+tv.art.8	TC	巽完二 / 定稿
+tv.art.9	TC	巽完二 / 初期設計稿
+tv.art.10	TC	小熊 / 定稿
+tv.art.11	TC	小熊 / 初期設計稿
+tv.art.12	TC	久慈川理世 / 定稿
+tv.art.13	TC	久慈川理世 / 初期設計稿
+tv.art.14	TC	白鐘直斗 / 定稿
+tv.art.15	TC	白鐘直斗 / 初期設計稿
+tv.art.16	TC	堂島菜菜子 / 定稿
+tv.art.17	TC	堂島菜菜子 / 初期設計稿
+tv.art.18	TC	堂島菜菜子 / 初期設計稿
+tv.art.19	TC	堂島遼太郎 / 定稿
+tv.art.20	TC	堂島遼太郎 / 初期設計稿
+tv.art.21	TC	足立透 / 定稿
+tv.art.22	TC	足立透 / 初期設計稿
+tv.art.23	TC	瑪麗 / 定稿
+tv.art.24	TC	伊邪那岐 / 主角專用初期人格面具
+tv.art.25	TC	伊邪那岐大神 / 主角專用轉生人格面具
+tv.art.26	TC	自來也 / 花村陽介專用初期人格面具
+tv.art.27	TC	須佐之男命 / 花村陽介專用轉生人格面具
+tv.art.28	TC	巴御前 / 里中千枝專用初期人格面具
+tv.art.29	TC	鈴鹿權現 / 里中千枝專用轉生人格面具
+tv.art.30	TC	木花朔耶 / 天城雪子專用初期人格面具
+tv.art.31	TC	天照大神 / 天城雪子專用轉生人格面具
+tv.art.32	TC	建御雷 / 巽完二專用初期人格面具
+tv.art.33	TC	第六天魔王 / 巽完二專用轉生人格面具
+tv.art.34	TC	卑彌乎 / 久慈川理世專用初期人格面具
+tv.art.35	TC	觀世音 / 久慈川理世專用轉生人格面具
+tv.art.36	TC	金時童子 / 小熊專用初期人格面具
+tv.art.37	TC	神威 / 小熊專用轉生人格面具
+tv.art.38	TC	少彥名 / 白鐘直斗專用初期人格面具
+tv.art.39	TC	日本武尊 / 白鐘直斗專用轉生人格面具
+tv.art.40	TC	遊戲「Persona4」的 / 主要視覺設計稿
+tv.art.41	TC	遊戲「Persona4」的 / 遊戲盒裝封面
+tv.art.42	TC	Persona4 官方網頁 / 下載專用桌布
+tv.art.43	TC	法米通 / 封面 / 發行:Enterbrain
+tv.art.44	TC	法米通 / 封面4 / 發行:Enterbrain
+tv.art.45	TC	電擊PlayStation / 封面 / 發行:ASCII Media Works
+tv.art.46	TC	電擊雜誌王 / 封面 / 發行:ASCII Media Works
+tv.art.47	TC	PlayMagazine / 封面
+tv.art.48	TC	Persona4霧之失憶症 / 封面 / 發行:Enterbrain
+tv.art.49	TC	Persona4 / YourAffection / 封面 / 發行:Enterbrain
+tv.art.50	TC	Persona4 官方設定畫集 / 封面 / 發行:Enterbrain
+tv.art.51	TC	Persona俱樂部P4 / 封面 / 發行:Enterbrain
+tv.art.52	TC	P4原創店鋪特典 / 店鋪:GEO
+tv.art.53	TC	P4原創店鋪特典 / 店鋪:Messe Sanoh
+tv.art.54	TC	P4原創店鋪特典 / 店鋪:Media Land
+tv.art.55	TC	P4原創店鋪特典 / 店鋪:Wonde Goo
+tv.art.56	TC	P4原創店鋪特典 / 店鋪:7-Eleven
+tv.art.57	TC	Persona4 / 集換式卡片 / 贈品卡片 / 發售:Frontier Works
+tv.art.58	TC	Weis Schwarz / Persona / 發售:Bushiroad
+tv.art.59	TC	法米通．Com特設網頁 / 部落格用插畫
+tv.art.60	TC	連續劇CD「Persona4」 / Vol．3 封面 / 發售:Frontier Works
+tv.art.61	TC	連續劇CD「Persona4」 / Vol．1, Vol．2 / 封面 / 發售:Frontier Works
+tv.art.0	SC	主角 / 初期设计稿
+tv.art.1	SC	主角 / 定稿
+tv.art.2	SC	花村阳介 / 定稿
+tv.art.3	SC	花村阳介 / 女装设计草图
+tv.art.4	SC	里中千枝 / 初期设计稿
+tv.art.5	SC	里中千枝 / 定稿
+tv.art.6	SC	天城雪子 / 初期设计稿1
+tv.art.7	SC	天城雪子 / 初期设计稿2
+tv.art.8	SC	巽完二 / 定稿
+tv.art.9	SC	巽完二 / 初期设计稿
+tv.art.10	SC	小熊 / 定稿
+tv.art.11	SC	小熊 / 初期设计稿
+tv.art.12	SC	久慈川理世 / 定稿
+tv.art.13	SC	久慈川理世 / 初期设计稿
+tv.art.14	SC	白钟直斗 / 定稿
+tv.art.15	SC	白钟直斗 / 初期设计稿
+tv.art.16	SC	堂岛菜菜子 / 定稿
+tv.art.17	SC	堂岛菜菜子 / 初期设计稿
+tv.art.18	SC	堂岛菜菜子 / 初期设计稿
+tv.art.19	SC	堂岛辽太郎 / 定稿
+tv.art.20	SC	堂岛辽太郎 / 初期设计稿
+tv.art.21	SC	足立透 / 定稿
+tv.art.22	SC	足立透 / 初期设计稿
+tv.art.23	SC	玛丽 / 定稿
+tv.art.24	SC	伊邪那岐 / 主角 / 专用初期人格面具
+tv.art.25	SC	伊邪那岐大神 / 主角 / 专用转生人格面具
+tv.art.26	SC	自来也 / 花村阳介 / 专用初期人格面具
+tv.art.27	SC	须佐之男 / 花村阳介 / 专用转生人格面具
+tv.art.28	SC	巴御前 / 里中千枝 / 专用初期人格面具
+tv.art.29	SC	铃鹿权现 / 里中千枝 / 专用转生人格面具
+tv.art.30	SC	木花开耶 / 天城雪子 / 专用初期人格面具
+tv.art.31	SC	天照 / 天城雪子 / 专用转生人格面具
+tv.art.32	SC	建御雷 / 巽完二 / 专用初期人格面具
+tv.art.33	SC	第六天魔王 / 巽完二 / 专用转生人格面具
+tv.art.34	SC	卑弥呼 / 久慈川理世 / 专用初期人格面具
+tv.art.35	SC	观世音 / 久慈川理世 / 专用转生人格面具
+tv.art.36	SC	金时童子 / 小熊 / 专用初期人格面具
+tv.art.37	SC	神威 / 小熊 / 专用转生人格面具
+tv.art.38	SC	少彦名 / 白钟直斗 / 专用初期人格面具
+tv.art.39	SC	日本武尊 / 白钟直斗 / 专用转生人格面具
+tv.art.40	SC	游戏软件“Persona4" / 主视觉图
+tv.art.41	SC	游戏软件“Persona4" / 盒装版
+tv.art.42	SC	Persona4 官方网页 / 下载专用壁纸
+tv.art.43	SC	法米通 / 封面 / 发行:Enterbrain
+tv.art.44	SC	法米通 / 封面4 / 发行:Enterbrain
+tv.art.45	SC	电击PlayStation / 封面 / 发行:ASCII / Media Works
+tv.art.46	SC	电击杂志王 / 封面 / 发行:ASCII / Media Works
+tv.art.47	SC	PlayMagazine / 封面
+tv.art.48	SC	Persona4雾之失忆症 / 封面 / 发行:Enterbrain
+tv.art.49	SC	Persona4 / YourAffection / 封面 / 发行:Enterbrain
+tv.art.50	SC	Persona4 官方设定画集 / 封面 / 发行:Enterbrain
+tv.art.51	SC	Persona俱乐部P4 / 封面 / 发行:Enterbrain
+tv.art.52	SC	P4原创店铺特典 / 店铺:GEO
+tv.art.53	SC	P4原创店铺特典 / 店铺:Messe Sanoh
+tv.art.54	SC	P4原创店铺特典 / 店铺:Media Land
+tv.art.55	SC	P4原创店铺特典 / 店铺:Wonde Goo
+tv.art.56	SC	P4原创店铺特典 / 店铺:7-Eleven
+tv.art.57	SC	Persona4 / 集换式卡牌 / 赠品卡牌 / 发售:Frontier Works
+tv.art.58	SC	Weis Schwarz / Persona / 发售:Bushiroad
+tv.art.59	SC	法米通.Com特设网页 / 博客用插画
+tv.art.60	SC	广播剧CD“Persona4" / Vol⒈3 封面 / 发售:Frontier Works
+tv.art.61	SC	广播剧CD“Persona4" / Vol⒈1,Vol⒈2 / 封面 / 发售:Frontier Works
+tv.art.0	FR	Protagoniste / Ébauche initiale
+tv.art.1	FR	Protagoniste / Modèle final
+tv.art.2	FR	Yosuke Hanamura / Modèle final
+tv.art.3	FR	Yosuke Hanamura / Travesti / Croquis préliminaire
+tv.art.4	FR	Chie Satonaka / Ébauche initiale
+tv.art.5	FR	Chie Satonaka / Modèle final
+tv.art.6	FR	Yukiko Amagi / Ébauche initiale 1
+tv.art.7	FR	Yukiko Amagi / Ébauche initiale 2
+tv.art.8	FR	Kanji Tatsumi / Modèle final
+tv.art.9	FR	Kanji Tatsumi / Ébauche initiale
+tv.art.10	FR	Teddie / Modèle final
+tv.art.11	FR	Teddie / Ébauche initiale
+tv.art.12	FR	Rise Kujikawa / Modèle final
+tv.art.13	FR	Rise Kujikawa / Ébauche initiale
+tv.art.14	FR	Naoto Shirogane / Modèle final
+tv.art.15	FR	Naoto Shirogane / Ébauche initiale
+tv.art.16	FR	Nanako Dojima / Modèle final
+tv.art.17	FR	Nanako Dojima / Ébauche initiale 1
+tv.art.18	FR	Nanako Dojima / Ébauche initiale 2
+tv.art.19	FR	Ryotaro Dojima / Modèle final
+tv.art.20	FR	Ryotaro Dojima / Ébauche initiale
+tv.art.21	FR	Tohru Adachi / Modèle final
+tv.art.22	FR	Tohru Adachi / Ébauche initiale
+tv.art.23	FR	Marie / Modèle final
+tv.art.24	FR	Izanagi / Persona de base / du protagoniste
+tv.art.25	FR	Izanagi-no-Okami / Persona éveillée / du protagoniste
+tv.art.26	FR	Jiraiya / Persona de base / de Yosuke Hanamura
+tv.art.27	FR	Susano-o / Persona éveillée / de Yosuke Hanamura
+tv.art.28	FR	Tomoe / Persona de base / de Chie Satonaka
+tv.art.29	FR	Suzuka Gongen / Persona éveillée / de Chie Satonaka
+tv.art.30	FR	Konohana Sakuya / Persona de base / de Yukiko Amagi
+tv.art.31	FR	Amaterasu / Persona éveillée / de Yukiko Amagi
+tv.art.32	FR	Take-Mikazuchi / Persona de base / de Kanji Tatsumi
+tv.art.33	FR	Rokuten Maou / Persona éveillée / de Kanji Tatsumi
+tv.art.34	FR	Himiko / Persona de base / de Rise Kujikawa
+tv.art.35	FR	Kanzeon / Persona éveillée / de Rise Kujikawa
+tv.art.36	FR	Kintoki-Douji / Persona de base / de Teddie
+tv.art.37	FR	Kamui / Persona éveillée / de Teddie
+tv.art.38	FR	Sukuna-Hikona / Persona de base / de Naoto Shirogane
+tv.art.39	FR	Yamato Takeru / Persona éveillée / de Naoto Shirogane
+tv.art.40	FR	Logiciel de jeu Persona 4 / Visuel principal
+tv.art.41	FR	Logiciel de jeu Persona 4 / Jaquette
+tv.art.42	FR	Site officiel Persona 4 / Fond d'écran téléchargeable
+tv.art.43	FR	Famitsu / Couverture / Édition : Enterbrain
+tv.art.44	FR	Famitsu / Quatrième de couverture / Édition : Enterbrain
+tv.art.45	FR	Dengeki PlayStation / Couverture / Édition : ASCII MEDIA / WORKS
+tv.art.46	FR	Dengeki Maou / Couverture / Édition : ASCII MEDIA / WORKS
+tv.art.47	FR	Play Magazine / Couverture
+tv.art.48	FR	Persona 4 : / Amnesia of the Fog / Couverture / Édition : Enterbrain
+tv.art.49	FR	Persona 4 : / Your Affection / Couverture / Édition : Enterbrain
+tv.art.50	FR	Persona 4 : / artbook officiel / Couverture / Édition : Enterbrain
+tv.art.51	FR	Persona Club P4 / Couverture / Édition : Enterbrain
+tv.art.52	FR	Boutique bonus P4 : / GEO
+tv.art.53	FR	Boutique bonus P4 : / Messe Sanoh
+tv.art.54	FR	Boutique bonus P4 : / Medialand
+tv.art.55	FR	Boutique bonus P4 : / Wonder Goo
+tv.art.56	FR	Boutique bonus P4 : / 7-Eleven
+tv.art.57	FR	Cartes à collectionner Persona 4 / Cadeaux promotionnels / Vendeur : Frontier Works
+tv.art.58	FR	Weiss Schwarz / Persona 4 / Vendeur : Bushi Road
+tv.art.59	FR	Famitsu.com / Page spéciale / Illustration de blog
+tv.art.60	FR	Drama CD Persona 4 / volume 3 / Jaquette / Vendeur : Frontier Works
+tv.art.61	FR	Drama CD Persona 4 / volumes 1, 2 / Jaquette / Vendeur : Frontier Works
+tv.art.0	DE	Protagonist / Erster Entwurf
+tv.art.1	DE	Protagonist / Endgültiges Design
+tv.art.2	DE	Yosuke Hanamura / Endgültiges Design
+tv.art.3	DE	Yosuke Hanamura / Grober Entwurf eines / Drag-Outfits
+tv.art.4	DE	Chie Satonaka / Erster Entwurf
+tv.art.5	DE	Chie Satonaka / Endgültiges Design
+tv.art.6	DE	Yukiko Amagi / Erster Entwurf 1
+tv.art.7	DE	Yukiko Amagi / Erster Entwurf 2
+tv.art.8	DE	Kanji Tatsumi / Endgültiges Design
+tv.art.9	DE	Kanji Tatsumi / Erster Entwurf
+tv.art.10	DE	Teddie / Endgültiges Design
+tv.art.11	DE	Teddie / Erster Entwurf
+tv.art.12	DE	Rise Kujikawa / Endgültiges Design
+tv.art.13	DE	Rise Kujikawa / Erster Entwurf
+tv.art.14	DE	Naoto Shirogane / Endgültiges Design
+tv.art.15	DE	Naoto Shirogane / Erster Entwurf
+tv.art.16	DE	Nanako Dojima / Endgültiges Design
+tv.art.17	DE	Nanako Dojima / Erster Entwurf 1
+tv.art.18	DE	Nanako Dojima / Erster Entwurf 2
+tv.art.19	DE	Ryotaro Dojima / Endgültiges Design
+tv.art.20	DE	Ryotaro Dojima / Erster Entwurf
+tv.art.21	DE	Tohru Adachi / Endgültiges Design
+tv.art.22	DE	Tohru Adachi / Erster Entwurf
+tv.art.23	DE	Marie / Endgültiges Design
+tv.art.24	DE	Izanagi / Ursprüngliche Persona / des Protagonisten
+tv.art.25	DE	Izanagi-no-Okami / Erwachte Persona / des Protagonisten
+tv.art.26	DE	Jiraiya / Ursprüngliche Persona / von Yosuke Hanamura
+tv.art.27	DE	Susano-o / Erwachte Persona / von Yosuke Hanamura
+tv.art.28	DE	Tomoe / Ursprüngliche Persona / von Chie Satonaka
+tv.art.29	DE	Suzuka Gongen / Erwachte Persona / von Chie Satonaka
+tv.art.30	DE	Konohana Sakuya / Ursprüngliche Persona / von Yukiko Amagi
+tv.art.31	DE	Amaterasu / Erwachte Persona / von Yukiko Amagi
+tv.art.32	DE	Take-Mikazuchi / Ursprüngliche Persona / von Kanji Tatsumi
+tv.art.33	DE	Rokuten Maou / Erwachte Persona / von Kanji Tatsumi
+tv.art.34	DE	Himiko / Ursprüngliche Persona / von Rise Kujikawa
+tv.art.35	DE	Kanzeon / Erwachte Persona / von Rise Kujikawa
+tv.art.36	DE	Kintoki-Douji / Ursprüngliche Persona / von Teddie
+tv.art.37	DE	Kamui / Erwachte Persona / von Teddie
+tv.art.38	DE	Sukuna-Hikona / Ursprüngliche Persona / von Naoto Shirogane
+tv.art.39	DE	Yamato Takeru / Erwachte Persona / von Naoto Shirogane
+tv.art.40	DE	Software: "Persona 4" / Promo-Illustration
+tv.art.41	DE	Software: "Persona 4" / Paket
+tv.art.42	DE	Offizielle / Persona-4-Website / Herunterladbares / Hintergrundbild
+tv.art.43	DE	Famitsu / Cover / Publisher: Enterbrain
+tv.art.44	DE	Famitsu / Cover hinten / Publisher: Enterbrain
+tv.art.45	DE	Dengeki PlayStation / Cover / Publisher: ASCII MEDIA / WORKS
+tv.art.46	DE	Dengeki Maou / Cover / Publisher: ASCII MEDIA / WORKS
+tv.art.47	DE	Play Magazine / Cover
+tv.art.48	DE	Persona 4: Amnesia of / the Fog Cover / Publisher: Enterbrain
+tv.art.49	DE	Persona 4: Your / Affection Cover / Publisher: Enterbrain
+tv.art.50	DE	Persona 4: Official Art / Book Cover / Publisher: Enterbrain
+tv.art.51	DE	Persona Club P4 / Cover / Publisher: Enterbrain
+tv.art.52	DE	P4 Originalbonus / Shop: GEO
+tv.art.53	DE	P4 Originalbonus / Shop: Messe Sanoh
+tv.art.54	DE	P4 Originalbonus / Shop: Medialand
+tv.art.55	DE	P4 Originalbonus / Shop: Wonder Goo
+tv.art.56	DE	P4 Originalbonus / Shop: 7-Eleven
+tv.art.57	DE	Persona 4 Sammelkarten / Werbegeschenk / Anbieter: Frontier Works
+tv.art.58	DE	Weiss Schwarz / Persona 4 / Anbieter: Bushi Road
+tv.art.59	DE	Famitsu.com Sonderseite / Blogillustration
+tv.art.60	DE	Persona 4 Drama CD / Vol. 3 Cover / Anbieter: Frontier Works
+tv.art.61	DE	Persona 4 Drama CD / Vol. 1, 2 Cover / Anbieter: Frontier Works
+tv.art.0	IT	Protagonista / Design provvisorio
+tv.art.1	IT	Protagonista / Design definitivo
+tv.art.2	IT	Yosuke Hanamura / Design definitivo
+tv.art.3	IT	Yosuke Hanamura / Schizzo, con abiti / femminili
+tv.art.4	IT	Chie Satonaka / Design provvisorio
+tv.art.5	IT	Chie Satonaka / Design definitivo
+tv.art.6	IT	Yukiko Amagi / Design provvisorio 1
+tv.art.7	IT	Yukiko Amagi / Design provvisorio 2
+tv.art.8	IT	Kanji Tatsumi / Design definitivo
+tv.art.9	IT	Kanji Tatsumi / Design provvisorio
+tv.art.10	IT	Teddie / Design definitivo
+tv.art.11	IT	Teddie / Design provvisorio
+tv.art.12	IT	Rise Kujikawa / Design definitivo
+tv.art.13	IT	Rise Kujikawa / Design provvisorio
+tv.art.14	IT	Naoto Shirogane / Design definitivo
+tv.art.15	IT	Naoto Shirogane / Design provvisorio
+tv.art.16	IT	Nanako Dojima / Design definitivo
+tv.art.17	IT	Nanako Dojima / Design provvisorio 1
+tv.art.18	IT	Nanako Dojima / Design provvisorio 2
+tv.art.19	IT	Ryotaro Dojima / Design definitivo
+tv.art.20	IT	Ryotaro Dojima / Design provvisorio
+tv.art.21	IT	Tohru Adachi / Design definitivo
+tv.art.22	IT	Tohru Adachi / Design provvisorio
+tv.art.23	IT	Marie / Design definitivo
+tv.art.24	IT	Izanagi / Persona iniziale / del protagonista
+tv.art.25	IT	Izanagi-no-Okami / Persona risvegliata / del protagonista
+tv.art.26	IT	Jiraiya / Persona iniziale / di Yosuke Hanamura
+tv.art.27	IT	Susano-o / Persona risvegliata / di Yosuke Hanamura
+tv.art.28	IT	Tomoe / Persona iniziale / di Chie Satonaka
+tv.art.29	IT	Suzuka Gongen / Persona risvegliata / di Chie Satonaka
+tv.art.30	IT	Konohana Sakuya / Persona iniziale / di Yukiko Amagi
+tv.art.31	IT	Amaterasu / Persona risvegliata / di Yukiko Amagi
+tv.art.32	IT	Take-Mikazuchi / Persona iniziale / di Kanji Tatsumi
+tv.art.33	IT	Rokuten Maou / Persona risvegliata / di Kanji Tatsumi
+tv.art.34	IT	Himiko / Persona iniziale / di Rise Kujikawa
+tv.art.35	IT	Kanzeon / Persona risvegliata / di Rise Kujikawa
+tv.art.36	IT	Kintoki-Douji / Persona iniziale / di Teddie
+tv.art.37	IT	Kamui / Persona risvegliata / di Teddie
+tv.art.38	IT	Sukuna-Hikona / Persona iniziale / di Naoto Shirogane
+tv.art.39	IT	Yamato Takeru / Persona risvegliata / di Naoto Shirogane
+tv.art.40	IT	Software di gioco Persona 4 / Immagine promozionale
+tv.art.41	IT	Software di gioco Persona 4 / Confezione
+tv.art.42	IT	Sito ufficiale Persona 4 / Sfondo scaricabile
+tv.art.43	IT	Famitsu / Copertina / Editore: Enterbrain
+tv.art.44	IT	Famitsu / Quarta di copertina / Editore: Enterbrain
+tv.art.45	IT	Dengeki PlayStation / Copertina / Editore: ASCII MEDIA / WORKS
+tv.art.46	IT	Dengeki Maou / Copertina / Editore: ASCII MEDIA / WORKS
+tv.art.47	IT	Play Magazine / Copertina
+tv.art.48	IT	Persona 4: Amnesia of the / Fog, copertina / Editore: Enterbrain
+tv.art.49	IT	Persona 4: Your Affection / Copertina / Editore: Enterbrain
+tv.art.50	IT	Persona 4: Artbook / ufficiale, copertina / Editore: Enterbrain
+tv.art.51	IT	Persona Club P4 / Copertina / Editore: Enterbrain
+tv.art.52	IT	Bonus originale P4 / Negozio: GEO
+tv.art.53	IT	Bonus originale P4 / Negozio: Messe Sanoh
+tv.art.54	IT	Bonus originale P4 / Negozio: Medialand
+tv.art.55	IT	Bonus originale P4 / Negozio: Wonder Goo
+tv.art.56	IT	Bonus originale P4 / Negozio: 7-Eleven
+tv.art.57	IT	Carte collezionabili P4 / Omaggio promozionale / Venditore: Frontier Works
+tv.art.58	IT	Weiss Schwarz / Persona 4 / Venditore: Bushi Road
+tv.art.59	IT	Pagina speciale Famitsu.com / Illustrazione blog
+tv.art.60	IT	Drama CD Persona 4 / Copertina vol. 3 / Venditore: Frontier Works
+tv.art.61	IT	Drama CD Persona 4 / Copertina vol. 1, 2 / Venditore: Frontier Works
+tv.art.0	ES	Protagonista / Esbozo inicial de diseño
+tv.art.1	ES	Protagonista / Diseño final
+tv.art.2	ES	Yosuke Hanamura / Diseño final
+tv.art.3	ES	Yosuke Hanamura / Boceto vestido de mujer
+tv.art.4	ES	Chie Satonaka / Esbozo inicial de diseño
+tv.art.5	ES	Chie Satonaka / Diseño final
+tv.art.6	ES	Yukiko Amagi / Esbozo inicial de diseño 1
+tv.art.7	ES	Yukiko Amagi / Esbozo inicial de diseño 2
+tv.art.8	ES	Kanji Tatsumi / Diseño final
+tv.art.9	ES	Kanji Tatsumi / Esbozo inicial de diseño
+tv.art.10	ES	Teddie / Diseño final
+tv.art.11	ES	Teddie / Esbozo inicial de diseño
+tv.art.12	ES	Rise Kujikawa / Diseño final
+tv.art.13	ES	Rise Kujikawa / Esbozo inicial de diseño
+tv.art.14	ES	Naoto Shirogane / Diseño final
+tv.art.15	ES	Naoto Shirogane / Esbozo inicial de diseño
+tv.art.16	ES	Nanako Dojima / Diseño final
+tv.art.17	ES	Nanako Dojima / Esbozo inicial de diseño 1
+tv.art.18	ES	Nanako Dojima / Esbozo inicial de diseño 2
+tv.art.19	ES	Ryotaro Dojima / Diseño final
+tv.art.20	ES	Ryotaro Dojima / Esbozo inicial de diseño
+tv.art.21	ES	Tohru Adachi / Diseño final
+tv.art.22	ES	Tohru Adachi / Esbozo inicial de diseño
+tv.art.23	ES	Marie / Diseño final
+tv.art.24	ES	Izanagi / Persona inicial / del protagonista
+tv.art.25	ES	Izanagi-no-Okami / Persona despertada / del protagonista
+tv.art.26	ES	Jiraiya / Persona inicial / de Yosuke Hanamura
+tv.art.27	ES	Susanoo / Persona despertada / de Yosuke Hanamura
+tv.art.28	ES	Tomoe / Persona inicial / de Chie Satonaka
+tv.art.29	ES	Suzuka Gongen / Persona despertada / de Chie Satonaka
+tv.art.30	ES	Konohana Sakuya / Persona inicial / de Yukiko Amagi
+tv.art.31	ES	Amaterasu / Persona despertada / de Yukiko Amagi
+tv.art.32	ES	Takemikazuchi / Persona inicial / de Kanji Tatsumi
+tv.art.33	ES	Rokuten Maou / Persona despertada / de Kanji Tatsumi
+tv.art.34	ES	Himiko / Persona inicial / de Rise Kujikawa
+tv.art.35	ES	Kanzeon / Persona despertada / de Rise Kujikawa
+tv.art.36	ES	Kintoki-Douji / Persona inicial de Teddie
+tv.art.37	ES	Kamui / Persona despertada / de Teddie
+tv.art.38	ES	Sukuna-Hikona / Persona inicial / de Naoto Shirogane
+tv.art.39	ES	Yamato Takeru / Persona despertada / de Naoto Shirogane
+tv.art.40	ES	Software del juego "Persona 4" / Imagen principal
+tv.art.41	ES	Software del juego "Persona 4" / Paquete
+tv.art.42	ES	Sitio oficial de Persona 4 / Fondo de pantalla / descargable
+tv.art.43	ES	Famitsu / Portada / Editorial: Enterbrain
+tv.art.44	ES	Famitsu / Contraportada / Editorial: Enterbrain
+tv.art.45	ES	Dengeki PlayStation / Portada / Editorial: ASCII MEDIA / WORKS
+tv.art.46	ES	Dengeki Maou / Portada / Editorial: ASCII MEDIA / WORKS
+tv.art.47	ES	Play Magazine / Portada
+tv.art.48	ES	Persona 4: portada de / "Amnesia of the Fog" / Editorial: Enterbrain
+tv.art.49	ES	Persona 4: portada de / "Your Affection" / Editorial: Enterbrain
+tv.art.50	ES	Persona 4: portada del / libro de arte oficial / Editorial: Enterbrain
+tv.art.51	ES	Persona Club P4 / Portada / Editorial: Enterbrain
+tv.art.52	ES	Bonificación original de P4 / Tienda: GEO
+tv.art.53	ES	Bonificación original de P4 / Tienda: Messe Sanoh
+tv.art.54	ES	Bonificación original de P4 / Tienda: Medialand
+tv.art.55	ES	Bonificación original de P4 / Tienda: Wonder Goo
+tv.art.56	ES	Bonificación original de P4 / Tienda: 7-Eleven
+tv.art.57	ES	Juego de cartas de Persona 4 / Regalo promocional / Vendedor: Frontier Works
+tv.art.58	ES	Weiss Schwarz / Persona 4 / Vendedor: Bushi Road
+tv.art.59	ES	Página especial de Famitsu.com / Ilustración de blog
+tv.art.60	ES	CD drama de Persona 4 / Portada del vol. 3 / Vendedor: Frontier Works
+tv.art.61	ES	CD drama de Persona 4 / Portada de los vol. 1 y 2 / Vendedor: Frontier Works
+
+# the date panel's time words (init_free.bin init/camp.arc in02_12 + in02_ex: each language's own picture, read 2026-12-29); time.N = the
+# period 0 Early Morning, 1 Morning, 2 Lunchtime, 3 Daytime, 4 After School, 5 Evening - FieldTracker.GetTimeName (the panel also draws
+# "Afternoon": 午後 / 오후 / 下午 / Après-midi / Nachmittag / Pomeriggio / Tarde - no period uses it in the mod yet)
+time.0	FR	Tôt le matin
+time.1	FR	Matin
+time.2	FR	Midi
+time.3	FR	Journée
+time.4	FR	Après l'école
+time.5	FR	Soir
+time.0	DE	Früher Morgen
+time.1	DE	Morgen
+time.2	DE	Mittag
+time.3	DE	Tag
+time.4	DE	Nach der Schule
+time.5	DE	Abend
+time.0	IT	Mattina presto
+time.1	IT	Mattina
+time.2	IT	Pranzo
+time.3	IT	Giorno
+time.4	IT	Dopo scuola
+time.5	IT	Sera
+time.0	ES	Mañana temprano
+time.1	ES	Mañana
+time.2	ES	Hora de comer
+time.3	ES	Día
+time.4	ES	Después de clase
+time.5	ES	Noche
+time.0	JP	朝
+time.1	JP	午前
+time.2	JP	昼休み
+time.3	JP	昼間
+time.4	JP	放課後
+time.5	JP	夜
+time.0	KR	아침
+time.1	KR	오전
+time.2	KR	점심시간
+time.3	KR	낮
+time.4	KR	방과후
+time.5	KR	밤
+time.0	SC	早晨
+time.1	SC	上午
+time.2	SC	午休
+time.3	SC	白天
+time.4	SC	放学后
+time.5	SC	夜晚
+time.0	TC	早晨
+time.1	TC	上午
+time.2	TC	午休
+time.3	TC	白天
+time.4	TC	放學後
+time.5	TC	夜間
+
+# the prompt bar's word (init_free.bin init/camp.arc k_19, "CHECK!!" in English letters in JP / KR / TC / SC) - FieldTracker.CheckWord
+check.word	FR	Inspecter
+check.word	DE	Überprüfen
+check.word	IT	Esamina
+check.word	ES	Observar
+# TV Listings programmes 0 and 35-37 (the concert, the series look-back, the two trailers): the non-English games carry no readable
+# card for them (a 16x16 placeholder sheet) — the MOD'S OWN translation of the English card (2026-12-29, Haru: finish the leftovers)
+tv.prog.0.title	FR	Song Battle 2012
+tv.prog.0.title	IT	Song Battle 2012
+tv.prog.0.title	DE	Song Battle 2012
+tv.prog.0.title	ES	Song Battle 2012
+tv.prog.0.title	JP	ソングバトル2012
+tv.prog.0.title	KR	송 배틀 2012
+tv.prog.0.title	SC	Song Battle 2012
+tv.prog.0.title	TC	Song Battle 2012
+tv.prog.0.desc	FR	Des images incroyables des concerts Persona passés vous plongent dans le public des spectacles BLITZ 2008 et Wel City 2009.
+tv.prog.0.desc	IT	Incredibili riprese dei concerti dal vivo di Persona: ti ritroverai tra il pubblico degli show BLITZ 2008 e Wel City 2009.
+tv.prog.0.desc	DE	Beeindruckende Aufnahmen vergangener Persona-Livekonzerte versetzen dich ins Publikum der Shows BLITZ 2008 und Wel City 2009.
+tv.prog.0.desc	ES	Increíbles imágenes de conciertos en vivo de Persona te sitúan entre el público de los shows BLITZ 2008 y Wel City 2009.
+tv.prog.0.desc	JP	過去のペルソナライブの迫力ある映像で、2008年のBLITZ公演と2009年のWel City公演の観客席にいるような気分に。
+tv.prog.0.desc	KR	지난 페르소나 라이브 콘서트의 놀라운 영상으로 2008년 BLITZ 공연과 2009년 Wel City 공연의 관객석에 있는 듯한 기분을 느껴 보세요.
+tv.prog.0.desc	SC	精彩的往届女神异闻录演唱会影像，带你置身2008年BLITZ与2009年Wel City公演的观众之中。
+tv.prog.0.desc	TC	精彩的歷屆女神異聞錄演唱會影像，帶你置身2008年BLITZ與2009年Wel City公演的觀眾之中。
+tv.prog.35.title	FR	Les tubes de Persona
+tv.prog.35.title	IT	I successi di Persona
+tv.prog.35.title	DE	Persona-Hits
+tv.prog.35.title	ES	Éxitos de Persona
+tv.prog.35.title	JP	ペルソナ・ヒッツ
+tv.prog.35.title	KR	페르소나 히트곡
+tv.prog.35.title	SC	女神异闻录金曲
+tv.prog.35.title	TC	女神異聞錄金曲
+tv.prog.35.desc	FR	Revivez l'histoire de la célèbre série de RPG Persona avec ce retour sur les titres qui ont mené à P4G : Persona, Persona 3, Persona 3 Portable, Persona 4 et bien d'autres.
+tv.prog.35.desc	IT	Rivivi la storia della celebre serie di GDR Persona con uno sguardo ai successi che hanno portato a P4G: Persona, Persona 3, Persona 3 Portable, Persona 4 e altri ancora.
+tv.prog.35.desc	DE	Erlebe die Geschichte der beliebten Persona-Rollenspielreihe noch einmal: ein Rückblick auf die Hits vor P4G – Persona, Persona 3, Persona 3 Portable, Persona 4 und mehr.
+tv.prog.35.desc	ES	Revive la historia de la popular saga de RPG Persona con este repaso a los éxitos previos a P4G: Persona, Persona 3, Persona 3 Portable, Persona 4 y más.
+tv.prog.35.desc	JP	人気RPGペルソナシリーズの歴史を振り返ろう。『ペルソナ』『ペルソナ3』『ペルソナ3ポータブル』『ペルソナ4』など、P4Gに至るまでの名作を紹介。
+tv.prog.35.desc	KR	인기 RPG 페르소나 시리즈의 역사를 되돌아보자. 페르소나, 페르소나 3, 페르소나 3 포터블, 페르소나 4 등 P4G에 이르기까지의 명작을 소개합니다.
+tv.prog.35.desc	SC	回顾人气RPG女神异闻录系列的历史，介绍P4G之前的名作：《女神异闻录》《女神异闻录3》《女神异闻录3 携带版》《女神异闻录4》等。
+tv.prog.35.desc	TC	回顧人氣RPG女神異聞錄系列的歷史，介紹P4G之前的名作：《女神異聞錄》《女神異聞錄3》《女神異聞錄3 攜帶版》《女神異聞錄4》等。
+tv.prog.36.title	FR	P4 Arena, c'est quoi ?
+tv.prog.36.title	IT	Cos'è P4 Arena?
+tv.prog.36.title	DE	Was ist P4 Arena?
+tv.prog.36.title	ES	¿Qué es P4 Arena?
+tv.prog.36.title	JP	P4Uってなに？
+tv.prog.36.title	KR	P4 아레나란?
+tv.prog.36.title	SC	什么是P4 Arena？
+tv.prog.36.title	TC	什麼是P4 Arena？
+tv.prog.36.desc	FR	Une surprenante nouvelle facette de la série Persona ! Les personnages de P3 et P4 reviennent dans un combat acharné pour survivre ! Pourquoi se battent-ils ? Qu'est-ce qui a fait revenir la chaîne de minuit ? Découvrez-le dans Persona 4 Arena !
+tv.prog.36.desc	IT	Una sorprendente svolta per la serie Persona! I personaggi di P3 e P4 tornano in una battaglia senza esclusione di colpi per sopravvivere! Perché combattono? Cosa ha riportato il Canale di Mezzanotte? Scoprilo in Persona 4 Arena!
+tv.prog.36.desc	DE	Eine überraschende neue Wendung der Persona-Reihe! Figuren aus P3 und P4 kehren zurück, in einem Kampf ums Überleben! Warum kämpfen sie? Was hat den Mitternachtskanal zurückgebracht? Finde es heraus in Persona 4 Arena!
+tv.prog.36.desc	ES	¡Un giro sorprendente en la saga Persona! ¡Los personajes de P3 y P4 regresan en una batalla total por sobrevivir! ¿Por qué luchan? ¿Qué ha traído de vuelta el Canal de Medianoche? ¡Descúbrelo en Persona 4 Arena!
+tv.prog.36.desc	JP	ペルソナシリーズに驚きの新展開！P3とP4のキャラクターたちが生き残りをかけたバトルに挑む！なぜ彼らは戦うのか？マヨナカテレビはなぜ再び現れたのか？答えはペルソナ4 ジ・アルティメット イン マヨナカアリーナで！
+tv.prog.36.desc	KR	페르소나 시리즈의 놀라운 새 전개! P3와 P4의 캐릭터들이 살아남기 위한 격렬한 배틀에 나선다! 그들은 왜 싸우는가? 한밤중의 TV는 왜 다시 나타났는가? 페르소나 4 아레나에서 확인하자!
+tv.prog.36.desc	SC	女神异闻录系列令人惊喜的新展开！P3与P4的角色们回归，展开一场求生的激战！他们为何而战？午夜电视为何再次出现？答案就在《女神异闻录4 竞技场》中！
+tv.prog.36.desc	TC	女神異聞錄系列令人驚喜的新展開！P3與P4的角色們回歸，展開一場求生的激戰！他們為何而戰？午夜電視為何再次出現？答案就在《女神異聞錄4 競技場》中！
+tv.prog.37.title	FR	P4 the Animation !
+tv.prog.37.title	IT	P4 the Animation!
+tv.prog.37.title	DE	P4 the Animation!
+tv.prog.37.title	ES	¡P4 the Animation!
+tv.prog.37.title	JP	ペルソナ4 ジ・アニメーション！
+tv.prog.37.title	KR	페르소나 4 디 애니메이션!
+tv.prog.37.title	SC	女神异闻录4 动画版！
+tv.prog.37.title	TC	女神異聞錄4 動畫版！
+tv.prog.37.desc	FR	Chie, Yosuke, Yukiko et les autres reviennent en animation ! Revivez les grandes heures de l'affaire d'Inaba dans Persona 4 the Animation. Remarque : il s'agit d'une bande-annonce japonaise qui contient des informations sur la sortie japonaise de la série.
+tv.prog.37.desc	IT	Chie, Yosuke, Yukiko e gli altri tornano in versione animata! Rivivi i giorni gloriosi del caso di Inaba in Persona 4 the Animation. Nota: questo è un trailer giapponese con informazioni sull'uscita giapponese della serie.
+tv.prog.37.desc	DE	Chie, Yosuke, Yukiko und die anderen kehren zurück, als Anime! Erlebe die glorreichen Tage des Inaba-Falls noch einmal in Persona 4 the Animation. Hinweis: Dies ist ein japanischer Trailer mit Informationen zur japanischen Veröffentlichung der Serie.
+tv.prog.37.desc	ES	¡Chie, Yosuke, Yukiko y los demás regresan en forma animada! Revive los días de gloria del caso de Inaba en Persona 4 the Animation. Nota: este es un tráiler japonés con información sobre el lanzamiento japonés de la serie.
+tv.prog.37.desc	JP	千枝、陽介、雪子たちがアニメになって帰ってくる！ペルソナ4 ジ・アニメーションで、稲羽の事件の日々をもう一度。※日本での放送情報を含む予告映像です。
+tv.prog.37.desc	KR	치에, 요스케, 유키코와 친구들이 애니메이션으로 돌아온다! 페르소나 4 디 애니메이션에서 이나바 사건의 나날을 다시 만나 보자. ※일본 방영 정보가 포함된 일본판 예고 영상입니다.
+tv.prog.37.desc	SC	千枝、阳介、雪子等人以动画形式回归！在《女神异闻录4 动画版》中重温稻羽事件的那段日子。※本片为日本预告片，包含该系列在日本播出的信息。
+tv.prog.37.desc	TC	千枝、陽介、雪子等人以動畫形式回歸！在《女神異聞錄4 動畫版》中重溫稻羽事件的那段日子。※本片為日本預告片，包含該系列在日本播出的資訊。
+# The Velvet Room (facility/cmbroot.arc velvet_arrowx2.spr, texture 02 "yo": its menus' and the Fusion Forecast's words, read off each
+# language's picture 12-29; the drawn colons after Effect dropped, Spanish "Bonif. de predicción" written out) - VelvetFusion, KeyHelp
+velvet.normal	FR	Ligne
+velvet.normal	DE	Normal
+velvet.normal	IT	Normale
+velvet.normal	ES	Normal
+velvet.normal	JP	ノーマル
+velvet.normal	TC	一般
+velvet.normal	SC	一般
+velvet.normal	KR	노멀
+velvet.triangle	FR	Triangle
+velvet.triangle	DE	Dreieck
+velvet.triangle	IT	Triangolo
+velvet.triangle	ES	Triangular
+velvet.triangle	JP	トライアングル
+velvet.triangle	TC	三角
+velvet.triangle	SC	三角
+velvet.triangle	KR	트라이앵글
+velvet.cross	FR	Croix
+velvet.cross	DE	Kreuz
+velvet.cross	IT	Croce
+velvet.cross	ES	Cruzada
+velvet.cross	JP	クロス
+velvet.cross	TC	十字
+velvet.cross	SC	十字
+velvet.cross	KR	크로스
+velvet.pentagon	FR	Pentagone
+velvet.pentagon	DE	Fünfeck
+velvet.pentagon	IT	Pentagono
+velvet.pentagon	ES	Pentagonal
+velvet.pentagon	JP	スター
+velvet.pentagon	TC	星形
+velvet.pentagon	SC	星形
+velvet.pentagon	KR	스타
+velvet.hexagon	FR	Hexagone
+velvet.hexagon	DE	Sechseck
+velvet.hexagon	IT	Esagono
+velvet.hexagon	ES	Hexagonal
+velvet.hexagon	JP	ヒランヤ
+velvet.hexagon	TC	六芒星
+velvet.hexagon	SC	六芒星
+velvet.hexagon	KR	헥사그램
+velvet.dodecagon	FR	Dodécagone
+velvet.dodecagon	DE	Zwölfeck
+velvet.dodecagon	IT	Dodecagono
+velvet.dodecagon	ES	Dodecagonal
+velvet.dodecagon	JP	ダブルヒランヤ
+velvet.dodecagon	TC	雙六芒星
+velvet.dodecagon	SC	双六芒星
+velvet.dodecagon	KR	더블헥사그램
+velvet.search	FR	Chercher
+velvet.search	DE	Suche
+velvet.search	IT	Cerca
+velvet.search	ES	Búsqueda
+velvet.search	JP	検索合体
+velvet.search	TC	合體搜尋
+velvet.search	SC	检索合体
+velvet.search	KR	검색합체
+velvet.back	FR	Retour
+velvet.back	DE	Zurück
+velvet.back	IT	Indietro
+velvet.back	ES	Atrás
+velvet.back	JP	やめる
+velvet.back	TC	放棄
+velvet.back	SC	取消
+velvet.back	KR	취소
+velvet.forecast	FR	Prévisions de fusion
+velvet.forecast	DE	Fusionsvorhersage
+velvet.forecast	IT	Previsioni Fusione
+velvet.forecast	ES	Predicción de fusión
+velvet.forecast	JP	合体予報
+velvet.forecast	TC	合體預報
+velvet.forecast	SC	合体预报
+velvet.forecast	KR	합체예보
+velvet.fuse	FR	Fusionner
+velvet.fuse	DE	Fusionieren
+velvet.fuse	IT	Fondi
+velvet.fuse	ES	Fusionar
+velvet.fuse	JP	合体する
+velvet.fuse	TC	合體
+velvet.fuse	SC	合体
+velvet.fuse	KR	합체하기
+velvet.recommended	FR	Conseil
+velvet.recommended	DE	Empfohlen
+velvet.recommended	IT	Consigliata
+velvet.recommended	ES	Recomendada
+velvet.recommended	JP	オススメ合体
+velvet.recommended	TC	推薦合體
+velvet.recommended	SC	合体推荐
+velvet.recommended	KR	추천합체
+velvet.talk	FR	Parler
+velvet.talk	DE	Reden
+velvet.talk	IT	Parla
+velvet.talk	ES	Hablar
+velvet.talk	JP	説明を聞く
+velvet.talk	TC	聽取說明
+velvet.talk	SC	听取说明
+velvet.talk	KR	설명을 본다
+velvet.today	FR	Aujourd'hui
+velvet.today	DE	Heute
+velvet.today	IT	Oggi
+velvet.today	ES	Hoy
+velvet.today	JP	今日の予報
+velvet.today	TC	今日預報
+velvet.today	SC	今日预报
+velvet.today	KR	오늘의 예보
+velvet.tomorrow	FR	Demain
+velvet.tomorrow	DE	Morgen
+velvet.tomorrow	IT	Domani
+velvet.tomorrow	ES	Mañana
+velvet.tomorrow	JP	明日の予報
+velvet.tomorrow	TC	明日預報
+velvet.tomorrow	SC	明日预报
+velvet.tomorrow	KR	내일의 예보
+velvet.bonus	FR	Bonus de prévision
+velvet.bonus	DE	Vorhersagebonus
+velvet.bonus	IT	Bonus previsione
+velvet.bonus	ES	Bonificación de predicción
+velvet.bonus	JP	予報効果発動
+velvet.bonus	TC	發動預報效果
+velvet.bonus	SC	发动预报效果
+velvet.bonus	KR	예보효과 발동
+velvet.trigger	FR	Condition
+velvet.trigger	DE	Auslösen
+velvet.trigger	IT	Condizione
+velvet.trigger	ES	Activar
+velvet.trigger	JP	条件
+velvet.trigger	TC	條件
+velvet.trigger	SC	条件
+velvet.trigger	KR	조건
+velvet.effect	FR	Effet
+velvet.effect	DE	Effekt
+velvet.effect	IT	Effetto
+velvet.effect	ES	Efecto
+velvet.effect	JP	効果
+velvet.effect	TC	效果
+velvet.effect	SC	效果
+velvet.effect	KR	성과
+# the lists' order tabs (velvet_01x2.spr texture "sic", each language's picture, 12-29; Italian "Per Liv." and Spanish "Por Nv." written out) - KeyHelp
+velvet.by_arcana	FR	Par Arcane
+velvet.by_arcana	DE	Nach Arkana
+velvet.by_arcana	IT	Per Arcano
+velvet.by_arcana	ES	Por Arcano
+velvet.by_arcana	JP	アルカナ順
+velvet.by_arcana	TC	依阿爾卡那順序
+velvet.by_arcana	SC	阿尔卡那排序
+velvet.by_arcana	KR	아르카나순
+velvet.by_lv	FR	Par niveau
+velvet.by_lv	DE	Nach Stufe
+velvet.by_lv	IT	Per livello
+velvet.by_lv	ES	Por nivel
+velvet.by_lv	JP	LV順
+velvet.by_lv	TC	依LV順序
+velvet.by_lv	SC	LV排序
+velvet.by_lv	KR	LV순
+# the compendium's share registered (velvet_01x2.spr "sic", the label beside "Money:", each language's picture, 12-29) - VelvetFusion
+velvet.registered	FR	Personae enregistrées
+velvet.registered	DE	Personas registriert
+velvet.registered	IT	Personae registrate
+velvet.registered	ES	Personas registradas
+velvet.registered	JP	ペルソナ登録率
+velvet.registered	TC	人格面具登錄率
+velvet.registered	SC	人格面具登录率
+velvet.registered	KR	페르소나 등록률
+# the Yes / No buttons of the game's system dialogs (load, save, quit …: InternetDialog), drawn as pictures — 12-29
+dialog.yes	FR	Oui
+dialog.yes	DE	Ja
+dialog.yes	IT	Sì
+dialog.yes	ES	Sí
+dialog.yes	JP	はい
+dialog.yes	KR	예
+dialog.yes	SC	是
+dialog.yes	TC	是
+dialog.no	FR	Non
+dialog.no	DE	Nein
+dialog.no	IT	No
+dialog.no	ES	No
+dialog.no	JP	いいえ
+dialog.no	KR	아니요
+dialog.no	SC	否
+dialog.no	TC	否
+# the CAMP MENU's drawn words (init/camp.arc c_main01x2.spr per language, read 12-29; camp menu part 1): camp.name.<id> /
+# camp.help.<id> by command id (0 Skill 1 Item 2 Equip 3 Persona 4 Status 5 S.Link 6 Quest 7 System), the key bar's OK / Back.
+# JP / KR / SC / TC draw the names in English letters (said in English); S.Link is "Commu" there.
+camp.name.0	FR	Compétence
+camp.name.1	FR	Objet
+camp.name.2	FR	Équiper
+camp.name.3	FR	Persona
+camp.name.4	FR	État
+camp.name.5	FR	S. Link
+camp.name.6	FR	Quête
+camp.name.7	FR	Système
+camp.help.0	FR	Utiliser/Voir comp.
+camp.help.1	FR	Utiliser/Voir objets
+camp.help.2	FR	Changer/Voir équip.
+camp.help.3	FR	Changer/Voir Personae
+camp.help.4	FR	État des membres
+camp.help.5	FR	Détails des liens sociaux
+camp.help.6	FR	Infos de quête
+camp.help.7	FR	Config/Gestion des données
+camp.kh.ok	FR	OK
+camp.kh.back	FR	Retour
+camp.name.0	DE	Skill
+camp.name.1	DE	Item
+camp.name.2	DE	Ausrüsten
+camp.name.3	DE	Persona
+camp.name.4	DE	Status
+camp.name.5	DE	S.-Link
+camp.name.6	DE	Auftrag
+camp.name.7	DE	System
+camp.help.0	DE	Skills nutzen/anzeigen
+camp.help.1	DE	Items nutzen/anzeigen
+camp.help.2	DE	Ausrüstung wechseln/anzeigen
+camp.help.3	DE	Personas wechseln/anzeigen
+camp.help.4	DE	Teammitgliedstatus anzeigen
+camp.help.5	DE	Social-Link-Details anzeigen
+camp.help.6	DE	Auftragsinfo anzeigen
+camp.help.7	DE	Konfig-/Datenverwaltung
+camp.kh.ok	DE	Okay
+camp.kh.back	DE	Zurück
+camp.name.0	IT	Abilità
+camp.name.1	IT	Oggetti
+camp.name.2	IT	Equipaggia
+camp.name.3	IT	Persona
+camp.name.4	IT	Stato
+camp.name.5	IT	Affinità S.
+camp.name.6	IT	Missione
+camp.name.7	IT	Sistema
+camp.help.0	IT	Usa/Vedi abilità
+camp.help.1	IT	Usa/Vedi oggetti
+camp.help.2	IT	Cambia/Vedi equipaggiam.
+camp.help.3	IT	Cambia/Vedi Personae
+camp.help.4	IT	Vedi stato membro della squadra
+camp.help.5	IT	Vedi dettagli Affinità Sociale
+camp.help.6	IT	Vedi info missione
+camp.help.7	IT	Config./Gestione dati
+camp.kh.ok	IT	OK
+camp.kh.back	IT	Indietro
+camp.name.0	ES	Habilidad
+camp.name.1	ES	Objeto
+camp.name.2	ES	Equipar
+camp.name.3	ES	Persona
+camp.name.4	ES	Estado
+camp.name.5	ES	V. social
+camp.name.6	ES	Misión
+camp.name.7	ES	Sistema
+camp.help.0	ES	Usar/Ver habilidades
+camp.help.1	ES	Usar/Ver objetos
+camp.help.2	ES	Cambiar/Ver equipamiento
+camp.help.3	ES	Cambiar/Ver Personas
+camp.help.4	ES	Ver estado de miembro del equipo
+camp.help.5	ES	Ver detalles de vínculo social
+camp.help.6	ES	Ver la información de la misión
+camp.help.7	ES	Gestionar ajustes/datos
+camp.kh.ok	ES	Aceptar
+camp.kh.back	ES	Atrás
+camp.name.0	JP	Skill
+camp.name.1	JP	Item
+camp.name.2	JP	Equip
+camp.name.3	JP	Persona
+camp.name.4	JP	Status
+camp.name.5	JP	Commu
+camp.name.6	JP	Quest
+camp.name.7	JP	System
+camp.help.0	JP	スキルを使用します
+camp.help.1	JP	アイテムの使用と確認をします
+camp.help.2	JP	装備の変更と確認を行います
+camp.help.3	JP	ペルソナのチェンジと確認をします
+camp.help.4	JP	詳細ステータスを確認します
+camp.help.5	JP	コミュニティの確認をします
+camp.help.6	JP	クエストの確認をします
+camp.help.7	JP	各種設定や確認を行います
+camp.kh.ok	JP	決定
+camp.kh.back	JP	戻る
+camp.name.0	KR	Skill
+camp.name.1	KR	Item
+camp.name.2	KR	Equip
+camp.name.3	KR	Persona
+camp.name.4	KR	Status
+camp.name.5	KR	Commu
+camp.name.6	KR	Quest
+camp.name.7	KR	System
+camp.help.0	KR	스킬을 사용합니다
+camp.help.1	KR	아이템을 사용하거나 확인합니다
+camp.help.2	KR	장비를 변경하거나 확인합니다
+camp.help.3	KR	페르소나를 체인지하거나 확인할 수 있습니다
+camp.help.4	KR	상세 스테이터스를 확인합니다
+camp.help.5	KR	커뮤니티의 상세 사항을 확인합니다
+camp.help.6	KR	퀘스트를 확인합니다
+camp.help.7	KR	각종 항목을 설정하거나 확인합니다
+camp.kh.ok	KR	결정
+camp.kh.back	KR	뒤로
+camp.name.0	SC	Skill
+camp.name.1	SC	Item
+camp.name.2	SC	Equip
+camp.name.3	SC	Persona
+camp.name.4	SC	Status
+camp.name.5	SC	Commu
+camp.name.6	SC	Quest
+camp.name.7	SC	System
+camp.help.0	SC	使用技能
+camp.help.1	SC	使用&查看道具
+camp.help.2	SC	更换&查看装备
+camp.help.3	SC	切换&查看人格面具
+camp.help.4	SC	查看详细状态
+camp.help.5	SC	查看社群
+camp.help.6	SC	查看任务
+camp.help.7	SC	调整&查看各项设定
+camp.kh.ok	SC	确定
+camp.kh.back	SC	返回
+camp.name.0	TC	Skill
+camp.name.1	TC	Item
+camp.name.2	TC	Equip
+camp.name.3	TC	Persona
+camp.name.4	TC	Status
+camp.name.5	TC	Commu
+camp.name.6	TC	Quest
+camp.name.7	TC	System
+camp.help.0	TC	使用技能
+camp.help.1	TC	使用與確認道具
+camp.help.2	TC	變更與確認裝備
+camp.help.3	TC	更換與確認人格面具
+camp.help.4	TC	確認詳細狀態
+camp.help.5	TC	確認社群
+camp.help.6	TC	確認任務
+camp.help.7	TC	調整與確認各項設定
+camp.kh.ok	TC	決定
+camp.kh.back	TC	返回
+# the camp's S.LINK screen (camp menu part 2, 12-29; c_main01x2.spr sprites 567 どのコミュを, 330 max, 331 rank, 333 reverse,
+# 337 broken, 148 詳細確認, 138 コミュ切替 — cropped per language by sprite). The detail page's prompt = camp.help.5. All-capital
+# words (REVERSE, KAPUTT) written in normal case, so no voice spells them; the Asian games draw Max / Rank / Reverse / Broken in English.
+camp.sl.prompt.list	FR	Voir le lien social de qui ?
+camp.sl.max	FR	Max
+camp.sl.rank	FR	Rang
+camp.sl.reverse	FR	Inversé
+camp.sl.broken	FR	Brisé
+camp.kh.details	FR	Détails
+camp.kh.switch	FR	Changer de lien
+camp.sl.prompt.list	DE	Welchen Social Link anzeigen?
+camp.sl.max	DE	Max.
+camp.sl.rank	DE	Rang
+camp.sl.reverse	DE	Umgekehrt
+camp.sl.broken	DE	Kaputt
+camp.kh.details	DE	Details
+camp.kh.switch	DE	SL wechseln
+camp.sl.prompt.list	IT	Quale Affinità S. vuoi vedere?
+camp.sl.max	IT	Max
+camp.sl.rank	IT	Rango
+camp.sl.reverse	IT	Rovesciata
+camp.sl.broken	IT	Compromessa
+camp.kh.details	IT	Dettagli
+camp.kh.switch	IT	Cambia AS
+camp.sl.prompt.list	ES	¿Qué vínculo social quieres ver?
+camp.sl.max	ES	Máx.
+camp.sl.rank	ES	Rango
+camp.sl.reverse	ES	Reversión
+camp.sl.broken	ES	Rotura
+camp.kh.details	ES	Detalles
+camp.kh.switch	ES	Cambiar V. social
+camp.sl.prompt.list	JP	どのコミュを見ますか？
+camp.sl.max	JP	Max
+camp.sl.rank	JP	Rank
+camp.sl.reverse	JP	Reverse
+camp.sl.broken	JP	Broken
+camp.kh.details	JP	詳細確認
+camp.kh.switch	JP	コミュ切替
+camp.sl.prompt.list	KR	어느 커뮤를 확인하겠습니까?
+camp.sl.max	KR	Max
+camp.sl.rank	KR	Rank
+camp.sl.reverse	KR	Reverse
+camp.sl.broken	KR	Broken
+camp.kh.details	KR	상세 확인
+camp.kh.switch	KR	커뮤 전환
+camp.sl.prompt.list	SC	要查看哪个社群?
+camp.sl.max	SC	Max
+camp.sl.rank	SC	Rank
+camp.sl.reverse	SC	Reverse
+camp.sl.broken	SC	Broken
+camp.kh.details	SC	查看详情
+camp.kh.switch	SC	切换社群
+camp.sl.prompt.list	TC	要觀看哪一個社群呢？
+camp.sl.max	TC	Max
+camp.sl.rank	TC	Rank
+camp.sl.reverse	TC	Reverse
+camp.sl.broken	TC	Broken
+camp.kh.details	TC	確認詳情
+camp.kh.switch	TC	變換社群
+# the camp's SKILL / ITEM / EQUIP / QUEST words (camp menu parts 3 + 4, 12-29; c_main01x2.spr sprites 547-559 the prompts, 132 / 131
+# Show / Hide Info, 143 Switch Category, 431 / 433 / 434 / 435 the equipment slots, 425 the quest's New tag — cropped per language).
+camp.p.item_whom	FR	L'utiliser sur qui ?
+camp.p.item_which	FR	Quel objet utiliser ?
+camp.p.item_all	FR	Utiliser l'objet sur tout le monde ?
+camp.p.item_persona	FR	L'utiliser sur quelle Persona ?
+camp.p.skill_whose	FR	Qui va utiliser une compétence ?
+camp.p.skill_which	FR	Quelle compétence utiliser ?
+camp.p.skill_whom	FR	L'utiliser sur qui ?
+camp.p.skill_all	FR	Utiliser la compétence sur tout le monde ?
+camp.p.equip_whose	FR	Changer l'équipement de qui ?
+camp.p.equip_which	FR	Changer quel équipement ?
+camp.p.equip_item	FR	Équiper quel objet ?
+camp.kh.show_info	FR	Afficher infos
+camp.kh.hide_info	FR	Masquer infos
+camp.kh.category	FR	Changer de catégorie
+camp.slot.clothes	FR	Vêtements
+camp.slot.weapon	FR	Armes
+camp.slot.armor	FR	Armures
+camp.slot.accessory	FR	Accessoire
+camp.quest.new	FR	Nouv.
+camp.p.item_whom	DE	Auf wen anwenden?
+camp.p.item_which	DE	Welches Item verwenden?
+camp.p.item_all	DE	Item auf alle anwenden?
+camp.p.item_persona	DE	Auf welche Persona anwenden?
+camp.p.skill_whose	DE	Wessen Skill einsetzen?
+camp.p.skill_which	DE	Welchen Skill einsetzen?
+camp.p.skill_whom	DE	Auf wen anwenden?
+camp.p.skill_all	DE	Skill auf alle anwenden?
+camp.p.equip_whose	DE	Wessen Ausrüstung wechseln?
+camp.p.equip_which	DE	Welche Ausrüstung wechseln?
+camp.p.equip_item	DE	Welches Item ausrüsten?
+camp.kh.show_info	DE	Info anzeigen
+camp.kh.hide_info	DE	Info verbergen
+camp.kh.category	DE	Kategorie wechseln
+camp.slot.clothes	DE	Kleidung
+camp.slot.weapon	DE	Waffe
+camp.slot.armor	DE	Rüstung
+camp.slot.accessory	DE	Zubehör
+camp.quest.new	DE	Neu
+camp.p.item_whom	IT	Su chi vuoi usarlo?
+camp.p.item_which	IT	Quale oggetto vuoi usare?
+camp.p.item_all	IT	Vuoi usare l'oggetto su tutti?
+camp.p.item_persona	IT	Su quale Persona vuoi usarlo?
+camp.p.skill_whose	IT	Di chi vuoi usare l'abilità?
+camp.p.skill_which	IT	Quale abilità vuoi usare?
+camp.p.skill_whom	IT	Su chi vuoi usarlo?
+camp.p.skill_all	IT	Vuoi usare l'abilità su tutti?
+camp.p.equip_whose	IT	Cambiare l'equipaggiamento di chi?
+camp.p.equip_which	IT	Quale equipaggiamento cambiare?
+camp.p.equip_item	IT	Quale oggetto vuoi equipaggiare?
+camp.kh.show_info	IT	Mostra info
+camp.kh.hide_info	IT	Nasc. info
+camp.kh.category	IT	Cambia categoria
+camp.slot.clothes	IT	Vestiti
+camp.slot.weapon	IT	Arma
+camp.slot.armor	IT	Armatura
+camp.slot.accessory	IT	Accessorio
+camp.quest.new	IT	Nuova
+camp.p.item_whom	ES	¿Con quién vas a usarlo?
+camp.p.item_which	ES	¿Qué objeto quieres usar?
+camp.p.item_all	ES	¿Usar el objeto en todo el mundo?
+camp.p.item_persona	ES	¿En qué Persona quieres usarlo?
+camp.p.skill_whose	ES	¿De quién es la habilidad que vas a usar?
+camp.p.skill_which	ES	¿Qué habilidad vas a usar?
+camp.p.skill_whom	ES	¿Con quién vas a usarlo?
+camp.p.skill_all	ES	¿Usar la habilidad en todo el mundo?
+camp.p.equip_whose	ES	¿A quién quieres cambiarle el equipamiento?
+camp.p.equip_which	ES	¿Qué equipamiento vas a cambiar?
+camp.p.equip_item	ES	¿Qué objeto vas a equipar?
+camp.kh.show_info	ES	Mostrar info.
+camp.kh.hide_info	ES	Ocultar info.
+camp.kh.category	ES	Cambiar categoría
+camp.slot.clothes	ES	Ropa
+camp.slot.weapon	ES	Arma
+camp.slot.armor	ES	Armadura
+camp.slot.accessory	ES	Accesorio
+camp.quest.new	ES	Novedad
+camp.p.item_whom	JP	誰にアイテムを使用しますか？
+camp.p.item_which	JP	どのアイテムを使用しますか？
+camp.p.item_all	JP	全員にアイテムを使用しますか？
+camp.p.item_persona	JP	どのペルソナに使用しますか？
+camp.p.skill_whose	JP	誰がスキルを使用しますか？
+camp.p.skill_which	JP	どのスキルを使用しますか？
+camp.p.skill_whom	JP	誰にスキルを使用しますか？
+camp.p.skill_all	JP	全員にスキルを使用しますか？
+camp.p.equip_whose	JP	誰の装備を変更しますか？
+camp.p.equip_which	JP	どの装備を変更しますか？
+camp.p.equip_item	JP	どれを装備しますか？
+camp.kh.show_info	JP	詳細リスト
+camp.kh.hide_info	JP	簡易リスト
+camp.kh.category	JP	カテゴリージャンプ
+camp.slot.clothes	JP	衣装
+camp.slot.weapon	JP	武器
+camp.slot.armor	JP	防具・体
+camp.slot.accessory	JP	アクセサリー
+camp.quest.new	JP	New
+camp.p.item_whom	KR	누구에게 아이템을 사용하겠습니까?
+camp.p.item_which	KR	어느 아이템을 사용하겠습니까?
+camp.p.item_all	KR	전원에게 아이템을 사용하겠습니까?
+camp.p.item_persona	KR	어느 페르소나를 사용하겠습니까?
+camp.p.skill_whose	KR	누구의 스킬을 사용하겠습니까?
+camp.p.skill_which	KR	어느 스킬을 사용하겠습니까?
+camp.p.skill_whom	KR	누구에게 스킬을 사용하겠습니까?
+camp.p.skill_all	KR	전원에게 스킬을 사용하겠습니까?
+camp.p.equip_whose	KR	누구의 장비를 변경하겠습니까?
+camp.p.equip_which	KR	어느 장비를 변경하겠습니까?
+camp.p.equip_item	KR	어느 것을 장비하겠습니까?
+camp.kh.show_info	KR	상세 리스트
+camp.kh.hide_info	KR	간단 리스트
+camp.kh.category	KR	카테고리 점프
+camp.slot.clothes	KR	복장
+camp.slot.weapon	KR	무기
+camp.slot.armor	KR	방어구 몸
+camp.slot.accessory	KR	액세서리
+camp.quest.new	KR	New
+camp.p.item_whom	SC	要对谁使用道具?
+camp.p.item_which	SC	要使用哪个道具?
+camp.p.item_all	SC	确定要对所有人使用道具吗?
+camp.p.item_persona	SC	要对哪个人格面具使用?
+camp.p.skill_whose	SC	要让谁使用技能?
+camp.p.skill_which	SC	要使用哪个技能?
+camp.p.skill_whom	SC	要对谁使用技能?
+camp.p.skill_all	SC	确定要对所有人使用技能吗?
+camp.p.equip_whose	SC	要更换谁的装备?
+camp.p.equip_which	SC	要更换哪个装备?
+camp.p.equip_item	SC	要装备哪个?
+camp.kh.show_info	SC	显示详情
+camp.kh.hide_info	SC	隐藏详情
+camp.kh.category	SC	切换类别
+camp.slot.clothes	SC	服装
+camp.slot.weapon	SC	武器
+camp.slot.armor	SC	防具・身体
+camp.slot.accessory	SC	饰品
+camp.quest.new	SC	New
+camp.p.item_whom	TC	要對誰使用道具呢？
+camp.p.item_which	TC	要使用哪一個道具呢？
+camp.p.item_all	TC	確定要對所有人使用道具嗎？
+camp.p.item_persona	TC	要對哪一個人格面具使用呢？
+camp.p.skill_whose	TC	誰要使用技能呢？
+camp.p.skill_which	TC	要使用哪一個技能呢？
+camp.p.skill_whom	TC	要對誰使用技能呢？
+camp.p.skill_all	TC	確定要對所有人使用技能嗎？
+camp.p.equip_whose	TC	要變更誰的裝備呢？
+camp.p.equip_which	TC	要變更哪一個裝備呢？
+camp.p.equip_item	TC	要裝備哪一個呢？
+camp.kh.show_info	TC	詳細清單
+camp.kh.hide_info	TC	簡易清單
+camp.kh.category	TC	變換類別
+camp.slot.clothes	TC	服裝
+camp.slot.weapon	TC	武器
+camp.slot.armor	TC	防具 身體
+camp.slot.accessory	TC	飾品
+camp.quest.new	TC	New
+# the Equip list's keys (camp art 136 Switch Char, 137 Equip; camp menu part 4, 12-29)
+camp.kh.switch_char	FR	Changer perso.
+camp.kh.equip	FR	Équiper
+camp.kh.switch_char	DE	Charakter wechseln
+camp.kh.equip	DE	Ausrüsten
+camp.kh.switch_char	IT	Cambia pers.
+camp.kh.equip	IT	Equipaggia
+camp.kh.switch_char	ES	Cambiar de pers.
+camp.kh.equip	ES	Equipar
+camp.kh.switch_char	JP	キャラ切替
+camp.kh.equip	JP	装備変更
+camp.kh.switch_char	KR	캐릭터 전환
+camp.kh.equip	KR	장비 변경
+camp.kh.switch_char	SC	切换角色
+camp.kh.equip	SC	更换装备
+camp.kh.switch_char	TC	變換角色
+camp.kh.equip	TC	變更裝備
+# camp menu part 6 (12-29): Change Difficulty — title/mode_custom.arc → difficulty01.spr: sprites 1-6 the tabs (the Asian games draw Safety …
+# Risky in English letters), 19 Switch, 20 Help. Its setting names, prompt, help and values are the game's TEXT (read live, no line here).
+diff.tab.0	FR	Actuel
+diff.tab.0	DE	Aktuell
+diff.tab.0	IT	Attuale
+diff.tab.0	ES	Actual
+diff.tab.0	JP	現在の設定
+diff.tab.0	KR	현재의 설정
+diff.tab.0	SC	当前设定
+diff.tab.0	TC	目前設定
+diff.tab.1	FR	Très facile
+diff.tab.1	DE	Sehr einfach
+diff.tab.1	IT	Molto facile
+diff.tab.1	ES	Muy fácil
+diff.tab.1	JP	Safety
+diff.tab.1	KR	Safety
+diff.tab.1	SC	Safety
+diff.tab.1	TC	Safety
+diff.tab.2	FR	Facile
+diff.tab.2	DE	Einfach
+diff.tab.2	IT	Facile
+diff.tab.2	ES	Fácil
+diff.tab.3	IT	Normale
+diff.tab.4	FR	Difficile
+diff.tab.4	DE	Schwer
+diff.tab.4	IT	Difficile
+diff.tab.4	ES	Difícil
+diff.tab.5	FR	Très difficile
+diff.tab.5	DE	Sehr schwer
+diff.tab.5	IT	Molto difficile
+diff.tab.5	ES	Muy difícil
+diff.tab.5	JP	Risky
+diff.tab.5	KR	Risky
+diff.tab.5	SC	Risky
+diff.tab.5	TC	Risky
+diff.kh.switch	FR	Changer
+diff.kh.switch	DE	Ändern
+diff.kh.switch	IT	Cambia
+diff.kh.switch	ES	Cambiar
+diff.kh.switch	JP	難易度切替
+diff.kh.switch	KR	난이도 변경
+diff.kh.switch	SC	切换难度
+diff.kh.switch	TC	變換難易度
+diff.kh.help	FR	Aide
+diff.kh.help	DE	Hilfe
+diff.kh.help	IT	Aiuto
+diff.kh.help	ES	Ayuda
+diff.kh.help	JP	ヘルプ
+diff.kh.help	KR	헬프
+diff.kh.help	SC	说明
+diff.kh.help	TC	說明
+# camp menu part 5 (12-29): init/camp.arc c_main01x2.spr — keys 130 Dismiss, 139 Switch Persona, 140 Assign, 141 Persona Status, 142 Character
+# Status, 149 Switch Info, 618 Reorder Skills; prompts 561 View whose status?, 562 View team member status, 565 Assign which Persona?
+camp.kh.dismiss	FR	Renvoyer
+camp.kh.dismiss	DE	Wegschicken
+camp.kh.dismiss	IT	Congeda
+camp.kh.dismiss	ES	Descartar
+camp.kh.dismiss	JP	消滅
+camp.kh.dismiss	KR	소멸
+camp.kh.dismiss	SC	消灭
+camp.kh.dismiss	TC	消滅
+camp.kh.switch_persona	FR	Changer de Persona
+camp.kh.switch_persona	DE	Persona wechseln
+camp.kh.switch_persona	IT	Cambia Persona
+camp.kh.switch_persona	ES	Cambiar Persona
+camp.kh.switch_persona	JP	ペルソナ切替
+camp.kh.switch_persona	KR	페르소나 전환
+camp.kh.switch_persona	SC	切换人格面具
+camp.kh.switch_persona	TC	變換人格面具
+camp.kh.assign	FR	Assigner
+camp.kh.assign	DE	Zuweisen
+camp.kh.assign	IT	Assegna
+camp.kh.assign	ES	Asignar
+camp.kh.assign	JP	ペルソナチェンジ
+camp.kh.assign	KR	페르소나 체인지
+camp.kh.assign	SC	更换人格面具
+camp.kh.assign	TC	更換人格面具
+camp.kh.persona_status	FR	État Persona
+camp.kh.persona_status	DE	Persona-Status
+camp.kh.persona_status	IT	Stato Persona
+camp.kh.persona_status	ES	Estado de la Persona
+camp.kh.persona_status	JP	ペルソナステータス
+camp.kh.persona_status	KR	페르소나 스테이터스
+camp.kh.persona_status	SC	人格面具状态
+camp.kh.persona_status	TC	人格面具狀態
+camp.kh.char_status	FR	État personnage
+camp.kh.char_status	DE	Charakterstatus
+camp.kh.char_status	IT	Stato personaggio
+camp.kh.char_status	ES	Estado del personaje
+camp.kh.char_status	JP	キャラステータス
+camp.kh.char_status	KR	캐릭터 스테이터스
+camp.kh.char_status	SC	角色状态
+camp.kh.char_status	TC	角色狀態
+camp.kh.switch_info	FR	Changer les infos
+camp.kh.switch_info	DE	Info umschalten
+camp.kh.switch_info	IT	Cambia info
+camp.kh.switch_info	ES	Cambiar info.
+camp.kh.switch_info	JP	情報切替
+camp.kh.switch_info	KR	정보 전환
+camp.kh.switch_info	SC	切换情报
+camp.kh.switch_info	TC	變換情報
+camp.kh.reorder	FR	Trier compétences
+camp.kh.reorder	DE	Skills neu ordnen
+camp.kh.reorder	IT	Riordina abilità
+camp.kh.reorder	ES	Reordenar habilidades
+camp.kh.reorder	JP	スキル入替
+camp.kh.reorder	KR	스킬 변경
+camp.kh.reorder	SC	替换技能
+camp.kh.reorder	TC	替換技能
+camp.p.status_whose	FR	Voir l'état de qui ?
+camp.p.status_whose	DE	Wessen Status anzeigen?
+camp.p.status_whose	IT	Di chi vuoi vedere lo stato?
+camp.p.status_whose	ES	¿De quién quieres ver el estado?
+camp.p.status_whose	JP	誰のステータスを見ますか？
+camp.p.status_whose	KR	누구의 스테이터스를 확인하겠습니까?
+camp.p.status_whose	SC	要查看谁的状态?
+camp.p.status_whose	TC	要觀看誰的狀態呢？
+camp.p.status_view	FR	État des membres
+camp.p.status_view	DE	Teammitgliedstatus anzeigen
+camp.p.status_view	IT	Vedi stato membro della squadra
+camp.p.status_view	ES	Ver estado de miembro del equipo
+camp.p.status_view	JP	ステータスを確認します
+camp.p.status_view	KR	스테이터스를 확인합니다
+camp.p.status_view	SC	查看状态
+camp.p.status_view	TC	確認狀態
+camp.p.persona_which	FR	Assigner quelle Persona ?
+camp.p.persona_which	DE	Welche Persona zuweisen?
+camp.p.persona_which	IT	Quale Persona vuoi assegnare?
+camp.p.persona_which	ES	¿Qué Persona vas a asignar?
+camp.p.persona_which	JP	どのペルソナにチェンジしますか？
+camp.p.persona_which	KR	어떤 페르소나로 체인지하겠습니까?
+camp.p.persona_which	SC	要切换为哪个人格面具?
+camp.p.persona_which	TC	要更換成哪一個人格面具呢？
+# camp menu part 6 (12-29): Config's key bar — c_main01x2.spr 753 Default (X)
+camp.kh.default	FR	Par défaut
+camp.kh.default	DE	Standard
+camp.kh.default	IT	Predefinite
+camp.kh.default	ES	Predeterminado
+camp.kh.default	JP	デフォルトに戻す
+camp.kh.default	KR	초기화
+camp.kh.default	SC	恢复初始设定
+camp.kh.default	TC	預設
+# camp leftovers (12-29): the save list (memcard/mcPanel.arc p4g_savespr01.spr) — 41-46 the slot's difficulty (the Asian games draw English
+# CUSTOM … RISKY), 29 / 30+31 / 30+32 the prompts (save / load / delete)
+save.diff.0	FR	Personnalisé
+save.diff.0	DE	Benutzerdefiniert
+save.diff.0	IT	Personalizzata
+save.diff.0	ES	Personalizada
+save.diff.1	FR	Très facile
+save.diff.1	DE	Sehr einfach
+save.diff.1	IT	Molto facile
+save.diff.1	ES	Muy fácil
+save.diff.2	FR	Facile
+save.diff.2	DE	Einfach
+save.diff.2	IT	Facile
+save.diff.2	ES	Fácil
+save.diff.3	IT	Normale
+save.diff.4	FR	Difficile
+save.diff.4	DE	Schwer
+save.diff.4	IT	Difficile
+save.diff.4	ES	Difícil
+save.diff.5	FR	Très difficile
+save.diff.5	DE	Sehr schwer
+save.diff.5	IT	Molto difficile
+save.diff.5	ES	Muy difícil
+save.prompt.save	FR	Où voulez-vous sauvegarder ?
+save.prompt.save	DE	Wo möchtest du speichern?
+save.prompt.save	IT	Dove vuoi salvare?
+save.prompt.save	ES	¿Dónde quieres guardar?
+save.prompt.save	JP	どれにセーブしますか?
+save.prompt.save	KR	어디에 저장하겠습니까?
+save.prompt.save	SC	请问要保存到哪里?
+save.prompt.save	TC	要保存至何處呀？
+save.prompt.load	FR	Quelles données voulez-vous charger ?
+save.prompt.load	DE	Welchen Spielstand möchtest du laden?
+save.prompt.load	IT	Quali dati vuoi caricare?
+save.prompt.load	ES	¿Qué datos quieres cargar?
+save.prompt.load	JP	どのデータをロードしますか?
+save.prompt.load	KR	어느 데이터를 불러오시겠습니까?
+save.prompt.load	SC	请问要读取哪个数据?
+save.prompt.load	TC	要載入哪一個資料呢？
+save.prompt.delete	FR	Quelles données voulez-vous supprimer ?
+save.prompt.delete	DE	Welchen Spielstand möchtest du löschen?
+save.prompt.delete	IT	Quali dati vuoi eliminare?
+save.prompt.delete	ES	¿Qué datos quieres borrar?
+save.prompt.delete	JP	どのデータを削除しますか?
+save.prompt.delete	KR	어느 데이터를 삭제하시겠습니까?
+save.prompt.delete	SC	请问要删除哪个数据?
+save.prompt.delete	TC	確定要刪除嗎？
+# shops part 1 (12-29): facility/weapon.arc shop_daidarax2.spr — 74-78 the sell tabs, 85 Equipped, 87 Sell all materials; the key bar = the camp
+# art's pictures (c_main01x2.spr 134 Switch Goods)
+shop.tab.0	FR	Matériaux
+shop.tab.0	DE	Materialien
+shop.tab.0	IT	Materiali
+shop.tab.0	ES	Materiales
+shop.tab.0	JP	素材
+shop.tab.0	KR	소재
+shop.tab.0	SC	材料
+shop.tab.0	TC	材料
+shop.tab.1	FR	Armes
+shop.tab.1	DE	Waffen
+shop.tab.1	IT	Armi
+shop.tab.1	ES	Armas
+shop.tab.1	JP	武器
+shop.tab.1	KR	무기
+shop.tab.1	SC	武器
+shop.tab.1	TC	武器
+shop.tab.2	FR	Armures
+shop.tab.2	DE	Rüstung
+shop.tab.2	IT	Armature
+shop.tab.2	ES	Armadura
+shop.tab.2	JP	防具
+shop.tab.2	KR	방어구
+shop.tab.2	SC	防具
+shop.tab.2	TC	防具
+shop.tab.3	FR	Accessoires
+shop.tab.3	DE	Zubehör
+shop.tab.3	IT	Accessori
+shop.tab.3	ES	Accesorios
+shop.tab.3	JP	アクセサリー
+shop.tab.3	KR	액세서리
+shop.tab.3	SC	饰品
+shop.tab.3	TC	飾品
+shop.tab.4	FR	Consommables
+shop.tab.4	DE	Verbrauchbar
+shop.tab.4	IT	Consumabili
+shop.tab.4	ES	Desechable
+shop.tab.4	JP	消費物
+shop.tab.4	KR	소비물
+shop.tab.4	SC	消耗品
+shop.tab.4	TC	消耗品
+shop.equipped	FR	Équipés
+shop.equipped	DE	Ausgerüstet
+shop.equipped	IT	Equipaggiato
+shop.equipped	ES	Equipado
+shop.equipped	JP	装備中
+shop.equipped	KR	장비중
+shop.equipped	SC	装备中
+shop.equipped	TC	裝備中
+shop.sell_all	FR	Vendre tous les matériaux
+shop.sell_all	DE	Alle Materialien verkaufen
+shop.sell_all	IT	Vendi tutti i materiali
+shop.sell_all	ES	Vender todos los materiales
+shop.sell_all	JP	素材をすべて売る
+shop.sell_all	KR	소재를 전부 매각
+shop.sell_all	SC	出售所有材料
+shop.sell_all	TC	出售所有材料
+shop.kh.goods	FR	Changer d'articles
+shop.kh.goods	DE	Waren wechseln
+shop.kh.goods	IT	Cambia merce
+shop.kh.goods	ES	Cambiar bienes
+shop.kh.goods	JP	物品リスト切替
+shop.kh.goods	KR	물품 리스트 전환
+shop.kh.goods	SC	切换物品清单
+shop.kh.goods	TC	變換物品清單
+# shops part 1 (12-29): shop_daidarax2.spr 52 — the New Item badge (entry +0x08 = 1)
+shop.new	FR	Nouvel objet
+shop.new	DE	Neues Item
+shop.new	IT	Nuovo oggetto
+shop.new	ES	Nuevo objeto
+shop.new	JP	新
+shop.new	KR	新
+shop.new	SC	新
+shop.new	TC	新
+fish.bait.prompt	FR	Quel appât utiliser ?
+fish.bait.prompt	DE	Welchen Köder willst du benutzen?
+fish.bait.prompt	IT	Quale esca vuoi usare?
+fish.bait.prompt	ES	¿Qué cebo quieres usar?
+fish.bait.prompt	JP	どの餌を設置しますか?
+fish.bait.prompt	KR	어떤 모이를 설치하겠습니까?
+fish.bait.prompt	SC	要布下哪种诱饵呢?
+fish.bait.prompt	TC	要佈下哪種誘餌呢?
+townmap.school	FR	Lycée Yasogami
+townmap.school	DE	Yasogami High School
+townmap.school	IT	Liceo Yasogami
+townmap.school	ES	Instituto Yasogami
+townmap.school	JP	八十神高等学校
+townmap.school	KR	야소가미 고등학교
+townmap.school	SC	八十神高级中学
+townmap.school	TC	八十神高級中學
+townmap.shopping	FR	Quartier commerçant central
+townmap.shopping	DE	Shoppingviertel
+townmap.shopping	IT	Zona commerciale centrale
+townmap.shopping	ES	Calle comercial
+townmap.shopping	JP	稲羽中央通り商店街
+townmap.shopping	KR	이나바 중앙로 상점가
+townmap.shopping	SC	稻羽中央大道商店街
+townmap.shopping	TC	稻羽中央大道商店街
+townmap.junes	FR	Grand magasin Junes
+townmap.junes	DE	Junes Kaufhaus
+townmap.junes	IT	Grandi magazzini Junes
+townmap.junes	ES	Grandes almacenes del Junes
+townmap.junes	JP	ジュネス 八十稲羽店
+townmap.junes	KR	쥬네스 야소이나바점
+townmap.junes	SC	朱尼斯 八十稻羽店
+townmap.junes	TC	朱尼斯 八十稻羽店
+townmap.samegawa	FR	Plaine inondable de la Samegawa
+townmap.samegawa	DE	Samegawa-Flussaue
+townmap.samegawa	IT	Banchina del fiume Samegawa
+townmap.samegawa	ES	Lecho del río Samegawa
+townmap.samegawa	JP	鮫川河川敷
+townmap.samegawa	KR	사메강 하천부지
+townmap.samegawa	SC	鲛川河堤
+townmap.samegawa	TC	鮫川河堤
+townmap.school_road	FR	Chemin de l'école
+townmap.school_road	DE	Schulstrasse
+townmap.school_road	IT	Strada della scuola
+townmap.school_road	ES	Camino a la escuela
+townmap.school_road	JP	通学路
+townmap.school_road	KR	통학로
+townmap.school_road	SC	上学路
+townmap.school_road	TC	通學路
+townmap.dojima	FR	Maison des Dojima
+townmap.dojima	DE	Heim der Dojimas
+townmap.dojima	IT	Residenza Dojima
+townmap.dojima	ES	Residencia Dojima
+townmap.dojima	JP	堂島宅
+townmap.dojima	KR	도지마 가
+townmap.dojima	SC	堂岛家
+townmap.dojima	TC	堂島家
+townmap.okina	FR	Okina
+townmap.okina	DE	Okina
+townmap.okina	IT	Città di Okina
+townmap.okina	ES	Okina
+townmap.okina	JP	沖奈市
+townmap.okina	KR	오키나 시
+townmap.okina	SC	冲奈市
+townmap.okina	TC	沖奈市
+townmap.beach	FR	Plage Shichiri
+townmap.beach	DE	Shichiri-Strand
+townmap.beach	IT	Spiaggia Shichiri
+townmap.beach	ES	Playa Shichiri
+townmap.beach	JP	七里海岸
+townmap.beach	KR	시치리 해안
+townmap.beach	SC	七里海岸
+townmap.beach	TC	七里海岸
+album.mark.lover	FR	Amante
+album.mark.lover	DE	Geliebte
+album.mark.lover	IT	Amante
+album.mark.lover	ES	Amante
+album.mark.lover	JP	恋人
+album.mark.lover	KR	연인
+album.mark.lover	SC	恋人
+album.mark.lover	TC	戀人
+album.mark.friend	FR	Ami(e)
+album.mark.friend	DE	Freund(in)
+album.mark.friend	IT	Amico/a
+album.mark.friend	ES	Amigo/a
+album.mark.friend	JP	親友
+album.mark.friend	KR	친구
+album.mark.friend	SC	挚友
+album.mark.friend	TC	摯友

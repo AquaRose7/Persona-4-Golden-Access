@@ -1,0 +1,6 @@
+# E448_500 (0:13): {player}'s room on the morning of the ski trip; Teddie fusses over the packing.
+^Today is the day => {player}'s room: {player} stands by the orange door while Teddie moves about by the black metal shelf.
+0:04.2 Teddie paces back and forth, glancing around the room.
+^Did you make sure to pack => Teddie spreads an arm out to the side.
+^Now that's my Sensei => Orange flowers float above Teddie as he flings out an arm.
+^C'mon, let's get this snow => Teddie leaps, spinning, and yellow flowers burst above him.

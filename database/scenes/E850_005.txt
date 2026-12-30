@@ -1,0 +1,8 @@
+# E850_005 (0:12): Okina Station, a Sunday outing with Yumi, who meets Daisuke.
+^Okina Station => A wide staircase between two escalators, with a clothes shop at the left.
+@You came with Yumi => Yumi stands on the left, {player} beside her, both facing the stairs.
+0:04.6 Daisuke walks in from the left.
+@Hey, Daisuke => Daisuke raises one hand to the back of his head.
+^You--! You're the worst liar => Yumi throws both arms out, scowling.
+@Today is sure to be an entertaining day => Yellow music notes pop up above the three.
+^The three of you spend => The screen fades to black.

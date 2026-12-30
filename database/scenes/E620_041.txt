@@ -1,0 +1,20 @@
+# E620_041: Chinese Diner Aiya, Kou's Social Link rank 4; Kou talks about his family over a meal.
+0:00.2 Chinese Diner Aiya.
+^Man, this place has been calling => {player}, Kou and Daisuke sit in a row at the counter. Kou now wears the Yasogami uniform; bowls of food steam on the counter before the three.
+^...How'd it go => Daisuke looks at Kou, brows lifted.
+^What, the dream => Kou grins and waves a hand.
+^Daisuke told you all about it => Kou's eyes close as he laughs.
+^Just the other day I was greeting => Kou tilts his head, grinning.
+^Seriously, I have to laugh at myself => Kou's mouth twists in a wry laugh.
+^Anyway, if you ever run into => Kou glances aside with a crooked smile.
+^"Kou-sama"? => A blue drop of sweat beads above Daisuke's head.
+^Yep... That's what they call me => Kou smiles, a little sad.
+^I don't know, man => Daisuke frowns, his eyes on Kou.
+^Ahh, it doesn't matter => Kou waves it off with a smile.
+^We're an old-fashioned family => Kou's gaze drifts away from the others.
+^Her name's Sachiko => Kou's smile softens as he speaks of the girl.
+^Isn't it? => Kou smiles, his eyes closing.
+^It's better this way => Kou's eyes lower to the counter.
+0:09.4 {player}, Daisuke and Kou eat in silence over their bowls.
+^Sorry. Didn't mean to put a damper => Kou flashes a grin and lifts a hand.
+^Just forget I said any of that => Kou smiles broadly, eyes bright.

@@ -1,0 +1,9 @@
+# E448_523 (0:21): a mountain road, 12 February; Naoto and {player} are lost in the snow.
+0:00.5 A mountain road in snow, dim and blue-gray; bare dark trees scatter the slope, a dim mist beyond.
+0:03.2 Naoto and {player} trudge along it.
+^You've walked quite a bit => Naoto carries blue skis over one shoulder, and {player} follows with skis on a shoulder too.
+^Um...! Is this => Naoto stops and looks about at the trees.
+0:08.0 Naoto and {player} stand close in the falling snow.
+^A-Ah...! => Naoto's eyes go wide as they look at the cottage.
+0:13.8 A wooden cottage with a deep cap of snow sits beside a black rock face.
+0:17.2 Naoto and {player} walk toward the cottage through the snow.

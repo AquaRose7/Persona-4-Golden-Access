@@ -1,0 +1,6 @@
+# E218_001 (0:20): {player}'s room, midnight of June 4; he waits before the old TV.
+0:00.2 In {player}'s dim room he stands barefoot on the checkered carpet, in his night wear.
+0:03.0 He walks to the orange door, turns, and stops before the dark curtains.
+0:09.0 {player} turns from the window and walks back across the carpet.
+0:11.0 He crosses the dark room toward the old TV on its stand.
+0:14.2 He stops before it; its screen glows a dull gray-green and shows no one.

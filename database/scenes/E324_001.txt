@@ -1,0 +1,7 @@
+# E324_001 (0:15): the school's ground-floor corridor, 27 October early morning; students read the pageant notice on the bulletin board, Yosuke asks {player} to the roof.
+0:00.3 The school's ground-floor corridor again: worn reddish planks, tall paned windows, a dark bulletin board on the wall.
+0:02.3 Nine students in black uniforms crowd the board, backs turned; {player} comes down a few steps at the back.
+^There's a headline => White burst marks flash over several heads as the students read; {player} waits at the left.
+@Naoto's that boyish => A white burst mark flashes over a student's head at the back left.
+0:10.0 Yosuke runs in from the front toward {player}, white burst marks popping over three heads.
+^She looked pretty serious => Yosuke stands at {player}'s side, facing him, brows drawn, worried.

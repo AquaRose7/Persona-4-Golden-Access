@@ -1,0 +1,18 @@
+# E720_005 (0:26): the day care's play yard after school; {player} is introduced as a helper; Social Link start.
+0:00.5 The day care's play yard: a wooden shelter with thick posts and a beam frame roof stands over a log picnic table and two log benches on a plank deck.
+^introduced to the children => Beyond the deck lies a grassy yard with a rough wooden fence and a long bench against it, and a row of full trees behind.
+^introduced to the children => {player} stands at the shelter in a cream apron with a red band; two children in front look up at him, two more sit at the table.
+^Mister, do you have => A boy in a green top peers up at {player} with a wide-eyed grin.
+^Don't ask him that => A girl in a pink top and a green skirt turns on the boy and scolds him, one hand raised.
+^Let's play tag => A boy in a dark blue top runs in from the left and slaps {player}'s arm.
+^You survived the children => The children tug at {player}'s apron and sleeves from all sides while he turns about.
+0:07.5 Only the boy in the dark blue top is left, alone at the deck's left edge.
+0:11.0 A woman in a yellow apron crosses the deck.
+^How are things => She has a short brown bob, a teal top and a dark green skirt under the apron; she stops beside {player}.
+0:15.0 A woman with wavy brown hair swept back walks across the grass from the left.
+^Hi, Yuu-kun => She wears a dark top, a pale skirt and a gold pendant; she smiles at the boy, gray eyes, red lips.
+@Whatever => The boy stays beside {player}, arms at his sides, his face turned away from her.
+^Are you... one of the supervisors => She looks at {player} and tilts her head.
+@I see... => She smiles with her eyes closed.
+0:21.8 The woman and the boy walk off.
+^You finished your job => Black fills the screen.

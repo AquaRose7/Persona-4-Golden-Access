@@ -1,0 +1,11 @@
+# E386_003 (0:26): a foggy empty road, 3 December evening; Teddie alone in his bear suit.
+0:00.3 A cracked gray road runs away into thick pale blue fog, a broken white line down its middle.
+0:02.2 A blinding white glare floods everything, then thins away.
+0:04.6 Cold haze over the gray asphalt; no houses, trees or signs. Teddie, in his bear suit, trudges out of it, head low, arms hanging.
+^Where... am I => Teddie stops short and looks about, his eyes wide.
+0:09.9 Teddie turns his back and walks off down the road.
+^Is this... Teddie's world => Now the sky shows: gray-violet cloud veined with faint threads of pale light, a white glow low in the fog.
+^I couldn't do anything => Teddie stands with his back turned, small on the empty road.
+^Why do I even exist => A gray cloud of gloom swirls over his head.
+0:21.0 Teddie stays alone on the road, his back turned.
+0:22.6 The sky fills the scene, darkening cloud with a white glow in the fog below.

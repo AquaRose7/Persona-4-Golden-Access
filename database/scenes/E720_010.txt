@@ -1,0 +1,6 @@
+# E720_010 (0:09): the day care's play yard; rank 1; the children run riot.
+0:00.4 The day care's play yard.
+^I don't wanna play house => Children run in circles around {player}, who stands in the yard in his apron.
+^Once again, the children tug => Children pull at {player}'s apron from both sides as he turns about.
+0:06.3 {player} and the day care supervisor stand beside the log table.
+^HUHU => White burst marks flash above the supervisor's head as she faces {player}.

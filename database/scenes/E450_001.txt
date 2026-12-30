@@ -1,0 +1,7 @@
+# E450_001 (0:14): the Velvet Room, April 29 evening; Igor says the way is too dangerous and offers a choice.
+0:01.5 The Velvet Room again, seen from the bar end, its windows full of white mist.
+0:03.3 Igor sits hunched at the little table, between a girl in a blue cap and Margaret.
+^Are you awake => The girl in the blue cap with striped stockings, Marie, sits on the left sofa, arms folded.
+^Are you awake => Igor leans forward over his clasped hands, eyes wide, a thin grin on his face.
+@Are you awake => Margaret sits straight at his side, hands resting on her dark book, eyes lowered.
+^The scene before you is growing dark => The blue light and the figures fade slowly into black.

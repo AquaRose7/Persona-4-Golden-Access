@@ -1,0 +1,12 @@
+# E168_001 (0:18): the Velvet Room, April 17; Igor and Margaret speak, and a new girl is introduced.
+0:00.2 The Velvet Room, blue and glowing: Igor hunched at the table, Margaret beside him.
+0:02.0 A girl in a blue cap and red plaid skirt stands, arms crossed.
+^The tome you see => Margaret, now seated, holds up her dark book.
+^...Marie => The girl in the cap lifts her chin, scowling.
+@Nice to meet you => Marie looks aside with a flat, unimpressed stare.
+^Ohhhh... Maybe => Marie squints at {player}, head tilted.
+^Shut up! => Marie bristles and leans toward Margaret, glaring.
+@please understand that she => Margaret keeps her hand raised and her face calm.
+0:11.0 The view swings back from the bar toward Igor's table.
+^Do you recall my words => Igor leans forward over his clasped hands, grinning wide.
+0:13.2 Igor, Margaret and Marie sit still as the blue room washes out to white.

@@ -1,0 +1,7 @@
+# E570_030 (0:18): Inaba Municipal Hospital's hallway; {player} sees an old lady in black.
+^Inaba Municipal Hospital, hallway => The hospital hallway again. {player} stands at a tall window, wiping the glass.
+0:05.0 {player} walks along the windows and stops, looking down the hall.
+0:08.0 Far down the hall, a small dark figure moves toward him with slow steps.
+^You see an old lady => A tiny, stooped old woman stands at the far end, in a black mourning dress and a small black hat with a veil, leaning on a thin cane.
+^My... => Under the veil her face is lined and sad. Her hair is short and lilac-gray, and a string of pearls lies at her collar.
+0:15.0 The old woman turns and shuffles away down the hall, her cane before her.

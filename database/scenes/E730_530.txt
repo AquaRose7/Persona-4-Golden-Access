@@ -1,0 +1,18 @@
+# E730_530 (0:24): Adachi's Social Link, rank 4; the Dojima living room, dinner with Nanako.
+0:01.5 Nanako crosses to the low table, where {player} and Adachi sit.
+^Today, we're having shoe => Nanako beams, her eyes closed.
+^Shoe? Oh => Adachi raises one hand, puzzled.
+^Hey, you did it => He grins and holds a hand out toward her.
+^Do you like stew => Nanako beams again, eyes closed, a white burst above her head.
+^Kind of? => A question mark floats above Nanako.
+^So I heard you were moving => Adachi smiles, cheerful, one hand on the table.
+^Uh, sorry, sorry => His eyes go wide and he waves a hand.
+^Umm... Hey, Nanako => A swirl mark spins above Adachi's head.
+0:10.3 Adachi leans over the table toward Nanako, one hand raised.
+^Nah, this time => He grins wide, his eyes bright.
+0:14.9 Adachi leans across the table toward {player}, his hands moving.
+^Wow! You're the best => Yellow sparkles burst above Nanako; her cheeks flush and she smiles, eyes closed.
+^I'm pretty good with my hands => Adachi gestures lightly with one hand.
+^That's smelling pretty good => He sniffs the air, grinning, and dark marks flick above his head.
+^It's STEW => Nanako flinches, white marks flashing above her.
+^WRONG => Adachi waves one hand, smiling.

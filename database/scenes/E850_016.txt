@@ -1,0 +1,17 @@
+# E850_016 (0:11): the Junes food court, studying with Yosuke, Chie, Naoto and Rise.
+^Junes, Food court => The Junes food court. Yosuke, Rise and Naoto sit on one side of a long wooden table, Chie and {player} on the other, with another friend beside them, open notebooks between them.
+^It's getting to be a custom => Yosuke winks and tilts his head.
+^Borrowing notes is getting => Chie sits upright, her eyes half closed.
+^Is that your way of saying => Yosuke raises his eyebrows at Chie.
+^Could be => Chie gives a small nod.
+^Hmhm, Yosuke-san and Chie-san => Naoto looks down, eyes lowered.
+^Why don't you two date => Rise leans forward, smiling.
+^Never! => Chie's eyes snap wide.
+@That was quick => Yosuke stares at her, his mouth hanging open.
+^You too, Naoto-kun => Rise looks across at Naoto, grinning.
+^Please, stop it => Naoto glares, brows drawn together.
+^Hey, Senpai... Wouldn't Kanji => Rise smiles at {player}.
+^Come now => Naoto looks stern; a gray puff bursts beside her head.
+^That's enough, guys => Yosuke closes his eyes and sighs.
+^It promises to be an entertaining day => Yellow music notes pop up above the table.
+^You didn't make any progress => The screen fades to black.

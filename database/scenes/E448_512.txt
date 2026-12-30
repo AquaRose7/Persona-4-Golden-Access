@@ -1,0 +1,11 @@
+# E448_512 (0:17): the ski slope, 12 February; time alone with Rise.
+^You and Rise enjoyed => A wide white slope in daylight, with an orange net fence along one side and snow-dusted pines behind it.
+^You and Rise enjoyed => Skis and a snowboard stand upright in the snow beside a red sled.
+^But I think I'm looking pretty good => Rise stands on skis beside {player}; she turns to him with a bright, proud smile.
+^I was in horrible condition => Rise's smile fades and her eyes drop to the snow.
+^But, I have to thank fate => She lifts her head again, smiling gently.
+^Ahaha, sorry => Rise gives a small, apologetic smile.
+^Um... Which way is the lodge => Rise tilts her head and looks around the slope.
+^I'm sorry, I just thought => Rise smiles sheepishly, brows raised.
+^You don't sound so sure => A blue sweat drop slides down beside Rise's head.
+^The snow is rapidly => A snowy road; Rise carries her skis on one shoulder, {player} stands beside her.

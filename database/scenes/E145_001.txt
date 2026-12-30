@@ -1,0 +1,17 @@
+# E145_001 (0:24): inside the TV, April 15 after school; inside the liquor store's twisted copy; Yosuke meets his double.
+0:00.4 Dim blue light fills a cramped liquor store, its floor crowded with stacked steel kegs and wooden barrels.
+0:04.0 Red and blue banners hang over an orange-and-green flowered floor, drink fridges glowing at the back.
+^Dammit, not again => {player} and Yosuke stand in the middle of the floor.
+^Dammit, not again => Yosuke clenches his jaw and glares at the floor.
+^Saki, how many times => The two stand frozen, heads lifted toward the shouting.
+^You know what the neighbors => Yosuke shifts his weight, fists balled at his sides.
+@Senpai really saw things => Yosuke spreads both arms wide, shaking his head.
+0:09.0 {player} walks across the floor toward a wooden counter heaped with bottles and cardboard boxes; Yosuke follows.
+0:13.0 Both stand at the counter, bent over a litter of torn, scattered photographs.
+^It's the photo we took => Yosuke leans down, brow creased, and picks up a scrap.
+^so sad => Beyond them, the shop's far corner rises in stacked kegs and barrels.
+^H-Huh? Two Yosukes => Far back by the blue banner, a figure with Yosuke's hair and clothes stands with arms folded.
+^Hahaha... Yeah, right => The second Yosuke steps closer; he has no glasses, and his eyes glow yellow above a wide, mocking grin.
+@Hahaha... Yeah, right => Yosuke backs away a step, mouth open, the color gone from his face.
+^What are you!? Who are you => Yosuke flings both arms out, shouting at his double.
+@You can't be me => The other Yosuke grins wider, yellow eyes blazing, as the scene fades.

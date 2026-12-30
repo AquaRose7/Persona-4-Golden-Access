@@ -1,0 +1,15 @@
+# E470_002 (0:04): Class 2-2, April 26 morning; Mrs. Nakayama's lesson, and she calls on Chie.
+0:00.2 Class 2-2 again: wooden desks on dark parquet, students in black uniforms, Chie on her feet with hands on her hips.
+^I've heard there's a mysterious animal => At the blackboard stands the teacher: a slim woman with wavy brown hair to her shoulders, in a white jacket.
+^I've heard there's a mysterious animal => She raises one hand beside her face, eyes wide, and speaks.
+^Even animals can learn => She shakes her head and gives a wry little shrug as she talks about money.
+^Tell me which of these don't exist => Mrs. Nakayama points a finger down the rows of desks, looking straight at Chie.
+^Uh... Which one was it => Chie twists round toward {player}, brows knit, her mouth hanging open.
+^I don't think I've heard of any => She leans in close, eyes pleading, her hands clasped before her.
+^Oh, that one => Chie's eyes widen and she glances back toward {player}, her lips parted.
+^I can hear you => Mrs. Nakayama glares down the room, one hand lifted, a frown on her face.
+^Deep, huh => Mrs. Nakayama stands still before the board, then waves a hand dismissively.
+^What did she mean => Chie winks at {player}, her head tilted, a small grin on her lips.
+@Maybe you should apologize => The class bends over its desks as the room goes dark.
+^Guess she knew I was asking you => Chie winks, head tilted, a small grin on her lips.
+^But... thanks => Chie smiles warmly.

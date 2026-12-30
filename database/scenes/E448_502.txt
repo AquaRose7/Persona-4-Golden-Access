@@ -1,0 +1,51 @@
+# E448_502 (0:48): 11 February evening, the lounge on the ski trip; the friends tell ghost stories, a blackout, and Teddie.
+^After dinner => A lounge with a dark polished wooden floor and cream plaster walls crossed by dark beams. At the back is a brick fireplace with a dark mantel, a small clock and a framed picture of mountains.
+^After dinner => A long, low wooden table stands on a brown-and-red patterned rug, scattered with snack bags, bottles and boxes on a white lace runner.
+^After dinner => Olive-green quilted sofas face each other across the table. Tall windows with teal curtains look out on a dark balcony with a crossed wooden rail, and a green plant stands by the fireplace.
+^After dinner => At the left are a floor lamp and a small round red side table with orange flowers. A white Junes bag and a brown paper bag lie on the right-hand sofa.
+^Is Teddie still => On the left sofa sit Chie, Rise and Yukiko in a row, with Kanji at its near end.
+^Is Teddie still => {player} and Naoto sit side by side on the right sofa, and Yosuke stands at the balcony window.
+^Is Teddie still => Yosuke turns from the window to face the others.
+^Sheesh => Yosuke shakes his head with his eyes shut.
+^You say that => Chie looks across at Yosuke.
+^Whaaat => Rise's mouth drops open in protest.
+^Dude, how awesome => Yosuke grins and winks, one arm spread wide.
+^No. => Yukiko fixes him with a flat, steady stare.
+^Sorry, were you going => Yukiko tilts her head with a small, polite smile.
+^Tell ghost stories => Yukiko smiles brightly, her eyes shining.
+^Isn't that usually a summer => Chie shrinks back, eyes wide.
+^Huh? Could it be => Yosuke points toward Rise, an orange question mark above his head.
+^Oh, our inn => Yellow flowers float by Yukiko's head as she smiles.
+^F-Folklore => Naoto stands by the sofa, talking fast with a nervous frown.
+^You're scared too => Yosuke grins and winks.
+^This is starting => Yosuke grins, a few orange flowers drifting by his head.
+^How are you and scary => He turns toward {player}, one hand raised.
+^Will you stop callin => Kanji jumps up, orange anger marks by his head.
+0:20.2 From above, the friends sit round the table; Yosuke stands at the fireplace end.
+^Aaaaaaaaaah => Chie jumps to her feet with a shriek.
+^Eeeek => Yukiko laughs with her eyes shut, yellow flowers floating beside her.
+^That's not denying it => Rise pulls a face, mouth open.
+^Wait, did she die => An orange question mark appears above Yosuke.
+^Well, you're next => Yosuke winks and gestures toward {player}.
+@You decide to tell them => {player} raises a hand and begins to speak.
+^So? So? => Yukiko leans forward eagerly.
+^Ooh, one time, at the inn => Yukiko's face lights up.
+^Wh-Wh-What was that => The friends jump and glance around the room.
+^I-It's just our imaginations => Yosuke waves a hand, a strained look on his face.
+^Waaaaaaaaah => The lights go out and the screen turns black.
+0:37.4 Darkness, then dim light returns.
+0:38.9 Rise and Chie cling to each other on the left sofa; Naoto crouches on the right, hands over her head.
+^To think you're eating => Teddie's big round bear head looms at the far end of the table, glaring.
+0:43.8 Chie, Rise and Naoto close in on the bear.
+^Wha... Babes => Teddie sits slumped on the table, eyes dazed, as Rise, Chie, Yosuke and Naoto stand round the bear.
+^So it was Teddie => Yosuke closes his eyes with a pained grimace.
+^And? And? What happened => Yukiko beams from the sofa, yellow flowers drifting by her head.
+^Yeah, you say that => Yosuke keeps his wink, one hand held out as he teases {player}.
+^Wait, seriously => Yosuke's brows lift and his mouth falls open in surprise.
+^W-Well, I'm not gonna lie => Yosuke's eyes slide aside, uneasy, his mouth a little open.
+^C'mon, this isn't a ghost story => Yosuke frowns, one brow raised, unimpressed.
+^No, no! You can't stop => Yosuke's eyes go wide and his mouth hangs open in alarm.
+^You're gonna do this too => Rise's mouth pinches in a pout as blue sweat drops slide above the friends on the left sofa.
+^It doesn't have to be all that scary => Yosuke smiles and winks, coaxing {player}.
+^Say whatever you want => Yukiko smiles at {player} with her head tilted, encouraging.
+^No, it's not okay => Chie stares wide-eyed, her mouth open in protest.

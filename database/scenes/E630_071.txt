@@ -1,0 +1,23 @@
+# E630_071: Chinese Diner Aiya, Daisuke's Social Link rank 7 (part); Kou confides his worry about Daisuke.
+0:00.2 Chinese Diner Aiya. Kou and {player} sit side by side at the counter.
+^You probably guessed this => Kou leans toward {player}, his face serious.
+^You've noticed him slacking => Kou looks off to one side, brows drawn.
+^But now he's half-assing => Kou's face tightens, lips pressed together.
+^He took it seriously => Kou turns his gaze back to {player}.
+@...He's fooling himself => Kou shakes his head slowly.
+^It just pisses me off => Kou scowls, mouth turned down.
+^Ya know, his new attitude => Kou's face turns thoughtful, brows lifted.
+^You think it could be related => Kou tilts his head toward {player}.
+^You think so too => Kou's brows lift and he gives a small nod.
+^I'm only telling you this => Kou lowers his voice and drops his gaze.
+^See, Daisuke had a girlfriend => Kou looks down at the counter, speaking slowly.
+^She made a big scene => Kou's mouth twists in distaste.
+^At the rate he's going => Kou sighs, shoulders sagging.
+^What do you think => Kou looks at {player}, waiting.
+^Yeah, I think so too => Kou nods firmly, eyes on {player}.
+^Whoa! => Kou's eyes go wide and he straightens.
+^I just had a great idea => Kou grins, pleased with himself.
+^You're with me on this => Kou leans in, eager.
+^Alright! Now we're talking => Kou beams, fist raised.
+@By worrying about Daisuke with Kou => A card with a blue-green figure turns in the air in a burst of yellow shards.
+^I'll set everything up => Kou grins wide and points at {player}.

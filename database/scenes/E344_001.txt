@@ -1,0 +1,23 @@
+# E344_001 (0:42): the Junes grocery department, 5 November evening; Yosuke and Teddie ring around about Dojima's house.
+^Meanwhile, at the Junes grocery department => The Junes grocery department again, bright and busy, with a snack stand of boxes under a yellow sign and gray swing doors in the back wall.
+^Meanwhile, at the Junes grocery department => Yosuke and Teddie are in Junes aprons again; Yosuke stacks boxes on the stand while Teddie stands by him. Teal shopping baskets sit on the checkered floor.
+^Why do I have to pitch in => Yosuke bends over the boxes, his shoulders sagging.
+^It's because I'm not working hard => Teddie turns his bright face toward Yosuke.
+^Why am I taking care of you => A gray cloud puffs over Yosuke's head as he scowls.
+^Hang onto it => Yosuke hands Teddie a phone.
+^I've entered the information age => Teddie holds the phone up in both hands, his blue eyes wide.
+^Th... Th-Thank you => Teddie smiles shyly, his cheeks pink.
+^press this button => Yosuke points at the phone.
+0:08.6 Yosuke pulls out his own phone and holds it to his ear, waiting.
+0:12.2 Teddie leans in beside him, watching.
+0:16.4 Teddie crouches by the stand and loads snack boxes into a teal basket.
+^I wanna go to Nana-chan's place => Teddie stands up with the full basket on his arm, his eyes wide and pleading.
+^We're not going => A blue sweat drop pops out beside Yosuke's head.
+^Oh, I get you => Yosuke tilts his head, his eyes lifting in thought.
+^Okay okay, I hear you => Yosuke gives in with a sigh.
+^Hang on a sec => Yosuke raises a hand, then lifts the phone to his ear.
+0:22.3 Yosuke stands with the phone at his ear, listening to it ring. Teddie waits beside him with the basket.
+0:29.8 Yosuke dials again and holds the phone to his ear.
+^W-Wait, what => Yosuke's eyes go wide.
+0:35.6 Teddie reaches in and takes the phone from Yosuke.
+^Weird letter...? => Yosuke crosses his arms, his brows knit.

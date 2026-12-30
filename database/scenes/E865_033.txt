@@ -1,0 +1,4 @@
+# E865_033 (0:03): {player}'s room; the envelope-making job.
+0:00.3 In {player}'s room, {player} sits at the low orange table, a stack of paper in front of him.
+@quietly continued => His hands fold and press the paper into envelopes, one after another.
+@better than your set goal => The screen fades to black.

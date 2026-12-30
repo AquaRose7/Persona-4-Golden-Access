@@ -1,0 +1,16 @@
+# E20B — the last fight (encounter 523), both of its forms. Written 2026-12-27 from the real fight (slot 12, test line "battle 523"),
+# a picture at each line. Words as the looks (boss_looks em10B, then em10E). Her first form turns impervious near the end of its HP;
+# the Orb of Sight scene (its script's TRANSFORM — reached in the test game with flag 5617) reveals her second form in the same
+# battle. At 5 % she casts Thousand Curses on one member a turn until the leader stands alone; her last line, and the curse takes
+# him too — the story goes on (the leader's awakening scene, scenes/E440_001).
+# A friend's lines that play only when they are in the party add nothing on screen.
+start => Above a sea of blue cloud, great red arches rise like ribs against a dark red, starry sky, and the party stands on a round floor of dark red rings.
+^Knowledge of the truth is not everything => Izanami, a tall, pale figure in vast pleated white robes that fan out like wings hangs before them, a red band across her eyes, long braided cords of black and white spreading from her head.
+^Yet drunk with truth => Seen from below, a red sash crosses in a big X over her robes, stars and a glowing nebula behind her.
+^Now, learn for yourselves => Seen from behind and above, she towers over the party on the round red floor.
+^Well then... Allow me to show you => In the dark, the leader raises a hand and a blazing orb of light bursts above it, rays shooting out in every direction; its light falls on her and turns her robes a burnt, blotched red, and then everything goes white.
+^I... am a god => Izanami-no-Okami, her true form, rises: a great tangle of twisted limbs of dark red and purple bone ending in clawed hands, the white robes hanging from it in torn ribbons, a mass of black hair spreading above a small, red, skeletal face.
+^I'll teach you the truth => Seen whole, the tangle of bony limbs spreads wide across the stars, her small, red, skeletal body at its top among the torn white robes.
+^The stage is already set => From the front, a long, spiked red spine rises before the party, ringed by many-jointed limbs spread wide like a giant spider's legs.
+^Goodbye... Accept the reality => Seen from the side, her small, red, skeletal body leans forward, one bony hand reaching out, her braided cords streaming back behind her and her white robes spread wide beneath, stars and a red and pink nebula behind.
+^It's unfortunate that our battle must end => Her small, red, skeletal body sits up tall in the middle of her spread white robes, braided black cords fanning up against a blazing pink and gold nebula.

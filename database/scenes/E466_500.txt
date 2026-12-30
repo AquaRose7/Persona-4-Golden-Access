@@ -1,0 +1,6 @@
+# E466_500 (0:11): 8 December early morning; {player}'s room; Marie phones.
+0:00.3 {player}'s room again, early morning; he stands by the orange door.
+0:02.1 He draws out a phone and lifts it to his ear.
+^Hello? It's me => Marie's face, blue cap tilted, fills the right side.
+0:06.0 {player} lowers the phone, turns, and walks toward the low table.
+0:08.6 He stands on the checkered carpet, hands at his sides, as the screen fades to black.

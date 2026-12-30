@@ -68,7 +68,7 @@ internal sealed unsafe class BugCatchingCue
         if (!_tipSpoken)
         {
             _tipSpoken = true;
-            Speech.Say("Press Action on the chime.", false);
+            Speech.Say(ModWords.Fill("bug.hint", "Press {action} on the chime.", ("action", KeyHelp.ActionKey())), false);
         }
 
         bool fired = false;

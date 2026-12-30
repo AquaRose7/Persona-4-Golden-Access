@@ -1,0 +1,12 @@
+# E860_065 (0:08): Chinese Diner Aiya, a meal at the counter.
+0:00.3 Chinese Diner Aiya. {player} sits on a counter stool.
+^Aiyaaaa! You must be => The Aiya owner stands behind the counter, facing {player}.
+^My daughter goes there too => The owner keeps his eyes on {player}.
+^After finishing your meal => The screen fades to black.
+^You ate the Mabo Tofu Combo => {player} eats with chopsticks, head bowed over the counter.
+^Despite your fear => {player} keeps eating, head bent low.
+^After waiting for a while => {player} waits on the stool, then bends over the counter to eat.
+^You feel tired => {player} sits with head bowed.
+^You ate the Steak Bowl => {player} eats with chopsticks, head bowed over the bowl.
+^However, because you ordered it => {player} bends over the bowl and keeps eating.
+^You still can't see the rice => {player} sits bent over the bowl, chopsticks in hand.

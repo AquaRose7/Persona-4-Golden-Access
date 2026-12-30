@@ -1,0 +1,21 @@
+# E700_090 (0:25): the drama club room after school; Yumi cries about her father; Social Link rank 9.
+^Yasogami High drama club => The drama club room.
+^You participated in the acting exercises => The members stand about the room in pairs, scripts in their hands, practising lines.
+^Yumi is back for the first time => Yumi stands among them with her arms at her sides, her eyes unfocused.
+0:02.4 Only Yumi and {player} stand among the desks.
+^Oh... Sorry, I didn't realize => Yumi blinks and looks up, her brows low and her smile faint.
+^After trying to act again => Yumi's eyes are lowered, her lips pressed thin.
+^I can't become a different me => Yumi's face tightens, her eyes shining.
+^There's... There's no one who will say my name => Yumi stands with her head bowed, her hands hanging.
+^No one, anywhere => Yumi's mouth quivers and her brows pinch.
+^Yumi clenches her teeth => Her jaw is tight.
+^Huh...? => Yumi lifts a hand to her mouth.
+^Yumi begins to cry like a dam => Tears run down Yumi's face; her shoulders shake.
+^I wanted to know why he left us => Yumi looks at {player}, her mouth open and her brows drawn up.
+^...I just wanted to run away => Yumi turns half away from {player}, her gaze on the floor.
+^What... What should I do now => Yumi looks up again, tears on her cheeks.
+0:18.5 Yumi walks slowly between the desks, her head lowered.
+^Yumi tries to smile as she cries => Yumi turns back toward {player}, a wavering smile on her wet face.
+^Don't... leave me alone => Yumi's cheeks are flushed, her eyes glistening.
+^After waiting for Yumi to calm down => Black closes in a shrinking circle round the empty desks.
+^What...? *sob* => {player} steps to Yumi and wraps his arms round her, holding her close.

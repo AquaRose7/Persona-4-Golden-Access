@@ -1,0 +1,22 @@
+# E865_543 (0:10): the ski slopes; an outing, then a talk about the future.
+0:00.3 The ski slopes, white with snow.
+^You came here with => {player} stands in the snow, a pole in hand, beside racks of skis and a red sled.
+^You enjoyed skiing => {player} stands by the COURSE GUIDE board, skis planted upright in the snow beside him.
+@spent time with => Black closes in a shrinking circle.
+^You came here with Rise => Rise stands on skis a little way off to the left, facing {player}.
+^You enjoyed skiing with Rise => Rise stands beside {player}, her skis planted upright in the snow.
+^In the future, I'd like => Rise lifts one hand as she talks.
+^You came here with Yukiko => Yukiko stands on skis a little way off to the left, facing {player}.
+^You enjoyed skiing with Yukiko => Yukiko stands beside {player}, her skis planted upright in the snow.
+^Huh? The future? => Yukiko holds a hand out in front of her.
+^You came here with Yosuke => Yosuke stands on a snowboard a little way off to the left, facing {player}.
+^You enjoyed skiing with Yosuke => Yosuke stands beside {player}, his snowboard planted upright in the snow.
+^What? The future? => Yosuke raises a hand beside his head.
+^You came here with Kanji => Kanji stands on skis a little way off to the left, ski poles in his hands.
+^You enjoyed skiing with Kanji => Kanji stands beside {player}, his skis planted upright in the snow.
+^You came here with Chie => Chie stands on a snowboard a little way off to the left, facing {player}.
+^You enjoyed skiing with Chie => Chie stands beside {player}, her snowboard planted upright in the snow.
+^You came here with Naoto => Naoto stands on skis a little way off to the left, a ski pole in each hand.
+^You enjoyed skiing with Naoto => Naoto stands beside {player}, her skis planted upright in the snow.
+^You came here with Teddie => Teddie stands on skis a little way off to the left, facing {player}.
+^You enjoyed skiing with Teddie => Teddie stands beside {player}, his skis planted upright in the snow.

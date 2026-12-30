@@ -1,0 +1,4 @@
+# E710_002 (0:03): the faculty office after school; {player} asks Mr. Morooka about joining a club.
+^Eh? You want to join a club => The faculty office. {player} stands facing Mr. Morooka between the crowded desks.
+^Ohhh, no! I know what => Mr. Morooka glares, teeth bared, and starts a lecture.
+^So, still want to join a club => Mr. Morooka waits for {player}'s answer, his jaw set.

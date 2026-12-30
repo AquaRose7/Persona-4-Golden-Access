@@ -1,0 +1,22 @@
+# E900_009 (0:18): the hill overlooking the town; Eri and Yuuta, Eri's Social Link, the last farewell.
+^Hill overlooking town => The hill overlooking the town. Eri sits on a bench with Yuuta standing before her, and {player} stands to one side.
+^Hey! It's you, Mister => Yuuta turns, and a small white burst of lines flicks above his head.
+^Mister [hero's first name]... => Eri turns to {player} and smiles with her eyes closed.
+^Is this fate => Her smile widens, her eyes still closed.
+^Eri smiles brightly => Small yellow flowers bloom above Eri's head.
+^Let's play, Mister => Yuuta turns eagerly to {player}.
+^don't be selfish, Yuuta => Eri turns to Yuuta, her brows lifted in gentle scolding.
+^Yaaay => Yuuta cheers, his arms raised.
+^You played with Yuuta => The screen goes black.
+^I appreciate you playing with Yuuta => Eri smiles with her eyes shut.
+^By the way... you know how => Eri's eyes open and her face turns serious.
+^When I heard the culprit => Her eyes soften and her gaze lowers.
+^Yuuta is safe now => She closes her eyes, relieved.
+^I just want my kid => Eri looks at {player}, calm and sincere.
+^Thank you so much for everything => Orange flowers bloom over Eri's head as she smiles, eyes closed.
+^I never really thought => Eri's eyes open, and her gaze drifts away.
+^But now I see things differently => She smiles warmly with her eyes shut.
+^glad I'm a mother => Small orange flowers bloom over Eri's head as she laughs softly.
+^I have to go now => Eri smiles with her eyes closed.
+^I'll go play over there => Yuuta moves away from them and out of sight.
+^He's a little selfish => Eri stands by the bench, looking after him, a soft laugh on her lips.

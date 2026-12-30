@@ -1,0 +1,55 @@
+# E238_001 (0:34): the Marukyu tofu shop, June 22 after school; the friends meet Rise in person for the first time.
+0:00.2 {player}, Yosuke and Kanji stand in a row before an old woman.
+^Let's see here => A narrow tofu shop, warm and cluttered. At the left stand white freezer cases with a blue band and a blue circled sign reading "tofu shop" in Japanese letters.
+^Let's see here => Above them hangs a black cloth banner with a white brush circle round one character, pink cherry petals scattered across it. The right wall is gray tile, with three pale masks high up and two wooden shelves of steel pots.
+^Let's see here => At the right, a tall glass-doored fridge of white bottles stands beside a long glass display case of trays of fried tofu. Yellow price tags stick up from trays of golden tofu on a green-draped table.
+^Let's see here => Steel vats stand on the dark floor, and a straw broom leans on the freezer. The old woman wears a white head cloth, a white apron and a pale blouse, her back stooped.
+^Sure enough => Yosuke stands with his arms crossed, sighing, shoulders drooping.
+^Man, why don't you => A blue sweat drop slides beside Yosuke as Kanji scowls at him.
+^'Scuse me => The old woman turns slowly toward them from the left.
+^What the--!? => Yosuke whips around toward the back of the shop, where a girl in a white kerchief and a pale blue smock stands by the sink.
+^...What? => Close on the girl: long auburn hair falls from under her white kerchief, framing hazel eyes, a small pink earring and a cool, wary stare.
+^...What? => She is slight, in a pale blue smock with a white collar and a teal skirt, her hands at her sides.
+^......? => She tilts her head, one eyebrow rising, and a question mark pops up beside her.
+^Uh... Are you Rise => Kanji eyes her, his scowl fixed.
+^Yeah. So? => Rise gives the three a flat, unimpressed look, her chin slightly raised.
+0:09.4 Rise stays by the sink. Yosuke steps forward, staring, his mouth hanging open.
+^No way... Are you really Risette => Yosuke gapes at her, eyes wide.
+^What do you want => Rise frowns, her eyes sliding sideways.
+^Huh...? Oh, sorry => Yosuke flusters, brows knitted, his eyes darting.
+^Tofu...? Which kind => Rise tilts her head, a question mark floating up beside her.
+^Huh? Wh-Which one's => A gray scribble cloud spins above Yosuke's head.
+^If you're going to eat => Rise explains evenly, her eyes on Yosuke.
+^Psst, Kanji => Yosuke leans toward Kanji and jerks a hand toward the counter.
+^Wha--!? Why're you => Kanji's eyes widen, outraged.
+^Dude here wants three => Kanji turns to Rise, scowl still in place.
+0:13.2 Rise walks past {player}, skirt swaying, toward the trays of fried tofu.
+^Wow... She's nothing like => Yosuke gazes after her, brows knitted.
+^Man, but it's really her => Yosuke winks, grinning broadly.
+^Wait, we haven't done => Yosuke's grin drops and he shuts his eyes with a groan.
+^Um...! => Yosuke raises a hand toward Rise, who stands with her back to them at the display case.
+^Weird...? Like stalkers => Rise looks back at them, one brow raised.
+^I wouldn't say => Kanji's mouth curls in a smirk as he nods toward Yosuke.
+^You little => Yosuke whirls on Kanji, fist raised.
+^Her curves, her posture => Kanji looks down at Yosuke with a sly, heavy-lidded smirk.
+^Waaaaaaah => Yosuke flails, waving both hands wildly.
+^Maybe you know already => Yosuke calms, his face serious.
+^Oh yeah? => Rise tilts her head, curious, as a question mark floats up.
+^Sorry, um... Let's see => Yosuke fidgets, eyes darting about.
+^That thing that was on last night => Rise looks up, a small frown on her face.
+^Wait... What!? => A "!?" pops up above Yosuke.
+^But that girl last night => Rise's brows lower in a firm frown.
+^Oh yeah, I see what you mean => Yosuke looks away, flustered.
+^Don't apologize so much => A small smile lifts the corner of Rise's mouth.
+^Hey, she smiled => Yosuke winks, delighted; small orange flowers float up beside him.
+0:22.6 Rise walks to the glass display case, her back to them.
+^What is that show about => Rise looks back at the three over her shoulder.
+^Well, we're not too sure => Yosuke frowns and shrugs.
+^I know this is sudden => Kanji speaks levelly, his eyes steady.
+^So that wasn't a dream => Rise's gaze drops and her face sobers.
+^...Hmm => Rise purses her lips in thought.
+^Alright, thanks => Rise nods, a thin, resolute smile on her face.
+0:29.4 Rise faces the three again, an arm held out.
+^Whoa, seriously => Yosuke winks, beaming with delight.
+^you can't eat tofu, right => Kanji eyes Yosuke, his lids low and sly.
+^Hell no => Yosuke's eyes widen, his face set.

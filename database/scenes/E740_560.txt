@@ -1,0 +1,10 @@
+# E740_560 (0:18): the Samegawa riverbank, a Social Link outing; Marie wonders about her comb.
+^Samegawa riverbank => The Samegawa riverbank. {player} and Marie stand below a flight of wide steps, a few paces apart.
+0:02.8 Marie looks down at her hand, her head bowed.
+^I don't get this => Marie raises her head toward {player}.
+^What did she say...? Moozium => A question mark pops up above Marie's head.
+^That doesn't make sense => Marie shuts her eyes and shakes her head.
+^Works of art? You mean like paintings => A question mark pops up above Marie's head.
+^Do you know anyone who knows about stuff => Marie looks straight at {player}, her head a little tilted.
+^So there's someone who might know => Marie smiles slightly and glances around her.
+@Maybe we'll find something out => Marie waits, her eyes on {player}.

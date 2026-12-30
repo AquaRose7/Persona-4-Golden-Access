@@ -1,0 +1,8 @@
+# E710_040 (0:05): the music room after school; Ayane lingers to practise her trombone; Social Link rank 4.
+0:00.1 The music room. The band plays in rows behind their stands, the band captain conducting from the red podium.
+^You attended band rehearsal => The band plays on, {player} among the players with a trumpet.
+^Oh, look at the time => The music room is empty, chairs and stands scattered in loose rows. Ayane holds a gold trombone, her eyes on {player}.
+^Shoot... I still can't play => Her brows draw together and her gaze drops to the trombone.
+^It'd be nice to be able to play outside => Ayane glances at the floor, her cheeks flushed.
+^Yeah, I was thinking that maybe if I played at the river => Ayane looks up at {player}, her lips parted.
+^A-Are you sure => Ayane smiles with her eyes shut, her cheeks flushed pink.

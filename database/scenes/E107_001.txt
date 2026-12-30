@@ -1,0 +1,4 @@
+# E107_001 (0:15): the Dojima kitchen and dining corner, April 12 early morning; breakfast with Nanako.
+0:03.4 The kitchen fades in: brown parquet floor, a wooden table with toast, eggs and a blue flask, Nanako behind it.
+^Good morning => A silver fridge, a sink and a stove with yellow pots line the left wall.
+^Okay. => {player} sits down in a wooden chair at the table, across from Nanako.

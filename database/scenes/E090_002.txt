@@ -1,0 +1,11 @@
+# E090_002 (about 0:19, recorded): the Velvet Room, the fusion animation.
+0:02.0 The Velvet Room. In the dark, Igor sits at his glowing table, hands clasped.
+0:04.2 Three Persona cards appear around Igor, one above and two below, joined by a white triangle.
+0:06.4 The cards glow brighter, turning white-blue.
+0:08.4 Light bursts from the table beneath the blazing cards.
+0:10.5 Violet and blue streaks of light rush upward behind the cards, each still showing its Persona.
+0:12.6 A golden glow floats up between the cards, trailing orange sparks.
+0:14.6 The three cards hang clear in the dark, one Persona on each.
+0:16.7 A white flash fills the screen.
+0:18.8 The new Persona forms out of the light, glowing among the stars.
+^I am => The new Persona stands in the dark among the stars, its glow fading.

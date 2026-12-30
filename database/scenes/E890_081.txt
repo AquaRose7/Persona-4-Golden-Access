@@ -1,0 +1,9 @@
+# E890_081 (0:52.7): a school hallway at the culture festival, 29 October daytime; short visits with Ayane, Yumi and Ai (their pictures were not recorded).
+^Yasogami High hallway => A long hallway of dark wooden planks, its right wall one row of tall paned windows, a yellow-leafed potted plant in front of them.
+^Yasogami High hallway => Overhead hang a red banner reading FESTIVAL and strings of orange and red paper flowers; round paper lanterns dangle between them.
+^Yasogami High hallway => On the left, class stalls with red cloth tables edged in colored paper chains, black walls with pink rabbit cut-outs, cardboard boxes and a pink mat on the floor.
+^Yasogami High hallway => Near the foreground an easel holds a hand-lettered sign topped with two purple pom-poms; {player} stands farther down the hallway.
+^What!? Are you sure you want to go in there => Yumi stands with {player} before a haunted house: a black signboard beside a doorway hung with dark, tattered drapes.
+^H-Hey... Wait for me => Yumi hurries after {player} into the dark doorway.
+^I-I have an idea => Inside the haunted house, big red painted characters sprawl across a dark, ragged wall behind Yumi.
+^D-Don't tell anyone => Back in the hallway by the haunted house, Yumi and {player} stand beside a row of yellow school chairs; Yumi's cheeks are red.

@@ -1,0 +1,3 @@
+# E860_034 (0:03): {player}'s room, reading a book.
+^You begin reading => {player}'s room. {player} sits on the blue sofa, holding a small book open before him.
+^You have finished reading => {player} lowers the book a little, eyes still on its pages.

@@ -1,0 +1,37 @@
+# E336_001 (0:31): the girls in the hot spring, 30 October evening; Teddie swims in and the boys end up at the other side.
+^plenty of room => An open-air hot spring at night: cloudy golden water fills a wide pool, edged with brown boulders under a black sky.
+^plenty of room => Across the pool, past a low rim of rocks, a stone-floored washing area shows: round lamps, mirrors with taps, stacked wooden basins and a paned wooden door.
+^plenty of room => Yukiko, Chie, Rise, Naoto and Nanako stand waist-deep in the water, each in a white bath towel wrapped at the chest. Naoto wears no cap; short blue hair is bare.
+^plenty of room => Yukiko smiles warmly, long black hair loose, and waves Naoto closer.
+@Oh, o-okay => Naoto presses a hand to the towel at her chest, eyes wide, cheeks pink.
+^Can I touch => Rise leans in with a mischievous grin, fingers stretched toward Naoto.
+@Can I touch => Naoto stiffens, a small blue drop flying from her brow.
+^it really is smooth => Yukiko prods a bare shoulder, impressed; Chie watches with a wistful half smile.
+^where are you touching => Naoto flushes bright red and squirms away, hand still pressed to her chest.
+^N-Nanako-chan => Naoto turns, flustered, toward Nanako, wrapped in a small towel.
+^lots of fun => Nanako beams, eyes shut in a happy smile.
+@Aren't you scared => Naoto's face softens, lips parted.
+^I bet he's so proud => Chie smiles broadly, eyes wide with admiration.
+^swim around => Yukiko tilts her head with a gentle smile toward Nanako.
+^Can I!? => Nanako's eyes go wide and shining, her hands clasped.
+^Huh? Umm => A blue sweat drop pops out beside Yukiko, her mouth open in a nervous hesitation.
+^Why are you hesitating => Chie frowns at Yukiko, puzzled.
+^let's race => Rise grins, one fist raised, pigtails bouncing.
+^lemon soda => Yukiko's shoulders go up as small gray marks float over her head.
+0:10.2 The girls swim out across the pool.
+0:12.8 Rise floats on her back, arms spread wide.
+@dead man's float => Nanako claps her hands, grinning.
+^Teddie-paddle => Teddie, blond and bare-chested, his blue eyes wide, grins in the water.
+^What the-- => Yellow exclamation marks pop over every head and ripples spread as a blond head surfaces among the girls.
+^Y-Y-You guys => On the far side, {player}, Yosuke and Kanji stand in a row on the stone floor, white towels at their waists, staring.
+^Wh-Wh-Wh-Why => Yosuke gapes, mouth wide, eyes wide. Teddie's head bobs in the water at the foot of the rocks.
+^worst possible situation => Wooden basins sail through the air toward the three, yellow stars bursting around them as Teddie thrashes in the water.
+@honest mistake => Kanji's face is bright red.
+@gonna forget => Yosuke squeezes his eyes shut, wincing.
+0:26.5 Back in the pool, the girls huddle under the rocks.
+@Wow, you got 'em good => Nanako laughs with her eyes squeezed shut.
+@keep quiet about it => Rise winks, finger to her lips.
+@Ahahahaha => Orange question marks hover over three heads in the pool while one figure ducks face-down into the water.
+@went too far => Two blue drops fall beside Chie, who winces.
+^race again => Yukiko smiles at Nanako, hair loose over her shoulders.
+^held your ground => {player}, Yosuke and Kanji keep their places on the stone floor while wooden basins fly past them.

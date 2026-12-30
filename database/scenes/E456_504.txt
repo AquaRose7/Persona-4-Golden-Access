@@ -1,0 +1,21 @@
+# E456_504 (0:36): the hill overlooking the town, any day; Rise after her link is maxed, a talk about her fan, her Persona reborn again.
+^The hill overlooking town => The hill overlooking the town. {player} and Rise stand a few paces apart on the grass by a wooden fence.
+^Was it okay to come out today => Rise clasps her hands behind her back and tilts her head.
+^You remember when I told you => Rise lifts her eyes to {player}, a small, tentative smile on her lips.
+^She sent me another letter => Rise's gaze drops; her hands tighten behind her.
+^There's something like a => Rise looks out over the fence, her voice low.
+^It... It makes me so tired => Rise lets her shoulders sag and breathes out.
+^But that's why I want to keep trying => Rise lifts her chin; her eyes brighten.
+^An idol isn't some doll => Rise steps forward, one hand pressed flat to her chest.
+^I have to protect the smiles => Rise smiles wide, eyes closed.
+0:18.8 Yellow marks pop up over Rise's head.
+0:20.6 Rise stands alone among stars, blue flames rising.
+^Rise's heart, having developed => A tall woman in a long gown striped dark red and white towers over her, the great screen of her face rising on a red frame.
+0:25.0 White light fills the screen.
+^Rise's Persona has been reborn => The figure stands changed in the starry dark: a long gray-and-white striped gown, six arms spread with red hands, a great white telescope for a head tilted back, silver spheres circling her on thin rings.
+0:28.0 The glare fades; the hill returns.
+^Yeah, I can tell => Rise rests a hand on her chest, wide-eyed, then smiles.
+^Senpai, I feel like my heart => Yellow flowers burst over Rise's head; she spreads her arms, beaming.
+^When spring comes around => Rise lowers her head a little, smiling, her eyes shining.
+0:35.0 Black closes in a shrinking circle round {player} and Rise.
+@tell me you love me => White lines burst over {player}'s head and over Rise's.

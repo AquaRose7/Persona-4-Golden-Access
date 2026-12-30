@@ -25,6 +25,9 @@ internal sealed unsafe class PersonaPanelHook
 
     private void Note(string which, nint unit)
     {
+#if !DEBUG
+        return;   // a diagnostic: DEBUG builds only (review 2, M1)
+#endif
         if (unit == _lastLogUnit) return;
         _lastLogUnit = unit;
         Log($"[PersonaPanelHook] {which} render unit=0x{unit:X} side={Battle.UnitSide(unit)} a4={CandU(unit, 0xA4)}");
@@ -93,6 +96,9 @@ internal sealed unsafe class PersonaPanelHook
     // live-proven 2026-07-11, tracked 1→2→3 while arrowing). Published for
     // TacticsMemberReader; the CurrentCommand==Tactics gate lives in the reader, so
     // the renderer's other contexts (the F persona panel) can't leak through.
+    private int _frameLastIdx = -1, _frameRows;
+    private bool _frameSel;
+
     private void FullRender(nint btl, int index, float p3, float p4, byte alpha, int p6, int p7)
     {
         _fullHook.OriginalFunction(btl, index, p3, p4, alpha, p6, p7);
@@ -104,7 +110,15 @@ internal sealed unsafe class PersonaPanelHook
 
             long now = Environment.TickCount64;
             Battle.TacticsRowTick = now;
-            if (p6 == 1) { Battle.TacticsSelUnit = e; Battle.TacticsSelTick = now; }
+            // a new frame of rows begins (the index went back): judge the last one — was any row selected?
+            if (index <= _frameLastIdx && _frameRows > 0)
+            {
+                Battle.TacticsNoneSelected = !_frameSel;
+                Interlocked.Exchange(ref Battle.TacticsFrameTick, now);
+                _frameSel = false; _frameRows = 0;
+            }
+            _frameLastIdx = index; _frameRows++;
+            if (p6 == 1) { Battle.TacticsSelUnit = e; Battle.TacticsSelTick = now; _frameSel = true; Battle.TacticsNoneSelected = false; }
 
             // change-gated diag, PER ROW (a single shared key re-logged every call
             // while the rows cycled 1→2→3 — the log spam of 2026-07-11)
@@ -132,8 +146,6 @@ internal sealed unsafe class PersonaPanelHook
 
     private delegate void RenderDelegate(nint rcx, nint info, nint pos, nint r9);
 
-    [DllImport("kernel32.dll")]
-    private static extern nint VirtualQuery(nint lpAddress, byte* lpBuffer, nint dwLength);
 
     private static bool IsReadable(nint addr, int size)
         => Utils.ProbeReadable(addr, size);   // RPM probe (2026-08-31) — was a VirtualQuery copy; see Utils.ProbeReadable

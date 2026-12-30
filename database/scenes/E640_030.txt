@@ -1,0 +1,18 @@
+# E640_030 (0:18): Naoki's Social Link, rank 3: Souzai Daigaku; he laughs with {player}, then two women gossip about his family within earshot.
+0:00.3 Souzai Daigaku. {player} and Naoki sit at the folding table on drink crates, a red crate and a green one.
+^...Then Masaya made up => Naoki leans over the table, talking fast and grinning, one hand lifting as he tells the story.
+^Something else...? Okay => Naoki sits up and gestures with both hands, already half laughing.
+^No, the arms are too short => He waves a hand through the air, acting it out.
+@embarrassed laugh => He rubs the back of his head, still smiling.
+^Haha... I feel like => Naoki wipes at one eye and lets his smile soften.
+0:03.8 Two women in aprons walk up the lane, one with her hair pinned up.
+0:06.8 {player} glances up at them; Naoki goes still.
+^That child, remember => The other woman wears a pink apron. The two women stop a little way off, heads close together, looking toward the table.
+@Konishi-san's son => Naoki sits stiffly, eyes on the table.
+^Their daughter was killed => Naoki's hands tighten on the edge of the table.
+^But that boy looked cheerful => One woman jerks her chin toward Naoki; he stares down and does not look up.
+@Siblings close in age => Naoki sits with his head down, jaw clenched.
+^No, it's okay... They're not worth => Naoki lifts his eyes to {player} and gives a small, tight smile.
+^Those "roving eyes" => His face loosens; he looks out at the lane with a tired breath.
+^That's why it's been so long => Naoki turns to {player}, his smile warmer, almost shy.
+^Haha... I'm sorry. I probably => He lowers his eyes and gives a small, awkward laugh.

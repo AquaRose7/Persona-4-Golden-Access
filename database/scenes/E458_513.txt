@@ -1,0 +1,5 @@
+# E458_513 (0:14): the ground-floor shoe-locker hall, 14 February after school; Naoto gives {player} a chocolate gift (ALTERNATIVE, stands alone).
+^Classroom building => The ground-floor shoe-locker hall: dark wooden cubbies in rows, a gray stone-tiled mat before them, tall paned windows with bare branches outside.
+^Classroom building => Low golden light falls across the worn plank floor, where {player} and Naoto stand face to face; she is bareheaded, in the dark school uniform.
+0:03.4 Naoto brings out a small package and holds it forward.
+^I'm sorry... I don't know => Naoto's gaze drops to the floor.

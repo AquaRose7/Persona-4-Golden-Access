@@ -1,0 +1,5 @@
+# E133_001 (0:13): the Dojima house, April 15 early morning; Dojima leaves for work.
+0:00.5 In the dim, early-morning house, {player} stands by the stairs with Nanako, as Dojima, tie loose, walks past them.
+^Ah, you're up => Dojima turns away and walks off toward the door.
+0:05.0 Dojima is gone. Nanako stands beside {player}, facing the empty doorway.
+^Dad has to go => Nanako stands very still, her eyes lowered.

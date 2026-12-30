@@ -1,0 +1,10 @@
+# E357_001 (0:14): the dais deeper inside the TV, November 6; Nanako is rescued and the man is left lying.
+0:01.6 Namatame crumples face down on the dais; {player} stands over him.
+^D-Dammit => Namatame's face is twisted with dismay.
+^N-Nanako-chan => Rise cries out, her eyes wide with alarm.
+0:04.4 The friends gather round {player}, who holds Nanako.
+^She looks like => Nanako lies across {player}'s knees as the friends crowd in close on the golden steps.
+^This place must not => Teddie's round white face scowls with worry, his brows low.
+0:06.8 {player} rises with Nanako in his arms and starts down the steps; Rise, Yukiko, Chie and Teddie follow.
+^We should take him => Yosuke, Kanji and Naoto stand on the upper steps; Namatame lies face down on the dais behind them.
+^Yeah... We can't => Yosuke glances up toward the dais with a reluctant grimace.

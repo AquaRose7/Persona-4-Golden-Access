@@ -1,0 +1,9 @@
+# E700_101 (0:12): {player}'s room; Yumi visits, flustered; Social Link rank 10 (variant).
+^Your room => {player}'s room.
+^You brought Yumi => Yumi sits at the left beside the low table; {player} stands at the right, near the shelves.
+^Picturing it... It's kind of embarrassing => Yumi smiles with her eyes closed, her cheeks flushed.
+^H-Hey... Don't be so quiet => Yumi's brows are lowered and her eyes are tearful, her cheeks red.
+^Why are you staring at me => Yumi's gaze slides away, her cheeks bright red.
+^You jerk! Are you going to make me => Yumi's eyes are wide, her mouth open, her face red.
+^Y-You know exactly what I mean => Yumi's head tilts down, her brows drawn up.
+^You spent a long time with Yumi => Black fills the screen.

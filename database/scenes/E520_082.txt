@@ -1,0 +1,22 @@
+# E520_082 (0:39): the Samegawa flood plain road, any day; part of Nanako's rank 8, Dojima asks {player} to bring her home.
+0:00.4 The Samegawa flood plain road.
+^did you find Nanako => {player} stands alone on the path, hands at his sides, with dark green grass beyond it.
+^did you find Nanako => Dojima stands facing {player} on the path, his face drawn and anxious.
+^Where is she => Dojima looks about him in every direction, his jaw tight.
+@Where is she => Dojima calls out, his mouth wide. Far off, Nanako sits alone on a bench inside a small roofed shelter on a platform of stone steps.
+^Could you... talk to her => Dojima lowers his eyes, his brows drawn together.
+^real father => Dojima looks away, his face heavy and sad.
+^go pick her up => Dojima turns back to {player}, his eyes pleading.
+^Please => Dojima bows his head a little.
+0:19.0 Dojima walks away down the path while {player} stands alone.
+0:22.5 {player} climbs the stone steps toward Nanako on the bench.
+^Big bro => Nanako looks up at {player}, her eyes wide and wet.
+^looks lonely => Nanako sits small and stiff, her hands in her lap.
+^He was looking for me => {player} sits beside her on the bench; Nanako lifts her head, her mouth open a little.
+^Did Dad say anything about the river => Nanako turns toward {player}, her gaze anxious.
+^Did he forget about Mom => Nanako's eyes are lowered, her lips pressed tight.
+^struggling not to cry => Nanako's chin trembles and she holds her breath.
+^Dad must've forgotten Mom => Nanako closes her eyes, her face crumpling.
+^Is he going to throw me away => Nanako keeps her eyes shut tight, her voice small.
+^I'm going home => Nanako opens her eyes and looks up at {player}, calmer now.
+^You called your friends => Black fills the screen.

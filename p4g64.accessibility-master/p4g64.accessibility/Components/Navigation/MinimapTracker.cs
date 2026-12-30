@@ -19,7 +19,9 @@ namespace p4g64.accessibility.Components.Navigation;
 /// through).
 ///
 /// Per-cell layout (16 bytes):
-///   +0x00 byte  flag         0 = unexplored / 1 = drawable / 2 = boundary
+///   +0x00 byte  flag         0 = void / 1 = walkable / 2 = boundary — the WHOLE floor's layout from arrival, NOT the fog
+///                            (2026-12-23/25, 8 dungeons: walking into new rooms changes nothing here; FloorMap keeps
+///                            "explored" itself)
 ///   +0x01 byte  state        lower nibble 1 = drawable anchor; high nibble = side flags
 ///   +0x02 u16   roomId       unique per room on the floor
 ///   +0x04 byte  sprite       icon variant

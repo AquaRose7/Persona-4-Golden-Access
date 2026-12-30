@@ -1,0 +1,35 @@
+# E448_501 (0:14): a ski slope, 11 February daytime; the friends rest after skiing and argue about dinner.
+^You ski down the slopes => A ski slope of packed white snow, lit by the sun: a long orange net fence climbs the hill, with snow-dusted pines beyond.
+^You ski down the slopes => Skis stand upright in the snow beside a board reading COURSE GUIDE, with a map of the runs; a red sled lies nearby.
+^You ski down the slopes => Eight friends stand in a loose ring in ski wear.
+^You ski down the slopes => Chie, at the left, wears a lime-green puffy jacket, teal trousers and a pink scarf, with orange goggles on a cream knit hat.
+^You ski down the slopes => Teddie stands beside her on skis.
+^You ski down the slopes => Yosuke, on a snowboard at the back, wears a red jacket with white stripes, green camouflage trousers, a white cap and orange goggles.
+^You ski down the slopes => Yukiko, back turned, wears a white jacket with a fur collar and light blue trousers.
+^You ski down the slopes => Naoto, small at the front, wears a bright blue plaid jacket and a white knit cap.
+^You ski down the slopes => Rise wears a pink-and-white jacket and goggles on her pigtails; Kanji a navy jacket, beige trousers and a black beanie; {player} a gray-and-black jacket with goggles on his forehead.
+^Whew... We've been down => Yosuke winks with a smug grin.
+^Well, yeah, but only because => Kanji scowls sideways, a small gray puff beside his head.
+^It's not fair that Kanji => Teddie's eyes narrow in a pout.
+^You were doing it on purpose => Kanji scowls hard, mouth open.
+^You guys are completely ignoring => Yosuke's face falls; he looks aside with a sour pout.
+^So this was your first time skiing => Yukiko tilts her head with a gentle smile.
+^I can barely even stand => Naoto's gaze drops to the snow, brow tight.
+^You don't look it => Chie grins, eyebrows raised.
+^Whaaaaat => Rise's mouth falls open in a groan.
+^My fur's all frozen => Teddie grins wide, eyes bright and round.
+^We've got tomorrow => Yosuke turns toward Chie.
+^I didn't even notice => Chie's eyes widen and her mouth opens.
+^So... it's a non-style => Naoto's brows draw together in puzzlement.
+^That's so mean => Rise pouts, brows up.
+^I wasn't yelling => Yosuke shouts back, mouth wide.
+^That's not true => Rise scowls, brows low.
+^I don't care which it was => Yosuke shouts, brow furrowed.
+^There's something more important => Chie's eyes flash with sudden energy.
+^How much of a carnivore => A blue sweat drop slides beside Yosuke's head.
+^No beef => A yellow-and-orange !? pops up above Chie.
+0:09.0 The group shifts round until every face is turned toward Teddie.
+^Has the day finally come => Teddie's eyes go wide and bright.
+^No, we'd never do that => Yukiko smiles calmly, her eyes steady.
+^You're so cruel => Teddie's eyes squeeze flat and he bares his teeth in a wail.
+0:11.7 The view shrinks to a small circle round the group, then goes black.

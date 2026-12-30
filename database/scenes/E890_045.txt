@@ -1,0 +1,7 @@
+# E890_045 (0:09): the Junes Food Court, 19 August daytime, bright sun; the last day of the summer job.
+0:00.4 The Junes Food Court again, in bright sun: blue scalloped awnings over the stalls, a tall red yakisoba banner, customers at the round tables.
+0:01.2 Yosuke stands in his cream Junes apron, arms crossed, beside Chie; {player} is near them in an apron too.
+^After the days of hard labor => Behind the stall counter, Teddie's round head shows in the window while the others stand and wait.
+^Welcome, everyone! => Chie holds her arms out wide and calls out toward the tables, smiling.
+^Man, Teddie is really dedicated => Yosuke tugs at his white shirt, his face flushed and weary.
+^Hey, tomorrow's the Summer Festival => Yosuke turns to {player} with a grin.

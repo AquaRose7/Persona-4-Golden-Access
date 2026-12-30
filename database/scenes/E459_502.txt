@@ -1,0 +1,12 @@
+# E459_502 (0:19): the north shopping street in bright sun; a crowd at a stall plans a local produce corner for Junes.
+0:00.8 The north shopping street again, in bright sun: bunting on wires, a red shrine gate down the bend, a yellow 30 on the road.
+^Inaba Central Shopping => {player} stops at the edge of a crowd round a stall hung with tall red and yellow banners, bottles and crates on its tables.
+^Hey, what do you think of beefsteak => A man in a straw hat stands among the crowd at the stall.
+^I dunno... Those are handmade => A thinking man in white trousers stands with his arms folded.
+^I thought of moving away => A housewife with a hairband stands among the crowd.
+^I understand completely => A housewife with dyed hair stands near her.
+^Great news! Junes => A sweaty young man in a red jacket joins the group at the stall.
+^Yessss! Good thing => A young woman in the crowd answers him.
+^But... what are we supposed => A troubled man speaks up.
+^It can be anything => A loud old man, white-haired, bends forward at the right of the stall.
+0:16.9 Black closes in a shrinking circle round the stall.

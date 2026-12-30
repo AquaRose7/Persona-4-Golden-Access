@@ -1,0 +1,25 @@
+# E433_001 (0:29): a vast glowing hall inside the TV, 20 March after school; Izanami speaks to the friends.
+0:00.3 Pale cyan light covers a smooth floor that ripples like shallow water, under a hazy blue sky.
+0:03.0 A vast hall: curved walls banded in red and pink rise on both sides, a blue vase-shaped pillar far back.
+0:07.0 Red lacquered gate frames nest one inside another over a red woven carpet; the friends file down it, Teddie among them.
+0:11.5 The carpet ends at a huge round platform of blazing white-cyan light, ringed by tall arched walls of pink and violet.
+^Congratulations => Far across the platform stands Izanami, a slim figure in a long white gown, dark hair loose.
+^Congratulations => Below her the friends stand in a line backs turned, Chie at the center with hands on hips, Teddie at the left end.
+^Well thank you very much => Yosuke sneers, mouth twisted, one hand thrown out.
+^You granted certain individuals => Naoto faces Izanami with a level stare, brows drawn low.
+^All save one point => Izanami closes her eyes for a moment and lifts her chin.
+^Everyone wished to know => Naoto keeps a fixed gaze on Izanami, the friends a row of backs behind.
+^Are you saying => Rise's mouth falls open, her eyes wide.
+^People's curiosity => Yukiko's brows draw together, her eyes wide.
+^Everything was for your sake => Izanami's red eyes open wide as she goes on, her face cold.
+@your desire is for a world enshrouded in fog => The friends stand rigid in their line, fists clenched at their sides.
+^I must agree that the vast majority => Naoto's eyes narrow; she stays still.
+^But we don't intend to live that way => Chie scowls, jaw set.
+^If we were fine with the world => Kanji snarls, glaring through his tinted glasses.
+^We'll keep searching => Yosuke lifts his chin, his gaze fixed ahead.
+^We all will => Rise's lips part, her eyes steady.
+^That's right! No more butting => Teddie's round face scrunches in a fierce scowl.
+^We will continue to live => Yukiko faces Izanami calmly, eyes level.
+0:19.3 Izanami floats high before a towering pink arch, white gown hanging straight.
+0:22.3 Bright light spreads from her as white clouds roll across the hall.
+0:25.8 The whole screen floods white.

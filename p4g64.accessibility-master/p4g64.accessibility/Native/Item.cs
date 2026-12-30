@@ -29,16 +29,6 @@ namespace p4g64.accessibility.Native;
 /// </summary>
 public unsafe class Item
 {
-    private struct NameArray
-    {
-        public byte** BssCell;   // pointer to the global that holds the array base
-        public int    Stride;
-        public string Label;
-        public nint   BssVa;     // diagnostic
-    }
-
-    private static readonly NameArray[] _arrays = new NameArray[4];
-
     // Weapon/armor/accessory/item display names — flat ASCII array, stride=0x18.
     // ASLR is disabled in P4G so this address is constant. Confirmed empirically:
     // gameItemId=4 ("Imitation Katana") is at 0x1411901C0, stride=0x18 verified
@@ -55,24 +45,6 @@ public unsafe class Item
         // the fixed native array in GetName; nothing to resolve at startup.
     }
 
-    private static void RegisterArray(int idx, int stride, string label, string pattern)
-    {
-        SigScan(pattern, $"ItemNames_{label}", addr =>
-        {
-            // Pattern is 11 bytes: [48 6B CE SS] [48 03 0D d32].
-            // disp32 begins at addr+7; GetGlobalAddress returns RIP+disp.
-            var bss = GetGlobalAddress(addr + 7);
-            _arrays[idx] = new NameArray
-            {
-                BssCell = (byte**)bss,
-                Stride  = stride,
-                Label   = label,
-                BssVa   = (nint)bss,
-            };
-            Log($"[Item] {label} (stride={stride}): sigscan=0x{addr:X} BSS=0x{bss:X}");
-        });
-    }
-
     /// <summary>
     /// Diagnostic: reads strings at 0x1411901C0 + candidate_stride*n to find
     /// the stride of the weapon/item name array empirically. Logs up to 8 entries
@@ -84,18 +56,18 @@ public unsafe class Item
         const long KNOWN_VA = 0x1411901C0L;
 
         var sb = new StringBuilder();
-        sb.Append($"[Item.DiagnoseStride] gameItemId={gameItemId} knownVA=0x{KNOWN_VA:X}");
+        sb.Append($"[Item.DiagnoseStride] gameItemId={gameItemId} knownVA=0x{KNOWN_VA:X}");   // lang: id
 
         foreach (int stride in strides)
         {
-            sb.Append($"\n  stride=0x{stride:X2}:");
+            sb.Append($"\n  stride=0x{stride:X2}:");   // lang: id
             for (int delta = -2; delta <= 5; delta++)
             {
                 byte* ptr = (byte*)(KNOWN_VA + (long)delta * stride);
-                if (!IsReadable((nint)ptr, stride)) { sb.Append($" [{delta}]=unreadable"); continue; }
+                if (!IsReadable((nint)ptr, stride)) { sb.Append($" [{delta}]=unreadable"); continue; }   // lang: id
                 int len = 0; bool bad = false;
                 for (; len < stride; len++) { byte b = ptr[len]; if (b == 0) break; if (b < 0x20 || b > 0x7E) { bad = true; break; } }
-                if (bad || len < 2) { sb.Append($" [{delta}]=bad"); continue; }
+                if (bad || len < 2) { sb.Append($" [{delta}]=bad"); continue; }   // lang: id
                 var s = Encoding.UTF8.GetString(ptr, len);
                 sb.Append($" [{delta}]=\"{s}\"");
             }
@@ -127,8 +99,7 @@ public unsafe class Item
         nint nativePtr = table + gameItemId * stride;
         string name = ReadAtlusStringRpm(nativePtr, stride).Trim();
         if (name.Length < 1) return "";
-        if (name == "Blank" || name == "????" || name.StartsWith("item_") || name.StartsWith("weapon_") || name.StartsWith("armor_"))
-            return "";
+        if (Text.GameText.IsPlaceholder(name)) return "";   // the tables' empty slots in every language (12-30)
         foreach (char c in name) if (c < 0x20) return "";   // control bytes = not a name
         return name;
     }
@@ -166,7 +137,7 @@ public unsafe class Item
         if (!IsReadable((nint)info, 0x10)) return "";
         var bmd = info->Bmd;
         if (!IsReadable((nint)bmd, 0x30)) return "";
-        if (idx > bmd->Header.DialogCount) return "";
+        if (idx >= bmd->Header.DialogCount) return "";   // >= (review 1: == read past the header array)
 
         var header = (&bmd->DialogHeaders) + idx;
         if (!IsReadable((nint)header, 0x10)) return "";
@@ -180,8 +151,6 @@ public unsafe class Item
         return Text.GameText.DecodeMsg((nint)page.Text, size);   // 2026-09-09: function-code aware
     }
 
-    [DllImport("kernel32.dll")]
-    private static extern nint VirtualQuery(nint lpAddress, byte* lpBuffer, nint dwLength);
 
     private static bool IsReadable(nint addr, int size)
         => Utils.ProbeReadable(addr, size);   // RPM probe (2026-08-31) — was a VirtualQuery copy; see Utils.ProbeReadable

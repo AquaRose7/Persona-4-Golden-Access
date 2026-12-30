@@ -160,6 +160,48 @@ def resolve_exit_name(major: int, proc: str):
     return FRIENDLY.get(proc, proc)
 
 
+# THE SCHOOL'S DOORS (Haru 2026-12-25: "let's only make it doors, the library you can intract with it to go study so we'll give it a
+# sound"): a school check is a DOOR when its OWN routines (its procedure and what it calls, two levels down, leaving out the helpers
+# that checks of three or more labels share — commu_gojitu's yes / no sits behind every room door) take you to another map —
+# not corridor to corridor, those are the stairs and the passages — or offer a choice of their own (the Library's study, the
+# Faculty Office's). The mod keeps it a door only for a room or exit label (Native/TownKinds), never a thing (the Notice Board).
+SCHOOL_MAJOR = 6
+SCHOOL_CORRIDORS = {1, 2, 3, 4, 5}
+
+
+def _reach(bodies: dict, proc: str, depth: int = 0, seen=None):
+    seen = set() if seen is None else seen
+    if proc in seen or proc not in bodies:
+        return seen
+    seen.add(proc)
+    if depth < 2:
+        for c in re.findall(r"\b(\w+)\(\);", bodies[proc]):
+            _reach(bodies, c, depth + 1, seen)
+    return seen
+
+
+def school_doors(major: int, minor: int, checks):
+    """checks = [(proc, labelId)]; returns the set of procs that are doors (see above)."""
+    if major != SCHOOL_MAJOR:
+        return set()
+    bodies = flow_proc_bodies(major)
+    labels_of = {}
+    for proc, lid in checks:
+        if proc:
+            for p in _reach(bodies, proc):
+                labels_of.setdefault(p, set()).add(lid)
+    doors = set()
+    for proc, _ in checks:
+        if not proc:
+            continue
+        own = [p for p in _reach(bodies, proc) if len(labels_of.get(p, ())) <= 2]
+        dests = [(int(a), int(c)) for p in own for a, c in re.findall(r"CALL_FIELD\((\d+),\s*(\d+)", bodies[p])]
+        through = [d for d in dests if not (minor in SCHOOL_CORRIDORS and d[0] == SCHOOL_MAJOR and d[1] in SCHOOL_CORRIDORS)]
+        if through or any("SEL(" in bodies[p] for p in own):
+            doors.add(proc)
+    return doors
+
+
 def bf_proc_names(bf: bytes):
     """Return {proc_index: name} from a FLW0 BF's type-0 label section."""
     if bf[8:12] != b"FLW0":
@@ -368,6 +410,8 @@ def main():
             lmap_total = sum(1 for r in rows if r["proc"] != 0xFFFF
                              and procs.get(r["proc"]) == "call_lmap")
             lmap_seen = 0
+            door_procs = school_doors(maj, mino, [
+                (procs.get(r["proc"]), r["a"]) for r in rows if r and r["proc"] != 0xFFFF])
             for i, box in enumerate(boxes):
                 row = rows[i] if i < len(rows) else None
                 if row and row["proc"] == 0xFFFF:
@@ -393,6 +437,7 @@ def main():
                     "labelId": row["a"] if row else 0,
                     "gameLabel": _exe_label_en(row["a"]) if row else None,
                     **({"gate": row["gate"]} if row and row["gate"] != [-1, -1, -1] else {}),
+                    **({"door": True} if proc_name in door_procs else {}),
                 })
             for box in special:
                 area["interactables"].append({

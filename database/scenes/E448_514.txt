@@ -1,0 +1,11 @@
+# E448_514 (0:28): the ski slope, 12 February daytime; the start of the boys' path, lost in the snow.
+^enjoyed your time => The ski slope again, in daylight: packed white snow, a long orange net fence and snow-dusted pines.
+^enjoyed your time => Yosuke stands on an orange snowboard, Kanji beside him with ski poles, Teddie on skis in the middle, and {player} at the right.
+^Considering that we've => Yosuke winks and tips his head.
+^Shut the hell up => Kanji jabs a finger at Teddie, glaring, a pink mark flashing over his head.
+0:07.0 Teddie turns his round blue back on Kanji; orange anger marks spark above Kanji's head.
+0:12.0 Snow falls thicker over the group.
+0:16.5 The four stand among their skis, looking about the white slope.
+0:20.0 The light dims as the group sets off, Teddie in front.
+^snow is rapidly => The boys trudge in a row along a high snowbank, skis on their shoulders, Yosuke's snowboard under one arm.
+^snow is rapidly => Pines stand in thick snow haze behind them, Teddie's round blue back at the front.

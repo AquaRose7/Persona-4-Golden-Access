@@ -1,0 +1,7 @@
+# E226_502 (0:12): {player}'s room, June 9 early morning; Yosuke phones before the license exam.
+0:00.3 {player}'s room: he stands by the window.
+0:03.0 {player} stands by the low table and lifts a phone to his ear.
+^Mornin => Yosuke's face on the phone yawns, eyes half shut, his brow drooping.
+^I ended up getting almost no sleep => Yosuke's head sags and his eyes close for a moment.
+^Well, let's get going => Yosuke grins, eyes shut, and gives a quick nod.
+0:08.2 {player} lowers the phone and stands in the room.

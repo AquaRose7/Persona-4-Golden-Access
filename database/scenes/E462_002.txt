@@ -1,0 +1,8 @@
+# E462_002 (0:11): the Yasogami Front Gate, July 12 early morning in rain; two students chat at the gate (variants: the game picks who).
+0:00.5 The Yasogami Front Gate in heavy rain under dark gray cloud; students in white short sleeves file in under clear umbrellas.
+0:05.0 {player} stops near the stone gatepost, clear umbrella in hand.
+^Finals start next week => A girl under a red umbrella slumps, shoulders drooping, a black bag at her side, and lets out a long sigh.
+^Senpai, you look pretty down => The boy facing her, in a white short-sleeved shirt under a clear umbrella, tilts his head with a cheerful grin.
+^Shut it, puny underclassman => She whirls on him, one fist raised, glaring.
+@Shut it, puny underclassman => Her shoulders sag again and she looks down at the wet ground.
+0:10.3 The screen narrows to a dark circle and fades to black.

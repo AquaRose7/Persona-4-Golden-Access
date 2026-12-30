@@ -1,0 +1,9 @@
+# E720_011 (0:15): the Samegawa flood plain's rain shelter; rank 1; {player} meets Yuuta's mother on the way home.
+0:00.3 The Samegawa flood plain.
+0:03.0 Under the rain shelter a woman sits alone on a bench, high on its stone steps.
+0:05.0 {player} walks up toward her.
+^Oh, you're... You're the caretaker => She looks up at {player}, her face tired.
+^Every time I think about him => Her eyelids droop and her gaze falls to the ground.
+^giggle => She gives a small smile.
+^I'm Eri Minami => She smiles with her eyes closed.
+^I still need to pick him up => She rises from the bench.

@@ -1,0 +1,10 @@
+# E189_001 (0:20): the Dojima living room, 3 May daytime; Chie calls at the door and asks Nanako along.
+0:00.8 The Dojima living room again, bright with daylight; trees show above the pierced concrete wall beyond the tall window.
+^Oh, morning => Nanako kneels at the low table with her face to the window; a castle glows on the small TV.
+^Oh, morning => {player}, in his black school jacket, stands at the right, hands in his pockets.
+0:08.0 Nanako stands up and walks toward the front door.
+^Chie came to see you => In the entrance, Chie waits on the white-tiled floor before a lattice sliding door, one hand held out.
+^Chie came to see you => Her jacket hangs open over a white top with a striped collar, with short dark shorts and bright green knee boots.
+^How 'bout you, Nanako-chan => Chie opens her hand toward Nanako, smiling.
+^Huh? I-I can come => Nanako's eyes go wide and her mouth opens.
+^Of course you can => Chie grins broadly at Nanako.

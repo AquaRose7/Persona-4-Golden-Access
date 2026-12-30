@@ -1,0 +1,18 @@
+# E389_001 (0:20): the landing outside room 209, 4 December daytime; Naoto talks the guard into leaving his post.
+0:00.1 The hospital corridor again; the friends are far down it.
+0:01.7 Outside room 209, the policeman on guard stands at the door.
+^Hey, this place is off-limits => Naoto and {player} walk up to the door, and the policeman turns to face them.
+^I'm a consultant => Naoto meets the policeman's gaze calmly, a faint smile at her lips.
+^requesting confirmation => The policeman raises one hand to his collar and speaks quietly into a radio.
+^Well, you're on the list => The policeman lowers the hand and looks the two of them over.
+^I'd like him to accompany me => Naoto tips a glance toward {player}.
+^Huh...? Detective Dojima sent him => An orange question mark pops up over the policeman's cap.
+^unit 252. Huh => The policeman lifts a hand to his collar again, head tilted to listen.
+^Ah. Well then => A slight smile crosses Naoto's face, eyes bright.
+^Understood. Please be careful => Naoto closes both eyes in a small nod.
+0:11.5 The policeman walks off, leaving Naoto and {player} alone.
+^I knew they were undermanned => Naoto turns toward {player} with a pleased smile.
+0:14.4 Yosuke, Chie, Rise, Yukiko and Kanji hurry onto the landing and crowd around Naoto and {player}.
+^Wow => Chie stares at Naoto, wide-eyed, one hand held out.
+^There's nothing much inside => Naoto stands calm, a small smile on her lips.
+^Alright, then now's our chance => Yosuke grins, eager for the chance.

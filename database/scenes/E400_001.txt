@@ -1,0 +1,13 @@
+# E400_001 (0:16): Chinese Diner Aiya, 5 December evening; the friends weigh their suspicions of Adachi, then Naoto takes a call.
+0:00.3 Chinese Diner Aiya again, steam over the counter bowls; the friends settle in.
+^That can't be... I mean => Yukiko sits at the table, eyes wide, her face worried.
+^What...? Was he at your inn => Naoto, on the counter stool beside {player}, turns toward Yukiko, brows drawn together.
+^I dunno about that => Kanji scowls, eyes narrowed, at the table with Rise and Chie.
+^Then you think he had something else => Chie leans in, eyes wide.
+^Come to think of it => Yosuke frowns, looking off to one side, from his stool at the counter.
+^It would be no problem => Rise speaks with a worried frown, her pigtails hanging over the chair back.
+@Then... is it really => Nobody moves; the friends sit still in the warm light.
+0:07.0 Naoto lifts a phone to one ear and sits straight, eyes on the counter.
+^What was that about a transport => Chie twists round in her chair, eyes wide.
+0:12.0 Naoto stands, phone lowered, and turns to the others.
+@getting closer to the truth => The diner dims toward black, the friends still in their places around Naoto.

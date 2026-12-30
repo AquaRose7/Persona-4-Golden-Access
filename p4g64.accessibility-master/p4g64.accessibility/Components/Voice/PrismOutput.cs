@@ -52,6 +52,16 @@ internal static class PrismOutput
         }
     }
 
+    /// <summary>Stops what the screen reader is saying now (no new line).</summary>
+    internal static void Stop()
+    {
+        if (_api is null) return;
+        lock (_lock)
+        {
+            if (_backend != 0) _api.Stop(_backend);
+        }
+    }
+
     internal static void Output(string text, bool interrupt)
     {
         if (_api is null) return;

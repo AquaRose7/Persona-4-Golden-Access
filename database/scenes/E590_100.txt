@@ -1,0 +1,27 @@
+# E590_100: {player}'s room, Chie's Social Link rank 10; she gives a gift, her Persona is reborn and she says she loves him.
+^Your room => {player}'s room. {player} and Chie sit side by side on the sofa.
+^Hmmm... So this is your room => Chie turns her head slowly, taking in the room.
+^It's pretty clean => Chie runs her eyes over the floor and the shelf, nodding.
+^how did the room you had => Chie leans toward {player}, curious.
+^It was neater than this => Chie's eyes widen and her mouth falls open.
+^My room's covered with posters => Chie laughs sheepishly, scratching the back of her head.
+^Oh, u-ummm => Chie sits stiffly, hands clasped, her eyes darting.
+^there's something I want you to hear => Chie leans in, her cheeks pink.
+^I still don't have a clue => Chie lowers her eyes to her lap.
+^I thought I could just keep on searching => Chie lifts her head with a hopeful look at {player}.
+^Yeah! => Chie ducks her head, smiling shyly.
+^So, here => Chie rises from the sofa; a question mark pops up above {player}'s head.
+0:08.9 Chie holds out a gift to {player}.
+^it's new, so it's clean => Chie sets a hand on her hip, grinning.
+0:12.8 Chie's smile turns earnest and her gaze steady.
+0:14.0 The room darkens round her.
+0:16.0 The room is gone: Chie hangs alone in a night of stars.
+0:17.5 White light fills the whole screen.
+^Chie's strong will => Her Persona hangs in the starry dark: a tall figure in yellow, a pale mask rising to a long spike, white boots, a long pole with flame-orange blades across her body.
+^Chie's Persona has been reborn => White light flares; the figure stands changed: layered white-and-silver plates over a dark bodysuit, a tall pointed hat, a long pole with a glowing red blade raised overhead.
+0:23.6 The stars melt away and the room returns.
+^I have you to thank for this => Chie looks at {player}, her smile soft.
+^I love you => Chie's cheeks flush and she holds {player}'s gaze.
+^Chie is fidgeting => Chie shifts her weight, her eyes darting away.
+^I just got done with training => {player} steps close and wraps his arms round Chie.
+^W-Wait => Chie flaps her hands, flustered.

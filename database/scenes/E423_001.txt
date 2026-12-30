@@ -1,0 +1,10 @@
+# E423_001 (0:29): 24 December (Christmas Eve) evening; {player}'s room filled with fog; Naoto phones.
+0:00.3 A pale fog fills {player}'s room; he stands barefoot by the orange door.
+0:02.4 {player} walks across the room to the curtained window.
+0:05.0 He pulls the curtain aside and looks out at a blank white haze.
+0:08.0 He lets the curtain fall and walks back toward the middle of the room.
+0:10.8 He stops, a hand raised to his forehead.
+^Th-The entire town => Naoto's portrait appears at the right, wide-eyed and tense, while {player} holds the phone up.
+0:19.6 {player} holds still, then lowers the phone.
+0:22.3 A white glow begins to fill the room.
+0:24.3 {player} doubles over beside the low table as a bright glow bursts at the right.

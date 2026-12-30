@@ -1,0 +1,24 @@
+# E456_503 (0:58): {player}'s room, any day; Kanji after his link is maxed, he asks for help with a gift, his Persona is reborn again.
+^Your room => {player}'s room. Kanji stands by the window; {player} stands beside the metal shelf.
+^Kanji is fidgeting => Kanji shifts from foot to foot, glancing aside.
+^Okay, let me start over => Kanji's cheeks are red; he looks away.
+^Um... => Kanji's face stays flushed, his eyes on the floor.
+^Well, you strike me as a chick magnet => Kanji points at {player}, frowning.
+^Kanji's eyes are slightly red => Kanji's eyes are red-rimmed.
+^I mean, I'm the one who should be proud => Kanji clenches his jaw, looking down.
+^So I'm gonna spend my life => Kanji lifts his head, steady and grave.
+^Kanji is smiling cheerfully => Kanji grins, his eyes bright.
+0:32.3 Yellow question and exclamation marks pop up over Kanji's head.
+0:34.6 Kanji stands alone in a night of stars, blue flames rising round him.
+^Kanji's heart, having developed => A red-armored giant towers above him, a huge flame-edged sword raised.
+0:40.4 White light fills the screen.
+^Kanji's Persona has been reborn => The giant stands changed: white armor painted with red flames, spiked bands at its elbows, two broad golden horns, arms spread and the flaming sword raised.
+0:44.0 The glare fades; the room returns, Kanji and {player} standing in it.
+^I want to fight for others => Kanji holds a hand out to the side, fierce and earnest.
+^Well then, let's make that gift => Kanji grins and thrusts a fist forward.
+^My present to Ma => Kanji raises a hand, red marks flashing over his head.
+^Man, I'm glad I asked you => Orange flowers burst over Kanji's head; he throws a hand out, beaming.
+0:57.2 Black closes in a shrinking circle round Kanji and {player}.
+^C-Confess my love => Kanji jerks back with a start, one fist raised by his chin.
+^Kanji is sweating => Kanji stands rigid, fists at his sides.
+^No, I mean it => A gray cloud puffs over Kanji's head as he scowls.

@@ -1,0 +1,19 @@
+# E259_001 (0:35): the Junes electronics aisle and a massage-chair corner, July 10 daytime; the friends find Teddie outside the TV.
+0:00.2 In the Junes electronics aisle, a man with short dark hair, in a gray suit and orange tie, faces a dark-haired woman in a black skirt suit.
+^Huh? There's staff here => {player}, Yosuke, Chie and Yukiko have walked in with Kanji, wearing their summer school clothes again.
+^Hi there. Did something => Yosuke winks and walks over to the two employees.
+^Mascot...? => An orange question mark pops up over Yosuke's head.
+0:07.6 The two employees head off in opposite directions.
+0:11.9 Yosuke stays by the TVs, frowning, as the others watch him.
+0:15.0 All four turn to stare off to the right.
+^This really hits the spot => A wooden-floored nook of the department, lined with black leather massage chairs with orange-red armrests, each on a red mat.
+^This really hits the spot => Yellow sale posters of cartoon faces cover the cream wall behind them.
+^This really hits the spot => In the middle chair Teddie sits back, eyes shut, a blissful smile on his round white face.
+^It took you guys long enough => The five friends crowd in front of the chairs, seen from behind, facing Teddie.
+^So that's why => A blue sweat drop slides down beside Chie's head.
+^I just said that I didn't => Teddie scowls, brows pulled down.
+^Oh! Sensei's heart => Yellow sparkles twinkle above Teddie's head as he beams, eyes shut.
+^Hmm... What's going on => A gray scribble cloud swirls beside Yosuke's head.
+^I want to give this to Rise-chan => Teddie sits among the chairs, his dark blue hood and white face turned toward the friends.
+^Rise-chan will probably => Orange flowers burst over Teddie's head.
+^Uh-oh, people are starting to stare => Two shoppers, one with long dark hair in a navy top, have drawn up behind the friends to stare.

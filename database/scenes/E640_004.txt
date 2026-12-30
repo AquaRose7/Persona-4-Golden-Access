@@ -1,0 +1,9 @@
+# E640_004 (0:15): the school infirmary after school; the Student Health Association members talk about Saki Konishi's brother.
+^You got called in again => The infirmary. The Student Health Association members stand about it: a girl with a side ponytail and glasses, a girl with a short bob, and a boy with round glasses.
+^Really? Well => A girl turns toward {player}, smiling.
+^I really wish => The boy with round glasses throws up a hand in frustration, scowling.
+^I heard that => A girl leans in, eyes wide, her voice dropping.
+^What the hell => The boy clenches a fist and scowls.
+^Uh... Sorry => Saki Konishi's brother stands among them, head bowed, eyes on the floor.
+@Uh... Sorry => The others glance at him, then look away awkwardly.
+0:14.4 The screen fades to black.

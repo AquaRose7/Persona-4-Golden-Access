@@ -1,0 +1,17 @@
+# E881_503 (0:30): a wet crossroads on the way to school, 25 October early morning; Yosuke and Kanji crowd under the umbrellas.
+0:00.4 In the rain, {player} walks across a dark crossroads under a clear umbrella.
+^Good morning => The wet asphalt is black, crossed by white edge lines, with a round manhole cover and a tall red pole.
+^Good morning => At the left, a block wall with shuttered windows hides a planter of flowers. Naoto walks beside {player} under a second clear umbrella.
+^This rain => A gray puff of gloom rises above Naoto's umbrella.
+0:06.6 Yellow exclamation marks flash as Yosuke ducks under {player}'s umbrella.
+^Make room for me => Kanji steps up behind them, with no umbrella, rain on his blond hair.
+^Wha...!? Me and her => Kanji flushes red, scowling.
+^And that's a problem => Blue sweat drops fall above Yosuke, who closes his eyes.
+^Ughhh => A red anger mark flares above Yosuke.
+^Perfect? Me and Naoto => Small blue sweat drops appear above Kanji, whose eyes widen.
+^K-Kanji-kun => Kanji has bolted away from the umbrellas into the rain.
+0:26.4 Clear umbrellas bob off down the wet street, Yosuke's orange bag swinging.
+^That won't solve anything => Kanji stares, his eyes wide.
+^Hey, I don't have a problem with it => A red anger mark flares above Yosuke.
+^Huh? You...? => Naoto looks at {player}, startled, a flush on her cheeks.
+^A third choice, eh => Naoto's face settles, her eyes on {player}.

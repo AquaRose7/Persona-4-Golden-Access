@@ -1,0 +1,5 @@
+# E108_001 (0:15): the Samegawa flood plain road, April 12 early morning, in the rain; {player} walks to school with Nanako.
+0:01.6 Rain falls on a road by a grassy bank; Nanako walks under a yellow umbrella, {player} under a clear one.
+^You keep going straight => Nanako, a red school backpack on her back, stops and turns to face {player}.
+0:08.6 Nanako trots off to the right, her yellow umbrella bobbing, while {player} walks on the other way.
+0:12.0 {player} walks away alone along the wet road under his clear umbrella.

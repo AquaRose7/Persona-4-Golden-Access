@@ -1,0 +1,1 @@
+# E457_500 (0:01): only Japanese text on a black screen (three narration lines, a choice); nothing is drawn to describe.

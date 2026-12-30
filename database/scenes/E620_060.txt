@@ -1,0 +1,45 @@
+# E620_060: the school gym, Kou's Social Link rank 6; Kou gives up on practice, and {player} and Daisuke plan a real match for him.
+0:00.2 The gym.
+^Yasogami High gym => A player in black dribbles the ball across the court toward the hoop.
+^You attended basketball practice => Players run and leap after the ball.
+^Kou doesn't look very motivated => Kou stands with arms crossed and shoulders low beside {player}; a gray puff of gloom floats over his head.
+0:04.8 Daisuke strides across the floor toward the two of them, hands loose at his sides.
+^Mine? Yeah, they're just cleaning up => A question mark pops up over Daisuke's head.
+^No, mine => Kou's eyes drift to the floor.
+^It's over, isn't it => Kou lets out a long breath and turns his face away.
+^[hero's first name], what's his problem => Daisuke jerks his thumb toward Kou, brows drawn together.
+^Oh, well, that sucks => Small sparks flash over {player}'s head; Daisuke winces and nods at {player}, sympathetic.
+^You know, I'm pretty short for a basketball player => Kou looks up, arms still folded.
+^But it has its advantages => Kou's face brightens, a proud grin crossing it.
+^Not my grandma, not my sister => Kou's chin lifts, proud.
+^I... guess => Daisuke shrugs awkwardly, his hands on his hips.
+^But what's the point => Kou's grin fades and his arms drop to his sides.
+^It's totally worthless => Kou's face is flat and cold.
+^Kou... You serious, man => Daisuke stares at Kou, eyes wide and troubled.
+^I'm out. Later => Kou turns and walks away across the floor.
+^What's up with him => Daisuke stares after him with a frown.
+^You tell Daisuke about what Kou told you => {player} speaks quietly with Daisuke at the center of the court.
+^You gotta be kidding => Daisuke throws up his hands, scowling.
+^Dammit! I don't get any of this => A gray scribble of confusion swirls over Daisuke's head.
+^Well then, why don't we give him a real match => Daisuke jabs a finger toward the floor, eyes fierce.
+^We gotta take action => Daisuke turns to {player}, fist raised.
+^That's what I'm talkin' bout => Daisuke grins, eyes bright, and pumps a fist.
+@Daisuke is pumped up => A gray puff of steam bursts above his head.
+^Anyway... Where do we start => Daisuke tilts his head, thinking.
+^Hmm... I got an idea => Daisuke's eyes light up.
+^Hey, you => A player in a black jersey spins around, startled; exclamation marks flash over his head.
+0:22.1 The player walks over and folds his arms.
+^What's up, Daisuke => The player shrugs, one brow raised.
+^Yeah, right => Daisuke waves a hand and shakes his head.
+^What!? No way => The player throws his arms wide, his eyes bulging.
+^Yes way => Daisuke leans in, a hard grin on his face.
+^That's low, man => The player slumps, sulking.
+^Shut up => Daisuke jabs a finger at him.
+@You got that => The player turns and trudges off. Another player in black walks in from the right.
+^I got some dirt on some of the other guys => Daisuke crosses his arms, smirking, while {player} stands beside him.
+@Hey, is that supposed to be a compliment => Daisuke laughs, one hand scratching his head.
+^Hell, if we come up short => Daisuke lifts a hand and grins widely.
+^I don't really know the rules => Daisuke shrugs, completely unbothered.
+^You two planned a match => Daisuke and {player} stand side by side on the court.
+^Alright, next practice will be a real scrimmage => Daisuke raises a fist, beaming.
+^I'm gonna go "recruit" => Daisuke waves and walks off toward the side of the gym.

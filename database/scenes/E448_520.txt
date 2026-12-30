@@ -1,0 +1,13 @@
+# E448_520 (0:15): a mountain road, 12 February; Chie and {player} are lost in the snow.
+0:00.4 A mountain road in snow, dim and blue-gray.
+0:01.8 Chie and {player} trudge along it.
+^You've walked quite a bit => The road is trampled snow with a bank rising on the right, bare dark trees scattered across the slope and a dim mist beyond.
+^You've walked quite a bit => Chie carries her orange snowboard under one arm; {player} follows with his skis over his shoulder, snow drifting across them.
+^Hey! Where are we going => Chie stops and throws one hand out, gasping at the snow.
+^Do you think... Could we be lost => A blue drop of worry appears beside Chie's head.
+^I don't have much feeling => Chie hugs her hands to her chest, a gray scribble over her head.
+^Don't you dare fall asleep => Chie jabs a finger at {player}.
+0:07.5 Chie and {player} stand close among the trees.
+^There's something over there => The two stop at the road's end: a wooden cottage with a deep cap of snow sits beside a black rock face.
+^Isn't that a cottage => Small orange flowers float up beside Chie's head.
+0:12.0 They trudge toward it.

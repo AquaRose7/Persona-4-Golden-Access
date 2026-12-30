@@ -1,0 +1,5 @@
+# E883_507 (0:08): a dim road; {player} rides the scooter.
+0:00.6 It is dim. {player} rides along a road, his headlight lighting a pale patch of asphalt.
+0:02.8 A stone embankment runs beside the road, dark mountains beyond.
+0:05.0 He rides on past a wall with a board of red and blue lettering.
+@Courage has increased => The screen fades to black.

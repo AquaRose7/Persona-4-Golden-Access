@@ -1,0 +1,9 @@
+# E387_001 (0:11.5): the Dojima house entrance, 4 December early morning; Yosuke comes to the door.
+^sleeping until now => The entrance of the Dojima house, still dark in the early morning: dark wooden walls and a dark parquet floor.
+^sleeping until now => A small lilac mat lies before a raised step of white square tiles; behind it, a sliding door of dark lattice panes.
+0:03.6 Yosuke waits on the white tiles before the door.
+0:05.6 {player} steps in from the left.
+^Teddie's missing => Yosuke's face is tight with worry as he speaks, brows pinched.
+^Yeah, me too => White burst marks flash over {player}'s head.
+^Rise and the others => Yosuke spreads both hands wide.
+@In any case => {player} and Yosuke stand facing each other in the dim entrance as the screen fades to black.

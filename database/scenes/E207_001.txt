@@ -1,0 +1,9 @@
+# E207_001 (0:11): {player}'s room, May 17 at midnight; Yukiko phones about Kanji.
+0:00.2 {player}'s room at midnight, dim.
+^Your phone is ringing => The checkered carpet is lit from the side; {player} stands barefoot beside the low table.
+^Your phone is ringing => Ringing marks spill above {player}'s head as he stands with his back half turned.
+0:02.8 {player} lifts a phone to his ear and listens.
+^Oh, hello? It's Yukiko => Yukiko, calling, glances down, her face troubled.
+^She told me that he left the house => Yukiko closes her eyes, her brow drawn.
+^I'll make sure to check out the TV => Yukiko looks straight ahead, resolute.
+@Yukiko hung up => {player} lowers the phone and stands motionless in the dim room.

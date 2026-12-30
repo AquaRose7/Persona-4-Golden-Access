@@ -1,0 +1,25 @@
+# E178_001 (0:31): the castle's deepest hall, April 17 evening; Yukiko meets her double, who rises in blue flame.
+0:02.2 Wide gray stone steps climb toward a high dais; a blood-red carpet with black leopard spots runs up their middle.
+0:05.0 High on the dais, a girl in a pink ball gown stands in blue light before a red-and-gold crest of spread wings.
+^Yukiko! => The hall is vast and gloomy: tall dark gray pillars line it, and golden birdcage lanterns glow on both sides of the dais.
+^Yukiko! => Over the dais hangs a scalloped red canopy edged in gold; below it, the winged crest glows red and gold with a blue light behind.
+^Yukiko! => The carpet has a gold-patterned border and low golden plinths stand beside it; the floor below the steps is black, green and cream marble in diamonds.
+^Yukiko! => The whole hall is lit in deep reds and purples, grand and heavy, with a cold blue glow only around the dais.
+^Yukiko! => At one side, in a dark doorway, {player}, Yosuke, Chie and Teddie stand close together, looking toward the dais.
+^I knew it => Yukiko kneels on the red carpet at the foot of the steps, her head bowed.
+^Oh? Oooooh => The girl in the pink gown has come down the steps; she waves a gloved hand at the party.
+^Three princes are here => Close on her face: she smiles slyly, her golden eyes glowing.
+^Oooh. Is this => Teddie's round white face beams, and a pink heart floats beside him.
+^Three princes...? Wait => Chie's eyes widen and her lips part.
+^Duh! => Teddie's brows drop and his round face puffs up in a scowl.
+^I seriously doubt => Yosuke glances sideways at Teddie, deadpan, one eyebrow raised.
+^She always leads => Shadow Yukiko turns toward Chie, her golden eyes half closed, her smile soft.
+^When it comes down => She now stands before the dais, red-gloved hands raised in front of her, her mouth wide as she shouts.
+^Historic inn => Yukiko stands by the steps, shoulders hunched, her face crumpled in a wince.
+^Isn't that right => Shadow Yukiko tilts her head, golden eyes wide and a grin on her lips.
+^No! You're not me => Yukiko whirls to face the dais, her chin lifted.
+0:19.6 Blue flame surges around the girl on the dais.
+^Heeheehee => Shadow Yukiko flings her arms wide on the dais, blue flames licking up around her, her head thrown back.
+0:25.6 A golden birdcage lantern hangs on a long chain, red embers drifting.
+0:28.0 A huge red bird with spread wings hovers above a candle-lit chandelier, red feathers falling.
+^Aagh => Yukiko winces, eyes shut tight, as the party stands on the steps below the chandelier.

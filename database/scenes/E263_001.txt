@@ -1,0 +1,37 @@
+# E263_001 (0:37): July 10, sunny afternoon, the shopping street (south) before a small shop; the friends meet Teddie in his new form.
+^season for Topsicles => Bright sun on the shopping street, in front of a small old shop with a dark wooden front and a green-tiled eave.
+^season for Topsicles => A blue-and-yellow striped awning shades the shop window. At its right stands a blue drinks vending machine.
+^season for Topsicles => At its left, a white freezer chest of ice creams with a green-and-red patterned band, and a gumball machine on an orange stand.
+^season for Topsicles => A tall clipped hedge borders the pinkish-brown tiled pavement, with a hard shadow under the awning.
+^season for Topsicles => {player}, Yosuke and Kanji stand in a row before the shop, Kanji biting into a blue ice pop.
+^season for Topsicles => Yosuke is back in the casual clothes he wore at Junes in the morning.
+@Dude, how many => A blue sweat drop pops out beside Yosuke's head as he eyes Kanji's ice pop.
+0:02.6 Chie and Yukiko walk up the pavement from the left.
+^Sorry we're late => Chie and Yukiko are in their casual clothes from the morning too.
+0:05.4 Teddie walks up beside them and faces the three boys.
+^Oui, monsieur => Teddie poses with a flourish, sparkles glittering around him, while Chie stands with a hand on her hip.
+^I can't believe it => White burst marks flash over Yosuke's head as he stares at Teddie.
+^I have to say, it totally => Chie faces Teddie, one hand on her hip, and winks as she talks.
+^Well, he can't help it => Small orange flowers float up beside Yukiko as she smiles gently at Teddie.
+^*sigh* All right => A blue sweat drop slides down beside Chie's head.
+^I'm so glad => Orange flowers float up beside Teddie, who beams.
+^Is he cute => Yosuke turns to Kanji and winks.
+^Huh? What're you asking => A blue sweat drop appears beside Kanji's head.
+^Ohhh... I get it => Kanji turns his scowl on Yosuke, one arm stretched out stiffly.
+^Snrk => Yukiko presses her lips together, shoulders shaking.
+^It ain't funny => A red anger mark flares beside Kanji's head.
+^Ahahahahahaha => Yukiko laughs openly, eyes squeezed shut.
+^Shuddup! You picking => Kanji thrusts an arm out toward Teddie, glaring.
+0:17.4 Yosuke steps up to Kanji at the freezer and holds out a bill.
+^Here, Kanji => Yosuke winks as he talks.
+^Whoa, Yosuke, what's gotten => Chie tilts her head at Yosuke, hand still on her hip.
+^WHAT!? You put it on my account => Yosuke rounds on Chie, leaning in with his arms flung out.
+^You seriously charged => Blue sweat drops fly off Yosuke as he bends over Chie.
+^Shuddup! This is your fault => A red anger mark flares beside Yosuke's head. He wheels on Teddie, bending forward and shaking his fist.
+0:25.4 Yosuke hunches forward, still fuming, fists clenched, while Kanji stands at the freezer, back turned.
+^Yo Teddie, don't let it get you down => Kanji turns to Teddie with a scowl.
+0:29.2 Kanji and Teddie wander off out of sight. Chie crouches and dodges aside while Yosuke stalks after her, hunched, fists clenched.
+@Let's go on ahead => Yukiko turns away. She, {player}, Yosuke and Chie walk off up the pavement together.
+^You lost the suit => Kanji, the ice pop between his teeth, stretches one arm out stiffly toward Teddie.
+^that fuzziness was => A gray scribble cloud swirls above Kanji's head.
+^Uh, don't encourage him => White burst marks flash over Yosuke's head as he stares at Teddie.

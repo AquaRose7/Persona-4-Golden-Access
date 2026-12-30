@@ -1,0 +1,10 @@
+# E492_511 (0:25): the Yasogami Front Gate, 15 February early morning; Chie, Yukiko and Yosuke talk with {player} about spring, then hurry off to school.
+0:00.2 The Yasogami Front Gate again, snow heaped on gateposts and wall; {player} walks up the path.
+^Good morning => Chie and Yukiko stand together in the snow facing {player}, Yukiko holding a black bag.
+^Hey, everybody => Yosuke walks up from the left and stops beside Chie.
+@kun will => Yukiko lowers her eyes and her smile fades.
+^no gloomy faces => Yosuke holds a hand out toward {player} and winks.
+^Oh, shoot => Yosuke's eyes go wide and his mouth drops open.
+@Wait for me => Yosuke bolts off through the snow toward the school, Chie running after him.
+0:13.5 {player} and Yukiko hurry after them, bags swinging, leaving fresh footprints.
+0:17.0 The snowy path lies empty before the gate in the morning sun.

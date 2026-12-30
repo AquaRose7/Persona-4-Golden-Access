@@ -1,0 +1,11 @@
+# E285_503 (0:30): the same beach, 23 August late afternoon; the boys talk by the sea wall.
+0:00.2 The beach again, in deep golden light; small figures sprawl far down the sand.
+^Pretty busy day => {player}, Kanji and Yosuke lean on a wooden railing above the sand, looking out toward the sea.
+^I'm still itchy => A gray puff of dust appears beside Kanji's head.
+^So you don't deny => A blue sweat drop slides down beside Yosuke's head.
+0:10.4 Golden sunbeams slant across the sand as the three stand quietly at the railing.
+0:13.6 Down the beach, the girls and Teddie dash about like small figures at the waves.
+^Good times never last long => The three now stand by the vending machine under a red banner, Yosuke with his arms crossed.
+^What's with all the doom => Kanji holds out one open hand as he talks.
+^I wouldn't have thought you'd be => A blue sweat drop slides beside Yosuke's head.
+^What's the point in tryin' => Kanji spreads one hand wide, serious.

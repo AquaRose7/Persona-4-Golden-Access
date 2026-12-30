@@ -1,0 +1,5 @@
+# E830_011 (0:07): the school corridor, any school day at lunch; a classmate comes up to {player} (no words played).
+0:00.3 The school corridor, its dark wooden floor.
+0:01.9 {player} walks behind two girls in sailor uniforms.
+0:03.9 {player} stops by a classroom door.
+0:05.7 Black closes in a shrinking circle round {player}.

@@ -1,0 +1,6 @@
+# What the SHADOWS you meet on a dungeon floor look like (plan database/plans/2026-12-20-describe-keys.md, part 2): the game's
+# field symbols model/symbol/es00<type>.AMD by the Shadow's spawn type (1 normal, 2 strong, 3 golden hand) — not the enemies
+# fought, which the battle describes. Said on Y for the Shadow selected in the dungeon browser. Only what is seen.
+S1	A pool of black shadow on the ground, two long black arms with clawed fingers reaching up out of it, and a round white mask at its middle.
+S2	A pool of black shadow glowing red at its heart, two long red arms with clawed fingers reaching up out of it, and a round white mask at its middle.
+S3	A big golden hand standing upright on its fingertips, its nails painted red, a striped shirtfront with red buttons and a red bow tie on its palm, and a teal mask with dark eye holes at its wrist.

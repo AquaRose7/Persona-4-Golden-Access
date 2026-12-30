@@ -1,0 +1,14 @@
+# E900_004 (0:25): the fox's Social Link, a later visit; Tatsuhime Shrine, where an old man talks and the fox returns with its young.
+0:00.1 Tatsuhime Shrine; {player} stands on the path below the red torii.
+^The shrine seems to be prospering => Gold light shimmers on the railings and the offering box beside the stone steps.
+0:03.2 A stooped old man shuffles in from the left, bald with a rim of white hair, in a green sweater.
+^What's a young man like you => The old man bends toward {player} with his head tilted.
+^I heard the town was considering => He shakes his head slowly.
+^Also heard some fox => The old man lifts one hand, as if to wave it off.
+^Midnight Radio => He rubs his chin, brows knit.
+^Oops, I almost forgot => The old man straightens with a start and turns away.
+0:08.4 The old man hurries off to the left, and {player} is alone by the steps.
+0:15.2 A small orange-brown shape sits on the roof ridge.
+0:16.9 {player} stands by the stone lion-dog; the fox trots toward him.
+0:20.2 Two fox cubs follow it; an orange mark flashes over {player}.
+^The fox family seems to be welcoming => Yellow flowers burst around the fox and its cubs at {player}'s feet.

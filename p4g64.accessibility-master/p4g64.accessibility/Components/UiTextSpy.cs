@@ -1,3 +1,4 @@
+#if DEBUG   // a recon tool: constructed only in DEBUG builds (Mod.cs); review 1, M1
 using System.Runtime.InteropServices;
 using Reloaded.Hooks.Definitions;
 using static p4g64.accessibility.Utils;
@@ -48,7 +49,8 @@ internal sealed unsafe class UiTextSpy
             Thread.Sleep(80);
             try
             {
-                bool k = (GetAsyncKeyState(VK_F9) & 0x8000) != 0;
+                // Ctrl+F9 since 2026-12-11 (plain F9 = Claude's test lines, TestCaller); Ctrl+Shift+F9 = raw.
+                bool k = Input.Keys.Down(VK_F9) && Input.Keys.Down(0x11);
                 // 2026-09-02: also armable on 2.5D FIELD maps (major 1..19) for the
                 // CHECK-label hunt ("Futon"/"Sofa" prompt bar — does it flow through
                 // 450C60?). Ctrl+F9 room-scout is unbound, so no collision.
@@ -59,7 +61,7 @@ internal sealed unsafe class UiTextSpy
                     // Shift+F9 = RAW mode (8s, NO dedupe): logs every draw so the
                     // REDRAW PATTERN shows — if a cursor move redraws only the
                     // highlighted row, the last-drawn text IS the cursor.
-                    _raw = (GetAsyncKeyState(0x10) & 0x8000) != 0;
+                    _raw = Input.Keys.Down(0x10);
                     _until = Environment.TickCount64 + (_raw ? 8000 : 40000);
                     _seen.Clear();
                     _lastTaskDump = "";
@@ -162,6 +164,5 @@ internal sealed unsafe class UiTextSpy
         => Utils.ProbeReadable(addr, size);   // RPM probe (2026-08-31) — was a VirtualQuery copy; see Utils.ProbeReadable
 
     [DllImport("user32.dll")] private static extern short GetAsyncKeyState(int vKey);
-    [DllImport("kernel32.dll")]
-    private static extern nint VirtualQuery(nint lpAddress, byte* lpBuffer, nint dwLength);
 }
+#endif

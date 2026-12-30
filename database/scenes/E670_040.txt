@@ -1,0 +1,23 @@
+# E670_040 (0:33): the school shoe-locker hall; boys gossip crudely about Ai and {player} stops them; Ai thanks {player}; rank 4.
+^Yasogami High shoe lockers => The ground-floor shoe-locker hall. {player} stands to the right beside the black lockers.
+@Yasogami High shoe lockers => Two boys in the Yasogami uniform walk in from the left and stop near the stairs.
+^Hey... Isn't Ai Ebihara => A third boy with reddish-brown hair joins them; one of them crosses his arms.
+^Heh, probably because => One boy raises a hand and waves it, grinning.
+^Yeah, I heard she's pretty loose => The boy with reddish-brown hair leans toward his friends, smirking.
+^Seriously, just look at her hips => A pink heart floats up above one boy's head.
+^Alright, alright => The boys shuffle back, hands raised, awkward.
+0:15.6 The three boys hurry off down the hall, and the hall falls empty.
+0:23.9 Ai walks in from the left, her arms at her sides, and stops before {player}.
+^They were practically yelling => Ai stands stiffly, eyebrows drawn together, looking at {player}.
+^Social Link has reached level => A card with a blue-green figure turns in the air in a burst of yellow shards.
+^I'm gonna head home => Ai holds out one hand as she speaks.
+^Kou: Hey => Kou stands at the front of the group, arms crossed, looking at {player}.
+^It's not like she comes to practice => Kou answers with his arms still crossed, his eyes on the other boys.
+^Cut the crap => A red anger mark flashes above Kou's head; he frowns at the boys.
+^I know you and Ai-san => Kou stands alone, arms crossed, a gray puff of gloom above his head.
+@See ya => Kou lifts one hand, turns and walks off to the left.
+^What's up, => Daisuke joins the group, hands at his sides, and looks at {player}.
+^She's never around => Daisuke answers flatly, his hands still at his sides.
+^Knock it off => A red anger mark flashes above Daisuke's head; he frowns at the boys.
+^Sorry about that => Daisuke stands alone, one hand raised to his head, a gray puff of gloom above him.
+@I'll see you later => Daisuke turns and walks off to the left.

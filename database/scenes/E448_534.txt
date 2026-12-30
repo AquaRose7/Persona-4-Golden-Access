@@ -1,0 +1,22 @@
+# E448_534 (1:15): the cottage, 12 February (boys' path); Yosuke, Teddie, Kanji and {player} get in from the snow, then the girls and Naoto arrive.
+^Excuse me! Is anyone here => Inside a wooden cottage, dim and blue-black: bare dark floorboards, pale light slanting in bars through slatted shutters at the left.
+^Excuse me! Is anyone here => An oil lamp hangs from the beams over two shovels leaning on the back wall, one gray and one red, and an old television stands at the back on thin legs.
+^Excuse me! Is anyone here => Cardboard boxes are stacked at the right on a blue mat, with a small straw doll on a low chest; a round green lid lies beside them.
+^Excuse me! Is anyone here => Red fuel cans crowd the left corner; a square wooden frame, a hearth, is sunk into the floor with a woven straw mat at its edge.
+0:04.0 Yosuke walks in with {player} at his heels, looking across the dark room.
+0:06.8 Kanji and Teddie follow, Teddie's round blue back showing above his red belly.
+0:15.0 Yosuke steps aside from the others and bends one arm up in front of him to make the call.
+^C'mon, Yosuke, quit stalling => An orange question mark floats over Teddie.
+0:22.0 Yosuke doubles over, hands clutching his head, orange sparks beside it, then straightens and faces {player}.
+0:27.3 Yosuke, {player}, Kanji and Teddie stand shoulder to shoulder in a row, all facing the front.
+@After some effort => The fire burns in the hearth, logs crossed over the flames.
+^Man, it looks like we're gonna survive => Yosuke sits on the floor by the hearth, {player} stands with arms crossed, Kanji sits knees drawn up, Teddie stands at the right.
+^That thing turned on just now => A white burst flashes over {player}'s head.
+^Hey... Wait up! => {player}, Kanji and Teddie head off toward the back of the room; Yosuke scrambles up from the fire and hurries after them.
+^Whoa! Dude! Stop it => The view holds on the stacked boxes and the straw doll at the back while the boys' shouts ring out.
+^H-H-Hey! Wh-What do you guys => Chie and Rise burst in, Chie first, Rise close behind.
+0:58.4 Yukiko and Naoto follow them in; the five face the four boys across the fire.
+^...They're still dressed => Orange question marks hang over the four boys, who stand in a row at the back: Kanji, Yosuke with arms crossed, {player} and Teddie.
+^D-Do I really have to spell it out => A blue sweat drop slides beside Naoto's head.
+^Did you girls come to rescue us => Teddie's cheeks flush pink.
+1:07.4 All of them stand in a half circle round the hearth, the old television at the back glowing dull green.

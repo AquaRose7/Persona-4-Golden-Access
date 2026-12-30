@@ -1,0 +1,7 @@
+# E550_020 (0:16): the Souzai Daigaku deli stall, any day; Yosuke's rank 2 scene, croquettes and his name around town.
+^Shopping District, Souzai Daigaku => Souzai Daigaku. {player} sits on a crate at the folding table; Yosuke stands beside the crates, arms crossed.
+^Sticking chunks of steak => Yosuke winks as he talks, one eyebrow raised.
+0:03.0 Two women in aprons walk past the table and stop a little way off, heads together.
+^Sorry about that => Yosuke looks up and away with a rueful tilt of his head.
+^Yosuke smiles cheerfully => Yosuke grins, relaxed, and winks.
+^Still, this croquette => Yosuke holds up his croquette, beaming.

@@ -1,0 +1,24 @@
+# E710_050 (0:24): the music room after school; the band hears a trombone solo falls to Ayane; Social Link rank 5.
+^Yasogami High music room => The music room. The band stands in a loose crowd between the music stands, {player} among them.
+^Everyone here => The band captain faces the group.
+^The band members are stirring => The students turn to one another and shift on their feet.
+^Hey, hey! I'm still talking here => The band captain waves the students quiet.
+^Ayane! Looks like you'll be his replacement => Ayane stands in the group, her face turned up toward the band captain.
+^O-Okay! => Ayane's cheeks flush, her brows drawn together, her mouth open.
+^Yeah, what of it => The band captain looks straight at Ayane.
+^Uh, umm => Ayane's eyes drop, her face uncertain.
+^A-Alright! I-I-I'll do my best => Ayane's brows pinch together, her lips parted.
+^Everyone practiced their parts => Black fills the screen.
+^As the others leave => The room is nearly empty. Ayane sits on a chair with her gold trombone, and {player} stands by a music stand.
+^dahhhh-dah... Ummm => Ayane sits with the trombone held ready, her mouth open as she hums the tune, her brows drawn.
+^Oh...! Practice is over! => Ayane gives a start and turns toward {player}, her mouth open.
+^Yes!? => Ayane starts and looks up from the trombone, her mouth open.
+@Practice is over, huh => The screen fades to black and back.
+0:15.9 The room is empty. {player} stands facing Ayane among scattered chairs and music stands.
+^I don't know the solo at all => Ayane's eyes are lowered, her face tight with worry.
+^I-I... I can't do anything right => Ayane's brows tilt up, her eyes wide and troubled.
+^Hm... => Ayane gives a small nod, her eyes closed in a faint smile.
+^sigh* I'm sorry => Ayane's face softens, her cheeks still rosy.
+^As long as you're here => Ayane smiles with her eyes shut.
+^I'm going to stay here and practice => Ayane looks up, her brows drawn together with resolve.
+^You said goodbye => Black fills the screen.

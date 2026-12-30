@@ -1,0 +1,13 @@
+# E670_090 (0:19): the school roof; Ai ends the romance and asks to stay friends; rank 9.
+^Yasogami High rooftop => The roof. {player} stands before the tilted solar panels, and Ai a few steps off by the fence, her head low.
+^I think we need to... break up => Ai wraps her arms round herself, eyes on the ground.
+^Because... you're so kind to me => Ai lifts her eyes to {player} for a moment, then looks away.
+^That's why I feel like I have to tell you => Ai turns half away from {player}, her hands clasped.
+^I hate myself => Ai hangs her head, her hair falling across her face.
+^How can you say such nice things to ME => Ai stands still, her shoulders shaking.
+^You're very close to my heart => Ai presses her hand to her chest.
+^I know I'm being self-centered => Ai looks up at {player}, her eyes wet.
+^Is there any way... that we could just be friends => Ai steps a little toward {player}, hands held together.
+^Thank you => Ai wipes her eyes and gives a small, shaky smile.
+^Social Link has reached level => A card with a blue-green figure turns in the air in a burst of yellow shards.
+@Let's go home => Ai turns away; the screen fades to black.

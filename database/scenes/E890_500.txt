@@ -1,0 +1,19 @@
+# E890_500 (0:14): the Dojima living room, 28 January evening; Nanako studies at the kotatsu, Dojima comes home and helps.
+0:00.2 The Dojima living room again, dark at night.
+^After dinner, Nanako started => Nanako kneels at the kotatsu over a sheet of paper, pencil in hand; {player} sits at its side on a cushion.
+^Though she gets stuck => Nanako keeps her head bent over the page, writing.
+^Oh, it's Dad => Small yellow flowers float beside Nanako, who smiles with her eyes shut.
+^Studying at home too => Dojima sits at the far side of the kotatsu now, {player} at the left, Nanako bent over her paper at the right.
+^No, I'm all better now => Nanako looks up, eyes wide, mouth open.
+^Haha... I wonder => Dojima grins, a hand lifted toward the table.
+^You're going to stay too => Yellow and orange flowers bloom beside Nanako, who beams with her eyes shut.
+^Let's see here => Dojima frowns at the handout, brow furrowed.
+^What does that mean => An orange question mark floats beside Nanako's head; her eyes are wide.
+^Oh, basically, uhh => Dojima glances aside, eyebrows raised.
+^I don't get it => A gray scribble cloud swirls above Nanako's head as she keeps her pencil on the page.
+^Sorry. Forget I said that => Dojima holds one hand out over the table, an awkward wince on his face.
+^You and Dojima helped => Nanako bends over her paper between {player} and Dojima, writing again.
+^You feel closer => Yellow musical notes float above the kotatsu.
+@Don't worry... => The kotatsu stands alone in the dark room, a purple cushion on the floor beside it.
+^Yeah, that's right => White burst marks flash over {player}'s head; Dojima raises a brow.
+^Damn, you're right => White burst marks flash over {player}'s head; a gray scribble cloud swirls above Dojima's head, and he winces.

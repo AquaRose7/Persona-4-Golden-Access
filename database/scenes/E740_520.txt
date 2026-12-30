@@ -1,0 +1,26 @@
+# E740_520 (0:24): Okina Station front, a Social Link outing; Marie meets Chie and Yukiko.
+^You brought Marie here => Marie and {player} stand at the foot of the wide stairs; shoppers pass behind them.
+^It's a funny place => Marie looks about, tilting her head; small marks flick beside it.
+^Do you play a lot => Marie narrows her eyes at {player}.
+^Marie pouts => A small blue sweat mark flicks beside {player}'s head.
+0:05.6 Chie and Yukiko walk across the forecourt toward them.
+^Hello. Um... Is she your friend => Yukiko steps up beside Chie and looks at Marie.
+^Oh yeah, this is Yukiko Amagi => Chie turns toward Yukiko.
+^Did she come from the big city => Yukiko tilts her head toward Marie; small marks pop up above her head.
+^Ah, I get it => A small mark flashes above Chie's head.
+^red!? => An exclamation mark and a question mark pop up above Yukiko's head.
+^I was wearing green last time => Chie winks, a blue drop sliding down beside her head.
+^I didn't say it was bad => A question mark floats above Marie's head.
+^Oh, uh... Th-Thanks => Small yellow flowers float up above Chie's head.
+^To the point as ever => Chie turns her back; a blue sweat mark flicks beside her head.
+^...But she's right => Yukiko closes her eyes.
+^I-Is that so => Yukiko keeps her eyes closed; a small blue mark flicks beside her head.
+^I know! => Chie winks; white marks flash above her head.
+^they might already have plans => A blue sweat mark pops up beside Yukiko's head.
+^All right, then => A green music note floats above Chie, who sets off.
+0:18.6 Chie leads the way off to the left; Yukiko, Marie and {player} follow across the forecourt.
+0:23.0 The screen fades to black.
+^Green and black? => An exclamation mark and a question mark pop up above Yukiko's head.
+^I don't always wear black => A gray puff rises above Yukiko's head as she shuts her eyes.
+^Let's go home, then => Marie lifts her chin, her eyes bright and her face eager.
+^Marie is in anticipation => Small marks flick beside Marie's head and white marks flash above {player}'s.

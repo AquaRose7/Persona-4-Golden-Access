@@ -1,0 +1,10 @@
+# E137_001 (0:18): the Junes electronics aisle, April 15 after school; Yosuke ties a rope round his waist.
+0:00.3 The Junes electronics aisle again: flat-screen TVs, sale posters, the checkered floor.
+^You guys came => Yosuke waits there, a thick coil of rope looped around his waist, as {player} and Chie come up to him.
+^We came to stop you => Chie plants her hands on her hips and glares at him.
+^Don't worry, I'm not going in => Yosuke grins and gestures at the rope round his waist.
+@Huh? What's that => Chie stares at the rope, her eyes wide.
+^better than going in empty-handed => {player} holds a golf club at his side as Yosuke winks at him.
+^Alright... Let's go => Yosuke winks again and pats the rope.
+@don't let go of the rope => Yosuke turns toward the row of TVs with {player} behind him, a blue drop of sweat beside his head.
+0:13.0 Chie stays rooted on the checkered floor, hands on her hips, as the two of them move away.

@@ -1,0 +1,4 @@
+# E710_091 (0:04): the school shoe-locker hall after school; Ayane notices the rain and fetches a spare umbrella; Social Link rank 9, a variant.
+0:00.3 The shoe-locker hall. {player} stands by the lockers and Ayane waits a few steps away.
+^Oh, it's raining => Ayane looks toward the outside, her eyes wide.
+^I have a spare umbrella => Ayane smiles with her eyes shut, her cheeks rosy.

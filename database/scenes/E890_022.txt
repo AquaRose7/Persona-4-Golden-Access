@@ -1,0 +1,7 @@
+# E890_022 (0:08): {player}'s room, 15 August; Kanji phones about summer school.
+0:00.4 {player}'s room again.
+0:02.0 {player} stands by the low table and raises a phone to his ear.
+^Hey, it's Kanji => Kanji scowls, one brow pulled low.
+^sigh => Kanji's face twists in an annoyed grimace as he sighs.
+@I'll see you there => {player} lowers the phone and stands still.
+0:06.8 The screen fades to black.

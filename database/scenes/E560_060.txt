@@ -1,0 +1,13 @@
+# E560_060 (0:21): the Dojima living room, any day in the evening; Dojima's rank 6 scene, he tells how Nanako's mother died.
+0:00.4 The Dojima living room.
+^The newspaper article => Dojima sits at the low table across from {player}, his face stern.
+^It's about Chisato => Dojima looks aside, his jaw tight.
+^I told you before => Dojima turns his eyes back to {player}, his brow low.
+^Nanako's mother was run over => Dojima stares at the table, his face grim.
+^couldn't tell Nanako => Dojima's brow knits with pain.
+^But I haven't given up => Dojima raises one hand, his expression fierce.
+^Yeah... Maybe not now => Dojima's shoulders sag and his eyes lower.
+^leave me alone for now => Dojima turns his face away from {player}.
+0:14.5 {player} rises from the table.
+^Thanks => Dojima looks up at {player} with a faint, tired smile.
+^You left Dojima => Black fills the screen.

@@ -1,0 +1,4 @@
+# E865_550 (0:03): {player}'s room; the model-building job.
+0:00.3 In {player}'s room, {player} sits at the low orange table, bent over small parts.
+@silently and diligently assembled => His hands move over the table, fitting pieces together.
+^not complete => The screen fades to black.

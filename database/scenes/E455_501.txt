@@ -1,0 +1,22 @@
+# E455_501 (0:59): the boss room at the end of a dungeon inside the TV; the boss falls, Marie lies still, then wakes as the place begins to vanish.
+0:00.4 A vast dark hall of pale purple-gray herringbone brick, tilted stone slabs standing up round a low raised platform.
+^Did we do it => A white crescent mask glows blue above the platform, bound by thick golden ropes and white zigzag paper streamers. {player} and the friends rush up to its foot.
+^U...gh => On the platform, a silver-armored figure in a long red cape crouches, head bowed.
+0:04.5 The red cape spreads wide over the bricks.
+0:07.0 White light bursts from the figure and floods the screen.
+0:10.0 The light fades; the friends stand in a row, staring up.
+0:13.0 Marie hangs in the air, eyes closed, face tilted up, small stars drifting round her.
+0:17.5 She sinks slowly toward the floor; the friends hurry forward.
+^Marie-chan...! => Marie lies on the cracked stone floor, eyes closed, the friends crowding round her.
+0:22.0 Some friends crouch beside Marie; the others stand close, heads bowed.
+^Emmy-chan...? => Teddie bends over Marie, his round blue back hunched.
+0:31.5 Marie lies still beneath Teddie, who has flung himself across her.
+0:35.0 Marie shoves at Teddie's back and sits up, scowling.
+^Thank goodness => Chie and Yukiko lean in, eyes wide.
+^Oh... => Marie looks down, eyes lowered.
+0:42.0 Yellow exclamation marks flash over several of the friends as Marie gets to her feet.
+0:44.5 Marie flings both arms round Rise and clings to her.
+^Here we go again => A blue sweat drop slides down beside Chie's head.
+0:50.5 Yellow exclamation marks flash over the friends as the hall shakes.
+0:55.5 Marie and the friends run across the cracked stones, away from the platform.
+0:58.2 The screen fades to black.

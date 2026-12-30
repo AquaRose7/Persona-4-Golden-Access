@@ -1,0 +1,8 @@
+# E283_002 (0:30): 12 August, rainy evening; {player}'s room; Yosuke calls.
+0:00.3 {player}'s room, dim; checkered carpet, low table. He walks across it.
+0:03.5 He crosses to the curtained window and draws a curtain aside with one arm.
+0:10.0 He stands in the middle of the room and raises a hand to his forehead.
+^Your cell phone is ringing => Small ringing marks jump above his head.
+^Did you hear the commotion => {player} holds the phone to his ear, listening.
+^You suddenly feel => {player} sways and stoops, a hand to his head, as a yellow-white glare flares across the room.
+0:25.8 He crouches, head bowed, in a hazy glow; the screen washes to white.

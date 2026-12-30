@@ -1,0 +1,7 @@
+# E845_509 (0:07): the shopping district, any day; a talk with Ayane.
+0:00.2 A street with white road markings and a dark signboard.
+0:01.8 Ayane stands facing {player}, a white burst flashing above her head.
+@Oh, I didn't know => Ayane blushes and faces {player}.
+@Senpai, this is for you => Ayane smiles with her eyes shut.
+@I had a good time => Ayane beams, cheeks red, eyes closed.
+@You returned home => The screen fades to black.

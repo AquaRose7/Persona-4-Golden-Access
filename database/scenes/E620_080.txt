@@ -1,0 +1,10 @@
+# E620_080: the gym, Kou's Social Link rank 8; Kou says he is going to the orphanage, and Daisuke worries.
+0:00.2 The gym. A basketball arcs toward the hoop.
+^Hey HUHU => Kou stops in front of {player}, hands loose at his sides.
+^I'm about to => Kou glances aside, then back, rubbing the back of his neck.
+@Later => Kou turns and walks away across the court.
+0:05.2 Daisuke strides over to {player}, who wears a black-and-gold team jersey, looking around.
+^Today? Hmm => Daisuke's brows draw together and he glances toward the door.
+^When it comes to his family => Daisuke shakes his head, jaw tight.
+@Daisuke sighs => Daisuke lets out a long breath and his shoulders drop.
+^Let's call it a day => Daisuke gives a small nod and turns toward the exit.

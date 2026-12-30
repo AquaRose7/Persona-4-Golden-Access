@@ -1,0 +1,26 @@
+# E890_063 (0:49): Tatsuhime Shrine, 21 August evening, the summer festival; {player} and Ayane make a wish, try the stalls and draw a lottery prize.
+^Tatsuhime Shrine => The Tatsuhime Shrine festival at night: a wide stone-paved path runs between stalls strung with round red paper lanterns that glow in the dark.
+^Tatsuhime Shrine => On the left, a large pale orange canopy shades a row of stalls with white price boards. On the right stand dark hedges and a stone lantern.
+^Tatsuhime Shrine => Farther on, a candy-apple stall with a striped red awning stands beside a grill stall whose steam drifts up into the lantern light.
+^Tatsuhime Shrine => Beyond the stalls a low, dark shrine hall waits at the top of three stone steps, a stone lion-dog crouching beside the path.
+^Wow, look how lively => Beside {player} stands a small, slight girl with a dark green bob, straight bangs, and round, rosy cheeks.
+^Wow, look how lively => She has big brown eyes and an eager face, and wears a bright red cardigan over a pink blouse with a round white collar.
+^Wow, look how lively => Her skirt is pale cream, and the strap of a small bag crosses her chest. She bounces on her toes, gazing at the stalls.
+@Wow, look how lively => Ayane beams, eyes squeezed shut, her cheeks glowing.
+^A candy apple stand => Yellow sparkles pop over Ayane's head as she smiles up at {player}.
+0:05.0 Ayane and {player} walk side by side down the stone path, away from the stalls.
+0:09.0 They stop near the foot of three dark shrine steps, Ayane at his side.
+^Huh? T-To me => Ayane's eyes go wide and her cheeks flush deeper red.
+0:17.6 They walk back along the path past a stone lion-dog to the candy-apple stall.
+0:20.4 A man with short black hair, in a white shirt, stands behind its counter.
+^Hello there! I've got the best candy => A box of red apples and a board of glossy candy apples on sticks sit before him.
+^I-I'm not an elementary => Ayane's brows knit and her mouth falls open in protest.
+^I'll take two orders of okonomiyaki => Steam rises from the iron griddle of a grill stall; Ayane stands at its counter, red cardigan bright in the lantern light.
+^Wow, look, Senpai. They're so small => A shallow blue basin of small orange goldfish rests by the path. Ayane crouches at its edge, looking in, while {player} stands beside her.
+^Hm... You've got => At the foot of the shrine steps, beside a big glowing red lantern, a man with short dark hair stands with arms crossed.
+^Hm... You've got => He wears a white T-shirt with red and blue stripes across the chest and pale blue trousers. {player} and Ayane stand before him.
+0:35.5 The man walks off into the dark between the wooden pillars.
+^Now, close your eyes => He is back, holding a small wooden box before them.
+^Sixth => An orange question mark floats over Ayane's head.
+^Hmph... He's not my brother => Ayane frowns, her brows pinched, lips pressed.
+0:47.4 The light shrinks to a small circle around {player} and goes out.

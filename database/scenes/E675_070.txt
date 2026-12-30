@@ -1,0 +1,9 @@
+# E675_070 (0:14): the top of the school's water tower, after school; Ai says she gave her life serious thought and calls {player} a real friend; rank 7 (variant).
+^Yasogami High rooftop, on top of the water tower => The roof, on top of the water tower. A huge round rust-brown tank rests on thick dark legs, a long ladder running up its side.
+^Yasogami High rooftop, on top of the water tower => A wide flat platform of concrete spreads beneath it, ringed by fat pipes; far off at the right stand two square fan units.
+^Yasogami High rooftop, on top of the water tower => {player} stands at the foot of the ladder, and Ai beside him, her hands clasped in front of her and her head low.
+^I always thought that if I couldn't be pretty => Ai keeps her head lowered, her hands still clasped.
+^I have a lot of male acquaintances => Ai steps closer to {player}.
+^Social Link has reached level => A card with a blue-green figure turns in the air in a burst of yellow shards.
+^Let's go home, huh => Ai looks across at {player} with a small smile.
+0:13.2 The screen fades to black.

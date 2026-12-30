@@ -1,0 +1,14 @@
+# E175_001 (0:24): the Dojima living room, April 17 evening; dinner while the news plays.
+^three of you are having dinner => The Dojima living room at night: Dojima, Nanako and {player} kneel at the low table, crowded with bowls and a yellow omelette.
+@Coming up next => Dojima stares at his bowl, jaw tight, chopsticks held still.
+0:04.6 Nanako eats quietly, glancing from her father's face to her bowl.
+^Mind if I ask something => Dojima turns his head toward {player}, brows drawn together.
+^anything you're not telling me => Dojima leans over the table, studying {player}'s face.
+^What's wrong => Nanako looks up from her food, mouth a little open.
+^This isn't the police station => Nanako's eyes are wide and worried.
+0:12.6 Dojima looks down and picks up his bowl again.
+^I agreed to look after you => Dojima fixes {player} with a hard look, chopsticks pointed across the table.
+@Got that => On the TV a woman stands before a swirling weather map.
+^Is this lady => Nanako tilts her head toward the TV, eyes round.
+^she's not really deciding => Dojima gives a crooked, awkward smile.
+0:20.0 Dojima sighs and goes back to his rice.

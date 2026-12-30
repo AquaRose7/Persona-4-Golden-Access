@@ -1,0 +1,15 @@
+# E410_001 (0:09): a dim bedroom inside the TV, 7 December after school; the friends find Adachi.
+0:00.3 Inside the TV, a bedroom with a plank floor, lit sickly yellow-green.
+^That damn bitch => The walls are plastered with torn posters, splashed with red paint and flecks of yellow.
+^That damn bitch => A dark wooden door stands open on a lit room at the back, and louvred shutter doors fill the right wall.
+^That damn bitch => At the far end, a tall window with sheer green curtains glows yellow, between a low bookshelf with a plant and a bed under a white quilted cover.
+^That damn bitch => A woven rug of square patterns lies by the bed, a chair with a red cushion stands in front, and dark beams cross the ceiling.
+^That damn bitch => Teddie has led the friends in through the door; they stand in a row facing the room: Chie, Kanji, {player}, Rise, Yosuke, Naoto and Yukiko, with Teddie in front.
+^Who's there => A man stands across the room in front of the tall window.
+^Oh... it's you guys => Adachi's scowl turns into a thin smile.
+^You're getting on my nerves => Adachi keeps a thin smile, his eyes narrowing at the friends.
+^Answer the question => Yosuke leans forward, brows knit, mouth wide as he shouts.
+^I don't know what you're talking about => Adachi tilts his head, a thin, innocent smile on his lips.
+^You're not lying your way out => Yosuke glares, brows knit, mouth wide as he shouts.
+^It was an accident => Adachi's mouth curls into a smile again.
+^I called her out => Adachi's smile drops, his brows drawn together.

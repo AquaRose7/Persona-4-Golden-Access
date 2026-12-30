@@ -1,0 +1,17 @@
+# E700_031 (0:34): Inaba Municipal Hospital, hallway; Yumi finds her mother; Social Link rank 3 (second part).
+^Inaba Municipal Hospital => Inaba Municipal Hospital, the hallway.
+0:00.8 {player} walks along it toward Yumi, who stands by a black bench.
+^Hey... What's going on => A woman sits on the bench in front of Yumi: dark hair tied back in a low ponytail, a tan top, dark trousers, hands folded in her lap, head bowed.
+^...Yumi. => Yumi's mother stays seated, her head still bowed.
+^S-So what? => Yumi's brows are drawn and her mouth wide as she shouts.
+0:12.9 Yumi's mother rises from the bench and walks away down the hallway.
+0:16.8 {player} walks in from the near end of the hallway and stops behind Yumi.
+0:22.0 Yumi turns and faces {player}.
+^You... Eavesdropping => Yumi draws back, one hand raised to her face.
+^Mom didn't collapse => Yumi looks down and away, her mouth tight.
+^Yumi is trembling => Yumi stands with her head bowed.
+^Shut up! What do you know => White burst marks flash over {player}'s head.
+@Yumi hangs her head => Her head hangs low, her black bob hiding her face.
+^All this... It must be hilarious => Yumi gives a thin, bitter smile.
+^You walked home with Yumi => Black fills the screen.
+^quit the drama club => Yumi's brows knit and she glares at {player}, her face tight with anger.

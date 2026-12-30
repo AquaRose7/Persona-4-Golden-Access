@@ -1,0 +1,4 @@
+# E720_110 (0:04): the day care's play yard; after the max; Yuuta and Eri no longer come.
+0:00.3 The day care's play yard.
+^You helped out at the day care => A girl in a pink top skips across the yard; the supervisor stands on the deck in her yellow apron.
+^Once again, the children tug => Children pull at {player}'s apron from every side.

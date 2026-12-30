@@ -1,0 +1,25 @@
+# E338_001 (0:19): the guys creep into a dark room at the inn, 30 October evening; two sleepers wake up.
+0:00.1 Teddie stands among the futons, his bear suit back on.
+^Gooood mooorniiiing => The guys' room is dark now. Teddie leads, a round white head with big black eyes under a blue top, a red-and-white body; {player}, Yosuke and Kanji follow in their yukata.
+^Gooood mooorniiiing => They have crept into another guest room with the lights off: shapes of low tables and cushions in the gloom, and two dark humps of blankets on the floor. Later it is lit: pale green tatami, gold-painted sliding panels with bare branches, a low dark table with a tea set.
+^When did you put that on => A blue sweat drop pops out beside Yosuke, who eyes Teddie sideways.
+^Oh, check it out, a hairbrush => A small white mark flashes over {player}'s head. Kanji's pale eyes go wide.
+^Damn straight => Kanji scowls, eyes narrowed, and clenches a fist.
+^Alright, I'll get my revenge => Yosuke winks, a hand raised.
+^A-A toothbrush => Teddie's eyes bulge wide.
+^My heart's pounding => A pink heart floats over Yosuke's head, and he grins nervously.
+^Nanako-chan is a magnanimous => Teddie bobs up and down, beaming, arms out.
+^But try not to wake her up => Yosuke winks and lifts one finger.
+0:05.6 Teddie waddles ahead toward a dark mound on the floor; the others follow, hunched.
+^Ooh... I've finally reached => A pink heart floats up over Teddie as he bends over the blankets.
+^prove I'm a man => Kanji squares his shoulders, jaw set, eyes narrowed.
+0:09.0 Teddie leans over the blankets, Kanji close beside him.
+^Where's the rest of the futons => Yosuke frowns, puzzled, looking down at the floor.
+^What's going on => The lights come on. Beside Teddie, two figures in red robes sit up: a brown-haired woman and a round-faced girl with a pink clip.
+^Oh my! So that's how you guys are => The round-faced girl turns, lips pursed, as orange and yellow flowers burst over the pair.
+^Such naughty boys => The woman smiles slyly, head tilted.
+^A-A-Aaaaaaaaagh => Teddie rears back, round eyes wide, as Yosuke and {player} stand at the back with arms folded.
+^D-D-Don't touch me => Kanji backs away, eyes wide, mouth hanging open.
+^We were crying our poor eyes => Ms. Kashiwagi leans in, a coy smile on her face and heavy-lidded eyes.
+^C'mere, tiger => A pink heart floats up beside Hanako, who beams toward the boys.
+0:16.0 Two flowered futons lie empty; only Hanako sits at the left edge. The screen fades to black.

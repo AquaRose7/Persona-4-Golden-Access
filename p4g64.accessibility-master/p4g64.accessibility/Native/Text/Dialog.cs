@@ -35,6 +35,7 @@ public unsafe class Dialog
     /// <returns>A pointer to the dialog execution</returns>
     internal static DialogExecution* GetExecution(int id)
     {
+        if (_executions == null || id < 0) return null;   // callers probe the result (review 1, 2026-12-10)
         return &_executions[id];
     }
 
@@ -45,7 +46,11 @@ public unsafe class Dialog
     /// <returns>A pointer to the dialog execution for the help bmd file</returns>
     internal static DialogExecution* GetExecution(HelpBmd helpBmd)
     {
-        return GetExecution(_helpExecutionIds[(int)helpBmd]);
+        // A failed sig-scan leaves the table null: never dereference it raw (review 1, 2026-12-10).
+        int id;
+        if (_helpExecutionIds == null || !TryReadRaw((nint)(_helpExecutionIds + (int)helpBmd), &id, sizeof(int)))
+            return null;
+        return GetExecution(id);
     }
 
     [StructLayout(LayoutKind.Explicit, Size = 0x40)]

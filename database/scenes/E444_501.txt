@@ -1,0 +1,23 @@
+# E444_501 (0:57): Tatsuhime Shrine, 1 January daytime in snow; New Year's visit with Chie (one of three alternatives).
+0:00.8 Snow blankets Tatsuhime Shrine under a pale gray sky; bare trees and snow-dusted pines stand around a red wooden torii capped in white.
+^Tatsuhime Shrine => A stone-paved path, patched with snow, leads to a few dark wooden steps and a low shrine hall whose tiled roof is heaped with snow.
+^Tatsuhime Shrine => Across the hall's front hangs the straw rope with white zigzag streamers, now with small orange ornaments in rows beside it.
+^Tatsuhime Shrine => Stone fox statues and a stone lion-dog sit in the snow, and flat round stepping stones lie across the courtyard.
+^It appears => {player} waits alone on the path, his hands in his pockets, looking off to one side.
+^S-Sorry for the wait => Chie hurries in from the left in a white kimono with pink flowers on its sleeves and a pale blue skirt fading to white.
+^S-Sorry for the wait => A yellow-orange sash is tied in a big bow at her back, and an orange flower is pinned in her short brown hair.
+0:06.3 Chie stops in front of {player} and stands facing him.
+0:12.9 They turn and walk off toward a stone lion-dog.
+^Since I'd never => They stop beside the lion-dog statue under bare trees, Chie facing {player}.
+0:16.4 {player} and Chie cross to the hall steps.
+^Well, time to visit => The two stand together at the foot of the steps.
+0:26.3 They stand side by side before the hall, facing it.
+0:31.8 They walk back across the courtyard over the round stepping stones.
+0:34.6 They stop at a small snow-capped shrine between two stone foxes.
+0:43.8 Chie walks away from the box past a stone fox, and {player} follows.
+^Until a little while ago => Back on the path below the steps, Chie stands a few paces from {player}.
+0:53.7 They turn and walk off side by side past the stone lion-dog.
+^Really!? I see => Two small blue drops fly above Chie's head as {player} lifts one hand to the back of his head.
+^Yeah. It's a pain => {player} lifts one hand to the back of his head.
+^Your house? => An orange exclamation and question mark pop up above Chie.
+^My house!? => An orange exclamation and question mark pop up above Chie.

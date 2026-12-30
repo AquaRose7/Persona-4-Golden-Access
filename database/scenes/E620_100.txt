@@ -1,0 +1,11 @@
+# E620_100: the gym, Kou's Social Link rank 10; Kou says he will keep up basketball and his studies, and asks for a moment later.
+0:00.2 The gym; a ball bounces by itself.
+^Kou is working hard => Kou dribbles hard toward the hoop, jaw set.
+^You attended basketball practice => Players in black-and-gold jerseys race up and down the court, balls bouncing.
+0:03.3 Kou and {player} stand facing each other on the court.
+^Y'know what => Kou holds a basketball against his hip and smiles at {player}.
+^Haha. Don't worry => Kou grins and waves a hand, easy and loose.
+^Until now, I've been doing => Kou looks down at the ball, then up again.
+^But if I put my mind to it => Kou thumps a fist against his chest.
+@Kou is smiling cheerfully => Kou stands tall, smiling, with small yellow flowers of cheer sparkling by his head.
+^Hey, you got some time later => Kou raises a hand toward {player}, expectant.

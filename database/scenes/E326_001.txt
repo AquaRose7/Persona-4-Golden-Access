@@ -1,0 +1,11 @@
+# E326_001 (0:24): Class 2-2, 27 October after school; Chie and Yukiko return with paint and cloth, Yosuke is put in charge of the group date cafe.
+^preparations for the Culture => Class 2-2 again, dim, with a tall paned window at the left and dark wooden shelves along the right wall.
+^preparations for the Culture => Yosuke stands with arms crossed beside {player} at the shelves. At the left a boy and a girl, both in glasses, talk beside a desk.
+0:01.2 Yukiko slips in at the far door; white bursts flash over Yosuke.
+0:04.0 Chie sets a cardboard box of colored paper on a desk; Yukiko lowers a shopping bag.
+0:07.6 An orange question mark floats above Yosuke.
+@Thank you. Did you have => The female class rep, a girl with a short brown bob and glasses, faces Chie.
+@There's some things I want => The male class rep, a boy with brown hair and glasses in a black high-collared jacket, turns toward Yosuke.
+0:14.4 A few boys in black uniforms gather at the tall window.
+^Ahh, I don't give => A gray scribble cloud swirls above Yosuke, who raises one hand.
+0:19.3 Chie plants a hand on her hip beside Yukiko, who turns toward the window.

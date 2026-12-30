@@ -1,0 +1,4 @@
+# E883_506 (0:06): a waterfall; {player} rides the scooter.
+0:00.6 A waterfall tumbles over mossy rock into a clear green pool.
+0:02.0 {player} rides onto the grassy ledge beside it and stops.
+@Courage has increased => The screen fades to black.

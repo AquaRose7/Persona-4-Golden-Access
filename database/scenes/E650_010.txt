@@ -1,0 +1,15 @@
+# E650_010 (0:12): Hisano's Social Link, rank 1; {player} meets a stooped old woman in black on the Samegawa riverbank.
+0:00.1 The Samegawa riverbank, {player} by the water.
+^Good day, umm => A tiny, stooped old woman in a black mourning dress stands bent beside {player}, leaning on a thin cane.
+^Good day, umm => She wears a small black hat with a veil; her hair is short and lilac-gray, her lined face sad, pearls at her collar.
+@Good day, umm => She peers down at the grass, then lifts her face toward {player} with a small, polite smile.
+^lovely name => The old woman tilts her head, eyes half closed, smiling warmly.
+^I don't know you => She looks {player} over with a curious, gentle stare.
+^My, is that so => The old woman straightens a little and nods slowly on her cane.
+^Haha, that's nice to hear => Her smile widens; she tips her head to one side, pleased.
+^My name is Hisano Kuroda => The old woman lowers her head, a hand rising to her chest in apology.
+^I am Death => Her smile fades; she says it quietly, her eyes steady on {player}.
+^I'm saying foolish things => A little sweat drop pops off {player}'s head as he stands still. Hisano shakes her head slowly and gives a small, embarrassed laugh.
+^give you some advice => She leans forward on her cane, looking kindly at {player}.
+^younger ladies => Hisano's shoulders shake in a soft laugh.
+^You have become acquaintances => White floods the screen, then it dims to dark.

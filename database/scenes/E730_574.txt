@@ -1,0 +1,8 @@
+# E730_574 (0:13): 7 December evening; the Junes electronics aisle; Yosuke welcomes {player} back.
+0:00.3 In the Junes electronics aisle again, {player} stands alone among the flat-screen TVs.
+0:02.5 Yosuke walks in from the left and stops.
+^I told you not => Yosuke stands with his back half turned, arms bent at his chest, {player} still beside him.
+0:05.6 Yosuke shifts his weight, shoulders slumped, while {player} watches him.
+@trust us more => Yosuke lowers his head, one hand raised to his face.
+^Anyway, I'm glad => Yosuke straightens and winks with a small grin.
+0:11.0 The screen fades to black.

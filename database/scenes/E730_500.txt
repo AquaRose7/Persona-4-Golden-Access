@@ -1,0 +1,15 @@
+# E730_500 (0:24): Adachi's Social Link, rank 1; the elevator hall at Junes.
+^What are you doing here => A hall at Junes beside a bank of elevators; a tall window wall looks out on a road and a pylon.
+^What are you doing here => Two elevators sit side by side in a dark green marble wall, each with deep red doors carved with swirling patterns.
+^What are you doing here => Small lit floor indicators hang above them. The floor is cream and brown speckled tiles; the wall beyond is orange.
+^What are you doing here => Adachi stands facing {player}, his hands in his pockets, his shoulders slumped.
+^Get this--my first assignment => He rolls his eyes up and sighs as he complains, then sways from foot to foot.
+^But it's been more dangerous => His face tightens and his eyes drop.
+^Oops! I hope I'm not making you nervous => He lifts his head with a sheepish grin and waves a hand.
+0:06.0 Adachi turns away and the two start toward the elevators.
+0:08.5 A stooped old woman with short pale gray hair shuffles in from the right, in a gray-green cardigan.
+0:11.5 Adachi ducks behind {player} beside the elevator doors.
+0:14.0 The old woman shuffles off along the windows at the left.
+@Phew, that was close => Adachi straightens up and wipes his brow.
+^I'd better go => He steps out from behind {player}.
+@Don't tell Dojima-san => He gives a small wave and walks off, leaving {player} alone in the hall.

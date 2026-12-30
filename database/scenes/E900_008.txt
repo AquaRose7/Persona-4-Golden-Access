@@ -1,0 +1,18 @@
+# E900_008 (0:21): the south shopping street by the blue door of the Velvet Room; Margaret's Social Link, the last farewell.
+0:00.3 The south shopping street, by the glowing blue door.
+^You have come => Margaret stands before the door, facing {player}.
+^Though, parting words => Margaret speaks calmly, her golden eyes on {player}.
+^Remember? => Her red lips curve in a faint, knowing smile.
+@Do you know what action => A white burst of lines flicks above {player}'s head.
+^Oh? Would that really satisfy you => Margaret tilts her head, a teasing look in her golden eyes.
+^chuckle => She laughs softly.
+^For us residents => Her gaze lowers, and a thin smile stays on her lips.
+^Close your eyes => Margaret's gaze holds {player}, her red lips set in a faint smile.
+^So that you don't witness => Her smile turns teasing.
+0:08.6 Margaret and {player} stand close together, side by side, facing the street.
+^Mm... => The screen fades to black.
+0:14.0 The street again: Margaret stands close beside {player} before the glowing blue door.
+^Why did I steal a kiss => Margaret turns to {player}, her smile calm and amused.
+^Will I ever see you again => Her smile softens and her gaze lowers.
+0:18.5 Margaret and {player} stand on the street before the glowing door.
+^Well, then... Farewell => Margaret's gaze stays steady and calm.

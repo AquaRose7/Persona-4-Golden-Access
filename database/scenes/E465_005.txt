@@ -1,0 +1,2 @@
+# E465_005 (0:03): {player}'s room, 15 February early morning; he stands in the room.
+^After getting some rest => {player}'s room again, bright with morning light in the window; {player} stands by the sofa, arms at his sides.

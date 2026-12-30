@@ -45,6 +45,7 @@ internal sealed class PrismNative : IDisposable
     [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)] private static extern int prism_backend_output(nint backend, byte[] text, byte interrupt);
     [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)] private static extern int prism_backend_speak(nint backend, byte[] text, byte interrupt);
     [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)] private static extern void prism_backend_free(nint backend);
+    [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)] private static extern int prism_backend_stop(nint backend);
     [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)] private static extern nint prism_error_string(int error);
     [DllImport(Dll, CallingConvention = CallingConvention.Cdecl)] private static extern nint prism_version_string();
 
@@ -57,6 +58,10 @@ internal sealed class PrismNative : IDisposable
         _callback = (_, _, _, _) => Interlocked.Exchange(ref _changed, 1);
         var cfg = prism_config_init();
         cfg.AvailabilityCallback = Marshal.GetFunctionPointerForDelegate(_callback);
+        // Prism's availability poll (is NVDA running …) was 4.6 % of a core on its own thread (perf_sample.py, 2026-12-26): every
+        // 5 s is enough to notice a screen reader starting or quitting (2 s still cost 2.2 %)
+        Log($"[Speech] Prism's availability poll: {cfg.AvailabilityPollIntervalMs} ms by default");
+        if (cfg.AvailabilityPollIntervalMs < 5000) cfg.AvailabilityPollIntervalMs = 5000;
         _ctx = prism_init(ref cfg);
         if (_ctx == 0) throw new InvalidOperationException("prism_init returned no context");
         Log($"[Speech] Prism {Marshal.PtrToStringUTF8(prism_version_string())}");
@@ -110,6 +115,13 @@ internal sealed class PrismNative : IDisposable
     }
 
     public void Free(nint backend) => prism_backend_free(backend);
+
+    /// <summary>Stops the speech now (the town scanner: letting go of the stick, 2026-12-23); a PrismError, 0 when it worked.</summary>
+    public int Stop(nint backend)
+    {
+        try { return prism_backend_stop(backend); }
+        catch (EntryPointNotFoundException) { return -1; }   // an older prism.dll: nothing to stop with
+    }
 
     public string ErrorName(int error) => Marshal.PtrToStringUTF8(prism_error_string(error)) ?? $"error {error}";
 

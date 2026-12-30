@@ -1,0 +1,33 @@
+# E640_080 (0:31): Naoki's Social Link, rank 8: Junes food court; Naoki talks about his family and meets Yosuke, who knew his sister.
+0:00.3 Junes food court. {player} and Naoki at a round table.
+^The grocery department => Naoki looks out over the food court, then turns to {player}.
+^But we've been doing well => He gives a dry, bitter smile and looks off to the side.
+^It's better than selling nothing => Naoki keeps his face turned away from {player}.
+^But... it's over for us => His voice drops; he stares at the floor tiles beside the table.
+^My parents won't even speak => His hands tighten together on the table.
+^They try to act as if => He shakes his head slowly, eyes shut for a moment.
+^What can I do => He looks up at {player}, searching and helpless.
+0:05.4 Yosuke walks up to the table from the right and stops; {player} looks round at him.
+^Aren't you Saki-senpai => Yosuke stands beside the table, head tilted, studying Naoki.
+^This is the first time => Naoki keeps his eyes on the table, speaking stiffly.
+^We're in the same boat => Yosuke gives Naoki a crooked half smile.
+^It's incredibly huge => Naoki glances at Yosuke, then looks across the food court.
+^Your sister said that too => Yosuke's smile softens as he looks at Naoki.
+^You two do kinda look alike => Yosuke leans in a little and looks over Naoki's face.
+^My sister isn't here => Naoki turns his face away, jaw tight.
+^Just stop it => Naoki turns on Yosuke, glaring, his voice raised.
+^She told me she was proud => Yosuke meets his eyes and does not look away.
+@She told me she was proud => Naoki sits silent, his gaze dropping to the table.
+^I'm doing what I can => Yosuke looks away across the food court, hands in his pockets.
+^If you just sit there crying => Yosuke looks back at him, steady and kind.
+^I'm not crying => Naoki sits stiff, lips pressed together, and does not raise his head.
+^Alright, today is grilled steak day => Yosuke flashes a grin and holds up three fingers, then points at {player}.
+0:18.4 Yosuke walks away toward the food stalls.
+^Yosuke-san sure is nosy => Naoki watches him go, shaking his head, then turns to {player}.
+^Haha. That look of disgust => Naoki gives a crooked smile.
+^I'm glad I saw where Sis worked => His face turns thoughtful; he looks around the food court.
+^Thank you => He turns to {player} with a small, sincere bow of the head.
+0:26.5 Plates of steak sit before {player} and Naoki; Yosuke stands by.
+^Is it good => Yosuke leans toward Naoki, one eyebrow raised, smiling.
+^It's awful => Naoki pulls a face at his plate.
+^Then you're okay => Yosuke laughs and sits down with them.

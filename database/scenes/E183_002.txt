@@ -1,0 +1,12 @@
+# E183_002 (0:32): {player}'s room, April 29 evening; he hears sirens, then a call from Yosuke.
+^It's getting late => {player}'s room, dim and dark, only a little light on the checkered carpet. He stands by the orange door.
+0:03.0 {player} walks past the orange door, one arm held out, toward the dark curtains at the window.
+^The fog has set in => He parts the curtains and looks out at the window.
+0:09.0 {player} lets the curtain fall and turns back, crossing the carpet past the low table.
+0:12.0 He stands in the middle of the room, one hand raised to his head, listening.
+^Your cell phone is ringing => Small ring marks flash above {player}'s head.
+^Hey... You know all the commotion => {player} holds the phone to his ear; Yosuke's face fills the frame, tense, his eyebrows drawn together.
+^It... It was Yukiko-san => Yosuke's eyes drop, his face fallen.
+0:21.5 {player} lowers the phone and stands motionless in the dark room.
+^You suddenly feel extremely dizzy => The room floods with bright pale light, and {player}'s figure goes faint inside it.
+0:27.6 {player} sinks into a crouch beside the low table, his head in his hands, green-white light swirling beside him.

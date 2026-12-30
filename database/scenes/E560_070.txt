@@ -1,0 +1,36 @@
+# E560_070 (0:45): the Dojima living room and kitchen, any day in the evening; Dojima's rank 7 scene, a promised bedtime book, a call, a night talk.
+0:00.4 The Dojima living room.
+^You talked with Dojima => Dojima sits at the low table across from {player}, one hand raised as he talks.
+?1690 ^You talked with Dojima => The low table wears a thick dark-gray quilt: a kotatsu.
+^I'm going to sleep => Nanako stands beside the table and looks up at Dojima.
+^Hm? Oh, it's this late => Dojima glances up, surprised.
+^You said you would read me => Nanako's eyes are wide as she holds his gaze.
+^Oh... Ohh, that's right => Dojima's brow lifts and he scratches the side of his head.
+^I got it, I got it => Dojima gives a lopsided grin.
+@Yay => Nanako beams, her eyes squeezed shut, small flowers floating beside her head.
+0:09.0 Dojima stands; a phone rings.
+0:11.6 Dojima lifts the phone to his ear.
+^Dojima here => Dojima holds the phone to his ear, one hand against his side.
+^I understand. Goodbye => Dojima's face falls and his eyes drop.
+0:14.6 Dojima lowers the phone and turns to Nanako.
+^Dad...? Are you leaving => Nanako looks up at him, troubled.
+^I can do that anytime => Dojima stands with his head tilted, torn.
+^W-Well => Dojima shifts uneasily, a crooked smile forming.
+^Are you two fighting => Nanako watches both of them, her mouth small and worried.
+^No, that's not it => Dojima smiles gently at Nanako.
+^I promised => Dojima's smile widens, warm and relieved.
+@Yay => Nanako's face brightens and small orange flowers float up beside her.
+0:25.9 The Dojima kitchen.
+0:27.9 Dojima stands at the left of the kitchen, his shoulders low and his head tilted.
+^Man, she made me read => Dojima gives a tired, lopsided smile.
+^Let's talk => Dojima looks toward {player}, his face turning serious.
+0:32.9 The Dojima living room; Dojima and {player} sit at the low table.
+^The phone call was from => Dojima looks across the table at {player}, his face stern.
+^Judging by his tone => Dojima's brow draws together.
+^It was a white sedan => Dojima's eyes narrow, his jaw tight.
+^That I couldn't catch => Dojima's brow knits and his eyes drop.
+^Every time I look at Nanako => Dojima's face crumples with pain.
+0:39.5 Dojima's eyes fall to the table; the room is quiet.
+^Hah => Dojima breathes out and gives a weak, rueful smile.
+^I know I can't stay this way => Dojima raises his eyes to {player}, his face resolved.
+0:44.5 Black fills the screen.

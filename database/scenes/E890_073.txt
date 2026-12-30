@@ -1,0 +1,9 @@
+# E890_073 (0:07): the Dojima living room, 25 August evening; Chie and Yukiko help Nanako with an essay.
+0:00.1 The Dojima living room in the evening, dim, the fan humming at the left of the tatami.
+^You decide to look over => {player} sits at the low table in his white shirt; Nanako beside him holds her pencil over an open notebook.
+@Hmm... => Nanako frowns and tilts her head, looking up and away.
+^I heard from Yosuke => Chie sits cross-legged at the table beside {player}, smiling warmly, while Yukiko stands behind them.
+^Not yet? => Yukiko gestures with one hand, her head tilted in a gentle smile.
+^That's right! The ikayaki => Nanako beams, eyes shut, and orange flowers pop up over her head.
+^Nanako begins writing => Nanako bends over the notebook and writes quickly; Chie watches from the left and Yukiko stands behind.
+^You became closer to everyone => Small yellow music notes float up above them.

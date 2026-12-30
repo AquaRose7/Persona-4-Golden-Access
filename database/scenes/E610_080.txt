@@ -1,0 +1,11 @@
+# E610_080: the central shopping district, Naoto's Social Link rank 8; a search for the Phantom Thief.
+0:00.3 Naoto and {player} walk along a street of the central shopping district and stop.
+^I have learned that in recent days => Naoto's eyes narrow, her voice low and brisk.
+^I talked to the owner => Naoto nods, eyes steady.
+^If that's true => Naoto's eyes glint; her lips curve in a sharp smile.
+^Huh...? I-Is that => Naoto's eyes widen and her cheeks color.
+^U-Ummm => Naoto fidgets, her gaze sliding away.
+@I have complicated feelings => Naoto's eyes close, and a wry smile crosses her face.
+^If my deductions are correct => Naoto's eyes sharpen, the mind on the case again.
+^Anyway, where in this area => Naoto looks around the street, eyes darting.
+^I have an idea => Naoto turns to {player} with a determined nod.

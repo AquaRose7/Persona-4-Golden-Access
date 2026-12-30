@@ -1,0 +1,25 @@
+# E285_511 (0:39): the hill above the town, August 30 evening; the friends wait for the fireworks and Nanako and Dojima arrive.
+^You and your friends => A small clearing at night under a black, starry sky, ringed by tall, dense trees and clipped hedges that fade into darkness.
+^You and your friends => The ground is dark, patchy grass dotted with small clumps of blue flowers, with a blue wooden signboard standing at the right edge.
+0:01.0 The friends walk in and stop in a row: Kanji, Yukiko, Rise, Chie, Yosuke, {player}.
+0:04.6 Yosuke crosses his arms; Chie sets her hands on her hips.
+0:08.2 An orange question mark pops up over Rise's head as she looks around the row.
+^Wha--!? => A blue sweat drop slides down beside Chie as she gapes.
+^When I think back => A gray scribble cloud swirls beside Yosuke's head.
+^It's your fault => Another blue sweat drop slides beside Chie as she scolds him.
+^It's not like I ever => Yosuke throws both hands out in front of him, mouth wide open.
+^Huh? Is he not => An orange question mark floats up over Yukiko.
+0:17.0 Teddie shuffles toward them in his red-and-white bear suit.
+^What a tragedy => Teddie flings both arms up, his round head tilted, the suit's white front streaked with gray dirt.
+^But I'm like a newborn => His head droops to one side, black eyes round and blank.
+^Quit reopening => Yosuke lunges toward Teddie, arms thrown out.
+0:22.0 Nanako hurries in from the dark behind the group, a small orange paper lantern in her hand.
+0:24.8 Dojima follows a few steps behind her, and the friends turn toward them.
+^Yep! => A cluster of small orange flowers floats up beside Nanako, her eyes closed in a smile.
+^Sorry if I made you nervous => Dojima stands at the back of the group, arms folded across his chest.
+0:29.6 Teddie has shed the muddy bear suit and stands blond and human again among them.
+^Hey there, little lady => Teddie steps toward Nanako, a yellow exclamation mark flashing above Yosuke.
+^How do you do that => Yellow sparkles swirl around Nanako and Teddie, small orange flowers above her head.
+^Cut it out => Chie scolds him, her face tight, as the sparkles fade.
+0:34.4 The group huddles close in the dark, Nanako and Teddie at the right.
+0:37.0 Everyone looks out over the town as it fades to black.

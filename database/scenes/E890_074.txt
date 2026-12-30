@@ -1,0 +1,11 @@
+# E890_074 (0:08): the Dojima living room, 27 August evening; Rise and Kanji help Nanako with art homework.
+0:00.1 The Dojima living room in the evening, dim, the fan humming at the left of the tatami.
+^I'm doing my art homework => {player} sits at the low table in his white shirt; Nanako beside him lists things on her fingers as white burst marks flash over her head.
+^Is someone here today => Nanako looks up, wide-eyed, toward the room.
+^Senpai said that Nanako-chan => Rise stands behind the table, small yellow flowers popping over her head, while Kanji sits cross-legged on the floor.
+^it looks like I picked => Rise winces, her brows drawn together.
+^Me neither => A gray scribble cloud swirls over Nanako, who lowers her head.
+^Let me see what you've got => Kanji, sitting cross-legged, leans in over the table with a scowl.
+^Kanji carefully crafts => Kanji bends over the table, his fingers working on something tiny; Rise and Nanako watch.
+^and creates something => On the table stands a small white model four-wheel-drive car with a yellow shape on its roof.
+^You became closer to everyone => Small yellow music notes float up above them.

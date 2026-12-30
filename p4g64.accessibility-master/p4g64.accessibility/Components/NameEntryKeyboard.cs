@@ -38,12 +38,23 @@ internal unsafe class NameEntryKeyboard : IDisposable
         (unchecked((nint)0x1403FA570L), "48 89 5C 24 18 48 89 6C 24 20 56 57 41 56 48 83 EC 50 48 8B D9"),
         (unchecked((nint)0x140400F40L), "48 89 5C 24 18 55 56 57 48 83 EC 50 48 8B D9"),
     };
-    private const int FigsRenderer = 2;
+    private const int FigsRenderer = 2, ChsRenderer = 1;
+    // THE SIMPLIFIED CHINESE SCREEN (live-found 12-30 in a Chinese game): the surname = 3 two-byte cells at 0x1451D2638, the given name
+    // = 3 at 0x1451D2368 — the game's GLYPH codes (啊 = 85 E6, A = 80 A1; empty = 80 80), not Shift-JIS (85 E6 / 8D B8 are kanji there);
+    // pinyin is typed into a buffer (0x1451D25A0, its count 0x1451D2364) and F (转换) opens a CANDIDATE list — while it is open
+    // 0x1451D2588 points at the highlighted candidate (16-byte entries, the glyph code first), 0 once it closes. The list's length is not
+    // readable (entries run on past the header's count), so a candidate is said without its place.
+    private const long ChsLastNameVA = 0x1451D2638L, ChsFirstNameVA = 0x1451D2368L, ChsCandidateVA = 0x1451D2588L;
+    private const int ChsCells = 3;
 
     // The European screen's work is only 0x2218 bytes (the +0x3100 field below is outside it); its
     // name cursor is a static instead: 0..7 = the top line (last name), 8+ = the bottom line (first
     // name). Live-verified in Spanish 2026-10-01 ("Escribe tu apellido" / "Escribe tu nombre").
     private const long FigsNameCursorVA = 0x1451D28E0L;
+    // its typed name (live-found 12-30 in a French game): the same 8 two-byte cells as the Japanese / English screen's — Shift-JIS
+    // letters (Ａ = 82 60, empty = 81 40), the accented ones at the game's glyph codes (É = 9C C4, GameText.NameCellChar) — the last
+    // name at 0x1451D28F8 (right after the cursor), the first name at 0x1451D2688.
+    private const long FigsLastNameVA = 0x1451D28F8L, FigsFirstNameVA = 0x1451D2688L;
 
     // 7 rows × 20 cols.  null = empty / no key.  (English fallback only.)
     private static readonly string?[,] CharMap =
@@ -216,14 +227,16 @@ internal unsafe class NameEntryKeyboard : IDisposable
     // 8 Shift-JIS cells at 0x1451D2310, first name = 8 cells at 0x1451D2238 (fullwidth space 81 40 = an
     // empty slot), name cursor = int at 0x1451D228C (0..7 last name, 8..15 first name). Delete first
     // steps back onto a letter, then erases it — the reader just compares the cells. The European screen
-    // has its own cursor static (FigsNameCursorVA); its name cells (and the Chinese screen's) are not
-    // mapped yet, so there the prompt and rows are read but the echo stays off.
+    // has its own cursor static (FigsNameCursorVA) and name cells (FigsLastNameVA / FigsFirstNameVA, 12-30);
+    // the Chinese screen has 3-cell names in the game's glyph codes and a candidate list (ChsLastNameVA …, 12-30).
     // The PROMPT is the game's own text in the game's language: the screen draws both lines ("Enter your
     // last name", then "Enter your first name") through the shared text renderer every frame — captured
     // in that order while the screen is up; the cursor's row picks which one is meant.
     private const long LastNameVA = 0x1451D2310L, FirstNameVA = 0x1451D2238L, NameCursorVA = 0x1451D228CL;
-    private static readonly string[] FallbackPrompts = { "Enter your last name", "Enter your first name" };
-    private static readonly string[] RowNames = { "Last name", "First name" };
+    private static string[] FallbackPrompts => ModWords.List("name.prompt", "Enter your last name", "Enter your first name");
+    private static string[] RowNames => ModWords.List("name.row", "Last name", "First name");
+    private static string Empty => ModWords.Get("name.empty", "empty");
+    private static string Blank => ModWords.Get("name.blank", "blank");
 
     private volatile int _renderer = -1;
     private volatile int _fieldFromInner;            // Chinese screen: inner+0x3100, 2 = last name, 1 = first name
@@ -281,14 +294,41 @@ internal unsafe class NameEntryKeyboard : IDisposable
         return f == 2 ? 0 : f == 1 ? 1 : -1;
     }
 
-    private static string[]? ReadName(int renderer, long va)
+    private static string[]? ReadName(int renderer, bool first)
     {
-        if (renderer != 0) return null;
+        if (renderer == ChsRenderer) return ReadChsName(first ? ChsFirstNameVA : ChsLastNameVA);
+        long va = renderer == 0 ? (first ? FirstNameVA : LastNameVA)
+                : renderer == FigsRenderer ? (first ? FigsFirstNameVA : FigsLastNameVA)
+                : 0;
+        if (va == 0) return null;
         byte* b = stackalloc byte[16];
         if (!TryReadRaw((nint)va, b, 16)) return null;
         var cells = new string[8];
         for (int i = 0; i < 8; i++) cells[i] = Native.Text.GameText.NameCellChar(b[i * 2], b[i * 2 + 1]);
         return cells;
+    }
+
+    /// <summary>The Chinese screen's highlighted candidate (an entry of its list), 0 while the list is closed.</summary>
+    private static nint ChsCandidate()
+    {
+        nint cand;
+        return TryReadRaw((nint)ChsCandidateVA, &cand, 8) ? cand : 0;
+    }
+
+    private static string[]? ReadChsName(long va)
+    {
+        byte* b = stackalloc byte[ChsCells * 2];
+        if (!TryReadRaw((nint)va, b, ChsCells * 2)) return null;
+        var cells = new string[ChsCells];
+        for (int i = 0; i < ChsCells; i++) cells[i] = GlyphChar(b[i * 2], b[i * 2 + 1]);
+        return cells;
+    }
+
+    /// <summary>One cell of the Chinese screen: the game's glyph code in the active table; empty = 80 80 (or 00 00).</summary>
+    private static string GlyphChar(byte hi, byte lo)
+    {
+        if ((hi == 0 && lo == 0) || (hi == 0x80 && lo == 0x80)) return "";
+        return Native.Text.GameText.DecodeMsg(new[] { hi, lo }, 2).Replace('　', ' ').Trim();
     }
 
     private static string Joined(string[] cells)
@@ -298,7 +338,7 @@ internal unsafe class NameEntryKeyboard : IDisposable
     // what went and what is left. Returns true when something was spoken.
     private static bool Echo(string[] before, string[] now)
     {
-        for (int i = 0; i < 8; i++)
+        for (int i = 0; i < Math.Min(before.Length, now.Length); i++)
         {
             if (before[i] == now[i]) continue;
             string name = Joined(now);
@@ -306,7 +346,7 @@ internal unsafe class NameEntryKeyboard : IDisposable
             if (now[i].Length > 0)
                 say = name == now[i] ? Spoken(now[i]) : $"{Spoken(now[i])}, {name}";
             else
-                say = name.Length > 0 ? $"{Spoken(before[i])} deleted, {name}" : $"{Spoken(before[i])} deleted, empty";
+                say = ModWords.Fill("name.deleted", "{char} deleted, {name}", ("char", Spoken(before[i])), ("name", name.Length > 0 ? name : Empty));   // the leftovers 12-30
             Speech.Say(say, true);
             return true;
         }
@@ -315,7 +355,7 @@ internal unsafe class NameEntryKeyboard : IDisposable
 
     private const int VK_I = 0x49, VK_J = 0x4A, VK_K = 0x4B, VK_L = 0x4C;
     [DllImport("user32.dll")] private static extern short GetAsyncKeyState(int vKey);
-    private static bool KeyDown(int vk) => (GetAsyncKeyState(vk) & 0x8000) != 0;
+    private static bool KeyDown(int vk) => Input.Keys.Down(vk);
 
     private void Poll()
     {
@@ -323,6 +363,8 @@ internal unsafe class NameEntryKeyboard : IDisposable
         long since = 0;
         string[]? prevLast = null, prevFirst = null;
         int prevCursor = -1, prevRow = -1;
+        nint prevCand = 0;
+        long lastCandidate = 0;
         int reviewRow = -1, reviewPos = -1;
         bool iWas = false, jWas = false, kWas = false, lWas = false;
         while (true)
@@ -331,7 +373,10 @@ internal unsafe class NameEntryKeyboard : IDisposable
             try
             {
                 long now = Environment.TickCount64;
-                if (now - Interlocked.Read(ref _lastRenderTick) > 400)
+                // the Chinese screen's candidate list stops the keyboard's per-frame function: while it is open the screen is still up
+                // (live 12-30: the screen was taken as closed — the intro said again after a candidate, its character never echoed)
+                if (_renderer == ChsRenderer && ChsCandidate() != 0) lastCandidate = now;
+                if (now - Math.Max(Interlocked.Read(ref _lastRenderTick), lastCandidate) > 400)   // (and a moment after it closes)
                 {
                     if (active) { active = false; _screenActive = false; }
                     continue;
@@ -348,14 +393,16 @@ internal unsafe class NameEntryKeyboard : IDisposable
 
                 int cursor = ReadCursor(renderer);
                 int row = ReadRow(renderer, cursor);
-                var last = ReadName(renderer, LastNameVA);
-                var first = ReadName(renderer, FirstNameVA);
+                var last = ReadName(renderer, first: false);
+                var first = ReadName(renderer, first: true);
 
                 if (!introDone)
                 {
                     if (now - since < 400) continue;   // let the prompts draw once
                     introDone = true;
-                    Speech.Say($"{Prompt(row < 0 ? 0 : row)}. Press X when finished. I and K read the names, J and L the letters.", false);
+                    // the keys named first (Korean picks its particles by the key's name), then the game's prompt in its place
+                    Speech.Say(Input.KeyLayout.Say(ModWords.Get("name.intro", "{prompt}. Press <X> when finished. <I> and <K> read the names, <J> and <L> the letters."))
+                        .Replace("{prompt}", Prompt(row < 0 ? 0 : row).TrimEnd(' ', '.', '。')), false);   // lang: mod text (the prompt's own stop dropped: "famille..")
                     Log($"[NameEntry] prompts: {string.Join(" / ", new[] { Prompt(0), Prompt(1) })}; name cells {(last != null ? "read" : "not mapped on this screen")}");
                     prevLast = last; prevFirst = first; prevCursor = cursor; prevRow = row;
                     continue;
@@ -370,9 +417,25 @@ internal unsafe class NameEntryKeyboard : IDisposable
                 {
                     var cells = cursor < 8 ? last : first;
                     string ch = cells[cursor % 8];
-                    Speech.Say(ch.Length > 0 ? Spoken(ch) : "blank", true);   // Q / E moved the name cursor
+                    Speech.Say(ch.Length > 0 ? Spoken(ch) : Blank, true);   // Q / E moved the name cursor
                 }
                 prevLast = last; prevFirst = first; prevCursor = cursor; prevRow = row;
+
+                // the Chinese screen's candidate list (F): each highlighted candidate said as the cursor reaches it
+                if (renderer == ChsRenderer)
+                {
+                    nint cand = ChsCandidate();
+                    if (cand != 0)
+                    {
+                        if (cand != prevCand)
+                        {
+                            prevCand = cand;
+                            ushort gv;   // a plain local: a stackalloc in this never-ending loop would grow the stack on every candidate
+                            if (TryReadRaw(cand, &gv, 2) && GlyphChar((byte)(gv & 0xFF), (byte)(gv >> 8)) is { Length: > 0 } c) Speech.Say(Spoken(c), true);
+                        }
+                    }
+                    else prevCand = 0;
+                }
 
                 // I / K: read the last / first name. J / L: step through the letters of that name.
                 if (!GameHasFocus()) continue;
@@ -385,17 +448,17 @@ internal unsafe class NameEntryKeyboard : IDisposable
                     reviewPos = -1;
                     var cells = reviewRow == 0 ? last : first;
                     string name = cells != null ? Joined(cells) : "";
-                    Speech.Say(cells == null ? RowNames[reviewRow] : $"{RowNames[reviewRow]}, {(name.Length > 0 ? name : "empty")}", true);
+                    Speech.Say(cells == null ? RowNames[reviewRow] : $"{RowNames[reviewRow]}, {(name.Length > 0 ? name : Empty)}", true);
                 }
                 else if (jE || lE)
                 {
                     if (reviewRow < 0) reviewRow = row < 0 ? 0 : row;
                     var cells = reviewRow == 0 ? last : first;
                     if (cells == null) { Speech.Say(RowNames[reviewRow], true); continue; }
-                    reviewPos = Math.Clamp(reviewPos < 0 ? 0 : reviewPos + (lE ? 1 : -1), 0, 7);
-                    if (jE && reviewPos == 0 && cells[0].Length == 0 && Joined(cells).Length == 0) { Speech.Say("empty", true); continue; }
+                    reviewPos = Math.Clamp(reviewPos < 0 ? 0 : reviewPos + (lE ? 1 : -1), 0, cells.Length - 1);
+                    if (jE && reviewPos == 0 && cells[0].Length == 0 && Joined(cells).Length == 0) { Speech.Say(Empty, true); continue; }
                     string ch = cells[reviewPos];
-                    Speech.Say(ch.Length > 0 ? Spoken(ch) : "blank", true);
+                    Speech.Say(ch.Length > 0 ? Spoken(ch) : Blank, true);
                 }
             }
             catch (Exception ex) { Log($"[NameEntry] {ex.Message}"); }

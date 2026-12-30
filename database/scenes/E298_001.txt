@@ -1,0 +1,5 @@
+# E298_001 (0:12): the Dojima living room, 12 September evening; Nanako and {player} watch Naoto on the TV news.
+0:00.4 The Dojima living room, dim at evening. Nanako and {player} sit at the low table before the small TV.
+^Naoto is on TV => On the small TV, Naoto stands in a dark blue cap and dark jacket beside a bouquet of flowers.
+0:06.0 Nanako and {player} watch the screen without moving.
+^When I'm older => Nanako smiles brightly, her eyes closed.

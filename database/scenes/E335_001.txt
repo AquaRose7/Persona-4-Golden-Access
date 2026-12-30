@@ -1,0 +1,19 @@
+# E335_001 (0:29): a room at the Amagi Inn, 30 October evening; the boys' room, a phone call and the plan for the hot springs.
+^A room at the Amagi Inn => A large Japanese guest room glows gold in the evening light: green tatami, and in the middle a long, low, dark wooden table with small cups and a red lidded pot.
+^A room at the Amagi Inn => Tall sliding screens along the back wall are gold, painted with thin dark bamboo; beside them a small old television stands on a dark cabinet, next to a stack of round green cushions.
+^A room at the Amagi Inn => At the right, paper windows with white lattice panes; at the left, folded white futons with gray flowered covers lie on the floor.
+^A room at the Amagi Inn => Four friends sit round the table on low chairs with woven backs, all in dark blue inn yukata with a pale pattern: Yosuke and Kanji on the far side, Teddie and {player} on the near side.
+^Aww => Teddie droops, eyes closed, shoulders sagging.
+^Well... Duh => Yosuke sits with arms crossed and shoots Teddie a flat sideways look.
+^I-Is it one of those => An orange !? pops up over Teddie's head, his blue eyes wide.
+^I don't wanna take more => Kanji scowls, brows low, the yukata hanging open at his chest.
+@It looks pretty expensive => Kanji glances round the room, over the gold screens and the dark ceiling beams.
+^Senpai...? => Kanji frowns, eyes narrowed and uneasy.
+0:13.0 Kanji gets up and crosses the room toward the black phone beside the television; Yosuke stays at the table.
+0:17.4 Kanji stands stiffly at the phone while blue sweat drops slide down beside him and Yosuke.
+^Said the hot springs => Kanji turns to the room and holds one arm out toward the door.
+^Wow, Amagi Inn => Yosuke slumps, eyes closed, a blue sweat drop at his temple.
+0:24.1 From above: Teddie and {player} sit at the table; Yosuke stands.
+^I can't wait to take a bath => Teddie beams, yellow sparkles bursting beside him.
+^Man, everything on this side => Teddie gazes up warmly, eyes shining.
+^C'mooon => Yosuke turns his head toward the door, eyebrows raised.

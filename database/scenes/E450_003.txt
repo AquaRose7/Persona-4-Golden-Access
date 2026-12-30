@@ -1,0 +1,1 @@
+# E450_003: a black screen with one line of dots; nothing is drawn (only the loading picture at the very start).

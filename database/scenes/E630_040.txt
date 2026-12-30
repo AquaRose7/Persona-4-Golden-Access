@@ -1,0 +1,16 @@
+# E630_040: the school field, Daisuke's Social Link rank 4; the P.E. teacher brings a reluctant team manager, Ai; Daisuke talks about girls.
+0:00.2 The school field. Players in orange and green bibs run drills and kick balls.
+0:02.2 The team lines up; a girl waits apart.
+^...Ai Ebihara => A girl with long wavy golden-brown hair, in a black school jacket with a yellow neckerchief and a dark green plaid skirt.
+@...Ai Ebihara => Ai lifts her chin, aloof and bored.
+^Great! You can take it from here => A small pink heart floats above the P.E. teacher's head as he strides off across the field.
+^I'm gonna tell you guys straight up => Ai speaks flatly, chin high, a few steps from the team.
+0:11.4 Ai turns and walks off as the players watch.
+^Hey Daisuke, think you'd go for a chick => The players have bunched round Daisuke in a tight knot, teasing him.
+^Not in a million years => Daisuke answers flatly, brows lowered.
+0:19.2 The other players drift off toward the far goal, leaving Daisuke alone with {player}.
+^Girls don't even talk to me => Daisuke's brows draw down, bitter.
+^You guys done over here => Kou walks up to the two of them, arms crossed.
+^Haha. Sure, let's do it => Daisuke gives a small smile and nods.
+@You feel your relationship with Daisuke and Kou => A card with a blue-green figure turns in the air in a burst of yellow shards.
+0:27.2 The three walk off across the field together, {player} in the middle.

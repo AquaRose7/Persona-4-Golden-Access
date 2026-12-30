@@ -47,7 +47,7 @@ internal sealed unsafe class ConfigValueText
     // Single-letter button-legend glyphs drawn after the rows each frame ("F" leads
     // the frame, "C"/"X"/"Q"/"E" trail it). Never a value.
     private static bool IsLegendToken(string s) =>
-        s.Length == 1 && (s == "F" || s == "C" || s == "X" || s == "Q" || s == "E");
+        s.Length == 1 && (s == "F" || s == "C" || s == "X" || s == "Q" || s == "E");   // lang: id
 
     private string? _pendingLabel;
     private long _pendingTick;

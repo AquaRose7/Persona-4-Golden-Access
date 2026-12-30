@@ -1,0 +1,15 @@
+# E640_040 (0:15): Naoki's Social Link, rank 4: the north shopping district; a neighbor scolds Naoki about his family and the store.
+0:00.3 The north shopping district. {player} and Naoki walk side by side along the road past a row of shop fronts.
+^Naoki-kun! => A woman with short dark hair, a pale blouse and a dark skirt hurries up and stops right in front of Naoki.
+^Are you coming back => She leans toward him, frowning, one hand raised as she scolds.
+^Don't you think your parents => The woman wags a finger at him; Naoki stands stiff, eyes lowered.
+^...Hmph => Naoki turns his face aside with a sullen scowl.
+^Look, I'm just trying => The woman plants a hand on her hip and lifts her chin, offended.
+^......  => Naoki says nothing and looks at the ground, his shoulders drawn in.
+^I-It's okay => Naoki glances up at {player} with a small, uneasy smile.
+0:07.6 The woman walks away up the road; Naoki and {player} stand together on the pavement.
+^I'm sorry... It's a little awkward => Naoki looks at {player} with a pained half smile, one hand at his chest.
+^Yeah...? => Naoki's face lifts, a hopeful look in his eyes.
+^If you weren't here => Naoki lowers his gaze and speaks quietly, hands hanging at his sides.
+^Thank you. => He raises his eyes to {player} and gives a grateful, shy nod.
+^gonna go home now => Naoki bows his head slightly and turns his body to leave.

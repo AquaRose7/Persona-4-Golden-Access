@@ -1,0 +1,45 @@
+# E226_505 (1:04): Okina Station front, an unplaced alternate of the scooter afternoon with Yosuke and Kanji; Yosuke calls a number and Hanako appears.
+0:02.2 Okina Station front: {player} stands beside his silver scooter, Yosuke beside the orange one, arms folded.
+0:03.0 Kanji comes toward them along the pavement; a dark bicycle with a basket stands parked behind them.
+^Not as well as I hoped => Kanji's brow is low, his pale eyes slid to one side.
+^A girl hit on you => Yosuke's mouth drops open and his brows shoot up.
+^How dense are you => Yosuke snaps at Kanji, eyes wide, mouth stretched.
+^Way to go, partner => Yosuke's eyes go wide and he grins with delight.
+^What kind of girl was it => Yosuke winks, leaning forward and pleading.
+^How many times => Kanji frowns, his mouth set in a flat line.
+^So, you're gonna call her => Kanji's eyes narrow as he watches.
+!5654 0:12.0 {player} takes out a phone and holds it to his ear; Yosuke and Kanji stand close and watch him.
+^She picked up => Yosuke's eyes go round and his face lights up.
+^Senpai's the man => Kanji's eyes widen, impressed.
+@better not call again => {player} lowers the phone and stands stiffly.
+^I could hear him from here => Yosuke winces, his mouth pulled to one side.
+^Was that dude for real => Kanji scowls, his jaw tight.
+^W-Well, haha => Yosuke squeezes his eyes shut in a strained grin.
+^All right, I'm up next => Yosuke winks, smiling with confidence.
+^You pulled it off => Yellow marks, a question mark and an exclamation mark, pop up over Kanji's head.
+^Heheh, of course I did => Yosuke grins smugly as small yellow flowers float above his head.
+@Time to give her a call => Yosuke holds a phone to his ear, still grinning.
+^We do? That's impossible => An orange question mark pops up over Yosuke's head.
+^Oh god, I am in such deep => Yosuke's brows shoot up and his mouth twists in dread.
+@Yeah, I know who you are => Blue sweat drops run down beside Yosuke's head; he stands frozen with the phone at his ear.
+^What the hell was that => Kanji's eyes are round and his brow lifts, shaken.
+^Forget about it => Yosuke stretches one arm out, grimacing.
+0:33.6 Hanako walks up from behind the hedged planter.
+^Hanako...san => Blue sweat drops slide beside Yosuke's head and his body stiffens.
+^The countryside's no place => Hanako lifts her chin, eyes closed, lips pursed.
+0:38.0 Hanako strides toward the orange scooter.
+^W-Wait => Yosuke thrusts out a hand as an orange question mark pops up beside him.
+0:40.6 Hanako sits on the orange scooter; a wheel pops off.
+^N-Noooo => The scooter topples apart, its fender and wheel scattering, and Yosuke drops to the road.
+^My motorcycle => Yosuke lies sprawled face down beside the broken scooter.
+0:47.4 Hanako walks off along the road; Yosuke kneels on all fours by the wreck.
+0:51.5 {player} and Kanji stand watching, and Yosuke's head hangs.
+^Am I cursed => Yosuke lifts his face, brows knit and mouth pulled down.
+^Ha...haha => Yosuke shuts his eyes in a pained smile.
+^You fought well => Kanji looks down at Yosuke, his brows drawn together.
+^Up close and personal => Kanji sits on the dark bicycle, a white helmet on his head, Yosuke clinging behind.
+^Up close and personal => Kanji's cheeks flush pink and his pale eyes widen.
+^You don't get anything => Yosuke's eyes snap shut and his face twists in distress.
+^really weren't feeling it => Yosuke turns his face up and aside, brows raised, with a puzzled look.
+^Alright, I'm up next => Yosuke winks, smiling with confidence.
+^did you strike out => Yosuke's brows rise and his mouth falls open as he turns toward {player}.

@@ -1,0 +1,6 @@
+# E884_502 (0:15): Tatsuhime Shrine; {player} wishes the fox a happy New Year.
+0:01.0 Tatsuhime Shrine. {player} stands before the hall's dark steps, one hand on his hip.
+0:03.8 Light streams across the hall's tiled roof.
+0:05.0 The fox trots up to {player}, a red cloth round its neck.
+0:07.2 The fox circles behind {player}.
+0:09.5 It climbs the hall's steps beside him.

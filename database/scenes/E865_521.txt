@@ -1,0 +1,8 @@
+# E865_521 (0:13): Cafe Chagall again; the second cup.
+0:00.3 Cafe Chagall. {player} sits at his checked table; Mumon bends over a table at the back.
+0:03.0 {player} sits with his cup before him.
+0:05.0 He bends forward over the table, head sinking.
+0:07.6 The screen fades to black.
+^closing up soon => The cafe fades back in: {player} sits slumped in his chair, head low.
+^closing up soon => Mumon stands behind the counter.
+@hot summer => Mumon looks off to the side.

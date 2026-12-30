@@ -1,0 +1,17 @@
+# E740_570 (0:22): the Samegawa riverbank, a Social Link outing; Marie is sullen and then breaks down.
+^Samegawa riverbank => The Samegawa riverbank. Marie stands before a flight of wide steps with her back half turned; {player} stands a little way behind her. A gray puff rises above her head.
+^Hey, I wanna see a dolphin => Marie holds her hands together at her chest, gazing ahead.
+^One... Two... Three => A gray puff rises above Marie's head.
+0:08.0 Marie lowers her head and her shoulders slump.
+^sigh => Marie closes her eyes.
+^No, it doesn't. My head doesn't hurt => Marie keeps her eyes half shut, her face turned away.
+@It doesn't matter anymore => White marks flash above {player}'s head.
+^What can I do about it => Marie turns her face toward {player}, her brows drawn.
+^Thinking makes my head hurt => A gray puff rises above Marie's head.
+^I hate this... Stupid => Marie clenches her teeth, her eyes narrowed.
+^Marie: ......! => Marie drops her gaze.
+0:15.5 Marie stands with her head bowed, very close to {player}.
+^Just leave me alone => Marie keeps her head bowed, her eyes shut.
+^You can sense Marie's heart-rending => Marie stands motionless, her shoulders sunk.
+^Forget it... I don't need memories => Marie turns her face aside, her eyes lowered.
+0:21.4 Black closes in a shrinking circle round {player} and Marie.

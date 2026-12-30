@@ -1,0 +1,24 @@
+# E275_001 (0:22): 27 July; inside the TV, the studio stage; the team recognises the boy and Rise searches for him.
+^You showed the picture => The yellow-hazed studio stage again: the red-and-blue checkered floor, the pale gold circle, the stack of old TVs behind.
+^You showed the picture => The friends stand in a loose group, back in their school summer clothes, every one of them wearing glasses.
+^You showed the picture => Rise is with them now, in her school uniform too.
+^That's him all right => Yosuke speaks urgently, eyes wide behind his glasses.
+^This guy came to our shop => Rise's brows pinch together and her lips part uneasily.
+^Dammit! Freakin' punk => Kanji glares, his mouth tight with anger.
+^Hey, I've seen him before too => Chie's brows knit and her eyes narrow as she tries to remember.
+^Oh, now I remember => Chie's face lights up, her eyes wide.
+^That one guy...? => Yukiko tilts her head, puzzled.
+^Oh, him! The dude => Yosuke raises his brows, eyes bright with recognition.
+^Um... Sorry, who are we talking about => Yukiko tilts her head, her eyes half lowered, lost.
+^Wait, did he kidnap => Chie leans forward, eyes wide with alarm.
+^He came up to me while I was busy => Rise lowers her eyes and sighs, brows drawn.
+^Huh...? Wait, I'm not a biker => Kanji blinks and frowns, his eyes darting aside.
+^You know, I heard he's been saying => Chie lowers her voice, her face grave.
+^Sounds like it's all coming together => Yosuke smiles grimly, eyes narrowed.
+^Can you tell where this Mitsuo => Yosuke turns to Rise, brows raised.
+^I'll give it a try => Rise nods once, composed.
+0:10.8 A tall white figure in a flowing gown rises behind the group, arms spread, in a haze of light.
+0:14.2 Glowing red lines form a lattice above its head.
+^...Yeah, I found him => Rise's eyes are wide and her lips parted.
+0:17.6 The white figure fades away, and the friends stand close together on the stage.
+^Alright, let's go => Chie grins, her eyes bright and determined.

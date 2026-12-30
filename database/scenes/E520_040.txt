@@ -1,0 +1,11 @@
+# E520_040 (0:11): the Dojima living room, any day; Nanako's rank 4 scene, her questions about death and wrongdoing.
+0:00.4 The Dojima living room.
+^You decided to talk to Nanako => Nanako kneels on a cushion at the low table, facing {player}, who sits cross-legged across from her.
+?1690 ^You decided to talk to Nanako => The low table wears a thick dark-gray quilt: a kotatsu.
+@I get it! Thank you => Nanako nods again and again.
+^What happens to a person => Nanako tilts her head and looks up at {player}, her brows raised.
+^Why do bad people do bad things => Nanako shuts her eyes and wrinkles her forehead.
+^Nanako: ...... => Nanako sits very still, her head lowered, her mouth pressed shut.
+^Let's talk about something else => Nanako lifts her head and gives a small, stiff smile.
+^It's getting late => Black fills the screen.
+^They think bad things are fun => Nanako's brows draw together; she stares at {player}, puzzled.

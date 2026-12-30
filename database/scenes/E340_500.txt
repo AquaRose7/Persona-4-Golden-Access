@@ -1,0 +1,8 @@
+# E340_500 (0:13): {player}'s room, 31 October early morning; Yosuke phones to ask for help at Junes.
+0:00.4 {player}'s room again, bright with morning sun; ringing marks pop above his head.
+0:03.4 He takes out his phone and looks at it.
+^It's from Yosuke => He holds the phone out in front of him, head bowed.
+^Thank goodness => {player} lifts the phone to his ear and listens.
+^Please, I'm begging you => Yosuke's brow is knotted and his mouth is pinched in a pleading grimace.
+^Yesssss => Yosuke winks with a wide grin.
+^Yosuke hung up => {player} lowers the phone and looks at it.

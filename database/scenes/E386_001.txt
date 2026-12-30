@@ -1,0 +1,22 @@
+# E386_001 (0:33.4): the Velvet Room, 3 December evening; Igor and Margaret call up the voices of the friends.
+0:01.6 The Velvet Room again, glowing blue; Marie sits at the left, Igor at the round table, Margaret at the right.
+^Welcome => Igor leans forward over his clasped hands, eyes wide and unblinking, a thin grin.
+^Margaret? => Margaret turns her head toward him, her dark book on her knee.
+0:10.2 The glowing bar of wine glasses and bottles slides past, away from the table.
+0:14.2 White light floods the room until everything is white.
+^Yeah, well, I quit pretending => Daisuke's portrait shows him with a raised hand and a firm, level look.
+^Really getting it is totally different => Kou's portrait shows him with one hand against his chest and a gentle half-smile.
+^I've been trying not to think about it => Naoki's portrait shows him with his head turned aside and a calm, lowered gaze.
+^You're the only one who didn't pay attention => Ai's portrait shows her smiling, her head tilted, eyes bright.
+^I can't ignore that fact any longer => Hisano's portrait shows her with her head bowed and her eyes half closed.
+^What's right => Sayoko's portrait shows her with a small smile and a clipboard held to her chest.
+^You gave me the opportunity => Yumi's portrait shows her with her eyes closed in a gentle smile.
+^I think I need to start being more selfish => Ayane's portrait shows her with her eyes shut in a wide smile, cheeks pink.
+^I'm going to think about my life => Shu's portrait shows him with a slight smile, looking straight ahead.
+^I was scared => Eri's portrait shows her with her head tilted and a soft, rueful smile.
+^Failing to understand => The friends' portraits appear one by one at the right of the room, Naoto first.
+0:17.4 The portraits fade and the blue room returns, still and quiet.
+0:20.0 Igor sits motionless at the table, the misty windows glowing pale behind him.
+^We'll be parked => Margaret raises one hand beside her face.
+^Just so => Igor grins, his chin on his clasped hands.
+0:29.0 The bar of glasses slides past again, and the room fades out in white light.

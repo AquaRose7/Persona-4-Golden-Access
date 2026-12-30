@@ -1,0 +1,11 @@
+# E253_001 (0:27): June 24 after school, the TV studio entrance; Teddie stays behind to train.
+^Are you feeling okay => The yellow-hazed studio stage again, its golden circle pattern on the red-and-blue checkered floor, steel scaffolds behind. The friends gather on it, Rise among them.
+0:02.9 Teddie hunches alone as the others turn away.
+^So while I wait for my fur => Teddie flings himself to the floor and starts to exercise, heaving up and down.
+^Don't, talk, to me => Teddie keeps pumping up and down on the floor.
+^Uh, I'm not sure => An orange question mark pops up over Chie's head.
+0:14.0 The friends turn and walk off across the golden circle, leaving Teddie exercising on the floor.
+0:16.8 Yosuke and Kanji stride by, Rise between Chie and Yukiko behind them.
+0:19.9 {player} stands alone, facing Teddie.
+^You should leave him be => Teddie rolls and flops about on the floor in front of {player}.
+^Will she be able => Teddie lies in a heap on the golden circle, worn out.

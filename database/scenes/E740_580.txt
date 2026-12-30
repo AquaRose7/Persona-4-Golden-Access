@@ -1,0 +1,32 @@
+# E740_580 (0:58): the hill overlooking town, a Social Link outing; Marie speaks of her fear and her memories.
+0:01.2 {player} and Marie stand on open grass by a wooden fence.
+^I'm actually scared => Marie stands with her head bowed, her eyes lowered; {player} faces her.
+^Everything about me is borrowed => Marie keeps her eyes down.
+^If I return what I borrowed => Marie closes her eyes.
+^So I thought... If only => Marie lifts her eyes a little.
+^It's really scary => Marie lowers her head again.
+@It's really scary => Marie turns and stands close beside {player}, her head bowed.
+0:15.0 A yellow exclamation mark flashes above Marie's head.
+0:17.0 Marie hurries to the fence at the hill's edge, {player} following; they look out over the wide valley.
+^Hey... Is this that one place => Marie turns her face toward {player}, her eyes bright.
+^It really is nostalgic here => Marie looks out over the valley again.
+^I had fun then => Marie turns to {player}, a hint of a smile on her lips.
+^Of course I remember => Marie steps toward {player}, her face flushing.
+^I remember... It's a memory => Marie stands before {player}, looking up at him.
+^Yeah... I remember => Marie shuts her eyes, smiling.
+^Marie closes her eyes => Marie stands quietly with her eyes closed.
+^Hey, can we make more => Marie opens her eyes and looks up at {player}.
+^Dummy... Of course you will => Marie smiles at {player}.
+^Haha, thank you => Marie laughs softly, her eyes closed.
+^It seems Marie has cheered up => Marie stands relaxed, facing {player}.
+0:41.0 {player} and Marie stand side by side again, facing the valley.
+^Still, you really are a weird person => Marie turns her head toward {player}.
+^Marie looks at you with anticipation => Marie keeps her eyes fixed on {player}.
+^That's a lie => Marie lowers her eyes.
+^Don't scare me like that, jerk => {player} and Marie stand wrapped in an embrace, her face against his chest.
+^You can feel Marie's heart pounding => The two hold each other tightly, still and silent.
+0:56.0 The screen fades to black.
+
+^Friend... I see => Marie keeps her face turned toward {player}.
+^Thank you... I'm so happy => Marie closes her eyes with a small smile.
+^Jerk... Make them with me => Marie tilts her head, her eyes cast down and to the side.

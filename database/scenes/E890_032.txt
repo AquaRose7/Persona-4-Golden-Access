@@ -1,0 +1,5 @@
+# E890_032 (0:05): a classroom during summer school; Ms. Kashiwagi scolds a staring student.
+0:00.4 A classroom: dark chalkboard, rows of wooden desks.
+^No! Bad boy => Ms. Kashiwagi points a finger at the class; a pink heart floats above her.
+^Maybe I'll show you later => Ms. Kashiwagi gives a sly, half-lidded smile.
+@Just kidding => The screen fades to black.

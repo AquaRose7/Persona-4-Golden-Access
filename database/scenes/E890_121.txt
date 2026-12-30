@@ -1,0 +1,23 @@
+# E890_121 (0:18): {player}'s room, 24 December evening; the Christmas party with Yosuke, Teddie and Kanji.
+0:00.1 {player}'s room; {player} and Yosuke stand by the table.
+^For some reason => Yosuke, Teddie and Kanji sit and stand around the low orange table in the small room.
+@You got a cake => A cake sits on the low table among them. Teddie wears a pointed party hat.
+^I'm sorry, man => Yosuke winces, eyes narrowed in apology.
+^E-Enough => Kanji scowls, his face tight with alarm.
+^Roachies => Teddie's eyes go wide and round.
+^They ate the snack => Teddie pouts, eyes drooping.
+^Cause you left it => Yosuke frowns, flat-eyed, at Teddie.
+^That's why we're here => Teddie shuts his eyes in a beaming smile.
+^St-Stay away => Kanji bares his teeth and glares at Teddie.
+^In fact, tonight's => Teddie squeezes his eyes shut, smiling,.
+^Yeah, what the hell => Yosuke sags, wincing at the room full of boys.
+^N-Never mind => Yosuke closes his eyes in a pained smile.
+^Then wanna sing => Kanji looks sideways, one brow raised.
+^Let's exchange presents => Teddie throws up both arms.
+^Nah, let's not => Yosuke winks nervously, one eyebrow raised.
+^I-I did too => Kanji's cheeks flush pink.
+^J-Just kidding => Yosuke winks and grins, flustered.
+^Aren't those yours => Kanji gives him a flat, sideways look.
+^F-Fine, fine => Yosuke looks panicked, mouth wide.
+^Alright, I'm gonna go for => Teddie's eyes slant fiercely and he raises both arms.
+0:17.1 The screen fades to black.

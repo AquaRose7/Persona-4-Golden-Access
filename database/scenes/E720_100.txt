@@ -1,0 +1,26 @@
+# E720_100 (0:25): the day care's play yard; rank 10, the max; Yuuta leaves the day care and Eri gives {player} a bookmark.
+0:00.3 The day care's play yard.
+^You helped out at the day care => A girl in a pink top skips across the yard; the supervisor stands on the deck in her yellow apron.
+^Mister! It's your turn to be it => Yuuta, in the dark blue top, stands at the edge of the deck, one arm raised.
+^Once again, the children tug => Children pull at {player}'s apron from every side.
+0:05.7 Eri and Yuuta stand close together on the grass, facing {player}.
+^Th-Thank you for taking care => Eri stands before {player}, her hands together at her waist.
+^Today's my last day => White burst marks flash above Yuuta's head as he calls out to {player}.
+^Yuuta told me => Eri smiles with her eyes closed.
+^That's right => A green music note floats above Yuuta's head.
+^We were talking => Eri looks at {player}, her expression gentle.
+^We owe it all to you => Her eyes close in a soft smile.
+^I want to give you this => Eri's eyes stay closed, her smile gentle.
+^It's a four-leaf clover => Her eyes close in a warm smile.
+^I hope you find someone nice => She smiles, her cheeks glowing.
+^TV... Spiritual lectures => Her eyelids droop and her smile fades.
+^But there was no way => She looks down, her brows drawn together.
+^Yeah! => Yuuta beams up at Eri.
+^So today is our graduation ceremony => Eri's eyes close in a beaming smile.
+^Thanks so much! => White burst marks flash above Yuuta's head as he beams.
+^Want to hold hands => Eri smiles, her eyes closed.
+^I'll race you => Yuuta darts off across the yard.
+^Hey, go easy on me => White burst marks flash above Eri's head.
+^Then... I'll be going now => Eri turns toward {player}, her eyes open and her smile gentle.
+0:23.0 Yuuta is gone; Eri stands alone on the grass, looking out across the yard.
+^Eri and Yuuta raced home => Black fills the screen.

@@ -1,0 +1,19 @@
+# E900_005 (0:11): Yumi's Social Link, a later visit; Yumi and {player} talk by the window of the drama club room.
+0:00.1 The drama club room.
+^Yumi is here => Yumi stands among the empty desks, and {player} stands a few steps from her.
+^I knew you'd come => Yumi smiles shyly, her head tilted.
+^We used to be in this club => Yumi looks around the room, her face wistful.
+^You're leaving tomorrow => Her smile fades and her gaze drops.
+^I have something to tell you => Yumi looks straight at {player} with a serious face.
+0:04.7 The screen fades to black, then back in.
+^Because you're the one who changed => {player} and Yumi stand at the tall window; Yumi turns toward him, her expression earnest.
+^I'm thinking of joining the student council => She lifts her chin, her eyes bright.
+^I've started working at Junes => Yumi smiles with her eyes closed.
+^I'd like to try some more of the clubs => She grins, one eye shut in a playful wink.
+^I've been thinking about => Yumi looks ahead, thoughtful.
+^I believe the goal of life => Yumi smiles with her eyes shut.
+^Maybe I should start off => Small yellow and orange flowers pop up over Yumi's head.
+^I doubt I'll ever find anyone => Yumi's brows tilt and her smile turns wry.
+^I hope we can see each other again => Yumi smiles with her eyes closed.
+^I'll do my best to see that my life => Small yellow and orange flowers pop up over Yumi's head.
+^I hope that you'll come back => Yumi looks at {player} with a hopeful, gentle smile.

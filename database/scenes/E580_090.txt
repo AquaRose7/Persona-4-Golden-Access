@@ -1,0 +1,11 @@
+# E580_090 (0:08): the hill overlooking town, any day after school; Kanji's rank 9 scene, he tells of visiting his father's grave and of his resolve.
+0:00.3 The hill overlooking town, the picnic table under its timber frame.
+^The other day => Kanji and {player} sit side by side on a log bench at the table.
+^About you, about everyone => Kanji turns toward {player} with a gentle look.
+^Dad told me => Kanji stares ahead, brow low.
+^But... That wasn't it => Kanji's frown deepens, his eyes narrowed.
+^Anytime, anyplace => Kanji's brow knits and his mouth sets hard.
+^Sir! It's all thanks => Kanji grins at {player}.
+^Oh yeah. We're gonna put => Kanji turns to {player}, grinning.
+^I need to jet => Kanji's grin turns sheepish.
+^H-How was it => Kanji's brow lifts and he fumbles for words.

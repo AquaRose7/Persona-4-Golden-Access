@@ -1,0 +1,18 @@
+# E384_001 (0:41.8): the north shopping street in fog and first snow, 3 December evening; the friends part after the hospital.
+0:00.5 The north shopping street again, in thick yellow-gray fog, pennants strung over the road.
+0:02.6 {player} and his six friends walk up the street, seen from behind.
+0:05.4 They stop in a loose ring, heads low.
+^I can't reach him => Yosuke looks aside with a tight, worried frown.
+^We took a quick look => Chie turns to him, one hand held out.
+0:11.2 The others stand with arms crossed or folded in front of them, silent in the fog.
+^Oh... It's snow => Pale flakes of snow begin to drift down through the fog, thin white specks in the lamplight.
+^Brrr, it's freezing => Chie winks one eye and grins.
+^I know, I know => Yosuke gives a wink and a crooked smile.
+0:19.5 The ring breaks up; Rise and Naoto turn away, and the others drift off down the road.
+^Man, that Ted => {player} and Yosuke stand, arms crossed, beside a shuttered shop with a small vending machine.
+^see ya tomorrow => Yosuke winks again and lifts a hand.
+@see ya tomorrow => Yosuke walks off out of sight, and {player} stands alone in the thin falling snow.
+0:33.0 {player} takes out his phone and looks down at it, head bowed.
+0:40.0 He stands alone in the snow, phone still in hand, as the screen fades to black.
+^something new in your inbox => {player} holds the phone before him and scrolls through the screen, head bowed.
+^It's Naoki. I was worried => {player} reads the message, still bent over the phone.

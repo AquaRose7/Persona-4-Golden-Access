@@ -30,12 +30,22 @@ public class AtlusEncoding : Encoding
 
     public static Encoding P4;
 
+    /// <summary>The table has this character (one char, or a surrogate pair) — the tutorial pages fit their text to it (HelpText.Fit).</summary>
+    public bool Has(string c) => mCharToCodePoint.ContainsKey(c);
+
     private Dictionary<string, CodePoint> mCharToCodePoint;
     private Dictionary<CodePoint, string> mCodePointToChar;
 
     private AtlusEncoding(string tableFilePath)
     {
         var charTable = ReadCharsetFile(tableFilePath);
+        // The Japanese table names the game's ITEM ICON glyphs (glyphs 3451-3497 — the English table's U+3000 placeholders there) by the
+        // Shift-JIS row they came from: ⑴-⒇, ①-⑳, Ⓐ-Ⓖ. The game draws icons there, so a purchase question was read "⑫漢よ、さらば…"
+        // (leftovers 12-30): read them as the English table does — a space.
+        if (string.Equals(Path.GetFileName(tableFilePath), "P4G_JP.tsv", StringComparison.OrdinalIgnoreCase))
+            for (int i = 0; i < charTable.Count; i++)
+                if (charTable[i].Length == 1 && charTable[i][0] is (>= '\u2460' and <= '\u2487') or (>= '\u24B6' and <= '\u24BC'))
+                    charTable[i] = "\u3000";
 
         // build character to codepoint table
         mCharToCodePoint = new Dictionary<string, CodePoint>(charTable.Count);
@@ -94,7 +104,7 @@ public class AtlusEncoding : Encoding
     public override int GetByteCount(char[] chars, int index, int count)
     {
         int byteCount = 0;
-        for (int i = index; i < count; i++)
+        for (int i = index; i < index + count; i++)   // count is a COUNT, not an end index (review 1, M9)
         {
             if (chars[i] <= ASCII_RANGE)
                 byteCount += 1;
@@ -108,8 +118,9 @@ public class AtlusEncoding : Encoding
     public override int GetBytes(char[] chars, int charIndex, int charCount, byte[] bytes, int byteIndex)
     {
         int byteCount = 0;
+        int charEnd = charIndex + charCount;   // count is a COUNT, not an end index (review 1, M9)
 
-        for (; charIndex < charCount; charIndex++)
+        for (; charIndex < charEnd; charIndex++)
         {
             CodePoint codePoint;
             var c = chars[charIndex].ToString();
@@ -145,10 +156,12 @@ public class AtlusEncoding : Encoding
     public override int GetCharCount(byte[] bytes, int index, int count)
     {
         int charCount = 0;
-        for (; index < count; ++index, ++charCount)
+        int end = index + count;   // count is a COUNT, not an end index (review 1, M9)
+        for (; index < end; ++index, ++charCount)
         {
             if ((bytes[index] & GLYPH_TABLE_INDEX_MARKER) == GLYPH_TABLE_INDEX_MARKER)
             {
+                if (index + 1 >= end) break;   // a lead byte with nothing after it: no character (GetChars agrees)
                 ++index;
             }
         }
@@ -166,12 +179,16 @@ public class AtlusEncoding : Encoding
     {
         int charCount = 0;
         hasUndefinedChars = false;
+        int end = byteIndex + byteCount;   // count is a COUNT, not an end index (review 1, M9)
 
-        for (; byteIndex < byteCount; byteIndex++)
+        for (; byteIndex < end; byteIndex++)
         {
             CodePoint cp;
             if ((bytes[byteIndex] & GLYPH_TABLE_INDEX_MARKER) == GLYPH_TABLE_INDEX_MARKER)
             {
+                // 2026-12-10 (review 1, C2): a lead byte as the LAST byte used to read past the end
+                // (IndexOutOfRange inside the dialogue draw hook = the game dies). Drop it instead.
+                if (byteIndex + 1 >= end) break;
                 cp.HighSurrogate = bytes[byteIndex++];
             }
             else
@@ -235,7 +252,7 @@ public class AtlusEncoding : Encoding
                 for (int i = 0; i < charStrings.Length; i++)
                 {
                     var charString = charStrings[i];
-                    if (charString.StartsWith("\\u"))
+                    if (charString.StartsWith("\\u"))   // lang: id
                     {
                         // Escaped unicode character
                         var charId = int.Parse(charString.Substring(2), NumberStyles.HexNumber,

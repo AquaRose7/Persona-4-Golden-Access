@@ -1,0 +1,7 @@
+# E710_110 (0:08): the music room after school; Ayane asks what to do today; Social Link after the max.
+^Yasogami High music room => The music room. The band plays in rows behind their stands, the band captain conducting, {player} among the players with a trumpet.
+^Ayane is playing a beautiful harmony => Small yellow flowers float above one of the players.
+^So, Senpai... => The room is empty. {player} and Ayane stand among the chairs, Ayane smiling with her eyes shut.
+^I'm actually kinda hungry => Ayane keeps smiling, her cheeks rosy.
+^I don't mind if we =>  Ayane's cheeks flush red as she smiles with her eyes shut.
+^Huh? O-Oh, don't be so mean => Ayane's brows lift, her eyes wide and her cheeks red.

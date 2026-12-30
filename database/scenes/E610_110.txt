@@ -1,0 +1,6 @@
+# E610_110: {player}'s room, Naoto's Social Link after the max; Naoto, sitting very close, is flustered.
+^Your room => {player}'s room. {player} and Naoto sit side by side, close together.
+^I-I told you before => Naoto's cheeks redden and her eyes dart away.
+^Y-You're too close => Naoto's gaze falls to the floor.
+^Errr => Naoto glances sideways at {player} and looks away again.
+^You passed a long while => Black fills the screen.

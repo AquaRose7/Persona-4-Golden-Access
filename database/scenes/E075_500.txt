@@ -1,0 +1,12 @@
+# E075_500 (0:18): Mr. Edogawa's TV classroom, lecture 1 (TV Listings bonus lecture, no date).
+0:01.0 Red and orange shapes sweep across a dark screen.
+0:03.5 A tall title card appears: "Mr. Edogawa's TV Classroom. Everyone Loves Jungian Psychology!"
+0:05.5 A panel below reads "What are Shadows and Personas? Lesson 1."
+^Hello there => A school classroom: a wide black chalkboard, a world map on its left, a green notice board on its right.
+^Hello there => Red, yellow and green chalk marks slant across the left of the board.
+^Hello there => White desks with red chairs stand in rows; students in black uniforms sit with their backs turned.
+^Hello there => Behind a gray lectern at the front stands a thin man, black-haired, in black-framed glasses, a white lab coat over a yellow T-shirt.
+@Hello there => A small mark flashes above his head. Mr. Edogawa speaks with one hand out.
+^You might be surprised => Up close, his face is long and weary, stubbled, with untidy dark hair; he rests his chin on his fist.
+^So far, we've covered the existence => A small mark flashes above his head again.
+0:17.3 The screen fades to black.

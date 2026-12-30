@@ -1,0 +1,24 @@
+# E293_001 (0:30): Club Escapade, 9 September evening; the school trip group meets Naoto.
+^Day two of the school trip => A club hall opens out around a big round dance floor ringed with glowing blue and violet light.
+^Day two of the school trip => Golden spotlights fan down on a low stage with a brown-red panelled front, a drum kit and tall speaker cabinets.
+^Day two of the school trip => The floor is gray-blue tile with a pink glowing script lettered across its middle. Round blue chairs and a small table stand at the right.
+0:00.7 A few dancers sway at the edges of the floor.
+0:02.2 Yukiko, Rise, Chie, {player}, Yosuke and Kanji walk onto the floor, seen from behind.
+0:06.0 Teddie, in human form, wears a white shirt and black trousers.
+^Whoa...! So this is a club => Kanji looks all around the hall, brows lifted, mouth slightly open.
+^Whoo! I'm totally ready => Chie plants both hands on her hips and grins.
+^There's nothing like this => Yukiko, hands clasped behind her back, gazes around with a small, curious smile.
+0:09.3 Yellow exclamation marks pop up over the group.
+0:11.0 They move to a lower side area, where Naoto stands on a staircase.
+^Is it permitted => The side area has a dark blue tiled floor with pale round discs and walls patterned in dark diamonds under purple lamps.
+^Is it permitted => Posters hang on the walls, and a steel staircase with a potted plant at its foot rises at the right.
+^Wh-What!? Dude => Yosuke's eyes go wide and he throws up a hand.
+^Huh? You're leaving => Chie turns her head toward the stairs.
+0:19.4 Naoto comes down the steps and stops among them.
+^Hmmm... Very well => Naoto's cheeks are flushed and his eyes dart away.
+^Huh? What's up? You look => Yosuke winks and tilts his head.
+@Th-That's not true => Naoto stiffens, hands tight at the sides.
+@I'll go reserve the area => Rise turns on her heel with a bright smile.
+0:21.0 Rise walks off to the right.
+0:23.2 Yosuke folds his arms, a question mark over his head. Kanji hunches forward.
+^...What's wrong, man => Yosuke leans toward Kanji, brows drawn together.

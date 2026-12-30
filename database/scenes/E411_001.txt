@@ -1,0 +1,10 @@
+# E411_001 (0:15): a living room, 7 December; Mayumi Yamano and Adachi, the night he pushes her into the TV.
+0:00.3 A dim living room, lit amber by small wall lamps.
+^Who're you => The walls are dark brown with a rough, quilted look, and a big flat-screen TV stands on a black cabinet with drawers.
+^Who're you => A sofa of gold quilted fabric with green cushions stands against the wall beside a low black table.
+^Who're you => At the left a vase holds pink and yellow flowers, and the floor is polished wood.
+^Who're you => Mayumi stands in the middle of the room: short, wispy dark hair, dark eyes, red lips, a white open-collared blouse, a black skirt and dark tights.
+^Who're you => Adachi stands by the sofa, half turned away.
+^Ugh, shut up => A red anger mark flashes beside Adachi's head.
+^I think you need to see => Adachi grins, his eyes wide.
+^She fell in => Mayumi is gone. Adachi stands alone facing the TV, rings rippling across its screen.

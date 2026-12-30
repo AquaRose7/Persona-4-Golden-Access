@@ -1,0 +1,4 @@
+# E883_502 (0:04): Yasoinaba Station; {player} rides the scooter and gets lost.
+0:00.6 Yasoinaba Station. {player} rides the scooter across its forecourt.
+0:01.8 He swings round and stops before the wide steps, a parked car at the right.
+@Courage has increased => The screen fades to black.

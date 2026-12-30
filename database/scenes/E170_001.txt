@@ -1,0 +1,18 @@
+# E170_001 (0:15): inside the TV, the studio entrance, April 17 after school; the three find Teddie brooding.
+0:01 Inside the TV, the yellow-hazed studio stage again; {player}, Chie and Yosuke walk across the pale circle.
+0:02.2 Ahead, Teddie stands with his round back turned beside the old TVs under the stage lights.
+^Whoa, it really is that bear => Chie stops with her arms at her sides, staring at him.
+@thinking about stuff => Teddie turns his big white face over his shoulder, eyes half shut and mouth flat.
+^deli-bear-ating => Teddie's eyes drift closed.
+@bad joke => Teddie's eyes squeeze shut in a smug grin; a small blue drop of sweat pops up by Yosuke's head.
+^So... did you figure => Yosuke tilts his head and squints at Teddie, a hand on his hip.
+^How rude => Teddie's face scrunches into an offended frown, eyes round and black.
+@nothing comes out of my head => Teddie turns his whole body around to face them, hanging his head.
+^Will you guys shut up => Chie leans forward with a clenched fist, glaring at both of them.
+^Wow! There's a girl => Teddie's eyes go wide and he sways toward Chie, delighted.
+^M-Miss? => Chie flinches back, then waves a hand in front of her; a gray puff of smoke drifts up by Teddie.
+@felt like someone was here => Yosuke steps forward, hand raised, leaning toward Teddie.
+@I haven't looked => Teddie rocks his round body from side to side, looking down.
+^The presence is over that way => Teddie raises a stubby arm and points off to the side.
+@Is everyone ready => Chie squares her shoulders and turns toward the way he points; Yosuke nods stiffly, jaw tight.
+0:09.8 Yosuke strides ahead with {player} behind him; Chie and Teddie follow as the screen fades out.

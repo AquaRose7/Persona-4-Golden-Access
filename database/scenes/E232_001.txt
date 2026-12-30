@@ -1,0 +1,42 @@
+# E232_001 (0:50): the school camp's last morning, June 18; the five swim below a waterfall.
+^The next day => A grassy bank runs beside a river, where a tall, thin waterfall pours over a mossy brown rock face.
+^The next day => Below the falls lies a clear green-blue pool with one pale boulder in it and shallow water rippling over stones.
+^The next day => Dark trees and ferns crowd the top of the cliff, and the grass of the bank is patched with sun and shade.
+^The next day => A faint rainbow hangs in the spray beside the falls.
+0:02.0 Yosuke runs ahead toward the pool; the others follow, Kanji last.
+^Looks like we're the only => Yosuke turns back to the others, grinning and winking.
+^What's wrong => Yosuke tilts his head toward Kanji, one eyebrow raised.
+^No, it's just => Kanji, still in his tracksuit, frowns, eyes narrowed.
+^Are you seriously taking a swim => A gray scribble cloud appears over Kanji's head as he scowls.
+0:08.6 The five stand in a circle, Yosuke's arms crossed.
+^What're you looking at us => Chie looks up with a puzzled, wary frown.
+^Huh? Whoa whoa => Chie shakes her head, hands raised, and Yukiko stays behind her with her eyes lowered.
+^You know, you two still owe us => Yosuke looks at the girls with a crooked, expectant smile.
+@Tadaaaa => Yosuke holds up a bundle of bright yellow cloth, grinning.
+^Dude, that's just wrong => Blue sweat drops appear over Chie, and Yukiko closes her eyes with a pained look.
+^What should we do, Yukiko => Chie glances sideways at Yukiko, wide-eyed.
+^Alright! That's more like it => Yosuke gives a triumphant wink.
+^How far off did those two => Yosuke and {player} stand bare-chested beside the pool; Yosuke wears red swim trunks, {player} black ones. Kanji is still in his tracksuit.
+0:19.8 Chie and Yukiko walk up the bank, barefoot.
+^Whoa... Man => Chie wears a yellow-and-white striped bikini top and teal swim shorts with a yellow bow at the hip.
+^Whoa... Man => Yukiko wears a white bikini top edged in red and a short, frilled pink-and-white skirt, her red hairband still in place.
+^Whoa... Man => A pink heart pops up beside Yosuke as he stares at the girls with a goofy smile.
+^S-Stop staring like that => Kanji's cheeks are flushed red; he scowls and glares to the side.
+^H-Hey... => Yukiko's cheeks glow pink as she looks away. Chie stands with one hand on her hip.
+^Wh-Where did that come from => Small marks flash beside {player}'s head; Chie stares at him, flustered, one hand on her hip.
+^And c'mon, you guys gotta admit => Yosuke grins and winks, one hand lifted toward the girls.
+^Those girls might be childish => Yosuke leans toward {player}, smirking.
+^You guys crossed the line => Chie, hand on hip, glares at the two boys.
+0:26.9 Chie and Yukiko shove {player} and Yosuke toward the water.
+^Agh! I-It's freezing => {player} and Yosuke stand waist-deep in the pool, shivering, ripples spreading around them.
+^They brought this on themselves => Chie and Yukiko stand on the bank, Chie turning to Kanji.
+^Hey, you've been awful quiet => Chie studies Kanji with a worried frown.
+@Hey, you've been awful quiet => Chie's mouth falls open as she stares at his face.
+^Ewww => Yukiko recoils, eyes wide. Kanji stands rigid, red-faced, a thin line of blood at his nose.
+^*gasp* => Kanji kneels in the pool beside the other two, his green tracksuit soaked, hair dripping.
+^Wh-What was that for => Kanji glares back toward the bank, dripping and scowling.
+@sneeze => Kanji hunches forward, shoulders jerking.
+^H-Hey! What's gotten into you => Yosuke, wet-haired and bare-shouldered in the water, stares at Kanji, alarmed.
+^Huh? Do you hear something => Chie and Yukiko stand at the water's edge with their backs turned, hands on their hips, looking upstream.
+0:43.6 Kanji, Yosuke and {player} sit chest-deep in the pool, heads low.
+@Don't say it => Yosuke closes his eyes and lowers his head.

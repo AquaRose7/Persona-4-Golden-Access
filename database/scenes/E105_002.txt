@@ -1,0 +1,7 @@
+# E105_002 (0:11): the lane in front of the Dojima house, April 11 daytime, cloudy; {player} arrives with Nanako and Dojima.
+0:00.3 Close on a roof of dark gray tiles with thin pale-brown trim.
+0:02.3 A narrow gray lane slopes between old houses, green hills behind under a heavy gray sky.
+^You arrived => A two-story wooden house stands beside the lane: dark brown boards, black tiled roofs, small paned windows, a recessed doorway with a latticed sliding door.
+^You arrived => A low wall of pierced gray concrete blocks runs in front with a red mailbox; a silver scooter is parked at its end.
+^You arrived => Dojima stands in the open doorway with his back turned, Nanako beside him in pink; {player} waits on the lane, black bag in hand.
+@your home => {player} stands before the doorway, bag in hand, looking at the house as the scene fades to black.

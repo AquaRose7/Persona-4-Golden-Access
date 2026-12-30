@@ -1,0 +1,11 @@
+# E101_001 (0:07): the Velvet Room, a dream on April 10; an old man welcomes the guest.
+0:00.2 A long limousine cabin hangs in violet haze, glowing deep blue.
+^Ah... It seems => Inside, quilted blue sofas line both walls around a small round table, and curtained windows show white swirling mist.
+^Ah... It seems => The ceiling glows with cyan panels and curling dark ironwork, and the carpet is a deep blue.
+^Ah... It seems => On the left, a carved wooden bar glows turquoise, its shelves full of wine glasses and dark bottles.
+^Ah... It seems => On a black side table stand a tall glass flute and two wine bottles.
+^Ah... It seems => An old man with a long nose sits hunched on the far sofa, in a black suit, white shirt and thin dark tie.
+@Ah... It seems => Close on him: he leans over his clasped hands, chin resting on long, pale, bony fingers.
+^My name is Igor => He unclasps one hand and lets the long fingers hang, pointing down.
+@My name is Igor => Igor is bald on top, with white tufts of hair above his pointed ears. Beside him sits the woman in blue, a dark book on her knees.
+@Now then => Igor waits, grin fixed, fingers folded under his chin, as the cabin dims to black.

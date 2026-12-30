@@ -1,0 +1,10 @@
+# E358_001 (0:15): the Junes electronics aisle, November 6 evening; the friends are back out of the TV with Nanako.
+0:00.2 Back in the Junes electronics aisle, among the rows of TVs.
+^Hang in there => {player} kneels on the checkered floor with Nanako across his knees, Yukiko kneeling at his side.
+^Hang in there => Chie, Rise, Naoto and Teddie stand close around them.
+^Nanako isn't waking => Nanako lies motionless in {player}'s arms, her eyes closed.
+^What are we going => Chie stands with her arms hanging, her face drawn with worry.
+^She's so small => Kanji glares at the floor, his jaw tight.
+0:03.6 Yosuke and Kanji hold Namatame upright between them, his head hanging.
+^police and paramedics => Naoto looks down at Nanako, her cap shadowing her eyes.
+0:06.9 No one moves; the friends stay in a silent ring around Nanako.

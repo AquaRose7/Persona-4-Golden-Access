@@ -1,0 +1,15 @@
+# E297_001 (0:32): the Dojima home, 10 September evening; {player} comes back from the trip and gives Nanako a souvenir.
+^Ah => The Dojima living room, dim at evening. Nanako stands by the low table, {player} beside her.
+0:03.2 At the kitchen end, Nanako walks up to {player}, who holds a white paper bag.
+^Welcome home => Nanako smiles up at {player} with her eyes closed.
+0:09.4 Nanako takes the white bag and holds it close in front of her.
+^Wow! Thanks => Small orange flowers drift above Nanako.
+^Oh, hi Dad => Nanako turns her head toward the kitchen.
+0:17.0 Dojima steps in from the right, one hand raised.
+^Of course => More orange flowers drift above Nanako, who beams.
+0:21.2 Nanako wanders off to the left with the bag as Dojima turns to {player}.
+0:24.8 Dojima crosses to the kitchen table by the fridge; {player} waits in the dim room.
+^He's mature for his age => Behind Dojima, Nanako stands quietly by the kitchen table.
+^Nanako! Can you => Nanako turns away from the table.
+@Whoa, cool => Yellow music notes float up above Nanako, who holds the bag close.
+@looks so good => A yellow music note floats up above Nanako, who holds the bag close.

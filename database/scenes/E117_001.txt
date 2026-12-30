@@ -1,0 +1,36 @@
+# E117_001 (1:03): the Food Court at Junes, April 13 after school; Yosuke treats them, Saki chats, Chie tells a rumor.
+0:00.1 A food court: round white tables, metal chairs, reddish-brown tiles.
+@Junes, Food court => A red JUNES sign tops a gray building under dark clouds; blue-awninged food stalls face the tables.
+^THIS is the cheap => Chie sits at a table beside {player}, who has his back to the stalls.
+0:06.3 Yosuke walks up and sets a tray of fried food on the table.
+^Yeah, well, once => Yosuke stands beside the table with folded arms, looking away, a little sheepish.
+^Dude, this isn't my place => Yosuke shakes his head with a hand raised, defensive.
+^Here, this is to welcome => Yosuke nods at the tray of fried food, offering it to {player}.
+0:19.5 Chie and {player} both jolt, small marks flashing over them, then settle with their cups to eat and chat.
+^It's only been half a year => Chie talks on, glancing aside with her brow lowered, shifting in her seat.
+^You can't blame => Yosuke looks away, frowning, arms still folded.
+0:31 Farther back, a young woman in an apron sits alone at a table near the trash bins.
+^Hey... It's Saki-senpai => Yosuke looks up sharply and stares across the court, eyes wide.
+@Sorry, be right back => Yosuke sets off across the court between the tables, leaving the two seated.
+^he wishes => A small question mark pops up above {player}'s head.
+0:38.5 Saki sits, long wavy light-brown hair, big dark eyes, in a pale blouse, a beige apron with red trim and a name tag.
+^Heeey! I'm finally => Saki lifts her face and smiles at Yosuke, who stands beside her notice board with folded arms.
+^Madam, you wound me => Yosuke winks and spreads one hand, grinning.
+^sigh => Saki lowers her gaze and sighs, her eyes closing.
+0:46.5 Saki stands, looks past Yosuke toward the table, and strolls over, Yosuke trailing a step behind her.
+^Hey... is he the kid => Saki glances at {player}, head tilted.
+^He doesn't have too many friends => Saki turns to Yosuke, who rubs the back of his neck and fidgets.
+^Ahaha => Saki laughs with her eyes squeezed shut, gently waving a hand.
+^All right, break it up => Yosuke frowns at her, one hand raised in protest.
+@Laters => Saki waves and walks away between the tables toward the stalls.
+0:57.5 Yosuke stands holding one hand half raised after her, then turns back to the table.
+^Hahah, Saki-senpai says => Yosuke winks and grins, a hand rubbing his neck.
+^Ohhh, you don't want => Chie smirks at him with a sly, delighted look.
+^Wha-- => Yosuke's face flushes and he stiffens, mouth twisting.
+^Oh reaaaally => Chie grins, tilting her head toward him.
+^What? For a second => Yosuke drops his shoulders with a sigh, eyes half shut.
+^Childish, huh => Chie leans forward, frowning, eyes wide.
+^Try it out...? => Yosuke gapes at her, an eyebrow raised.
+^Ooh, what if the culprit => Yosuke winks with a wicked grin.
+^Sheesh, you shouldn't => A blue drop appears beside Chie's head as she scolds him.
+^You heard the rumor => The three sit round the table in the gray light, {player} silent between them.

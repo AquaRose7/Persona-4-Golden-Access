@@ -1,0 +1,3 @@
+# E715_110 (0:03): the music room after school; a band rehearsal; Social Link after the max, a variant.
+^Yasogami High music room => The music room. The band plays in rows behind their stands, the band captain conducting, {player} among the players with a trumpet.
+^Ayane's trombone is playing a beautiful harmony => Small yellow flowers float above one of the players.

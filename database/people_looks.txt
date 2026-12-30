@@ -1,0 +1,310 @@
+# What each TOWNSPERSON looks like (plan database/plans/2026-12-20-looks.md, branch people-looks): the models an area's people
+# table uses (model/npc/n<model>_<variant>.AMD; the table row gives the model, the game picks the variant = the season's
+# outfit, as the portraits' outfit numbers: 1 summer uniform, 2 summer clothes, 3 winter uniform, 4 autumn/winter clothes,
+# 5-6 midwinter; _0 = a fixed one). For the walk browser's "describe the selected person" (no key bound yet).
+#   P<model>_<variant><TAB>the look            a townsperson in that outfit
+#   P<model><TAB>the look                      one look for every variant
+#   P<model><TAB>=C<char>[_<group>[_<outfit>]][ + extra]   a person with a dialogue portrait: their character look
+#       (character_looks.txt; the outfit = the variant unless given), then the extra sentence when there is one.
+# The player's own models (n98, n1031) get no line. Only what is seen; no names, no story.
+P101	=C2
+P138	=C2 + An open white umbrella is held over the head.
+P147	=C2_0_3
+P148	=C2_0_4
+P162	=C2
+P200	=C2_1
+P201	=C3
+P248	=C3_0_3
+P347	=C4_0_1
+P234	=C3 + An open white umbrella is held over the head.
+P247	=C3_0_3
+P259	=C3
+P300	=C3_1
+P301	=C4
+P348	=C4
+P400	=C4_2
+P401	=C5
+P500	=C5_1
+P600	=C6_1
+P739	=C8_0_0
+P900	=C9
+P352	=C4 + An open red umbrella is held over the head.
+P355	=C4
+P499	A girl in a dark school uniform with a pleated gray skirt and dark tights, whose head is an old red television set with two antennae, the screen showing a girl's face.
+P501	=C6
+P609	=C7_0_4
+P740	=C8_1_0
+P454	=C5
+P554	=C6
+P700	=C7_1
+P1601	=C11_0_0 + A suit jacket hangs from one hand.
+P1608	=C11_0_0 + A suit jacket hangs from one hand.
+P526	=C6 + An open black umbrella is held over the head.
+P801	=C9
+P1556	=C10
+P1802	=C25
+P2201	=C45_0_0
+P2251_2	A young boy with short brown hair, in a blue T-shirt with a red band at the hem, knee-length khaki shorts and brown shoes.
+P2251_4	A young boy with short brown hair, in a blue T-shirt with a red band at the hem, knee-length khaki shorts and brown shoes.
+P2251_6	A young boy with short brown hair, in a light blue hooded sweatshirt with a pocket at the front, jeans and brown shoes.
+P655	=C7
+P800	=C8_0_0
+P1551	=C10
+P1614	=C11_0_0 + An open black umbrella is held over the head, and a suit jacket hangs from the other hand.
+P3951	=C16
+P4051	A woman with pale blond hair under a gold-and-black striped pharaoh headdress with a snake at the brow, green lipstick, in a brown jacket over a black dress and black heels, holding a gold-and-black striped crook.
+P4251	=C17_0_0
+P4301	A woman with shoulder-length, wavy brown hair and red lipstick, in a white jacket over a white blouse, a black pencil skirt and black heels.
+P4351	A bald old man with a long white beard and small round glasses, in a black haori over a kimono and dark hakama, with white sandals.
+P4551	A small old woman with gray hair pulled back and small round glasses, in a green checkered kimono with a purple sash, white socks and sandals.
+P4552	A small old woman with gray hair pulled back and small round glasses, in a green checkered kimono with a purple sash, holding open a purple paper umbrella ringed in white.
+P4701	=C47_0_0
+P4801	=C12_0_0
+P4803	=C12_0_0 + An open white umbrella is held over the head.
+P4851	=C13_1_0
+P4901	=C14_0_0
+P4906	=C14_0_0 + An open black umbrella is held over the head.
+P4951	=C33
+P5001	=C34 + A thick dark blue book is held in one hand.
+P5057	=C60_2_0 + Below it, a short red plaid skirt with a studded belt, black-and-white striped stockings, black boots, and red-and-black striped arm warmers.
+P5076	A pale young man with short dark hair, blank dark eyes and a mole by one eye, in an orange sweatshirt with a black print on the chest, blue jeans and gray sneakers.
+P6007	A boy with short brown hair, in a teal tracksuit striped in white down the sleeves and legs, the letters Y.H on the chest, and sneakers.
+P6051_1	A boy with neat brown hair falling over his brow, in a white short-sleeved school shirt and dark trousers.
+P6051_3	A boy with neat brown hair falling over his brow, in a dark school jacket with a stand-up collar and gold buttons, and dark trousers.
+P6101_1	A slim boy with black hair over one eye and thin glasses, in a white short-sleeved school shirt and dark trousers.
+P6101_3	A slim boy with black hair over one eye and thin glasses, in a dark school jacket with a stand-up collar and gold buttons, and dark trousers.
+P6151_1	A heavyset boy with short black hair and round, rosy cheeks, in a white short-sleeved school shirt and dark trousers.
+P6151_3	A heavyset boy with short black hair and round, rosy cheeks, in a dark school jacket with a stand-up collar worn open over a white shirt, and dark trousers.
+P6201_1	A boy with short, dark green-black hair, in a white short-sleeved school shirt and dark trousers.
+P6201_3	A boy with short, dark green-black hair, in a dark school jacket with a stand-up collar and gold buttons, and dark trousers.
+P6204	A boy with short, dark green-black hair, in a teal tracksuit striped in white down the sleeves and legs, the letters Y.H on the chest, and sneakers.
+P6251_1	A boy with a black bowl cut and glasses, in a white short-sleeved school shirt and dark trousers.
+P6251_3	A boy with a black bowl cut and glasses, in a dark school jacket with a stand-up collar and gold buttons, and dark trousers.
+P6301_1	A boy with light brown hair falling over his eyes, in a white short-sleeved school shirt and dark trousers.
+P6301_3	A boy with light brown hair falling over his eyes, in a dark school jacket with a stand-up collar and gold buttons, and dark trousers.
+P6351_1	A boy with short, spiky reddish-brown hair, in a white short-sleeved school shirt and dark trousers.
+P6351_3	A boy with short, spiky reddish-brown hair, in a dark school jacket with a stand-up collar and gold buttons, and dark trousers.
+P6401_1	A boy with short dark brown hair and glasses, in a white short-sleeved school shirt and dark trousers.
+P6401_3	A boy with short dark brown hair and glasses, in a dark school jacket with a stand-up collar and gold buttons, and dark trousers.
+P6451_1	A heavyset boy with short light brown hair and round cheeks, in a white short-sleeved school shirt and dark trousers.
+P6451_3	A heavyset boy with short light brown hair and round cheeks, in a dark school jacket with a stand-up collar worn open over a white shirt, and dark trousers.
+P6501_1	A boy with tanned skin and a big, round afro, in a white short-sleeved school shirt and dark trousers.
+P6501_3	A boy with tanned skin and a big, round afro, in a dark school jacket with a stand-up collar and gold buttons, and dark trousers.
+P6751_1	A boy with tanned skin and short, spiky dark hair, in a white short-sleeved school shirt and dark trousers.
+P6751_3	A boy with tanned skin and short, spiky dark hair, in a dark school jacket with a stand-up collar and gold buttons, and dark trousers.
+P7601_1	A girl with a short brown bob, in a white short-sleeved sailor blouse with a dark collar and a yellow neckerchief, and a pleated gray plaid skirt, with black knee socks.
+P7601_3	A girl with a short brown bob, in a dark sailor jacket with a yellow neckerchief and a pleated gray plaid skirt, with black knee socks.
+P7651_1	A girl with short, light brown hair parted to one side, in a white short-sleeved sailor blouse with a dark collar and a yellow neckerchief, and a pleated gray plaid skirt, with short black socks.
+P7651_3	A girl with short, light brown hair parted to one side, in a dark sailor jacket with a yellow neckerchief and a pleated gray plaid skirt, with short black socks.
+P7701_1	A girl with a short, dark plum bob and glasses, in a white short-sleeved sailor blouse with a dark collar and a yellow neckerchief, and a pleated gray plaid skirt, with black knee socks.
+P7701_3	A girl with a short, dark plum bob and glasses, in a dark sailor jacket with a yellow neckerchief and a pleated gray plaid skirt, with black knee socks.
+P7751_1	A girl with blue-black hair in a long bob, in a white short-sleeved sailor blouse with a dark collar and a yellow neckerchief, and a pleated gray plaid skirt, with cream knee socks.
+P7751_3	A girl with blue-black hair in a long bob, in a dark sailor jacket with a yellow neckerchief and a pleated gray plaid skirt, with cream knee socks.
+P7801_1	A girl with brown hair tied up in a small bun, in a white short-sleeved sailor blouse with a dark collar and a yellow neckerchief, and a pleated gray plaid skirt, with white knee socks, white sneakers and a red wristband.
+P7801_3	A girl with brown hair tied up in a small bun, in a dark sailor jacket with a yellow neckerchief and a pleated gray plaid skirt, with white knee socks and white sneakers.
+P7851_1	A girl with long brown hair in two thin pigtails and glasses, in a white short-sleeved sailor blouse with a dark collar and a yellow neckerchief, and a pleated gray plaid skirt, with white knee socks.
+P7851_3	A girl with long brown hair in two thin pigtails and glasses, in a dark sailor jacket with a yellow neckerchief and a pleated gray plaid skirt, with black thigh-high socks.
+P7901_1	A girl with a short, olive-blond bob, in a white short-sleeved sailor blouse with a dark collar and a yellow neckerchief, and a pleated gray plaid skirt, with black knee socks.
+P7901_3	A girl with a short, olive-blond bob, in a dark sailor jacket with a yellow neckerchief and a pleated gray plaid skirt, with black knee socks.
+P7951_1	A girl with short, reddish-brown hair, in a white short-sleeved sailor blouse with a dark collar and a yellow neckerchief, and a pleated gray plaid skirt, with short black socks.
+P7951_3	A girl with short, reddish-brown hair, in a dark sailor jacket with a yellow neckerchief and a pleated gray plaid skirt, with black thigh-high socks.
+P8001_1	A girl with tousled, light brown hair, in a white short-sleeved sailor blouse with a dark collar and a yellow neckerchief, and a pleated gray plaid skirt, with cream knee socks.
+P8001_3	A girl with tousled, light brown hair, in a dark sailor jacket with a yellow neckerchief and a pleated gray plaid skirt, with cream knee socks.
+P8301_1	A girl with short, messy plum-black hair, in a white short-sleeved sailor blouse with a dark collar and a yellow neckerchief, and a pleated gray plaid skirt, with cream knee socks.
+P8301_3	A girl with short, messy plum-black hair, in a dark sailor jacket with a yellow neckerchief and a pleated gray plaid skirt, with short white socks.
+P8351_1	A girl with dark green-black hair falling over her brow, in a white short-sleeved sailor blouse with a dark collar and a yellow neckerchief, and a pleated gray plaid skirt, with cream knee socks.
+P8351_3	A girl with dark green-black hair falling over her brow, in a dark sailor jacket with a yellow neckerchief and a pleated gray plaid skirt, teal track pants under the skirt and gray sneakers.
+P9201_2	A young man with brown hair and glasses, in a light blue checked short-sleeved shirt open over a navy T-shirt, brown trousers and a wristwatch.
+P9201_4	A young man with brown hair and glasses, in a gray toggle coat over a dark top, dark jeans and sneakers.
+P9202_2	A young man with brown hair and glasses, in a light blue checked short-sleeved shirt open over a navy T-shirt, brown trousers and a wristwatch. An open white umbrella is held over the head.
+P9202_4	A young man with brown hair and glasses, in a gray toggle coat over a dark top, dark jeans and sneakers. An open white umbrella is held over the head.
+P9251_2	A young man with brown hair falling over his brow, in a light blue checked short-sleeved shirt open over a navy T-shirt, brown trousers and a wristwatch.
+P9251_4	A young man with brown hair falling over his brow, in a dark green jacket over a teal top, a teal scarf, and dark jeans.
+P9252_2	A young man with brown hair falling over his brow, in a light blue checked short-sleeved shirt open over a navy T-shirt, brown trousers and a wristwatch. An open white umbrella is held over the head.
+P9252_4	A young man with brown hair falling over his brow, in a dark green jacket over a teal top, a teal scarf, and dark jeans. An open white umbrella is held over the head.
+P9301_2	A young man with short dark hair, under a black cap with white headphones over it, in a gray T-shirt, navy trousers and white sneakers.
+P9301_4	A young man with short dark hair, under a brown knit beanie, in an orange toggle coat, dark trousers and sneakers.
+P9303_2	A young man with short dark hair, under a black cap with white headphones over it, in a gray T-shirt, navy trousers and white sneakers.
+P9303_4	A young man with short dark hair, under a cream knit beanie, in an orange toggle coat, dark trousers and sneakers.
+P9304_2	A young man with short dark hair, under a black cap with white headphones over it, in a gray T-shirt, navy trousers and white sneakers. An open white umbrella is held over the head.
+P9304_4	A young man with short dark hair, under a cream knit beanie, in an orange toggle coat, dark trousers and sneakers. An open white umbrella is held over the head.
+P9305_2	A young man with short dark hair, under a black cap with white headphones over it, in a gray T-shirt, navy trousers and white sneakers, a drink cup in one hand.
+P9305_4	A young man with short dark hair, under a brown knit beanie, in an orange toggle coat, dark trousers and sneakers, a drink cup in one hand.
+P9401_2	A young man with tousled brown hair, in a white striped shirt with a loose black tie, black trousers and boots.
+P9401_4	A young man with tousled brown hair, in a brown jacket over a cream top and dark jeans.
+P9551	A young man with short dark brown hair, in a purple T-shirt printed with a leopard's face, brown trousers and a belt.
+P10801_2	A young woman with long, straight black hair, in a navy T-shirt printed with a cat, jeans and red shoes.
+P10801_4	A young woman with long, straight black hair, in a light blue sweater over a collared shirt, a beige checked skirt, white knee socks and dark shoes.
+P10802_2	A young woman with long, straight black hair, in a navy T-shirt printed with a cat, jeans and red shoes. An open white umbrella is held over the head.
+P10802_4	A young woman with long, straight black hair, in a light blue sweater over a collared shirt, a beige checked skirt, white knee socks and dark shoes. An open white umbrella is held over the head.
+P10851_2	A young woman with short, reddish-brown hair, in an orange T-shirt with a print on the front, jeans and sandals.
+P10851_4	A young woman with short, reddish-brown hair, under a beige cap with a red flower, in a coral cardigan with a red bow, a ruffled gray skirt over black leggings, and red shoes.
+P10851_6	A young woman with short, reddish-brown hair, under a beige cap with a red flower, in a coral jacket with a fur-trimmed hood, a gray skirt and dark tights.
+P10853_2	A young woman with short, reddish-brown hair, in an orange T-shirt with a print on the front, jeans and sandals. An open white umbrella is held over the head.
+P10853_4	A young woman with short, reddish-brown hair, under a beige cap with a red flower, in a coral cardigan with a red bow, a ruffled gray skirt over black leggings, and red shoes. An open white umbrella is held over the head.
+P10901_2	A young woman with gray hair tied up, in a pink top with a white front, a short denim skirt and orange shoes.
+P10901_4	A young woman with short brown hair, in a navy jacket over a yellow top, a dark green plaid skirt and brown boots.
+P10951	A young woman with long black hair, in a cream blouse with a bow at the collar, a teal skirt with a white stripe at the hem, and brown sandals.
+P11101	A woman whose face is covered by a black gas mask, brown hair tied back, in a pale blue long-sleeved top under a yellow apron, and sandals.
+P11151	A figure whose face is covered by a black gas mask, brown hair, in a pink cardigan over a dark red top, a brown plaid skirt, green socks and shoes.
+P11201	A figure whose face is covered by a black gas mask, brown hair, in an orange toggle coat, dark trousers and sneakers.
+P11251	A figure whose face is covered by a black gas mask, brown hair, in a gray suit with a yellow tie.
+P11301	A figure whose face is covered by a black gas mask, brown hair, in a striped sweater, light blue jeans and sneakers.
+P11401_2	A stout man with short graying hair, in a white polo shirt with a red-and-navy stripe across the chest, pale jeans and brown shoes.
+P11401_4	A stout man with short graying hair, in a dark zip-up jacket over a light blue shirt, brown trousers and dark shoes.
+P11402_2	A stout man with short graying hair, in a white polo shirt with a red-and-navy stripe across the chest, pale jeans and brown shoes. An open dark green umbrella is held over the head.
+P11402_4	A stout man with short graying hair, in a dark zip-up jacket over a light blue shirt, brown trousers and dark shoes. An open dark green umbrella is held over the head.
+P11403_2	A stout man with short graying hair, in a white polo shirt with a red-and-navy stripe across the chest, pale jeans and brown shoes, a small bottle in one hand.
+P11403_4	A stout man with short graying hair, in a dark zip-up jacket over a light blue shirt, brown trousers and dark shoes, a small bottle in one hand.
+P11451_2	A woman with short black hair, in a navy T-shirt printed with a cat, jeans and red sandals.
+P11451_4	A woman with short black hair, in a mustard sweater with a white print on the front, dark jeans and brown shoes.
+P11751	A man in a black knit cap, in a pale green T-shirt, gray work trousers with a towel at the belt, work gloves and black rubber boots.
+P11801	A man in a wide straw hat with a blue band, a white towel around his neck, in a dirt-stained white shirt, jeans, work gloves and black rubber boots.
+P12351	A farm woman under a pale blue bonnet, in a pink smock with a red collar, green patterned sleeve covers, blue rubber gloves, blue trousers and black rubber boots.
+P12501	A man with short brown hair, in a gray suit with a white shirt and a yellow tie.
+P12503	A man with short brown hair, in a gray suit with a white shirt and a yellow tie. An open black umbrella is held over the head.
+P12551	A man with short dark hair and glasses, in a gray suit with a white shirt and a yellow tie.
+P12552	A man with short dark hair and glasses, in a gray suit with a white shirt and a yellow tie, a drink cup in one hand.
+P12601	A woman with short brown hair and glasses, in a black skirt suit over a white blouse, and black heels.
+P12651_2	A woman with short brown hair, in a pale blue long-sleeved top under a yellow apron, a dark skirt and sandals.
+P12651_4	A woman with short brown hair, in a pale blue long-sleeved top under a yellow apron, a dark skirt and sandals.
+P12651_6	A woman with short brown hair, in a purple coat over a yellow apron, a light blue scarf, white tights and sandals.
+P12652	A woman with short brown hair, in a pale blue long-sleeved top under a yellow apron, a dark skirt and sandals. An open white umbrella is held over the head.
+P12653	A woman with short brown hair, in a pale blue long-sleeved top under a yellow apron, a dark skirt and sandals, a green shopping basket in one hand.
+P12701_2	A young woman with shoulder-length brown hair held by small clips, in a cream long-sleeved top under a pink apron and a dark skirt, and sandals.
+P12701_4	A young woman with shoulder-length brown hair held by small clips, in a cream long-sleeved top under a pink apron and a dark skirt, and sandals.
+P12701_6	A young woman with shoulder-length brown hair held by small clips, in a tan coat over a pink apron, a mustard scarf and brown boots.
+P12702	A young woman with shoulder-length brown hair held by small clips, in a cream long-sleeved top under a pink apron and a dark skirt, and sandals, a green shopping basket in one hand.
+P12801_2	A young boy with tousled brown hair, in a white T-shirt with a colorful print, orange knee-length pants and sneakers.
+P12801_4	A young boy with tousled brown hair, in a green zip-up jacket, jeans and sneakers.
+P12801_6	A young boy with tousled brown hair, in a brown coat over a red hooded jacket, a blue scarf and khaki pants.
+P12802_2	A young boy with tousled brown hair, in a white T-shirt with a colorful print, orange knee-length pants and sneakers. An open yellow umbrella is held over the head.
+P12802_4	A young boy with tousled brown hair, in a striped sweater, light jeans and sneakers. An open yellow umbrella is held over the head.
+P12851_2	A little girl with black hair to her chin and a red clip in it, in a light blue blouse, a denim skirt and pink shoes.
+P12851_4	A little girl with black hair to her chin and a red clip in it, in a pink cardigan over a white top, a green skirt, white socks and brown shoes.
+P12851_6	A little girl with black hair to her chin and a red clip in it, in a magenta polka-dot coat, a pink scarf, a green skirt and cream tights.
+P12852_2	A little girl with black hair to her chin and a red clip in it, in a light blue blouse, a denim skirt and pink shoes. An open yellow umbrella is held over the head.
+P12852_4	A little girl with black hair to her chin and a red clip in it, in a pink cardigan over a white top, a green skirt, white socks and brown shoes. An open yellow umbrella is held over the head.
+P12901_2	A thin old man, bald on top with white hair at the sides, in a navy short-sleeved shirt, khaki trousers and sandals.
+P12901_4	A thin old man, bald on top with white hair at the sides, in a green sweater, brown trousers and sandals.
+P12901_6	A thin old man, bald on top with white hair at the sides, in a navy jacket over a green sweater, a beige scarf and dark shoes.
+P12902_2	A thin old man, bald on top with white hair at the sides, in a navy short-sleeved shirt, khaki trousers and sandals. An open black umbrella is held over the head.
+P12902_4	A thin old man, bald on top with white hair at the sides, in a green sweater, brown trousers and sandals. An open black umbrella is held over the head.
+P12903_2	A thin old man, bald on top with white hair at the sides, in a navy short-sleeved shirt, khaki trousers and sandals, a small cup in one hand.
+P12903_4	A thin old man, bald on top with white hair at the sides, in a green sweater, brown trousers and sandals, a small cup in one hand.
+P12951_2	An old woman with short gray hair, in a pink top, beige trousers and a belt.
+P12951_4	An old woman with short gray hair, in a purple cardigan over a gray top, and olive trousers.
+P12951_6	An old woman with short gray hair, in a plum cardigan, an orange scarf and olive trousers.
+P13001	A dog with tan fur, pointed ears and a curled tail.
+P13051	A dog with dark gray fur, a pale muzzle and chest, pointed ears and a curled tail.
+P13151	A cat with orange-striped fur, white paws and a white chin.
+P13152	A cat with orange-striped fur, white paws and a white chin.
+P13201	A black-and-white cat with green eyes.
+P13202	A black-and-white cat with green eyes.
+P13351	A police officer in a navy uniform and peaked cap with a gold badge, a dark tie, and a belt with a holster and radio.
+P13352	A police officer in a navy uniform and peaked cap with a gold badge, the jacket buttoned to the neck.
+P13401_2	A young boy with short brown hair, in an olive T-shirt, teal knee-length pants and sneakers.
+P13401_4	A young boy with short brown hair, in a green zip-up sweater, jeans and sneakers.
+P13451_2	A little girl with a brown bob and straight bangs, in a pink blouse, a brown skirt and pink shoes.
+P13451_4	A little girl with a brown bob and straight bangs, in a beige cardigan over a dark red top, a brown plaid skirt, olive socks and shoes.
+P13451_6	A little girl with a brown bob and straight bangs, in a red plaid coat, a mustard scarf, olive socks and red shoes.
+P13501_2	A young boy with short dark hair, in a white T-shirt with a colorful print, teal knee-length pants and sneakers.
+P13501_4	A young boy with short dark hair, in a striped sweater, light jeans and sneakers.
+P13501_6	A young boy with short dark hair, in a green plaid jacket over a white top, a red scarf and light jeans.
+P13551_2	A little girl with brown hair in two braided pigtails, in a pink T-shirt with a print, a yellow ruffled skirt and white shoes.
+P13551_4	A little girl with brown hair in two braided pigtails, in a pink cardigan over a white top, an olive skirt, white socks and brown shoes.
+P13551_6	A little girl with brown hair in two braided pigtails, in a pinkish-brown coat, an orange plaid scarf, a red skirt, dark tights and brown shoes.
+P13601	A police officer in a navy uniform and peaked cap with a gold badge, a dark tie, and a belt with a holster and radio.
+P13602	A police officer in a navy uniform and peaked cap with a gold badge, the jacket buttoned to the neck.
+P14701_2	A young woman with brown hair in a bun, in a loose yellow tunic with a red V-neck, short denim shorts and tan boots.
+P14701_4	A young woman with brown hair in a bun, in a loose yellow tunic with a red V-neck, short denim shorts and tan boots.
+P14701_6	A young woman with brown hair in a bun, in a long white coat, a pink scarf, dark leggings and tan boots.
+P14751_2	A young woman with a short, dark brown bob, in a red floral dress over pale pink sleeves, dark red thigh-high socks and white shoes.
+P14751_4	A young woman with a short, dark brown bob, in a red floral dress over pale pink sleeves, dark red thigh-high socks and white shoes.
+P14751_6	A young woman with a short, dark brown bob, in a gray coat over a red floral dress, dark red tights and brown boots.
+P14801_2	A woman with short brown hair, in a pale blue long-sleeved top under a yellow apron, a dark skirt and sandals.
+P14801_4	A woman with short brown hair, in a pale blue long-sleeved top under a yellow apron, a dark skirt and sandals.
+P14801_6	A woman with short brown hair, in a green zip-up jacket over a yellow apron, a mustard scarf and brown boots.
+P14901_2	A young boy with tousled brown hair, in a green zip-up sweater, jeans and sneakers.
+P14901_4	A young boy with tousled brown hair, in a green zip-up sweater, jeans and sneakers.
+P14901_6	A young boy with tousled brown hair, in a blue jacket over a green sweater, a teal scarf, jeans and sneakers.
+P15251	A bald man with dark sunglasses and a goatee, in a white shirt, a black apron printed with a pink coffee cup, and gray trousers.
+P15371	A woman with long, straight brown hair hanging over her face, in a plain white kimono with a red sash, and sandals.
+P16001_1	A boy with short black hair, in a white short-sleeved school shirt and dark trousers, a brown school bag in one hand.
+P16001_3	A boy with short brown hair, in a dark school jacket with a stand-up collar and gold buttons, and dark trousers, a brown school bag in one hand.
+P16002_1	A boy with short black hair, in a white short-sleeved school shirt and dark trousers, a brown school bag in one hand. An open white umbrella is held over the head.
+P16002_3	A boy with short brown hair, in a dark school jacket with a stand-up collar and gold buttons, and dark trousers, a brown school bag in one hand. An open white umbrella is held over the head.
+P17001_1	A girl with a short brown bob, in a white short-sleeved sailor blouse with a dark collar and a yellow neckerchief, and a pleated gray plaid skirt, black knee socks, a brown school bag in one hand.
+P17001_3	A girl with a short brown bob, in a dark sailor jacket with a yellow neckerchief and a pleated gray plaid skirt, black knee socks, a brown school bag in one hand.
+P17002_1	A girl with a short brown bob, in a white short-sleeved sailor blouse with a dark collar and a yellow neckerchief, and a pleated gray plaid skirt, black knee socks, a brown school bag in one hand. An open red umbrella is held over the head.
+P17002_3	A girl with a short brown bob, in a dark sailor jacket with a yellow neckerchief and a pleated gray plaid skirt, black knee socks, a brown school bag in one hand. An open red umbrella is held over the head.
+P17101_1	A boy with light brown hair over one eye, in a white short-sleeved school shirt and dark trousers, a brown school bag in one hand.
+P17101_3	A boy with light brown hair over one eye, in a dark school jacket with a stand-up collar and gold buttons, and dark trousers, a brown school bag in one hand.
+P17102_1	A boy with light brown hair over one eye, in a white short-sleeved school shirt and dark trousers, a brown school bag in one hand. An open white umbrella is held over the head.
+P17102_3	A boy with light brown hair over one eye, in a dark school jacket with a stand-up collar and gold buttons, and dark trousers, a brown school bag in one hand. An open white umbrella is held over the head.
+P17351_1	A girl with brown hair tied up in a bun, in a white short-sleeved sailor blouse with a dark collar and a yellow neckerchief, and a pleated gray plaid skirt, white knee socks, white sneakers and a white shoulder bag.
+P17351_3	A girl with brown hair tied up in a bun, in a dark sailor jacket with a yellow neckerchief and a pleated gray plaid skirt, white knee socks, white sneakers and a white shoulder bag.
+P17352_1	A girl with brown hair tied up in a bun, in a white short-sleeved sailor blouse with a dark collar and a yellow neckerchief, and a pleated gray plaid skirt, white knee socks, white sneakers and a white shoulder bag. An open black umbrella is held over the head.
+P17352_3	A girl with brown hair tied up in a bun, in a dark sailor jacket with a yellow neckerchief and a pleated gray plaid skirt, white knee socks, white sneakers and a white shoulder bag. An open black umbrella is held over the head.
+P17701_1	A boy with short brown hair, in a white short-sleeved school shirt and dark trousers, riding a blue bicycle with a white basket in front, a brown school bag in it.
+P17701_3	A boy with short brown hair, in a dark school jacket with a stand-up collar and gold buttons, and dark trousers, riding a blue bicycle with a white basket in front, a brown school bag in it.
+P17751_1	A girl with brown hair tied up in a bun, in a white short-sleeved sailor blouse with a dark collar and a yellow neckerchief, and a pleated gray plaid skirt, a white shoulder bag, riding a red bicycle with a white basket in front.
+P17751_3	A girl with brown hair tied up in a bun, in a dark sailor jacket with a yellow neckerchief and a pleated gray plaid skirt, a white shoulder bag, riding a red bicycle with a white basket in front.
+P17801_2	A woman with dark hair in a bun, in an orange T-shirt and jeans, riding a bicycle with a white basket in front.
+P17801_4	A woman with dark hair in a bun, in a mustard sweater and jeans, riding a bicycle with a white basket in front.
+P17851_2	A woman with short brown hair, in a cream long-sleeved top under a pink apron, riding a bicycle with a white basket in front holding a Junes shopping bag full of groceries.
+P17851_4	A woman with short brown hair, in a cream long-sleeved top under a pink apron, riding a bicycle with a white basket in front holding a Junes shopping bag full of groceries.
+P17851_6	A woman with short brown hair, in a navy jacket over a pink apron and a red scarf, riding a bicycle with a white basket in front holding a Junes shopping bag full of groceries.
+P17901_1	A boy with olive-brown hair, in a dark school jacket with a stand-up collar and gold buttons, and dark trousers.
+P17901_2	A young man with short black hair, in a cream argyle cardigan over an olive shirt, a green scarf, jeans and brown shoes.
+P17901_3	A boy with olive-brown hair, in a dark school jacket with a stand-up collar and gold buttons, and dark trousers.
+P17901_4	A young man with short black hair, in a cream argyle cardigan over an olive shirt, a green scarf, jeans and brown shoes.
+P17951_1	A girl with a short brown bob, in a dark sailor jacket with a yellow neckerchief and a pleated gray plaid skirt, with black knee socks.
+P17951_2	A young woman with short dark brown hair, in a blue hooded jacket over a yellow top, a green plaid skirt, dark tights and brown boots.
+P17951_3	A girl with a short brown bob, in a dark sailor jacket with a yellow neckerchief and a pleated gray plaid skirt, with black knee socks.
+P17951_4	A young woman with short dark brown hair, in a blue hooded jacket over a yellow top, a green plaid skirt, dark tights and brown boots.
+P18001	A young man with short dark hair, under a cream knit beanie, in an orange toggle coat, dark trousers and sneakers.
+P18051	A young woman with long, straight black hair, in a light blue sweater over a collared shirt, a beige checked skirt, white knee socks and dark shoes.
+P18101	A stout man with short graying hair, in a dark zip-up jacket over a light blue shirt, brown trousers and dark shoes.
+P18151	A woman with short black hair, in a mustard sweater with a white print on the front, dark jeans and brown shoes.
+P22801	A boxy white car with a dusty windshield.
+P24451	A yellow motor scooter with a white helmet hanging from the handlebars.
+P24461	A bicycle with a wire basket in front.
+P30251	A young man with tousled brown hair, bare-chested, in blue patterned swim trunks, barefoot.
+P30301	A girl with brown hair tied up in a bun, in a blue-and-white striped bikini, barefoot.
+P30311	A girl with long, light brown hair, in a pink ruffled bikini, barefoot.
+P164	=C2 + A yellow motor scooter stands beside, a black helmet hanging from its handlebars.
+P262	=C3 + A blue motor scooter stands beside, an orange helmet hanging from its handlebars.
+P358	=C4 + A white motor scooter with a red seat stands in front.
+P456	=C5 + A pink motor scooter stands beside, a cream helmet with a pink pattern resting on its handlebars.
+P556	=C6 + A bicycle with a wire basket stands beside.
+P601	=C7
+P650	=C7
+P657	=C7 + Riding a dark blue motor scooter with a wicker basket in front.
+P702	=C8_1_0
+P703	=C8_0_0
+P726	=C8_1_0
+P737	=C8_1_0
+P1557	=C10
+P1569	=C10_0_4
+P1620	=C11_0_0 + An open newspaper is held in both hands.
+P1641	=C11_0_0
+P1701	=C23
+P1702	=C23_1_0
+P1751	=C24_0_0
+P1801	=C25
+P1851	=C26 + A walking cane in one hand.
+P1951	=C28
+P1952	=C28_1_0 + Below it, a long pink skirt and pink heels.
+P2001	=C29
+P2051	=C32 + Below it, a pink skirt and red heels.
+P2101	=C30
+P2102	=C30_1_0 + Below it, a blue plaid skirt and dark tights.
+P2151	=C31
+P2152	=C31_1_0 + Below it, a cream skirt, a small brown shoulder bag and red shoes.
+P4706	=C47_4_0
+P5051	=C60_0_0 + Below it, a short red plaid skirt with a studded belt, black-and-white striped stockings and black boots, a blue shoulder bag at her side.
+P6001_1	A boy with neat brown hair, in a white short-sleeved school shirt and dark trousers.
+P6001_3	A boy with neat brown hair, in a dark school jacket with a stand-up collar and gold buttons, and dark trousers.
+P13251	A cat with brown tabby stripes and yellow eyes.
+P14651	A gray-haired man in dark sunglasses, a black suit and a black tie.

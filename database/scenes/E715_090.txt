@@ -1,0 +1,11 @@
+# E715_090 (0:09): the music room after school; Ayane talks happily about her trombone; Social Link rank 9, a variant.
+^Yasogami High music room => The music room. The band plays in rows behind their stands, the band captain conducting, {player} among the players with a trumpet.
+^Ayane's trombone is sounding good => Small yellow flowers float above one of the players.
+^Senpai! => The room is empty. Ayane stands by a music stand with her gold trombone held low, smiling with her eyes shut, and {player} stands a few steps away.
+^You know what, Senpai? I think instruments => Ayane's eyes open, soft and earnest.
+^Probably because I wasn't looking at the bigger picture => Ayane's brows tilt up and her gaze drifts aside.
+^And that's where everything you taught me => Ayane looks up at {player}, her face open.
+^I think I'm gonna practice a little more => Ayane's face stays calm, the trombone at her side.
+^I want to get good enough => Ayane smiles with her eyes shut, her cheeks glowing.
+^Er... Th-There I go again => Ayane's smile widens, her cheeks bright red.
+^You parted with Ayane => Black fills the screen.

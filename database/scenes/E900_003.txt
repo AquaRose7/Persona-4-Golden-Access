@@ -1,0 +1,18 @@
+# E900_003 (0:17): Hisano's Social Link, a later visit; on the Samegawa riverbank Hisano talks of her family and her husband.
+0:00.1 The Samegawa riverbank, {player} by the water.
+^I just went to visit my husband's grave => {player} and Hisano sit side by side on the grass, a stone stairway rising behind them.
+^Next thing I know => Hisano looks toward {player} with raised brows and a soft smile.
+^I live with one of my kids => She nods slowly, a gentle smile on her lined face.
+^I probably distanced myself => Hisano lowers her head, her eyes closed.
+^So I wanted them to forget => She shakes her head slowly, then smiles faintly.
+^There really is a place => Hisano lifts her chin, eyes closed, her face peaceful.
+^They're my children => She looks down, her mouth drawn with regret.
+^I'm so happy right now => Hisano's smile is small and tender, her eyes lowered.
+^I've decided that the best thing => She raises her face with a firm, quiet smile.
+^I'll also have to tell him => Hisano laughs softly, her eyes closed.
+0:10.0 The two sit quietly side by side on the grass.
+^I recently realized something => Her face turns thoughtful, her eyes lowered.
+^Sorry for making you listen => A small burst of lines flashes over {player}'s head; Hisano smiles at him warmly.
+^You look like you've grown up => Small orange and yellow flowers float over {player}'s head.
+^Well then... Take care => Hisano's eyes crinkle in a last gentle smile.
+0:15.3 {player} stands alone, facing the stairs.

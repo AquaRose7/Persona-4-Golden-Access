@@ -1,0 +1,21 @@
+# E740_521 (0:31): Croco Fur, a Social Link outing; Chie and Yukiko look for clothes with Marie.
+^Chie and Yukiko are having fun => Chie browses at the dark table on the left; Marie stands by the blue shelves, with {player} beside her.
+^Hey, how's this shirt => White marks flash above Chie's head as she turns and holds a shirt up toward Marie.
+^It's green => A blue sweat drop flicks beside {player}'s head.
+^Whoa, you're right => A yellow exclamation mark pops up over Chie's head.
+^Er, I don't really have one => Marie closes her eyes.
+^What do you think of this skirt => Yukiko steps up beside {player}.
+^in her hands => Yukiko lifts a skirt in front of her.
+^Why are all your choices => A gray cloud puffs beside Marie's head.
+^I see. So, wearing a single color => White marks flash above Yukiko's head.
+0:17.0 Chie and Yukiko move off along the clothes racks, picking through them.
+^What about this => Chie holds up another garment, grinning.
+^How about this one => Yukiko holds up another piece with her eyes closed; yellow sparkles twinkle above her.
+^There's too many colors => A blue drop slides down beside Marie's face.
+^This skirt's cute => Chie holds up a skirt.
+^It would go well with => White marks flash above Chie's head.
+0:22.8 Chie picks out a yellow shirt and a blue skirt.
+^Wait... But, yellow and blue => Yukiko closes her eyes and tilts her head.
+^Oh. Ahahaha => A blue sweat mark flicks beside Chie's head as she laughs.
+0:30.3 The screen fades to black.
+^but it's also green => Small marks flash above {player}'s head.

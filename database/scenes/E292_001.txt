@@ -1,0 +1,32 @@
+# E292_001 (0:56): in front of the Seaside Clamshell Inn, 8 September evening; the school trip arrives and Teddie turns up in his bear suit.
+^Later that night => Night in a narrow street. A red-brick wall runs along it, lit by glowing wall lamps, with an arched gateway of orange scrolled ironwork set in it.
+^Later that night => On the gate a lit board reads "Sea side City Hotel", with an arrow and the word "IN". Above the wall, the hotel's tall windows glow pink and orange.
+^Later that night => A paper notice beside the gate repeats "Sea side city Hotel". Rubbish bags are piled at the left, and big white Japanese characters are painted on the dark asphalt.
+0:00.8 Ms. Kashiwagi strides in, arms folded.
+0:02.6 Students in summer uniforms follow: a boy in a white shirt, a girl with a bun, a girl in glasses.
+^Is this... really a regular hotel => The students bunch together and gaze up at the hotel.
+^Keep marching in => Ms. Kashiwagi flaps a hand toward the gate, smiling.
+0:10.2 The students shuffle off along the wall, heads low.
+0:13.8 Yukiko, Rise, Chie, {player}, Yosuke and Kanji line up facing the hotel.
+0:16.0 Chie puts hands on hips; Yosuke scratches his head.
+^......!? Who's that => An orange "!?" pops up over Yosuke's head.
+^Look! Up there => The others look up with him.
+^*gasp* It can't be => From high above, the six stand small in the street while a big dark-blue round shape drops in at the left.
+^Haaa! => A white head with a scowling face and a blue top looms at the right.
+0:21.8 The round bear stands in the street, back turned, facing the six.
+0:23.6 Blue sweat drops pop out over the friends' heads.
+0:26.2 The bear sways from side to side, eyes shut.
+^Teddie!? What're you doing here => Kanji scowls hard at the bear.
+^Uh... Good job, Teddie => Chie's smile twitches, uneasy.
+^Wheeeee! => Teddie's eyes squeeze shut in a beaming grin.
+^Let's all go together => Yukiko smiles gently and nods.
+^Now... before the fun starts => Yosuke turns to Teddie with a weary sigh, eyes lowered.
+^Can't you sleep outside => Kanji scowls at Teddie.
+@Can't you sleep outside => Teddie's eyes droop as he frowns back.
+0:32.5 Ms. Kashiwagi stands in the hotel doorway behind them, arms folded.
+^Crap...! => The friends spin round toward her.
+0:37.8 Ms. Kashiwagi has gone in. The friends gather close around the bear.
+0:41.6 The friends drift off toward the hotel gate, leaving {player} with the bear.
+0:45.5 {player} and the bear stand alone in the street, face to face.
+0:49.5 {player} faces the bear, who stands rigid, arms at his sides.
+0:54.3 {player} bends, wraps both arms round the bear's round body and hauls it off.

@@ -1,0 +1,26 @@
+# E890_134 (0:25): {player}'s room, 24 December evening; Naoto spends a romantic Christmas Eve with {player}.
+0:00.1 {player}'s room; Naoto stands on the carpet.
+^You invited Naoto => {player} sits on the left of the low orange table, Naoto kneels opposite, a cake between them.
+^U-Um... It's pretty cold => Naoto's blue eyes meet {player}'s, her cap's brim low over a serious face.
+^Ah, well, uhh => Naoto's gaze drops away, lips pressed tight.
+^That's a... wonderful cake => Naoto looks down at the cake, face softening.
+^Um, I have something for you => Naoto glances up again, brows drawn together.
+0:05.2 The screen fades to black.
+^I customized this watch => Naoto speaks with a steady, earnest look.
+^And... J-Just so you know => Naoto's eyes slide sideways, brows tight.
+^My watch can tell me => Naoto looks straight at {player}.
+^Really? ...I'm glad => Naoto's face relaxes and her brows ease.
+^Until then... I want to be with you => Naoto holds {player}'s gaze, steady.
+0:11.3 The screen fades to black, then back in.
+^U-Umm... May I sit closer => Naoto watches {player}, serious and shy.
+^C-Can I stay here tonight => Naoto's brows lift and lips part.
+^The watch reads => The screen fades to black.
+^I want you to see me in a school uniform => Naoto's eyes lower, her cap's brim hiding her brow, hands tight on her knees.
+^You said you liked it when I spoke => Naoto looks up at {player} and away again, lips pressed together.
+@Let me go change => The screen fades to black.
+^Yakushiji-san prepared it for me => Naoto stands by the metal shelf near the orange door, bareheaded, short blue hair framing the face. A dark sailor-collared school uniform with a yellow bow and a short pleated skirt; one hand rests at the chest.
+^Isn't the skirt too short => Naoto tugs at the hem with the free hand, shoulders drawn in.
+^P-Please stop => Naoto's brows knit, her mouth tight, her eyes turned aside.
+^I'd feel awkward all day => Naoto lowers both hands and glances at {player}, her face softening.
+^But I'm happy that I showed => Naoto's eyes lift, a small, shy smile at the corners of her mouth.
+^Huh? => Naoto blinks, eyes wide.

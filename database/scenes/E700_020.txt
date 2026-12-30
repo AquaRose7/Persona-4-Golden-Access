@@ -1,0 +1,24 @@
+# E700_020 (0:42): the drama club room after school; acting practice, the audition and a skit with Yumi; Social Link rank 2.
+^Yasogami High drama club => The drama club room.
+^You participated in the acting exercises => The members stand about the room in pairs, scripts in their hands, acting out lines at each other.
+^Just doing fundamentals => Nagai stands in the middle of the room, hands raised, the club turned toward him.
+^We'll hold an audition => The members stand in a row, facing Nagai with their arms at their sides.
+^Alright, we'll start with => Nagai points at {player}, and {player} steps forward from the row.
+^Don't worry, believe in yourself => Yumi smiles with her eyes closed.
+0:09.0 {player} walks out to the middle of the floor and faces the club.
+^You doubt that you successfully => A small gray swirl hangs over {player}'s head.
+^I'll do it => Yumi steps out of the row, head high.
+0:18.2 Yumi walks to the middle of the floor.
+^"What crazes me..." => Yumi spreads one hand outward as she begins, her face grave.
+^But... merely => Her brows draw together and her eyes glisten.
+^That was amazing => The club members stand motionless, staring at Yumi.
+^If anyone thinks they can do a better job => Yumi tilts her head with a small, cool smile.
+^H-Hey, come on => The girl with glasses and shoulder-length brown hair, the vice president, raises both hands between them.
+^Everyone recited the line => Black fills the screen.
+^And she'll be opposite => Nagai holds out a hand toward {player}.
+0:33.5 {player} and Yumi face each other.
+^Well, I'll lead you through it => Yellow sparkles float above Yumi as she smiles, eyes closed.
+^All I need... => Her smile fades, her brows drawn, her eyes lowered.
+^Let's give it a whirl => Yumi raises one hand, smiling.
+^Alright! Want to ad-lib a kiss => Yumi grins, eyes closed.
+^With Yumi's help => Black fills the screen.

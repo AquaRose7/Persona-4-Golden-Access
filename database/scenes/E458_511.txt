@@ -1,0 +1,8 @@
+# E458_511 (0:14): a second-floor school hallway, 14 February after school; Yukiko gives {player} a chocolate gift (ALTERNATIVE, stands alone).
+^A deserted hallway => A second-floor school hallway: a long, narrow stretch of dark wooden floorboards, with tall windows of frosted squares along the left wall.
+^A deserted hallway => Brown double doors with glass panes line it, a green exit sign glows over a door at the far end, and a gray metal locker stands at the right.
+^You came to see Yukiko => {player} and Yukiko face each other in the low golden light, Yukiko holding a large box wrapped in red, with a white ribbon, against her chest.
+^Yukiko has a conflicted => Yukiko looks down, her eyes half closed.
+0:03.9 Yukiko holds the box out to {player}.
+0:05.6 {player} takes the box in both hands.
+^I guess I'm not that confident => Yukiko crosses her arms over her chest and looks down.

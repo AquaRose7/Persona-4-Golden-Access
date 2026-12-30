@@ -1,0 +1,35 @@
+# E193_500 (0:37): Class 2-2, May 7 after school; a thunderstorm and a blackout.
+0:00.4 The classroom is dim and rainy-dark behind tall white-paned windows. Chie sits at a desk beside {player}; Yukiko sits near them, and Yosuke stands in the aisle.
+0:02.2 A white flash flickers at the windows; Chie flinches and glances at the glass.
+^Hey Chie, I bought you => Yosuke grins, one hand raised as if holding the DVD.
+@Greatest Punches => Chie sits stiffly, eyes darting toward the windows.
+^This is clearly getting closer => Chie hunches her shoulders, frightened.
+^Huh...? What are you, scared => Yosuke leans over with a teasing smirk.
+^Quiet, you => Chie shouts at him, fists clenched.
+^Eek! => Chie squeezes her eyes shut and cowers.
+^Hahaha, you're freakin' out => Yosuke laughs, shoulders shaking, and shakes his head.
+^You jerk => Chie glares at him, an angry mark on her head.
+0:10.9 The lights go out; the room drops into gloom.
+^Huh? Is this a blackout => Yukiko looks up, startled, a drop of sweat at her temple.
+^That's what you get for saying => Yosuke turns to Chie with a half-smile and a shrug.
+0:13.6 Yosuke takes out his phone and looks at it.
+^Hello? => He lifts the phone to his ear, brow raised.
+^Wait, what!? But my pay => Yosuke freezes, mouth open in dismay.
+@Wai-- => Yosuke lowers the phone and stands frozen, shoulders sagging.
+0:19.4 He turns slowly toward Chie, who stares back.
+^What're you looking at me for => Chie leans back, eyes wide.
+^Ugh, why did this have to happen => Yosuke clutches his head in despair as angry marks flare.
+^Hey, Yukiko... can we just go home => Chie turns pleadingly to Yukiko.
+^Chie, do you know this story => Yukiko begins calmly, eyes closing as she tells it.
+^Hold it right there => Chie jumps up, arms flailing.
+^Huh? It's a ghost story => Yukiko tilts her head, innocent.
+@Yeah, but why tell it now => Chie trembles, close to tears.
+^Waaaaaaah => Pale marks flare above Chie's head.
+^Ack! S-Someone's here => Chie flinches, one eye squeezed shut.
+^Wait, was that you => Chie's eyes widen and her mouth falls open.
+^Why don't you just have him escort => Yosuke shakes his head with a weary sigh.
+^A-Are you making fun of me => Chie bristles, pointing at him.
+@can you blame me => Yosuke spreads his hands.
+0:32.3 The lights flicker back on, bright again.
+^Oh, the power's back => Chie leaps up, bright with relief, and grabs Yukiko by the arm.
+0:34.8 Chie hurries Yukiko out; the screen fades to black.

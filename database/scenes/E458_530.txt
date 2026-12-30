@@ -1,0 +1,22 @@
+# E458_530 (0:44): 14 February evening; Yosuke, Teddie and Kanji spend Valentine's Day with {player} at the Junes Food Court.
+0:00.6 The Junes Food Court again, in warm orange light, round white tables under blue awnings.
+^Yosuke, why do you look so hopeful => {player} sits with his back turned at a round table; Yosuke leans back in a chair at the left, arms crossed, legs stretched out.
+^Yosuke, why do you look so hopeful => Teddie, in his bear suit, sits behind the table, and Kanji sits at the right.
+0:04.8 A woman with long brown hair, a lilac top, a short skirt and tall tan boots walks toward them.
+0:09.6 She stops beside Yosuke's chair.
+@Excuse me => Yosuke is on his feet in front of her, eyes wide.
+0:15.2 The woman is gone. Yosuke is back in his chair, arms crossed.
+^Hey! That's so rude => Teddie leans forward, cheeks puffed.
+^I know that! And it was 100% => Yosuke screws up his face and holds out one hand.
+^Alllllll the ladies => A pink heart floats above Teddie, whose cheeks glow red and eyes are closed.
+^Ugh, don't say stuff => A blue sweat drop slides down beside Yosuke's head.
+^What? Why are you calling => An orange question mark pops up over Yosuke.
+^Senpai, I want you to have this => Kanji stands up, cheeks red, and steps toward {player}.
+0:29.6 Kanji walks to {player}'s table, a small red-and-white chocolate in both hands.
+^That's not the person => A blue sweat drop slides down beside Yosuke's head.
+^I owe Senpai so much => Kanji's cheeks are red; he looks to one side.
+^Yeah... That's right => Yosuke winks at {player}.
+^Heh heh => Teddie shuts his eyes and grins.
+^Hey! Don't jump on my bandwagon => A red anger mark flashes above Kanji.
+^I WANT ONE => Kanji's face flushes red, his mouth wide open.
+@I WANT ONE => The screen fades to black.

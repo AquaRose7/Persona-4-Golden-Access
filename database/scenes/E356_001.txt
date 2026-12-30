@@ -1,0 +1,43 @@
+# E356_001 (0:31): deeper inside the TV, November 6; the friends find Nanako in the grip of a man in a green cap.
+0:00.4 A narrow wooden bridge edged with orange flowers crosses a sea of cloud toward a small island.
+0:02.4 The eight friends run along it toward the island.
+^B-Big bro => On the island, golden winged statues stand on stone pillars all round a broad staircase of gold and violet tiles climbing to a round dais.
+^B-Big bro => The friends race up the steps.
+^B-Big bro => At the top, before a tall winged statue, a man in a green cap and jacket holds Nanako from behind, one arm across her chest.
+^B-Big bro => Nanako stands rigid in his arm, eyes wide, her feet barely touching the tiles.
+^mustn't go => Close on the man: a lean face with a long jaw, heavy dark brows and half-lidded eyes under a teal-green cap with a small white badge.
+^mustn't go => He wears a bright green zip-up work jacket with a navy collar over a white T-shirt; his mouth twitches in a nervous, crooked grin.
+@definitely him => Taro Namatame's eyes dart from face to face, his arm tight round Nanako.
+^So you're the killer => Yosuke's face hardens, his jaw set.
+^Let go of her => Yukiko's face is tight with alarm, her eyes wide.
+^Is this dude high => Kanji bares his teeth in a scowl.
+^D-Don't come near me => Namatame jerks his head back, eyes wide, white speed lines flashing behind him.
+^Nngh => Nanako winces, her eyes squeezed shut.
+@Nngh => Chie's eyes widen with alarm.
+^Calm down, Kanji-kun => Naoto's brows draw together; a steadying look under her cap.
+^Nanako is in danger => From behind Namatame at the top of the stairs, the eight friends stand together at the foot of the golden staircase, tiny against the cloud.
+^want to be saved => Namatame throws one arm out toward the friends while the other stays clamped round Nanako.
+^ever ask you => Rise's mouth falls open in disbelief.
+^exact opposite => Kanji glares, jaw clenched.
+^hadn't put you => Namatame's brows knit; his eyes shine with a feverish, pleading look.
+^How would we => Yukiko stares at him, her lips parted in confusion.
+^nearly died => Yukiko's eyes go wide with shock.
+^kidnapped them => Yosuke glares, his brows low.
+^On rainy nights => Namatame speaks in a hushed, rapt voice, one hand raised toward the sky.
+^You keep saying => Yosuke leans forward, furious.
+^go ahead => Namatame sways, his grin stretching wider, one hand flung up.
+^Shut the hell up => Namatame bares his teeth and white speed lines flash around him.
+0:13.2 Namatame's figure turns black as he clutches Nanako, her eyes shut, head sagging.
+0:16.0 Pale blue flames swirl up around them as his green clothes return.
+^Is that... a Shadow => Blue flame rises round Namatame and Nanako at the top of the stairs.
+^can't... breathe => Nanako coughs, her face scrunched, eyes shut tight.
+^Nana-chan...! => Teddie's round white face crumples with worry.
+^Let's do this => Yosuke's jaw sets, his brows firm.
+^Haaaa => Kanji roars, his mouth stretched wide.
+0:20.8 The friends rush forward; a white flash fills the screen.
+0:23.4 Yosuke and Kanji dart up beside Namatame; {player} crouches on the steps below.
+^Nana-chan! => The friends crowd round Nanako, kneeling low beside her on the steps.
+^Nanako-chan... Nanako => Yukiko looks down at her, brows drawn with worry.
+^How dare you => Chie's brows knit in fury.
+^Give... her back => Namatame crouches on the dais wreathed in blue flame, hunched, hands hanging.
+0:29.0 Black smoke and red sparks billow across the dais.

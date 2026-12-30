@@ -1,0 +1,13 @@
+# E342_001 (0:29): the Dojima living room, 5 November evening; a letter with no sender, and Dojima's questions.
+0:00.2 The Dojima living room again, dim in the evening, the small TV glowing.
+^Hey, I'm back => Nanako stands by the low table while {player} kneels on a purple cushion. Dojima steps in at the far side of the room.
+^Welcome back => Nanako faces him, smiling so widely her eyes close.
+^All right, I'll leave it up to you => Dojima lifts one hand, palm out, with an easy nod.
+^It's for you, but => A small burst mark flashes beside Dojima's head.
+0:08.6 Dojima steps to the table and hands {player} a small envelope.
+0:11.8 {player} unfolds a white sheet from the envelope, one short line of print on it, and reads, head bowed.
+^What the hell is this => Dojima takes the sheet, holds it in both hands and reads, brows pulled down.
+0:19.9 Dojima crouches by {player}, the sheet in his hand.
+^Be straight with me => Dojima turns a hard stare on {player}, his jaw tight.
+^D-Dad => Nanako stands stiff, hands at her sides, her eyes wide and worried.
+^Nanako is scared => Nanako stands small and still by the table, shoulders drawn in, watching the two of them.

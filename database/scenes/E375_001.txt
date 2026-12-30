@@ -1,0 +1,18 @@
+# E375_001 (0:22): the top floor of the hospital, 3 December evening; Dojima is held back from Namatame's room.
+0:00.3 A dim hospital corridor, long and empty, the nurses' counter on its right; a few small figures stand far down it.
+^Let go of me... I need to speak => A short landing at the corridor's end: dark blue-gray checkered carpet, gray-blue walls, a wooden handrail, a tall gray door with a long black handle and a plate reading 209.
+^Let go of me... I need to speak => Two policemen in navy uniforms and peaked caps hold Dojima by the arms before the door; he pulls forward against them in a pale hospital gown and green slippers.
+^Like we said => The policeman on guard, at the left, tightens his grip on Dojima's shoulder.
+^Who gave him permission => Dojima's face twists, brows drawn down, teeth bared as he shouts.
+^Why is he still alive => Dojima sags between the policemen, face crumpled, eyes screwed up.
+^C-Call a doctor => The policeman's partner, at the right, holds Dojima's waist and looks up, alarmed.
+@Quick, get him to his room => Adachi dashes off down the corridor.
+0:04.6 The policemen walk Dojima away, his head hanging.
+0:07.2 Dojima doubles over, a bandaged forearm pressed to his stomach. The screen fades to black.
+0:10.6 The landing, empty. {player} steps in from the left.
+0:12.9 Yukiko, Chie, Naoto, Rise, Kanji and Yosuke file in and form a loose ring.
+^Was he seriously gonna => Chie looks toward the corridor, hands at her sides, mouth open.
+^His only daughter's dead => Kanji stands at the left with his arms hanging, his scowl fixed on the floor.
+^That's not right => Yukiko lowers her eyes, brow creased, fists closed at her sides.
+^Why...? Why is he the one => Rise stares ahead, lips trembling.
+0:20.0 No one moves. Kanji stands at the left with his head down, the others silent before the closed door.

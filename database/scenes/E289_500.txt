@@ -1,0 +1,11 @@
+# E289_500 (0:16): Class 2-2 after school, an unplaced typhoon scene; the friends decide to go home.
+0:01.0 Class 2-2: {player} sits at his desk, Yosuke stands at the left with folded arms, Yukiko and Chie stand to the right.
+^Ack... Is it really coming => Chie's eyes widen and a blue sweat drop pops out beside her head.
+^Oh yeah, that typhoon => Yosuke lifts a hand, turning toward her.
+^Why does every day have to be => A gray scribble cloud swirls above Yosuke's head as he droops.
+^It's here already => Chie's mouth stretches wide, her eyes round.
+^You lucky skunk => A blue sweat drop pops out beside Yosuke's head as he scowls.
+^Whoa... I wonder => Yosuke's brows lift, alert.
+^Isn't it a little exciting => Small yellow flowers bloom over Yukiko, who smiles.
+^No! It isn't => Chie scowls, her arms thrown wide in alarm.
+^Why would we live here => Blue sweat drops run down beside Yosuke's head.

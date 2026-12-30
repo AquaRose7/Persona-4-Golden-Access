@@ -1,0 +1,24 @@
+# E900_015 (0:20): the Samegawa Flood Plain, by the rain shelter; Dojima and Nanako's Social Links, the last farewell.
+^You look a lot more mature now => The Samegawa Flood Plain, by the rain shelter. Dojima and Nanako sit side by side at the table; {player} stands before them on the stone steps.
+^You look a lot more mature now => Dojima smiles at {player}, his head tilted.
+^Nanako... => Dojima's brows draw low, his gaze serious.
+^Take care of yourself => Nanako looks up at {player}, her face grave.
+^I want to thank you, too => A small burst of lines flicks above {player}'s head.
+^Don't look so sad, Nanako => A blue sweat drop slides down beside Dojima's head.
+^We can go see him when I get a vacation => Dojima smiles warmly at Nanako.
+^...Yeah => Nanako nods, her eyes on the ground.
+^Will you remember me => Nanako lifts her eyes to {player}, her mouth a little open.
+^Aaah... Come on, don't cry => Dojima's brows knit and he leans toward Nanako.
+^I'm not crying => Nanako squeezes her eyes shut.
+^Oh well... => Dojima straightens, a rueful look on his face.
+^wasn't all that long => Dojima smiles at {player}, warm and direct.
+^Give Nanako a call => Dojima grins, his eyes on {player}.
+^When I grow up, I want to marry you => Nanako looks up at {player}, her cheeks pink.
+^Hahaha! You're a stud => Dojima throws his head back, laughing.
+^Sure, Nanako, if he's still available => Dojima grins down at Nanako.
+^But that will be a long time => Dojima turns to {player}, his brows lowered.
+^By the way, have you said goodbye => Dojima smiles and lifts a hand toward {player}.
+^Anyway, you should get going => Dojima's face turns kind and steady.
+^Why are you apologizing => Nanako looks at {player}, her brows drawn together.
+^No! I won't => Nanako's eyes widen and her mouth opens as she protests.
+^I won't forget... => Nanako shuts her eyes, her head dipping.

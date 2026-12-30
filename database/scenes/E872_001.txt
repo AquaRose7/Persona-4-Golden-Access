@@ -1,0 +1,5 @@
+# E872_001 (0:06): the school's shoe-locker hall after school; something waits in {player}'s shoe box.
+0:00.8 The school's shoe-locker hall.
+0:02.0 A girl in a dark sailor uniform stands with her arms folded; {player} walks past her toward a long row of shoe boxes.
+0:04.1 He stops at one box and looks into it; a white paper lies inside.
+0:05.4 The screen fades to black.

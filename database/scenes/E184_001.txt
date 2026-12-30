@@ -1,0 +1,12 @@
+# E184_001 (0:20): the Yasogami front gate, April 30 early morning in sun; Yukiko thanks {player} before school.
+0:00.3 Early sun on the Yasogami Front Gate; students in black walk in, seen from behind.
+0:02.0 {player} crosses the forecourt, bag in hand, toward the gatepost.
+^O-Oh... Good morning => Yukiko waits in front of the gatepost, bag held before her; she bows her head a little, smiling shyly.
+@Good morning => {player} stops beside the gatepost; small marks flash above his head.
+^I caused everyone some real trouble => Yukiko lowers her eyes and closes them for a moment, head bowed.
+^No, "sorry" isn't quite right => She lifts her head with a soft smile, a hand opening at her side.
+^My mother's back to work already => She speaks lightly, head tilted, eyes bright.
+^B-But... it's still kind of embarrassing => A blush spreads over her cheeks and a sweat mark pops up beside her head as she looks away.
+^Oh, it's Chie => Yukiko turns toward the road, her face brightening.
+^Well, I'll talk to you later => Yukiko walks off toward the school, bag in hand, her long hair swaying.
+@It's a good thing you were able to save her => {player} stands alone by the gatepost in the morning sun, watching her go.

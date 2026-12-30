@@ -1,0 +1,28 @@
+# E123_001 (0:50): the Junes electronics department, April 14 after school; the three try the display TVs, and {player}'s arm goes into one.
+0:00.2 The Junes electronics department, after school.
+^Wow, this is huge => A long aisle of flat-screen TVs on low wooden stands lines the wall, the floor a green-and-cream checkerboard.
+^Wow, this is huge => Screens glow with red flowers and a white skyscraper; sale posters with cartoon faces and Japanese signs crowd the walls above.
+^Wow, this is huge => {player} stands in front of a huge black TV, Chie beside him with a hand on her hip, Yosuke on his other side.
+@Honestly, not many => Chie gazes up at the screens, one hand on her hip.
+0:04.4 Yosuke presses a hand flat against a dark screen and pushes. Nothing happens, and Chie laughs.
+0:07.0 {player} looks on while Chie grins and Yosuke waves at the screens.
+^What kind of TV are you guys => Yosuke turns to Chie, one hand held out like a salesman.
+0:12.0 The two walk off along the aisle, away from {player}.
+^Well, Miss => Yosuke winks and gestures at a TV, one hand on it like a salesman.
+^Wha--that's not cheap => Chie leans toward the price tag, wide-eyed, a sweat drop at her temple.
+^You've got connections => Chie clasps her hands in front of her and pleads, leaning in.
+^Hey, how about this one => Yosuke grimaces, eyes shut, and waves a hand apologetically.
+0:19.6 {player} walks alone to a huge dark TV and reaches toward the glass.
+0:22.6 His fingers touch the screen; white rings spread out like ripples in water.
+0:26.2 Yosuke and Chie walk over, Yosuke turning to {player}.
+^Is his arm => {player}'s arm has sunk into the screen up to the elbow, ringed by white ripples.
+^You gotta be kidding me => Chie bends toward the screen, eyes wide, gaping at {player}'s arm.
+^Oh man... This is for real => Yosuke steps back, hands raised, and stares at {player}.
+0:36.6 Both of them stare at {player}, who leans in and pushes his shoulder into the screen.
+^H-Hey, don't do that => {player} has sunk head first into the TV up to his waist; only his legs stick out.
+^Oh my God => A bubble with an exclamation mark and a question mark pops up over Chie's head.
+^Holy crap... I-I think => Yosuke squirms, knees bent, hands clenched at his crotch.
+^What the--? Are you gonna => A gray puff of dust flies from beside Yosuke's head.
+@Can't... hold it... anymore => Yosuke doubles over, clutching his stomach.
+^What!? But we've got => Chie whirls to look behind her, then flails her arms at the TV.
+0:46.5 Yosuke and Chie lunge toward the TV as a white-ringed spiral swirls across its screen.

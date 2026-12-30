@@ -1,0 +1,12 @@
+# E640_020 (0:12): Naoki's Social Link, rank 2: Chinese Diner Aiya; he and {player} eat at the counter and he talks about his sister's death and what people expect of him.
+0:00.3 Chinese Diner Aiya. {player} and Naoki walk up to the long counter and settle on stools side by side.
+^This place is pretty good => Naoki glances around the diner, then at {player}, with a small, thoughtful smile.
+^No... I'm actually pretty free => He gives a wry smile and a small shrug.
+^The liquor store is pretty busy => Naoki stares ahead at the counter, his face tightening.
+^Lately, the neighbors => His mouth twists; his eyes drop to the bowl in front of him.
+^It's suffocating => He looks off to the side, hands still on the counter.
+^I mean... What exactly => Naoki turns to {player} with a puzzled frown.
+^Like... becoming a politician => Naoki tilts his head, considering the answer.
+^Oh, I'm sorry. I just seem => He ducks his head with a sheepish laugh.
+^Anyway, let's eat => Naoki picks up his chopsticks and brightens a little.
+^the chef's glaring => Behind the counter the chef scowls at them; Naoki grins, embarrassed.

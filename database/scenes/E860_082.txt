@@ -1,0 +1,2 @@
+# E860_082 (0:21): the start of fishing at the Samegawa riverbank (then the fishing minigame; the mod's fishing reader speaks it — nothing is described during it). The opening narration changes with the weather, so the line is timed.
+0:00.3 The Samegawa riverbank. {player} stands on a rocky ledge at the water's edge, his rod held out, its float on the clear, shallow river; a small brown animal lies curled on the rock beside him.

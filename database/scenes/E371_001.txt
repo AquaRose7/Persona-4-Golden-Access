@@ -1,0 +1,5 @@
+# E371_001 (0:08): the hospital corridor, 3 December evening; Dojima comes up the corridor.
+0:00.6 The hospital corridor again, seen from its far end.
+0:03.0 Dojima hurries up the corridor in his white hospital gown, a nurse beside him.
+^How's Nanako => Teddie, Yosuke and Chie stand along the wall; Yukiko, Rise and Naoto sit on the bench. Kanji stands apart at the right.
+^How's Nanako => Dojima's face is drawn, his eyes wide, his mouth open.

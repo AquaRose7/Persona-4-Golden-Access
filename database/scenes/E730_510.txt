@@ -1,0 +1,17 @@
+# E730_510 (0:24): Adachi's Social Link, rank 2; the elevator hall at Junes.
+^What are you doing => The elevator hall at Junes. Adachi stands by the red elevator doors, facing {player}, and gestures loosely.
+^I guess a high school kid => He spreads one hand and shrugs, looking tired.
+^You mean like a girlfriend => Adachi scratches the back of his head with a sheepish look.
+^Cute girls are the best => He grins and sways from foot to foot, then stops short.
+0:04.3 The right elevator's doors slide open on a green-lit car.
+0:06.4 The old woman steps out, bent forward.
+^Shit... She found me => Blue sweat drops spring from Adachi's head and his eyes go wide.
+^Oh... No, I'm still on the clock => He covers his face with one hand, then lowers it with a strained smile.
+^I'm so happy to see you => She leans in close to Adachi; he shrinks back a step.
+^Um... I need to get back => Adachi shifts his weight and edges away from her.
+0:12.6 The old woman shuffles away across the hall, bent over.
+@Finally => Adachi lets out a long breath and his shoulders sag.
+^I guess her son => He turns to {player}, hand out, as he explains.
+^I wish I shared a name => He tosses a hand up in exasperation.
+^Well, I should head back => He rubs his forehead with one hand and sighs.
+0:22.0 Adachi walks away across the hall, and {player} turns to leave as well.

@@ -1,0 +1,15 @@
+# E560_080 (0:20): the Dojima living room, any day in the evening; Dojima's rank 8 scene, he works over car papers and speaks of home.
+0:00.3 The Dojima living room.
+0:00.8 Dojima sits at the low table over papers; {player} stands.
+^Sorry, but my hands are full => Dojima keeps his eyes on the papers spread across the table.
+^Oh yeah. I was thinking => Dojima lifts his head and looks at {player}.
+^I feel like I'm being left behind => Dojima's gaze drops, his brow low.
+^Ever since you came => Dojima's face softens into a faint smile.
+^A warm place => Dojima smiles, his eyes bright.
+^I forgot what that was like => Dojima looks off to the side, wistful.
+^Hah! You punk => Dojima breaks into a short, broad grin.
+^We've been in the same place => Dojima smiles at {player} and moves one hand in a small open gesture.
+^The rest... is my problem => Dojima's face is serious, his eyes steady.
+^Ahhh, screw this => Dojima grins and flings up one hand.
+^You pass out before me => Dojima points at {player}, grinning.
+0:19.4 Black closes in a shrinking circle.

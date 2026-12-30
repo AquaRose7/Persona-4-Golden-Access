@@ -1,0 +1,19 @@
+# E890_132 (0:15): {player}'s room, 24 December evening; Yukiko spends a romantic Christmas Eve with {player}.
+0:00.1 {player}'s room; Yukiko stands on the carpet.
+^You invited Yukiko => {player} sits on the left of the low orange table, Yukiko kneels opposite him, a cake between them.
+^My parents booted => Yukiko smiles faintly and tilts her head.
+^They're being overprotective => Yukiko's cheeks flush pink and she lowers her gaze.
+^Thanks for the cake => Yukiko looks up with a gentle smile.
+0:04.2 The screen fades to black.
+^I know you won't be staying => Yukiko closes her eyes and bows her head.
+^Since I'm going to be staying => Her eyes stay shut, her face downcast.
+^chuckle*  I should stop => Yukiko looks up with a small smile, cheeks pink.
+^I've been wondering why => Yukiko's eyes narrow shyly, her face still pink.
+^You're so confident => Yukiko closes her eyes in a soft smile.
+^It's tough that you'll be leaving => Yukiko's smile dims, her eyes cast down.
+0:09.0 The screen fades to black, then back in.
+^Umm, what else do people => Yukiko's lips part, her eyes wide and her cheeks pink.
+^I'm so happy that you're my first => Yukiko smiles, her eyes half closed.
+^Can I... stay here tonight => Yukiko's eyes widen, her lips parted.
+^I... I love you => Yukiko's face flushes deeper pink.
+0:13.7 The screen fades to black.

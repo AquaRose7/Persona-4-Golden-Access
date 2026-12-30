@@ -1,0 +1,11 @@
+# E379_001 (0:23): the Dojima living room, 21 March, just before the train; Dojima and {player} get ready to leave.
+^And now, a story => The Dojima living room: green tatami, a low table under a thick dark quilt, and tall windows with dark blue curtains over a bright garden.
+^And now, a story => A small TV stands on a wooden stand in the corner and shows a newsreader before a blue-green backdrop. {player} kneels at the table, facing it.
+^Fog is still covering => The small TV now shows a presenter before a bright blue backdrop.
+^almost time for your train => Dojima stands by the kitchen doorway, watching {player}, who kneels at the table and looks up.
+^Feel free to come visit => Dojima raises one hand and smiles a crooked, tired smile.
+^If there was evil => Dojima's smile is gone; he looks hard and steady at {player}.
+^Well, we should get going => Dojima gives a small, rueful smile and nods toward the door.
+0:14.5 {player} rises from the table and stoops to pick up a black bag from the floor.
+0:18.4 Holding the bag, {player} turns and walks away across the tatami toward the kitchen, Dojima standing behind him.
+0:21.9 The screen fades to black.

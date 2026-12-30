@@ -1,0 +1,33 @@
+# E620_071: the school roof, Kou's Social Link rank 7 (variant); after the lost game Kou tells his friends what troubles him about his family.
+0:00.2 The roof.
+^The three of you came up here => {player} sits against the railing beside Daisuke, who hugs his knees; Kou lies on his back in front of them.
+^I can't believe we lost => Kou stares up at the sky, arms flung wide.
+^I'm not surprised, though => Daisuke's mouth is set in a hard line; a gray puff floats above his head.
+^No matter how hard you train => Kou smirks at the sky.
+^Shut up, dammit => Daisuke clenches a fist and glares at Kou.
+^Haha, I know => Kou's grin widens, eyes closed.
+^Yeah. I feel... better => Kou's expression softens and his shoulders loosen.
+^Kou looks up at the sky => Kou's gaze stays on the sky, his face quiet.
+^Lately... I've been feeling bad => Kou's smile fades, and he looks away from the others.
+^But what does that make me => Kou's brows draw together.
+^Should I just leave => Kou's face falls and he stares into the distance.
+^Why? Did your mom and dad say something => Daisuke leans toward Kou, worried.
+^No, they've all been really good => Kou's eyes lower and he shakes his head slowly.
+^In this family => Kou's jaw tightens and he stares at the sky.
+^What do you mean => Daisuke watches him, brows lifted, a small red mark flickering above his head.
+^If we can be family without being related => Kou has pushed himself up to sit; a red anger mark flares over his head and his hands clench.
+^It means they don't need me anymore => Kou's voice cracks; his eyes shine and his mouth trembles.
+^Daisuke: ...... => Daisuke holds still, eyes steady on Kou.
+^Sorry... I know yelling => Kou's shoulders sag and he lowers his head.
+^I'm gonna drop by the institute => Kou sits up straighter, tired.
+^The institute? You mean => Daisuke's face tightens as he stares at Kou.
+^Yeah, the orphanage => Kou gives a small, sad nod.
+^I don't know... => Kou's gaze drifts down to the floor.
+^If that's what you need to do => Daisuke meets Kou's eyes and nods firmly.
+^I know you'll be back => Daisuke closes one eye in a quick wink.
+^Um... Well, th-thanks, man => Kou blinks at Daisuke, surprised.
+^Hey, about the game => Kou turns his smile to {player} and Daisuke in turn.
+^Kou laughs sheepishly => Kou rubs the back of his head with a small laugh.
+^Too bad we lost => Kou lets out a rueful chuckle.
+^Dude! Shut up => A red anger mark flares over Daisuke's head and he waves an arm.
+^Haha, yeah, except we didn't win anything => Kou grins and a blue drop of sweat beads at his head.

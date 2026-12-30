@@ -1,0 +1,12 @@
+# E440_004 (0:10): the golden dais among the clouds, 20 March after school; Margaret thanks {player} after the duel.
+^While we were fighting => On the golden dais Margaret kneels at the left, head bowed, in front of {player}.
+^While we were fighting => Behind {player} stand Yosuke, Chie, Yukiko, Rise, Naoto, Kanji and Teddie in a row.
+^A soul slumbers => Margaret rises to her feet and stands facing {player}.
+@limitless potential => Margaret's gaze stays on {player}.
+^Your victory was truly amazing => Margaret and {player} face each other between two golden statues.
+^Of all the humans => Margaret's mouth curves in a faint smile.
+^This is proof of my reverence => Margaret reaches out and holds a small object toward {player}.
+^Obtained [item] => {player} takes the object from her hand.
+^With that much power => Margaret's hand opens toward {player} as she speaks.
+^Well then... I will return => Margaret stands at the left, and the friends wait in their row behind {player}.
+@Let us meet again => The scene fades out to black.

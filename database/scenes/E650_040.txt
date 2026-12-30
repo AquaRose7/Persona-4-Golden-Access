@@ -1,0 +1,18 @@
+# E650_040 (0:13): Hisano's Social Link, rank 4; on the Samegawa riverbank Hisano speaks of her husband's grave and of Death.
+0:00.1 The Samegawa riverbank, {player} by the water.
+0:01.9 Hisano and {player} sit side by side on the grass.
+^Do my clothes smell of incense => Hisano turns her face toward {player} with a mild, questioning look.
+^My husband's tsuki meinichi => She lowers her eyes, one hand resting on her knee.
+^You young people these days => A question mark pops up beside {player}'s head; Hisano smiles at him, amused.
+^The day a person dies => She raises one finger as she explains, patient and gentle.
+^Do you know what Death is => Hisano looks out ahead of her, her face grave.
+^Death is the entity => She speaks slowly, her hands folded in her lap.
+^That is why I am Death => A burst of marks flashes above {player}'s head; Hisano gives a small, sad nod.
+^When a person dies => Hisano's gaze sinks to the ground in front of her.
+^How is it right that => She shakes her head slowly.
+^We want to think that they went => Her voice thins; she presses her lips together.
+^Sometimes... we look forward => She lifts her eyes toward the sky, a faint, distant smile on her face.
+^You don't quite understand => Hisano turns to {player} with a kind, searching look.
+^I looked forward to Death => She looks down at her folded hands, her smile gone.
+^I'm sorry. You don't want => Hisano gives a small bow of her head and begins to rise.
+^You left Hisano => The screen fades to black.

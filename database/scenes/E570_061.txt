@@ -1,0 +1,17 @@
+# E570_061 (0:25): the empty hospital room; Sayoko mourns a young patient.
+0:00.3 Sayoko walks into the empty hospital room ahead of {player}, clipboard against her chest.
+0:02.2 {player} follows her past the beds and stops. Sayoko stands near the far bed.
+^Sayoko found you => Sayoko waits by the yellow curtain, looking down.
+^Sayoko isn't saying anything => Sayoko stays silent, her head bowed over the clipboard.
+^Stop it. Do you think => White burst marks flash over {player}'s head. Sayoko looks sharply toward {player}.
+^I'm sorry => A gray cloud hangs over Sayoko; her eyes drop.
+^I just got a call => Sayoko looks aside, her voice tight.
+^But I... I forgot about him => Sayoko's brow creases and her free hand clenches the clipboard.
+@What am I doing => {player} steps a little toward her.
+^I do... Of course => Sayoko keeps her eyes lowered and her mouth trembles.
+^Why did I transfer => Sayoko shakes her head, looking toward the floor.
+^You stayed quiet => {player} stands still, watching her.
+^I'm glad you came today => Sayoko lifts her eyes to {player} with a weak, grateful look.
+^I'll do it => Sayoko's face hardens with resolve; she nods once.
+0:22.0 Sayoko walks past {player} and out of the room. {player} stands alone by the bed.
+0:24.6 The screen goes black.

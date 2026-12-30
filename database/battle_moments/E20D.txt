@@ -1,0 +1,11 @@
+# E20D — the Velvet Room attendant's challenge (encounter 525). Written 2026-12-27 from the real fight (slot 12, test line "battle
+# 525"), a picture at each line; HP lines by tools/boss/boss_hp.py. Words as her look (boss_looks em112). Rise's lines are voiced; the
+# moments bound to them still play.
+start => A dark hall of tall green steel towers hung with old televisions showing static, thin blue streaks of light across the dark, and in the middle a pale round floor carved with a circular pattern.
+^I am charged with the heat and tension => Margaret, a young woman in a long blue coat-dress with silver buttons, curly silver-white hair held by a thin headband, stands with her head bowed, a book in her hand.
+^Now, we begin. Don't disappoint me => She strides toward the party, her long coat swinging.
+^What the!? She's floating => She rises off the floor and hangs in the air above the party, arms spread, the book in her hand.
+^Her power level is insane => Close, she floats with one hand outstretched, her open book hovering in the air before it, its pages fluttering.
+^I'll tell you now, discard any concern => She drops into a fighting stance, a glowing card floating at her shoulder and her book hovering beside her.
+^How long has it been since I've felt => She crouches low on the round floor, catching her breath, her book lying open beside her.
+^How marvelous... Even Elizabeth => Seen from above, she lands in a crouch at the floor's patterned edge, arms out, cards scattered in the air around her.

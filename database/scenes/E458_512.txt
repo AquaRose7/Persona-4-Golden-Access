@@ -1,0 +1,6 @@
+# E458_512 (0:15): Class 2-2, 14 February after school; Rise gives {player} a chocolate gift (ALTERNATIVE, stands alone).
+^First floor classroom => Class 2-2 again, in low golden light: {player} and Rise stand facing each other among the rows of desks.
+^Here, this is yours => Rise blushes and holds out a small red packet in both hands.
+0:05.2 {player} takes the packet and holds it in both hands.
+^Ugh... That was mean => Rise lowers her eyes.
+^I hate this => Rise looks away, her brow drawn.

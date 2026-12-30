@@ -1,0 +1,6 @@
+# E883_508 (0:12): a road along a stone embankment, then the beach; {player} rides the scooter.
+0:00.6 {player} rides along a road beside a stone embankment, a fenced green field and mountains beyond.
+0:03.2 He rides on past a wall with a board of red and blue lettering.
+@thorough grasp => The screen fades to black.
+0:09.1 {player} stands on a sandy beach.
+@know a lot about fishing => The screen fades to black.

@@ -1,0 +1,7 @@
+# E458_510 (0:16): the school roof, 14 February after school; Chie gives {player} a chocolate gift (ALTERNATIVE, stands alone).
+^The rooftop => The school roof, still under snow: white drifts on the ledges and the floor, solar panels, a chain-link fence, a snow figure at the right.
+^The rooftop => {player} and Chie stand facing each other near the middle of the roof, Chie with her hands behind her back.
+^Chie forces herself => Chie smiles stiffly, her cheeks pink.
+0:05.9 {player} takes the small green package Chie holds out.
+^Oh... Ahaha, just kidding => Chie gives a quick nervous laugh, her cheeks flushed.
+^But... it's still a little => Chie raises one hand to her face and looks down.

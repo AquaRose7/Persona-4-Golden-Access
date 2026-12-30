@@ -18,7 +18,7 @@ namespace p4g64.accessibility.Components;
 ///   - movie time (0..1) from FUN_14054B370.
 /// Hooking the controller also means we ONLY run during a movie (no false reads).
 ///
-/// On/off via <see cref="ReaderEnabled"/> / <see cref="ToggleReader"/>.
+/// On / off = the game's own Anime Subtitles option (no mod switch since 2026-12-25).
 /// </summary>
 internal unsafe class SubtitleReader : IDisposable
 {
@@ -28,14 +28,10 @@ internal unsafe class SubtitleReader : IDisposable
     private const long SubtitleTextVA = 0x14624CCB0;
     private const int MaxBytes = 1024;
 
-    internal static bool ReaderEnabled = true;
-
-    internal static void ToggleReader()
-    {
-        ReaderEnabled = !ReaderEnabled;
-        ModSettings.SetBool("subtitle_reader", ReaderEnabled);
-        Speech.Say(ReaderEnabled ? "Subtitle reader on." : "Subtitle reader off.", true);
-    }
+    // NO SWITCH of its own (Haru 2026-12-25: "in p4 there is a setting in the game for show anime subtitles … if you turn it on from
+    // the setting it read and off it doesn't, so no need for 2 settings doing the same thing"): the game calls this controller only
+    // while its Anime Subtitles option is on (both callers test 0x140ECBAC4, written by the Config menu's apply at 0x1401645E5), so
+    // what it shows is what is read.
 
     private delegate void ControllerDelegate();
     [UnmanagedFunctionPointer(CallingConvention.Winapi)]
@@ -44,6 +40,7 @@ internal unsafe class SubtitleReader : IDisposable
     private IHook<ControllerDelegate>? _hook;
     private readonly GetTimeDelegate _getTime;
     private string _lastShown = "";
+    private nint _lastEntry;   // review 1, I3: the schedule entry of the line last said (each line has its own)
 
     internal SubtitleReader(IReloadedHooks hooks)
     {
@@ -64,7 +61,7 @@ internal unsafe class SubtitleReader : IDisposable
         //   entry+0x00 start(double) · +0x08 end(double) · +0x10 textptr.
         if (!IsReadable(SchedulePtrVA, 8)) return;
         nint entry = *(nint*)SchedulePtrVA;
-        if (entry == 0) { _lastShown = ""; return; }       // subtitles finished
+        if (entry == 0) { _lastShown = ""; _lastEntry = 0; return; }       // subtitles finished
         if (!IsReadable(entry, 0x18)) return;
         double start = *(double*)entry;
         double end   = *(double*)(entry + 8);
@@ -76,12 +73,15 @@ internal unsafe class SubtitleReader : IDisposable
         // from longer previous lines). Source uses '\n' line breaks → spaces.
         nint textptr = *(nint*)(entry + 0x10);
         string text = ReadString(textptr);
-        if (text.Length == 0 || text == _lastShown) return;
+        // Same entry + same text = already said. A NEW entry with the same words ("Huh?" from two people) is a new
+        // line and is said again (review 1, I3).
+        if (text.Length == 0 || (text == _lastShown && entry == _lastEntry)) return;
         _lastShown = text;
+        _lastEntry = entry;
 
+        // Queued, like the scene descriptions: neither cuts the other (Haru 2026-10-14). Speak first, log after.
+        if (Utils.GameHasFocus()) Speech.Say(text, false);
         Log($"[Subtitle] -> \"{text}\"");
-        // Queued, like the scene descriptions: neither cuts the other (Haru 2026-10-14).
-        if (ReaderEnabled && Utils.GameHasFocus()) Speech.Say(text, false);
     }
 
     // 2026-09-07: the source text is in the game's ATLUS GLYPH ENCODING, not UTF-8 — the
@@ -95,8 +95,6 @@ internal unsafe class SubtitleReader : IDisposable
         return s.Replace('\n', ' ').Trim();
     }
 
-    [DllImport("kernel32.dll")]
-    private static extern nint VirtualQuery(nint lpAddress, byte* lpBuffer, nint dwLength);
 
     private static bool IsReadable(long addr, int size)
         => Utils.ProbeReadable((nint)addr, size);   // RPM probe (2026-08-31) — was a VirtualQuery copy; see Utils.ProbeReadable

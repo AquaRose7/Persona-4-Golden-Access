@@ -1,0 +1,17 @@
+# E520_080 (0:26): the Dojima living room, any day; Nanako's rank 8 scene, the survey paper and her outburst at Dojima.
+0:00.4 The Dojima living room.
+^I'm home => {player} kneels at the low table, a sheet of paper on it. Dojima stands at the edge of the room, looking tired and drawn.
+?1690 ^I'm home => The low table wears a thick dark-gray quilt: a kotatsu.
+^welcome back => Nanako turns to him and takes a step forward, her hands clasped.
+@Oh, welcome back => Dojima walks across the room to the shelves at the back, his back to her, while Nanako hurries after him.
+^Later, Nanako => Dojima stands with his back turned, one hand on the shelves.
+^this paper => Nanako stops behind him, her head tilted up, her hands in front of her.
+^Scheduling of Parent-Teacher => Dojima has come back to the table and stands over the paper, frowning down at it.
+^A survey, huh => Dojima rubs the back of his head with one hand.
+^It's fine, okay => Nanako stands stiffly beside the table, her fists at her sides, her face crumpling.
+^You don't have to write => Nanako's mouth opens wide as she shouts up at him.
+^You're not "real" => Her eyes are squeezed shut and her whole body trembles.
+^Wait! => Nanako has run off; Dojima has turned to follow her, his hand stretched out.
+^What's gotten into her => Dojima stares after her, one hand on his head.
+^I'll go check Junes => {player} has stood up from the table. Dojima jabs a finger toward the door, his face set and urgent.
+^You need to find Nanako => {player} stands alone beside the low table.

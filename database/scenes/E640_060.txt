@@ -1,0 +1,20 @@
+# E640_060 (0:14): Naoki's Social Link, rank 6: Chinese Diner Aiya; he tells how his parents and everyone else treat him, and asks if he is pitiable.
+0:00.3 Chinese Diner Aiya. {player} and Naoki at the counter.
+^You remember how I talked => Naoki turns his head toward {player}, hands near his bowl.
+^They were really against it => He frowns and looks down at the counter.
+^They told me, "That's not what we want => He shakes his head slowly, eyes on the wood of the counter.
+^Then they asked => Naoki glances up at {player} with a baffled, hurt look.
+^I was just stunned => Naoki presses his lips together and stares at the counter.
+^If I wanted to run => He lifts his eyes and speaks flatly, gaze fixed ahead.
+^Even the teachers => Naoki spreads one hand in a small, helpless gesture.
+^No one gives me orders => His brow knits, and his gaze sinks to his bowl.
+^I don't have to do anything => He looks away to the side, jaw working.
+^Am I really that pitiable => Naoki turns to {player}, his face open and pleading.
+^I guess I am => He nods slowly and looks down, his shoulders drooping.
+^What should I do => Naoki leans forward over the counter, voice unsteady.
+^Being stared at => He shakes his head, his eyes darting from side to side.
+^When they do get tired => His voice drops; he stares straight ahead, wide-eyed.
+0:08.9 Naoki sits motionless with his head bowed; {player} looks at him.
+^I'm sorry... I'm just rambling => Naoki raises a hand to his forehead and gives an unsteady, embarrassed laugh.
+^Haha... I'm sorry => He lowers his hand and gives a tired smile, eyes on his bowl.
+^Lately, I don't even taste => He pokes at his food with his chopsticks, then lets them rest.

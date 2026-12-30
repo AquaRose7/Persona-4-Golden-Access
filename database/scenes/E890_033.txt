@@ -1,0 +1,5 @@
+# E890_033 (0:04): a classroom during summer school; Ms. Kashiwagi starts a biology lesson.
+0:00.4 A classroom: dark chalkboard, rows of wooden desks.
+^Since it's already so hot => A pink heart floats up as Ms. Kashiwagi stands at the front, arms folded.
+^That explains the looks => Ms. Kashiwagi shuts her eyes with a smug smile.
+0:02.0 Black closes in round a single desk.

@@ -1,0 +1,6 @@
+# E216_500 (0:15): the Dojima kitchen, 22 May daytime; Nanako brings a seedling and asks about growing vegetables.
+0:00.5 In the Dojima kitchen, Nanako stands at the table, a tiny green sprout in a dark pot before her.
+0:02.9 {player} walks in from the left and stops by the table.
+^Um, we're growing => Nanako reaches out and touches the small sprout in its pot.
+@I don't know where's good => Nanako looks down at the sprout, then back up at {player}.
+^The place next to the house => Nanako lifts her head toward {player}, waiting for an answer.

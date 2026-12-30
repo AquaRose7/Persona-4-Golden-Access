@@ -1,0 +1,42 @@
+# E329_001 (2:04): Class 2-2 turned into the group date cafe, 29 October daytime, the first day of the Culture Festival.
+0:00.5 Class 2-2 has become a cafe: rows of tables under red cloths, each with a small bunch of yellow flowers and candles in paper cups.
+0:03.2 Chains of orange and pink paper flowers hang along the windows, whose panes are covered in paper stars and handwritten notes.
+^The class booth => Small blue and purple signs in Japanese letters stand on the tables; the chairs are the school's plain wooden ones.
+^The class booth => At the back, pink curtains frame an opening onto a raised wooden floor; beside it, little tables under pink cloths hold pots of small plants on a red patterned rug.
+^The class booth => The blackboard is covered in chalk scribbles and a drawn heart, a tall leafy plant at its side; green curtains hang by the windows, and bright daylight pours in.
+@No one is stopping by => Yosuke, Chie and the male class rep stand idle near the blackboard.
+@No one is stopping by => Yukiko and {player} wait at the pink curtains.
+^C-Come in for => Yukiko calls out, then lowers her head, eyes cast down.
+@This is so embarrassing => A gray puff of gloom drifts up beside {player}.
+^Shills...? Uh, who => Yosuke tilts his head, brow furrowed.
+^Isn't that kinda sad => A blue sweat drop beads over Chie.
+^Yo, how's it going => Kanji strides in from the right and joins the group, scowling.
+@Perfect timing => Chie beams at him.
+^I'm not gonna => Orange !? marks pop up over Yosuke and {player}.
+^There you go, Yosuke => {player} and Kanji have dropped into seats at one table, the male class rep stepping over to join them.
+@There you go, Yosuke => Yosuke stands rooted to the spot.
+@A-Are you serious => Two blue sweat drops bead over Yosuke's head.
+^let's get started => The two sides sit facing each other across the red tablecloth.
+0:44.0 Nobody moves. They sit stiffly, facing each other over the candles.
+^A mock group date => Yosuke sits with a flat look.
+@We're on a group date => Yosuke winks and flutters a hand beside his cheek.
+^You don't have to talk like a girl => Chie rolls her eyes, a blue sweat drop over her head.
+^I like, uh, martial arts => Chie smiles awkwardly, then winks.
+^My hobby is, um => Yukiko tilts her head, a hand at her cheek.
+^That's not a hobby => Yosuke thrusts out a hand.
+@Oh yeah, sorry => Yukiko shuts her eyes, a sheepish smile on her lips.
+^What type of girls do you like? => Yukiko looks ahead with a calm smile.
+^Wait, what? Um => Chie's eyes widen, then she gives a bashful smile.
+^Uh, well, I... => Kanji glances away, scowling.
+^I really wonder who you're talking about => Yosuke closes his eyes with a wry look.
+^Why're you asking me that => Chie flusters, her eyes wide and her mouth open.
+^*sigh* => Chie lets out a long breath, shoulders sinking.
+1:50.8 Everyone sits slumped around the red table, heads bowed, the candle cups untouched.
+^Senpai, how're you doi => Rise leans in through the pink curtains at the back, waving.
+^Uhhh, ahaha => Rise's smile stiffens as she looks at the slumped group.
+1:57.5 Rise backs out through the pink curtains. The others sit slumped, and no one looks up.
+^H-huh? That's => Yukiko's cheeks flush pink; she blinks, lips parted, one hand raised near her face.
+^Well, you guys are all wonderful => Yosuke tilts his head and winks with a smug smile.
+^I-I mean--You idiot => Yosuke's smile drops; he flusters, mouth open, brow furrowed.
+^Ooh, me too => Yosuke grins and winks.
+^Don't think they asked you => A blue sweat drop beads above Kanji's head.

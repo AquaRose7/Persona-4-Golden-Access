@@ -1,0 +1,7 @@
+# E620_050: the school gym, Kou's Social Link rank 5; a practice at which Kou does not appear.
+0:00.2 The gym. A basketball drops toward the hoop.
+^Yasogami High gym => The P.E. teacher watches from the far side of the floor.
+^You attended basketball practice => A player in a black jersey leaps toward the hoop, ball in one hand.
+0:03.0 A player dribbles across the floor.
+^Kou isn't here => {player} stands at the center of the court; two players in black-and-gold jerseys wait at the side, arms folded.
+^Man, I'm beat => One of the two players sags and rests a hand on his hip.

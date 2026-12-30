@@ -1,0 +1,5 @@
+# E200_001 (0:09): Class 2-2, May 16 after school; the group decides to visit Kanji's family.
+^The one who was on last night => Class 2-2 in dull cloudy light. {player} sits at his desk, Chie in the desk before him, while Yosuke and Yukiko stand by the chalkboard.
+^Kanji Tatsumi, huh => Yosuke spreads one hand, shrugging, as he talks.
+^He wasn't like that when he was younger => Yukiko closes her eyes and her face softens.
+@counting on you guys => Chie smiles broadly, her hands on her desk.

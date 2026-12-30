@@ -1,0 +1,6 @@
+# E267_001 (0:17): the Velvet Room, July 10 evening; Igor announces a new kind of fusion.
+0:01.6 The Velvet Room glows blue again: Igor sits at the small table, Margaret beside him, Marie on the left.
+^The season has changed => Margaret raises one hand beside her face.
+^A new type of fusion => Igor leans forward over his clasped hands, grinning, his white eyes wide.
+0:13.4 Igor sits with folded hands between Margaret and Marie.
+0:15.2 A flash of white light swallows the room.

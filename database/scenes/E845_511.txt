@@ -1,0 +1,9 @@
+# E845_511 (0:07): the shopping district, any day; a talk with Ai.
+0:00.2 A shop front with a signboard of Japanese characters and a vending machine.
+^When I went shopping => Ai stands facing {player}, one hand held out as she talks.
+^What is her problem => Ai frowns, her mouth open in anger.
+@I'm not. I know => Yellow sparks glitter above Ai.
+@Ai looks a little happy => Ai's face softens into a smile.
+@Wow, it's pretty late => Ai smiles and keeps one hand on her hip.
+@Would you mind walking => Ai beams at {player}.
+@You saw Ai home => The screen fades to black.

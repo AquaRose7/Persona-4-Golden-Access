@@ -1,0 +1,23 @@
+# E570_070 (0:28): the hospital hallway and the nurses' counter; Sayoko scolds two nurses, then speaks with {player}.
+^Inaba Municipal Hospital, hallway => The hospital hallway again. {player} wipes a tall window.
+0:03.4 The hallway lies empty and dim; {player} walks on along it.
+0:05.3 {player} walks up to the nurses' counter.
+^You can hear the nurses => Two nurses stand at the counter, short black hair under small white caps, navy cardigans over white dresses, clipboards in their hands.
+^Uh, which room => One nurse glances sideways at the other, uncertain.
+^What!? You'd better => The second nurse looks at her wide-eyed, whispering.
+^She's been really scary => The first nurse shrinks her shoulders.
+^She's been trying too => The second nurse gasps and freezes, staring past the first.
+0:09.8 Sayoko strides up to the two nurses, clipboard against her chest, her face stern.
+^If you have time to chat => Sayoko stands before them with her eyes narrowed.
+^Nakata-san, Room 512 => Sayoko fixes her gaze on the first nurse.
+^I... I was just about to go => The first nurse looks down, flustered.
+^I see you're skilled => Sayoko's mouth curls in a cold smile.
+^Takahashi-san => Sayoko turns her gaze to the second nurse.
+^I-I-I'm sorry => The second nurse bows her head, stammering.
+^Just go => Sayoko jerks her chin toward the hall.
+0:17.2 The two nurses hurry off; Sayoko stays by the counter, {player} waiting nearby.
+^I see you're working => Sayoko's shoulders sag a little as she looks over at {player}.
+^Sayoko looks a bit pale => Her face is drawn and her eyes heavy.
+^I'm fine. I can still work => Sayoko's smile is faint and awkward.
+^Yep... Very nice and clean => Sayoko glances around at the hallway.
+^going to be another all-nighter => Sayoko starts to turn away, clipboard against her chest.

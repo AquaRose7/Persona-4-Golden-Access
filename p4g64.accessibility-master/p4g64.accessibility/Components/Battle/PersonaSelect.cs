@@ -30,6 +30,12 @@ internal sealed unsafe class PersonaSelect
     private void Draw(Battle.BtlInfo* btl, int row, float p3, float p4, byte alpha, int isSelected)
     {
         _hook.OriginalFunction(btl, row, p3, p4, alpha, isSelected);
+        try { DrawBody(btl, row, alpha, isSelected); }
+        catch (Exception ex) { Battle.HookError("PersonaSelect", ex); }   // review 2, C2
+    }
+
+    private void DrawBody(Battle.BtlInfo* btl, int row, byte alpha, int isSelected)
+    {
 
         if (isSelected == 0 || row < 0 || row > 12) return;
         if (!IsReadable(StockGlobal, 8)) return;
@@ -65,16 +71,18 @@ internal sealed unsafe class PersonaSelect
         // would speak the PREVIOUS persona over our "<name> equipped." line.
         if (Environment.TickCount64 < PersonaNav.MuteListReadsUntil) return;
         int lvl = entry->Level;
-        string spoken = $"{name}, level {lvl}";   // submenu shows persona + level
-        Log($"[PersonaSelect] {spoken}");
+        string spoken = $"{name}, {ModWords.Fill("bm.level", "level {n}", ("n", lvl))}";   // submenu shows persona + level
+        int stock = 0;
+        for (int i = 0; i < 12; i++)
+            if (IsReadable((nint)((Persona.PersonaInfo*)(baseObj + 0xA34) + i), 0x30) && ((Persona.PersonaInfo*)(baseObj + 0xA34) + i)->Registered) stock++;
+        spoken = ModWords.WithPlace(spoken, row + 1, stock);   // its place (12-30)
         Speech.Say(spoken, true);
+        Log($"[PersonaSelect] {spoken}");
     }
 
     private delegate void DrawDelegate(Battle.BtlInfo* btl, int row, float p3, float p4,
         byte alpha, int isSelected);
 
-    [DllImport("kernel32.dll")]
-    private static extern nint VirtualQuery(nint lpAddress, byte* lpBuffer, nint dwLength);
 
     private static bool IsReadable(nint addr, int size)
         => Utils.ProbeReadable(addr, size);   // RPM probe (2026-08-31) — was a VirtualQuery copy; see Utils.ProbeReadable

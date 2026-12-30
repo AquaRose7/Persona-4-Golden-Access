@@ -44,7 +44,6 @@ internal static class DungeonGrid
         public int Cols, Rows;
         public bool[] Base = System.Array.Empty<bool>();   // explored-walkable (minimap flag 1)
         public bool[] Wall = System.Array.Empty<bool>();   // inflated wall mask
-        public bool[] Crumb = System.Array.Empty<bool>();  // player-walked ground — opens DERIVED walls only
         public bool[] Meas = System.Array.Empty<bool>();
         public byte[] Clear = System.Array.Empty<byte>();  // ★ BODY CLEARANCE (2026-07-15, the user's design: "even in a small
                                                            // few-cells opening this body can't enter"): chebyshev distance to
@@ -221,115 +220,8 @@ internal static class DungeonGrid
     /// auto-walk start (2026-07-13): stamps are working memory for ONE walk, not
     /// a biography. One bad walk used to poison every walk after it.</summary>
     
-    // ── BREADCRUMBS — player-verified open ground (2026-07-13) ────────────────
-    // "The proof of walkable is where the player has walked." Recorded every
-    // ~250ms during dungeon play (manual AND auto), quantized to 100u, persisted
-    // per FIXED floor (dual-write like the event marks), and force-opened
-    // through every wall layer at grid build. Where map/tiles disagree with
-    // reality (the B6F junction: the real passage sits where the tiles claim
-    // wall), the player's own footsteps paint the truth once, forever.
-    private static Dictionary<string, List<int[]>>? _crumbFile;   // floorKey → [qx,qz]
-    private static string? _crumbFloor;
-    private static HashSet<long>? _crumbSet;
-    private static long _crumbDue, _crumbSaveDue;
-
-    internal static void RecordBreadcrumb()
-    {
-        // HUMAN footsteps ONLY (2026-07-15): the walker grinding a barrier for
-        // minutes dropped a crumb LINE along it — its own failure recorded as
-        // "proven walkable", saved to disk, and every route then crossed the
-        // barrier through the paper hole forever. Crumbs are the PLAYER's
-        // ground truth; the machine may not testify for itself.
-        if (AutoWalker.IsActive) return;
-        long now = Environment.TickCount64;
-        if (now < _crumbDue) return;
-        _crumbDue = now + 250;
-        int major = FieldTracker.CurrentMajor, minor = FieldTracker.CurrentMinor;
-        if (major < 20 || major >= 220) return;
-        float x = FieldTracker.LivePlayerX, z = FieldTracker.LivePlayerZ;
-        if (float.IsNaN(x) || float.IsNaN(z)) return;
-        // Transition frames read garbage positions ((0,0), huge floats → int
-        // overflow keys) — 5 junk crumbs landed in the first recorded session.
-        if ((x == 0f && z == 0f) || MathF.Abs(x) > 1e6f || MathF.Abs(z) > 1e6f) return;
-        long key = ((long)(int)MathF.Round(x / 100f) << 32) ^ (uint)(int)MathF.Round(z / 100f);
-        lock (_lock)
-        {
-            EnsureCrumbsFor(major, minor);
-            if (_crumbSet == null || !_crumbSet.Add(key)) return;
-            var g = _grid;
-            if (g != null) OpenCrumbCell(g, x, z);   // open the lane live, as it's walked
-            if (IsFixedFloor(major, minor) && now >= _crumbSaveDue)
-            { _crumbSaveDue = now + 5000; SaveCrumbs(major, minor); }
-        }
-    }
-
-    // call under _lock
-    private static void EnsureCrumbsFor(int major, int minor)
-    {
-        string fk = $"{major}_{minor}";
-        if (_crumbFloor == fk && _crumbSet != null) return;
-        _crumbFloor = fk;
-        _crumbSet = new HashSet<long>();
-        try
-        {
-            if (_crumbFile == null)
-            {
-                string path = Utils.DataPath("dungeon_player_paths.json");
-                _crumbFile = !string.IsNullOrEmpty(path) && System.IO.File.Exists(path)
-                    ? System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, List<int[]>>>(
-                          System.IO.File.ReadAllText(path)) ?? new()
-                    : new();
-            }
-            if (IsFixedFloor(major, minor) && _crumbFile.TryGetValue(fk, out var pts) && pts != null)
-                foreach (var p in pts)
-                    if (p is { Length: 2 })
-                        _crumbSet.Add(((long)p[0] << 32) ^ (uint)p[1]);
-        }
-        catch (Exception e) { Log($"[FineGrid] crumb load failed: {e.Message}"); _crumbFile ??= new(); }
-    }
-
-    // call under _lock; throttled by the caller
-    private static void SaveCrumbs(int major, int minor)
-    {
-        if (_crumbFile == null || _crumbSet == null) return;
-        var list = new List<int[]>(_crumbSet.Count);
-        foreach (long k in _crumbSet) list.Add(new[] { (int)(k >> 32), unchecked((int)k) });
-        _crumbFile[$"{major}_{minor}"] = list;
-        try
-        {
-            string json = System.Text.Json.JsonSerializer.Serialize(_crumbFile);
-            var paths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            if (!string.IsNullOrEmpty(Utils.ModDir))
-                paths.Add(System.IO.Path.Combine(Utils.ModDir, "dungeon_player_paths.json"));
-            var cwd = Environment.CurrentDirectory;
-            foreach (var b in new[] { System.IO.Path.Combine(cwd, "Persona 4 golden", "database"),
-                                      System.IO.Path.Combine(cwd, "database") })
-                if (System.IO.Directory.Exists(b))
-                { paths.Add(System.IO.Path.Combine(b, "dungeon_player_paths.json")); break; }
-            foreach (var p in paths)
-                try { System.IO.File.WriteAllText(p, json); } catch { }
-        }
-        catch { }
-    }
-
-    private static void OpenCrumbCell(Grid g, float wx, float wz)
-    {
-        // Crumbs erase DERIVED walls only (map paint, masks, tiles — the layers
-        // that can lie). MEASURED walls (scene mesh, grind stamps) survive:
-        // the ±1-cell opening around a 100u-quantized footstep is blunt enough
-        // to punch holes through a thin real railing walked on both sides.
-        g.WorldToCell(wx, wz, out int r, out int c);
-        for (int dr = -1; dr <= 1; dr++)
-            for (int dc = -1; dc <= 1; dc++)
-            {
-                int rr = r + dr, cc = c + dc;
-                if (!g.InBounds(rr, cc)) continue;
-                int i = rr * g.Cols + cc;
-                g.Base[i] = true; g.Crumb[i] = true;
-                if (!g.Meas[i]) g.Wall[i] = false;
-            }
-    }
-
+    // (The BREADCRUMBS — the player's walked spots, persisted in dungeon_player_paths.json and force-opened through the
+    // derived wall layers — were RETIRED 2026-12-25, Haru: this grid has not been built once in 525 logged sessions.)
 
     /// <summary>Is a straight world segment free of KNOWN walls? Used to VETO
     /// wall-blind fallback legs (coarse minimap / frontier) — driving a straight
@@ -402,7 +294,7 @@ internal static class DungeonGrid
                 g.WorldToCell(px + dx * step * 50f, pz + dz * step * 50f, out int r, out int c);
                 if (!g.InBounds(r, c)) return "edge of grid";
                 int i = r * g.Cols + c;
-                if (g.Wall[i]) return $"wall KNOWN at {step * 50}u ({(g.Meas[i] ? "measured" : "derived")})";
+                if (g.Wall[i]) return $"wall KNOWN at {step * 50}u ({(g.Meas[i] ? "measured" : "derived")})";   // lang: id
             }
             return "model says OPEN — a wall is MISSING here";
         }
@@ -410,7 +302,7 @@ internal static class DungeonGrid
 
     /// <summary>[PocketDiag] helper: ASCII map of the fine grid around (px,pz)
     /// — which layer claims each cell. P=player, #=measured wall, D=derived
-    /// wall, c=crumb-opened, .=walkable, space=outside base.</summary>
+    /// wall, .=walkable, space=outside base.</summary>
     internal static void LogGridPatch(float px, float pz)
     {
         lock (_lock)
@@ -419,7 +311,7 @@ internal static class DungeonGrid
             if (g == null) { Log("[PocketDiag] no grid"); return; }
             g.WorldToCell(px, pz, out int pr, out int pc);
             var sb = new System.Text.StringBuilder();
-            sb.AppendLine($"[PocketDiag] grid patch around cell ({pr},{pc}), cell={g.CellSize:F0}u, rows top→bottom = -Z→+Z:");
+            sb.AppendLine($"[PocketDiag] grid patch around cell ({pr},{pc}), cell={g.CellSize:F0}u, rows top→bottom = -Z→+Z:");   // lang: id
             for (int dr = -12; dr <= 12; dr++)
             {
                 sb.Append("  ");
@@ -434,7 +326,7 @@ internal static class DungeonGrid
                         if (dr == 0 && dc == 0) ch = 'P';
                         else if (g.Wall[i]) ch = g.Meas[i] ? '#' : 'D';
                         else if (!g.Base[i]) ch = ' ';
-                        else ch = g.Crumb[i] ? 'c' : '.';
+                        else ch = '.';
                     }
                     sb.Append(ch);
                 }
@@ -445,7 +337,7 @@ internal static class DungeonGrid
     }
 
     /// <summary>True when the current floor's full layout came pre-baked from
-    /// dungeon_floor_maps.json — the fine grid then knows every corridor, so
+    /// the game's own layout file (field\map\*.MAP, Native/FloorLayout) — the fine grid then knows every corridor, so
     /// wall-blind coarse legs and frontier exploration add nothing but grinding.</summary>
     internal static bool HasFloorMap { get { lock (_lock) return _mapWalk != null && _grid != null; } }
 
@@ -466,13 +358,12 @@ internal static class DungeonGrid
         => major >= 20 && major < 70 && !(major >= 40 && major <= 49 && minor == 0);
 
     // ── PRE-BAKED FLOOR LAYOUTS (2026-07-12 — the field\map\*.MAP decode) ─────
-    // dungeon_floor_maps.json = all 24 scripted floors' walkable cells extracted
-    // offline from the game's own f0XX_YYY.MAP files (the runtime minimap's
+    // all 24 scripted floors' walkable cells, read from the game's own f0XX_YYY.MAP files
+    // in GameData (FloorLayout.Cells; the offline-extracted sheet dungeon_floor_maps.json retired 12-30) (the runtime minimap's
     // pre-image; file[+4]==1 = walkable, proven by the 65/2 Ctrl+F8 correlation —
     // 86% byte-identical, 65/65 cells). On these floors the grid knows the WHOLE
     // layout from step zero: every walkable cell is Base, every other minimap
     // cell is WALL — no exploration, no grinding, no reveal needed.
-    private static Dictionary<string, List<int[]>>? _floorMaps;
     private static HashSet<int>? _mapWalk;    // current floor: set of r*COLS+c
     private static Dictionary<int, byte>? _mapMask;  // r*COLS+c → connectivity mask (+14)
     private static HashSet<int>? _mapRoom;    // cells belonging to multi-cell ROOM records (w/h > 1)
@@ -530,15 +421,12 @@ internal static class DungeonGrid
         _mapTile = null;
         try
         {
-            if (_floorMaps == null)
-            {
-                string path = Utils.DataPath("dungeon_floor_maps.json");
-                _floorMaps = !string.IsNullOrEmpty(path) && System.IO.File.Exists(path)
-                    ? System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, List<int[]>>>(
-                          System.IO.File.ReadAllText(path)) ?? new()
-                    : new();
-            }
-            if (_floorMaps.TryGetValue($"{major}_{minor}", out var cells) && cells != null && cells.Count > 0)
+            // the game's own layout file (12-30: the extracted sheet dungeon_floor_maps.json retired — Haru's rule, the game's data)
+            List<int[]>? cells = null;
+            if (Native.FloorLayout.IsScripted(major) && Native.GameData.Path(Native.FloorLayout.FileOf(major, minor)) is { } path
+                && System.IO.File.Exists(path))
+                cells = Native.FloorLayout.Cells(System.IO.File.ReadAllBytes(path));
+            if (cells != null && cells.Count > 0)
             {
                 _mapWalk = new HashSet<int>();
                 _mapMask = new Dictionary<int, byte>();
@@ -558,7 +446,7 @@ internal static class DungeonGrid
                 Log($"[FineGrid] floor map {major}_{minor}: {_mapWalk.Count} walkable cells pre-baked ({_mapRoom.Count} room cells)");
             }
         }
-        catch (Exception e) { Log($"[FineGrid] floor-map load failed: {e.Message}"); _floorMaps ??= new(); }
+        catch (Exception e) { Log($"[FineGrid] floor-map load failed: {e.Message}"); }
     }
 
     /// <summary>
@@ -721,7 +609,6 @@ internal static class DungeonGrid
             CellSize = cell, Cols = cols, Rows = rows,
             Base = new bool[cols * rows],
             Wall = new bool[cols * rows],
-            Crumb = new bool[cols * rows],
             Meas = new bool[cols * rows],
             Clear = new byte[cols * rows],
         };
@@ -843,6 +730,7 @@ internal static class DungeonGrid
                 }
         }
 
+#if DEBUG   // [MaskDiag] — a one-per-floor diagnostic, DEBUG only (review 3, #12)
         // [MaskDiag] TEMP (2026-07-13): does the RUNTIME minimap carry different
         // connectivity than the .MAP pre-image? The B6F scaffold barrier is
         // invisible to the file map — if the LIVE grid closes that edge, runtime
@@ -862,7 +750,7 @@ internal static class DungeonGrid
                     if (!MinimapTracker.ReadCellRawBytes(dr, dc, raw)) continue;
                     if (raw[0] == 0) { unpop++; continue; }        // not populated live
                     if (raw[10] != kv.Value && diffs.Count < 12)
-                        diffs.Add($"r{dr}c{dc} file={kv.Value:X2} live={raw[10]:X2}");
+                        diffs.Add($"r{dr}c{dc} file={kv.Value:X2} live={raw[10]:X2}");   // lang: id
                 }
                 Log(diffs.Count == 0
                     ? $"[MaskDiag] runtime masks match the file map ({unpop} cells unpopulated)"
@@ -870,6 +758,7 @@ internal static class DungeonGrid
             }
             catch (Exception e) { Log($"[MaskDiag] failed: {e.Message}"); }
         }
+#endif
 
         // TILE COLLISION stamps — the real sub-cell geometry (railings, scaffold
         // poles, room furniture) from the decoded hit models. Scripted floors:
@@ -943,16 +832,6 @@ internal static class DungeonGrid
             tileSegs += StampRoomPieces(g, rtw);
 
 
-        // BREADCRUMBS — player-walked ground outranks every DERIVED layer
-        // (map paint, tile geometry, edge masks). Where the player's feet have
-        // been IS walkable — but only against layers that can LIE. Measured
-        // geometry (the scene mesh, grind stamps) rasters AFTER this and wins.
-        EnsureCrumbsFor(major, minor);
-        int crumbs = 0;
-        if (_crumbSet != null)
-            foreach (long ck in _crumbSet)
-            { OpenCrumbCell(g, (ck >> 32) * 100f, unchecked((int)ck) * 100f); crumbs++; }
-
         // ★ MEASURED GEOMETRY — rasters AFTER the crumb layer on purpose
         // (2026-07-14): these triangles are the game's own collision (the
         // structure that physically stops the body — scene cache + master
@@ -993,8 +872,6 @@ internal static class DungeonGrid
                 bool havePP = !float.IsNaN(ppx2) && !float.IsNaN(ppz2);
                 var floor = new bool[g.Cols * g.Rows];
                 foreach (var t in _floorTris) FillTriangleInto(g, floor, t);
-                // Crumbs count as floor: player-proven ground IS lane.
-                for (int i = 0; i < floor.Length; i++) if (g.Crumb[i]) floor[i] = true;
                 // FLOOR decides where ground ENDS, not where it is (2026-07-15,
                 // the calibrated version of the user's floor design): the floor
                 // stream is SPARSE (~4 pieces per look vs dozens of walls), so a
@@ -1080,7 +957,7 @@ internal static class DungeonGrid
         _builtWalls2 = walls2;
         _builtStairsExempt = StairsAreTarget;
         Log($"[FineGrid] built {major}/{minor}: {g.Cols}x{g.Rows} cell={g.CellSize:F0} " +
-            $"explored={explored} baked={(_mapWalk?.Count ?? 0)} tileSegs={tileSegs} mapWalls={walls2} wallTris={_tris.Count} floorTris={_floorTris.Count} floorEdge={voidRing} crumbs={crumbs} doors={doorCarve} body={bodyR:F0}/{g.NeedClear}" +
+            $"explored={explored} baked={(_mapWalk?.Count ?? 0)} tileSegs={tileSegs} mapWalls={walls2} wallTris={_tris.Count} floorTris={_floorTris.Count} floorEdge={voidRing} doors={doorCarve} body={bodyR:F0}/{g.NeedClear}" +
             (stairCells > 0 ? $" stairMask={stairCells}" : StairsAreTarget ? " stairMask=off(target)" : "") +
             $" {sw.ElapsedMilliseconds}ms");
         return g;

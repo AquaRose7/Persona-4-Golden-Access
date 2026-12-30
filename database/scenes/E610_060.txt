@@ -1,0 +1,20 @@
+# E610_060: the Samegawa flood plain and riverbank, Naoto's Social Link rank 6; a second card, a buried digital watch.
+^Samegawa flood plain => The Samegawa flood plain. {player} and Naoto sit across the table of the rain shelter; a white card lies on it.
+^The Phantom Thief knows => Naoto's brow furrows, her eyes fixed on the card.
+^I don't think that's the sort => Naoto's eyes squeeze shut in a hearty laugh.
+^More cryptic this time => Naoto's eyes narrow as she looks over the card.
+^Banks" and "tree => Naoto's eyes light up and the words come fast.
+^A-Anyway => Naoto's eyes widen, eager.
+^I knew it => The Samegawa riverbank. Naoto and {player} stand on the grass under a big tree, a stone stairway climbing behind them.
+^Naoto holds a digital watch => Naoto holds out a small digital watch in an open palm.
+^This is pretty advanced => Naoto's eyes close, her chin lifted a little.
+^I've always loved => Naoto smiles with closed eyes.
+0:09.2 Naoto lowers the watch hand, looking at the ground.
+^Why...? => Naoto's gaze stays low, her face grave.
+^Huh...? => Naoto's eyes go wide and her cheeks redden.
+^Really... It's quite difficult => Naoto's eyes shut and her head tips down.
+@Like I'm still a child => Naoto's face is flushed; her eyes slide away from {player}.
+^I-It seems I've been => Naoto lifts her head, eyes darting aside, her cheeks still red.
+^Why don't you tell me => Naoto's eyes drop to a soft, shy smile.
+^...I wish I could => Naoto's eyes close and the smile turns gentle.
+0:19.6 Black closes in over the riverbank.

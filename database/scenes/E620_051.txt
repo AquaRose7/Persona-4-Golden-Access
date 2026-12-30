@@ -1,0 +1,7 @@
+# E620_051: the school's shoe-locker hall, Kou's Social Link rank 5 (variant); {player} finds that Kou's shoes are still in his box.
+0:00.2 The shoe-locker hall.
+^Yasogami High shoe lockers => {player} steps up to the rows of lockers and bends to look into one of the boxes.
+0:02.6 Two students in the school uniform stand in the doorway; exclamation marks flash over one head.
+^Kou's shoes are still in his box => {player} stands by the lockers, looking into the box.
+^It seems he is still at school => {player} straightens and steps away from the lockers.
+^You decided to go look for him => {player} turns toward the doorway.

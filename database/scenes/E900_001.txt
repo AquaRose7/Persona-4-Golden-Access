@@ -1,0 +1,20 @@
+# E900_001 (0:16): Yukiko's Social Link, a later visit; {player} comes to see Yukiko in the entrance hall of the Amagi Inn.
+0:00.1 A warm, dim hall with a polished plank floor and golden plaster walls, lit by small square wall lamps.
+^The Amagi Inn => At the left, a golden quilted sofa with three round cushions faces a dark TV on a black cabinet.
+^The Amagi Inn => Dark round vases of leafy greenery with pink blossoms stand on the floor, beside a dark lattice screen door and a tall white drinks cooler.
+^The Amagi Inn => {player} stands on the wooden floor, facing the door of the hall.
+@Welcome to => Yukiko stands before him with her hands folded at her waist; a small mark of surprise flashes above her head.
+^leaving tomorrow => Yukiko smiles gently, her head tilted.
+^I was thinking of spending today => Yukiko looks down and smiles, her eyes closed.
+^chuckle* But I failed => Yukiko laughs softly, one eye shut, and shakes her head.
+^You're so mean => Yukiko pouts, her cheeks puffed, and looks at {player} from the side.
+^That's it, I'm leaving town => Yukiko lifts her chin with a bold, bright smile.
+^chuckle* Just kidding => Yukiko laughs, eyes closed.
+^After I decided to stay here => Yukiko stands with her hands folded, her gaze lowered.
+^I never thought of things => Yukiko closes her eyes and breathes out.
+^But I've made my decision => Yukiko looks up with firm, steady eyes.
+^you'll be in my heart => Yukiko smiles softly, one hand resting against her chest.
+^Remember what Ameno-sagiri => Yukiko lifts her brows, her expression serious.
+@Thank you => Small orange flowers and yellow stars pop up over Yukiko's head.
+^U-Um, well => Yukiko's cheeks turn pink and she ducks her head, eyes shut.
+0:15.4 The screen fades to black.

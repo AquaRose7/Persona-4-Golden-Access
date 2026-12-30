@@ -1,0 +1,15 @@
+# E650_020 (0:12): Hisano's Social Link, rank 2; Hisano and {player} sit side by side on the Samegawa riverbank and she speaks of her husband.
+0:00.1 The Samegawa riverbank, {player} by the water.
+^But still => Hisano and {player} sit side by side on the grass, a stone stairway rising behind them.
+^remind me of him => Hisano turns toward {player} and studies his face with a fond, searching look.
+^he was a handsome man => She smiles with her eyes closed and nods to herself.
+@Haha... My husband => Hisano lowers her gaze, smiling softly.
+@smiles nostalgically => Hisano looks off into the distance, her eyes soft.
+^My husband passed away recently => Hisano's smile fades; she lowers her head.
+^Do I look like Death => She turns her face to {player} and waits for his answer.
+^I see... => Hisano gives a slow nod, her head bowed a little.
+^You feel you brushed against => Hisano keeps her eyes down, a sad smile on her lips.
+^When I'm with you => She raises her face, her eyes shining and unsure.
+^After all, I'm the one who => Hisano stops short and drops her gaze, her lips pressed together.
+^I'll see you later => She looks up at {player} with a small, tired smile.
+^You left Hisano => The screen fades to black.

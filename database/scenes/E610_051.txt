@@ -1,0 +1,9 @@
+# E610_051: the Dojima kitchen, Naoto's Social Link rank 5; the card is held over the stove and writing appears.
+0:00.4 The Dojima kitchen. {player} and Naoto stand at the counter by the stove.
+^As you toast the card => A white card is held over the flame of the stove; brown letters creep across it.
+^It really was invisible ink => Naoto bends close to the card, eyes wide.
+^A grown man, employing => Naoto's face twists in scorn and she shakes her head.
+^The card reads as follows => Naoto holds the scorched card up to read it.
+^"Eating letters with a red face" => Naoto frowns hard at the card, lips moving.
+^Yes, and the answer is => Naoto lifts her shoulders in a brief shrug.
+0:06.9 Black fills the screen.

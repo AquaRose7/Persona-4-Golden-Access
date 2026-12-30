@@ -1,0 +1,11 @@
+# E211_001 (0:37): a changing room inside the TV, May 18 after school; the four and Teddie stop before a white doorway.
+0:00.8 A long hall glowing deep red, tall wooden lockers with small numbered doors lining both walls.
+0:04.4 A pale-pink checkered carpet runs between round wooden stools with folded towels, toward a doorway blazing white at the far end.
+0:08.0 The four walk in, Teddie waddling behind, and halt before the white doorway.
+^awfully muggy => Pale steam drifts in the red light. Above the doorway runs a dark carved band of spiral crests, and a small lit window glows in a dark door on its left.
+^awfully muggy => White fluorescent lights sit flat in the low ceiling, and the lockers rise as dark walls beside the group, ending in shadow.
+^My glasses are fogging up => Yukiko bows her head, eyes closed.
+0:15.2 Yellow exclamation marks pop up over every head as they stiffen and face the glare.
+@Such well-defined pecs => The group stands rigid, staring into the white light.
+^W-Wait a sec => Yosuke twists his body away from the doorway, hand raised.
+^The nose knows => Teddie turns his big white head and grins widely, eyes round.

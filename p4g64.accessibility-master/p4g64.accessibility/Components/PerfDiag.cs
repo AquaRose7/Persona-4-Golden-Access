@@ -19,11 +19,8 @@ internal static class PerfDiag
         EnsureNamesLoop,   // full 1024-skill name-map rebuild attempts (should be ~1 EVER)
         ShuffleTextCap,    // ShuffleText 450C60 capture
         ConfigValCap,      // ConfigValueText 450C60 capture (ungated by design)
-        QuestCap,          // QuestMenu 450C60 capture
-        SLinkCap,          // SocialLinkDetail 450C60 capture
         CompendiumCap,     // CompendiumInfoText 450C60 capture
         GameOverCap,       // GameOverReader 450C60 capture
-        TvCap,             // TvListingsReader 450C60 capture
         VelvetDispatch,    // VelvetFusion dispatch hook (whole reader body)
         SpeechSay,         // Speech.Say total (Tolk IPC included)
         Count,

@@ -4,6 +4,10 @@ using static p4g64.accessibility.Utils;
 namespace p4g64.accessibility.Components.Battle;
 
 /// <summary>
+/// THE FALLBACK FOR A CHANGED CARD (restored 2026-12-26 under ShuffleCards, the one Shuffle Time reader — Haru: a card the Priestess
+/// changed was read "A changed card"; the game keeps a changed card's identity nowhere in the shuffle data — no texture path, no record
+/// — so the panel's own drawn text names it). It speaks NOTHING itself: ShuffleCards reads <see cref="LatestPanel"/> for a card it cannot
+/// resolve. Gated on ShuffleCards.Active (a cheap flag first: this hook runs thousands of times a second).
 /// Shuffle Time INFO-PANEL text reader (v1.3.5 — user's idea 2026-07-03, log-verified).
 /// The game renders the hovered card's identity as TEXT through the shared UI-text fn
 /// FUN_140450C60 (the QuestMenu/SocialLinkDetail pattern):
@@ -70,7 +74,7 @@ internal sealed unsafe class ShuffleText
         // FAST GATE — volatile reads only. Gated on the battle-UI STATE, not the struct
         // latch: a SKIPPED deal writes neither texture paths nor the panel map, so the
         // struct may never latch — the panel text must carry the reading alone then.
-        if (!ShuffleReader.ShuffleStateActive && !ShuffleReader.ShuffleActive)
+        if (!ShuffleCards.Active)
         {
             if (_wasActive)
             {
@@ -213,20 +217,22 @@ internal sealed unsafe class ShuffleText
         }
 
         var sb = new System.Text.StringBuilder();
-        if (categoryIdx == PersonaCategory) sb.Append("Persona ");
-        for (int i = 0; i < titles.Count; i++)
+        var said = new System.Collections.Generic.List<string>();
+        foreach (var title in titles)
         {
-            if (i > 0) sb.Append(", ");
             // "Lv18" → "level 18" (persona card third title line)
-            string t = titles[i];
-            if (t.StartsWith("Lv") && t.Length > 2 && char.IsDigit(t[2]))
-                t = "level " + t[2..];
-            sb.Append(t);
+            string t = title;
+            if (t.StartsWith("Lv") && t.Length > 2 && char.IsDigit(t[2]))   // lang: id
+                t = ModWords.Fill("bw.level", "level {n}", ("n", t[2..]));
+            said.Add(t);
         }
+        string head = Native.AffinityWords.Commas(said);
+        if (categoryIdx == PersonaCategory) head = ModWords.Fill("bw.sh.panel_persona", "Persona {names}", ("names", head));
         // The footer's table index, not its English text (2026-10-02 language audit).
         if (titles.Count > 0 && category != null && categoryIdx != PersonaCategory &&
             !string.Equals(titles[0], category, StringComparison.OrdinalIgnoreCase))
-            sb.Append(" card");        // "Strength card", "Priestess card" (arcana)
+            head = ModWords.Fill("bw.sh.panel_card", "{name} card", ("name", head));   // "Strength card", "Priestess card" (arcana)
+        sb.Append(head);
         if (_glyphs.Count > 0)
         {
             if (sb.Length > 0) sb.Append(". ");
@@ -236,18 +242,9 @@ internal sealed unsafe class ShuffleText
         if (composed.Length == 0 || composed == LatestPanel) return;
         LatestPanel = composed;
         LatestChangedTick = now;
+#if DEBUG
         Log($"[ShuffleText] panel: {composed}");
-
-        // NO-STRUCT fallback announcer (2026-07-04): when the struct never latched (a
-        // fully-skipped deal has no paths AND no panel map), the panel text itself is
-        // the whole reading — speak each new card as the player moves. When a struct
-        // IS latched, ShuffleReader's hover announce owns the speech (adds position,
-        // rank, tries) and this stays silent.
-        if (!ShuffleReader.ShuffleActive && GameHasFocus())
-        {
-            Log($"[ShuffleText] announce (no struct): {composed}");
-            Speech.Say(composed, interrupt: true);
-        }
+#endif
     }
 
     // Guarded ASCII read — RPM-based since 2026-07-27 (menu-heaviness fix): the

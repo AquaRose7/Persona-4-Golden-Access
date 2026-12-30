@@ -1,0 +1,15 @@
+# E322_001 (0:26): the school roof, 21 October lunchtime; the friends talk over the letter, then turn to the Culture Festival.
+^You showed everyone => The school roof again, in bright sunshine: solar panels, a chain-link fence, the fat pipe running along the low ledge.
+^You showed everyone => Yukiko now wears black tights under her gray skirt.
+^You showed everyone => {player} stands in the middle, seen from behind, the letter in hand. Naoto stands at the far left.
+^You showed everyone => Chie and Rise sit on the pipe, Yosuke behind them, arms crossed.
+^You showed everyone => Kanji leans on the ledge beside Yosuke, and Yukiko stands at the right.
+@Is this a warning => Naoto looks straight ahead, serious under her cap.
+@What a cliche => Chie rolls her eyes.
+^Ain't this just => Kanji scowls, eyes narrowed.
+^Did you show this => Yosuke tilts his head toward {player}, arms still crossed.
+0:11.9 The friends glance at one another and say nothing.
+^Whoa... I think Yosuke => Chie turns toward Yosuke with a grin.
+^Whatever it is => A small gray cloud puffs above Yosuke's head.
+^My schedule's still => Small yellow flowers drift above Rise, who smiles playfully at {player}.
+^Urgh... She just => A blue sweat drop slides down beside Chie's head.

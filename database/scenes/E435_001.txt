@@ -1,0 +1,17 @@
+# E435_001 (0:40): the Velvet Room, 20 March after school; Marie says goodbye, Igor and Margaret see {player} off.
+!5690 0:00.5 The Velvet Room glows blue again, seen from the bar end. Marie sits slumped on the far sofa, head bowed.
+!5690 0:04.0 Marie lifts her head slowly and looks across the room.
+^Welcome back => Marie stands up, her arms crossed, and meets {player}'s eyes.
+^But... There was nothing I could have done => Marie turns away, her striped legs apart, and faces the little round table.
+^Thank you so much => Marie walks to the table and stops; her body turns pale and see-through, a soft glow around her.
+@Please do not forget => White light swallows the room.
+!5690 0:14.0 The white fades. Igor and Margaret sit at the far table.
+?5690 0:15.6 The Velvet Room glows blue again; Igor sits at the far table, Margaret beside him.
+0:15.8 A star of white light blooms above the little table.
+0:18.6 The light swirls and sparkles over the table.
+^This will be the last time => Igor's wide eyes stay fixed ahead, his grin steady.
+^Soon, the fog will lift => Margaret raises one hand, her golden eyes calm.
+^Our destination is close at hand => Margaret holds her hand up, face composed.
+0:27.5 The room fills the view again: Igor leaning over his clasped hands, Margaret beside him.
+0:34.0 The room dims and whitens.
+0:36.0 White fills the screen.

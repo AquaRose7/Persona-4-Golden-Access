@@ -1,0 +1,26 @@
+# E680_020 (0:19): the Nakajima home study; tutoring, Shu's mother brings tea, Shu asks about college; Social Link rank 2.
+0:00.2 The Nakajima study. Shu stands by the low table, {player} beside him, Shu's mother by the door.
+^> You tutored Shu. => Shu sits at the desk, writing in a notebook; {player} stands close to his chair.
+^With regards to Question Four => Shu points at his notebook with the tip of his pencil, a frown on his face.
+@With regards to Question Four => {player} leans in over the desk and points at the page.
+0:02.5 {player} sits on a floor cushion at the low table; Shu's mother sits opposite.
+^Isn't this cheesecake delicious => Shu's mother smiles at {player}, hands together near the teacups; Shu watches from the desk, frowning.
+^Just like Shu-chan => Yellow sparkles float up beside Shu's mother.
+^...Stop it => Shu turns away from them, embarrassed, his eyes lowered.
+^But you're my pride and joy => Yellow flowers bloom beside Shu's mother as she presses her hands together.
+^So, [hero's first name]-kun, about Shu => Shu's mother leans toward {player}, her eyes wide behind her glasses.
+^I don't want him to ever have to => She speaks quickly, one hand moving as she talks.
+^Mom! => Shu grips his pencil, his brows drawn together.
+^That's right! He really is => Yellow flowers float up again by Shu's mother.
+0:08.0 {player} sits alone at the low table; the teacups are still there.
+^...If I get into a good college => Shu looks down at his desk, brows lowered, his face troubled.
+@I see. Then I should be aiming => Shu looks away, his mind elsewhere.
+^Well, I need to study => Shu bows his head over the desk.
+^Raison d'etre => Shu lifts his head and looks at {player}.
+@Er, never mind => Shu's shoulders droop and his gaze drops to the desk.
+^It's irrelevant => Shu looks straight ahead, then turns his face aside.
+^I only have Mom => His voice is low as he lowers his gaze and stays still.
+^The Tutored Student Social Link has reached => A card with a blue-green figure turns in the air in a burst of yellow shards.
+^Time's already up => Shu rises from the chair and faces {player} across the room.
+@Time's already up => {player} stays on the floor cushion by the low table.
+@I see. Well, until then => Shu nods, hands at his sides.

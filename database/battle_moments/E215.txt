@@ -1,0 +1,9 @@
+# E215 — the final stand (encounter 533). Written 2026-12-27 from the real fight (slot 12, test line "battle 533"), a picture at each
+# line. Words as her look (boss_looks em10E). She opens with Thousand Curses and Oho Ikazuchi (999 to all — the party withstands); her
+# lines come by the count of actions; the leader's only skill is Myriad Truths, which ends the fight. The game shows no banner and
+# sends no result record for that last blow: the feed says it from her HP reaching 0 (BattleFeed.SilentDefeat, 12-27, Haru's yes) —
+# "Haru used Myriad Truths." with its look (skill_looks 277), then her fall (skill_looks defeat:270).
+start => Before the party looms Izanami-no-Okami, the great tangle of twisted limbs of dark red and purple bone, torn white robes and black hair, her small, red, skeletal body at its center.
+^Impossible... Can the will of so few => Seen from above, her small, red, skeletal body reaches out from the middle of her torn white robes, spread wide like wings, a mass of black hair fanned out above her.
+^How can your powers rival mine => Seen from below, she rears back, her bony limbs raised high against a swirl of rainbow-colored stars.
+^Why...? Why don't you understand => Close, her small, red, skeletal body sits at the top of the tangle, arms spread, the torn white robes fluttering around her.

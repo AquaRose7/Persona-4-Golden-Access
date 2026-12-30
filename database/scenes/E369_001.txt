@@ -1,0 +1,19 @@
+# E369_001 (0:32): the hospital corridor, 3 December evening; Adachi brings bad news, Kanji grabs him, a nurse calls them to Nanako.
+^A nurse accompanied => The hospital corridor again, in dim blue-gray light. The friends wait along the wooden handrail beside a tall gray-green door.
+^A nurse accompanied => Teddie, Yosuke, Yukiko, Chie, Rise and Naoto stand in a row at the far end. {player} stands in front of them, back turned. Kanji waits apart at the right, by the windows.
+^Hey! Can't you do => Yosuke's face is tight, his mouth wide open, one hand clenched.
+^I'm thinking => Teddie's brows are drawn together, his blue eyes wide and anxious.
+^Dammit! Why does => Kanji glares, teeth bared.
+^Nanako-chan's gonna be okay => Chie's eyes are wide, her lips pressed tight.
+0:08.5 Adachi walks in from the left, hands at his sides, and stops in front of {player}.
+^U-Um => Adachi looks down, brows raised, his eyes unhappy.
+@And Dojima-san knows it => A gray scribble cloud puffs above Adachi's head.
+0:15.3 Kanji strides up to Adachi, jaw set, scowling.
+^I-I'm just telling => Adachi's eyes go wide, his hands half raised in front of him.
+0:18.5 Kanji grabs Adachi by the collar.
+^Hey, stop => Rise's mouth falls open.
+^What the...? => Kanji's grip slackens. He looks toward the door at the left.
+0:21.0 The door at the left has slid open. Everyone turns toward it.
+0:25.2 The nurse hurries through the doorway into the dark room.
+0:27.0 The friends crowd toward the open door.
+^No... Nanako-chan => Yukiko's eyes are shut, her head bowed.

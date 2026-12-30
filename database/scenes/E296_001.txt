@@ -1,0 +1,26 @@
+# E296_001 (1:01): Hagakure Ramen, 10 September, the last day of the school trip; the friends eat ramen and leave Teddie behind.
+^Shopping district in front => Inside a small ramen shop, everything glows amber under low lamps. Dark wooden walls on the left are covered with paper notices.
+^Shopping district in front => On the right, a pale tiled wall rises behind a long wooden counter of steaming bowls. A cook in a green headband stirs a huge pot.
+^Shopping district in front => Round red-topped stools line the counter. Square wooden tables with chopsticks, a pepper pot and menu cards fill the floor opposite.
+^Shopping district in front => High at the back, a small TV shows a green landscape, beside a faded poster of a woman and shelves of boxes.
+^Mmmm! Oh man => Yukiko, Rise, Chie and Naoto sit along the counter over steaming bowls, Teddie's round red back on the stool at the far end.
+^Mmmm! Oh man => {player} and Kanji eat at the table in front, Kanji hunched low over his bowl.
+^Um... What happened last night => Yukiko closes her eyes and lowers her head with a troubled frown.
+0:03.6 Chopsticks clatter and steam drifts up from the bowls while the cook ladles broth behind the counter.
+^Ahh, this flavor never changes => Small orange flowers drift above Rise, who smiles over her bowl.
+0:08.2 A young man in a white cap, gray T-shirt and black trousers walks behind the stools and stops at the left.
+^The Hagakure Bowl's a normal => Rise's eyes go wide and she leans forward, dismayed.
+^Hey, is it okay => At the back, Yosuke stands with his arms folded.
+0:16.0 Rows of signed paper boards hang on the dark wall above the counter shelves.
+0:19.4 Blue sweat drops spring up around Teddie and the others.
+0:22.4 Yukiko searches the counter in front of her; her bowl is gone.
+^You little liar => Yosuke scowls at Teddie, mouth open.
+^I was going to finish mine => A gray cloud of gloom hangs over Yukiko, who has closed her eyes and bowed her head.
+^I'm sorry to interrupt => Naoto looks up from the counter, expression grave.
+0:34.6 Kanji pushes back from the table and strides toward Teddie's stool.
+^Are you serious => A yellow exclamation mark and question mark pop up beside Rise.
+^Urrrp => Teddie's round face droops, eyes half shut, sweat on his brow.
+0:43.2 Blue sweat drops spring up over the friends, all gazing at Teddie.
+0:47.4 Naoto leaves the counter and walks off; Yukiko slides down from the next stool.
+0:52.4 One by one the friends walk away from the counter, leaving Teddie slumped on his stool.
+0:57.3 Yosuke presses his palms together as if in prayer, and the screen fades to black.

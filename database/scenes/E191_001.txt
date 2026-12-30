@@ -1,0 +1,14 @@
+# E191_001 (0:41): the Dojima living room, 5 May evening; Dojima comes home with presents, then they eat.
+^The prime suspect => The Dojima living room at night again: dim light on the green tatami, a low table with two small glasses, a pink cushion by the dark blue curtains.
+^The prime suspect => {player} kneels at the table beside Nanako, who sits on her purple cushion.
+0:06.0 Dojima crosses behind the table with a JUNES paper bag and sits beside Nanako.
+^Oh, um, my big bro => Nanako smiles with her eyes closed.
+^Oh, that's a Junes bag => Nanako's eyes go wide as she looks at the bag.
+0:13.4 Dojima holds a wrapped package out to Nanako.
+^Haha, it took me a while => Nanako holds up a white T-shirt printed with a red-and-white round picture.
+0:20.6 Dojima leans across the table and passes a second package to {player}.
+0:23.0 {player} unfolds it and lifts out a pair of dark swim trunks, holding them up by the waistband.
+^I thought you might need one soon => Dojima grins at Nanako and {player}.
+0:29.0 Nanako stands and walks off across the room.
+0:33.3 They eat round the crowded table; the TV glows behind.
+0:36.8 Nanako eats from a bowl; Dojima and {player} hold rice bowls and chopsticks.

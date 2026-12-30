@@ -1,0 +1,14 @@
+# E397_001 (0:08): Nanako's hospital room, 4 December daytime; the friends plan to question the town.
+^Nanako-chan looks like => The hospital room again, olive green and cream, blinds shut, the drip stand and monitor beside the bed.
+^Nanako-chan looks like => The friends stand packed around it, {player} among them, looking down at the bed.
+^Nanako-chan looks like => A girl lies in the bed under a white sheet, small and still, eyes shut.
+@Nanako-chan looks like => Yukiko lowers her eyes and her mouth tightens.
+^last place we saw Teddie => Chie turns her head toward the others, brows drawn together, and her worried look drops to the floor.
+^Tch... How can he => Kanji scowls, a small gray cloud of annoyance rising above his head.
+^police consider the matter closed => Naoto faces the bed, hands at the sides, and speaks evenly, eyes fixed ahead.
+^Let's revisit Saki-san => Naoto looks around the group and gives a small, firm nod.
+^But it's been over six months => Chie frowns and tilts her head, doubtful.
+^I know, but we can't give up => Yosuke steps forward, fist half raised, his face set and earnest.
+@meet up in the evening => The friends nod one after another, heads turning toward {player}.
+^I hope we can find out => Yukiko glances at the bed and clasps her hands in front of her.
+0:06.4 The room fades to black.

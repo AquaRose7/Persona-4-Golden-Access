@@ -1,0 +1,15 @@
+# E448_524 (0:25): a mountain road in snow, 12 February; Yosuke, Teddie, Kanji and {player} (boys' path) see a cottage.
+0:01.0 A mountain road in snow, dim and blue-gray: trampled snow, bare dark trees scattered across the slope, a dim mist beyond.
+0:02.5 Kanji, Yosuke and {player} trudge along it in the falling snow; Kanji and {player} carry skis, Yosuke an orange snowboard.
+@I'm here => At the left edge of the road, a round lump caked white with snow is Teddie in his bear suit, hunched, his skis dragging.
+^snore => Blue Z marks float up beside snow-caked Teddie as he nods off.
+^He JUST said not to fall asleep => A red anger mark pops up above Yosuke's head.
+^Hey, doesn't that look like a cottage => Kanji's head lifts, small white marks bursting beside it.
+^Great, and now he's hallucinating => A gray scribble cloud puffs beside Yosuke.
+^Ooooh! That is indeed => Ahead, a wooden cottage with a deep cap of snow stands beside a black rock face.
+^Ooooh! That is indeed => Yellow exclamation marks flash over the three of them.
+0:22.0 They set off toward it, Teddie hunched in front, plastered white with snow.
+^Such overconfidence => A gray scribbled cloud hangs above the snow-caked Teddie as he speaks, eyes drooping.
+^Quit saying shit => Yosuke's brows pull together and his mouth opens in a sharp protest.
+^Snow... hut => Teddie's eyes droop, his mouth slack and puzzled.
+^It's no use => A gray scribbled cloud hangs above Teddie as Yosuke looks on, brow furrowed.

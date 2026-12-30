@@ -1,0 +1,21 @@
+# E226_503 (0:56): the shopping street (south), June 8 evening in rain; Dojima gives {player} his old scooter.
+^You take the license exam => A narrow shopping street at night, in steady rain. It is almost black; only the wet ground and a few edges catch any light.
+^You take the license exam => A pavement of dull pinkish-brown square tiles runs along the near side, with a curved metal railing post rising at its edge.
+^You take the license exam => Beyond it lies dark asphalt with white painted lettering, and across the road low shopfronts stand as black shapes under heavy eaves.
+^You take the license exam => {player} and Yosuke stand side by side on the pavement, seen from behind.
+0:02.2 Thin lines of rain streak through the dark; the two stand still, facing the street.
+^Hehe, we passed => Yosuke turns to {player} with a wink and a wide grin, orange flowers bursting beside his head.
+0:08.0 Across the road, a white four-wheel-drive car waits as a man cycles past.
+0:11.2 Yosuke whirls toward the street, a spiky burst of marks over his head.
+0:14.4 Dojima waits on the dark pavement edge, a hand at his mouth.
+0:23.2 Dojima straightens; a yellow exclamation mark flashes over his head as he stares at the two.
+0:29.6 Yosuke turns and strides away down the pavement, leaving {player} facing Dojima.
+0:37.4 A silver-white scooter with a round headlight stands beside Adachi.
+^Shut up, Adachi => Dojima rounds on Adachi, scowling, mouth open mid-shout.
+0:46.2 Adachi trudges off along the pavement and out of sight, leaving {player} and Dojima beside the scooter.
+^Don't tell Nanako => Dojima grins crookedly, his head tilted toward {player}.
+0:53.4 A burst of white marks flashes above {player}'s head as the scene fades to black.
+^starting to sound like Nanako => Four small white marks flick above {player}'s head.
+^I give up => A yellow question mark floats up over Dojima's head.
+^I thought I might someday => Three white spark lines flash above Dojima's head.
+^Dojima is laughing => A green musical note bobs above Dojima as he laughs.

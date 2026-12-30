@@ -1,0 +1,9 @@
+# E201 — the castle's first Shadow fight (encounter 513). Written 2026-12-27 from the real fight (slot 12, test line "battle 513"),
+# a picture at each line; the HP lines reached by setting the boss's HP in the test game (tools/boss/boss_hp.py). Words as her look
+# (boss_looks em101). A friend's lines that play only when he is in the party add nothing on screen of their own.
+start => Purple steel scaffolding and red girders cross the dark high above a wide red carpet with a gold-patterned border, laid over a black and white checked marble floor.
+^I am a shadow => Seen from below, Shadow Chie, a woman in yellow armor and a tall, pointed yellow helmet with a small face drawn on it sits high above, golden chains running from her hands down to gray figures beneath her, a black cape of long strands spread behind.
+^Then you're gonna pay the price => Seen whole, she sits on a heap of gray, faceless girls in school uniforms bound in golden chains, her black cape and its curved silver blades spread across the floor around them; old televisions showing static hang in the scaffolding behind.
+^Looks like you won't understand => Closer: she sits with her legs crossed on a kneeling gray girl with glowing yellow eyes, the golden chains running from her fist to the girl's collar, the red whip in her other hand.
+^Ahahaha, how lame => The gray girls under her stand on one another's shoulders in a chained column, and her long red whip trails down across the carpet toward the party.
+^Ngh... Don't make fun of me => She slumps forward on her perch, helmet bowed, and the blades of her cape sag low across the floor.

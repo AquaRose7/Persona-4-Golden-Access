@@ -1,0 +1,38 @@
+# E269_001 (0:26): the Junes Food Court, July 11 after school; the group talks over Mr. Morooka's death until Naoto walks up.
+^Finals are next week => The Junes Food Court again: under the blue scalloped awning, a long dark wooden table with benches stands before the notice board and the round white tables.
+^Finals are next week => The friends sit along it with bottles of juice between them: Chie, Yosuke, Yukiko, Kanji, Teddie, {player} and Rise.
+^Finals are next week => Rise is in the Yasogami summer sailor uniform now: a white short-sleeved blouse with a black collar and yellow neckerchief, over a gray plaid skirt.
+^Finals are next week => A blue sweat drop slides down beside Chie as she slumps.
+^It's been a while => A gray scribble cloud puffs up over her head.
+^Ahaha => Rise laughs, hand at her mouth.
+0:02.2 Heads turn along the table; question marks pop up above three of them.
+^Sorry... I'm not laughing => Rise shakes her head with a warm, apologetic smile.
+^Too bad we met => Chie gives a lopsided shrug.
+^What do you guys think => Yosuke leans an elbow on the table, frowning.
+^If this person had been inside => Teddie lifts his head and taps his nose.
+^I really wonder about the culprit => Yukiko lowers her eyes, brows drawn.
+^Hope it wasn't personal => Kanji scowls, arms folded across his chest.
+^There are too many people who hold grudges => Rise shuts her eyes for a moment.
+^Haha... You sound like you speak => A blue sweat drop slides beside Chie again as she grins uneasily.
+^Uurgh => A gray scribble cloud swirls above Chie as she clutches her head.
+^Y'know, to be honest => Yosuke stares at the table, jaw tight.
+^I can't forgive the killer => Yosuke clenches his fist on the table.
+^Well, we'll do what we can => Chie sits up straight and pumps a fist.
+0:10.6 Naoto walks up to the table from the right, hands at the sides, and stops beside {player}.
+^Y-You => Kanji whips his head round, eyes wide.
+^There is no need to examine => Naoto stands straight and still, cap pulled low, gaze steady on the group.
+^I'm on this case => Chie and Yosuke stare up at Naoto, mouths open.
+^As to his name => Naoto's eyes sweep over the table, hands folded behind his back.
+^Your "game" will soon => Naoto speaks coolly, chin level, eyes half closed.
+@Aren't you the one who thinks => A burst of white marks and an orange question mark appear above Naoto's head.
+^I don't care if you're a special investigator => Rise leans forward over the table, eyes hard, fingers tight on the edge.
+^One of the victims => Yosuke clenches both fists, his voice low and rough.
+^Y-Y-Yosuke => Teddie turns to him, wide-eyed.
+^That may be quite true =>  Naoto lowers his head, his cap's brim hiding his eyes.
+^Oh, I get it => Yosuke winks sharply and smirks, a few small orange sparks flickering by his head.
+^Detectives normally aren't involved => Naoto keeps his eyes closed, speaking quietly.
+^Kanji: ...... => Kanji glares at Naoto, silent, brows low.
+0:21.2 Naoto turns and walks off along the table, back straight, and out of sight.
+^What was that about => Chie frowns toward the empty path, palms open on the table.
+^Who knows => Yosuke slumps back with a long sigh.
+0:25.0 The screen fades to black.

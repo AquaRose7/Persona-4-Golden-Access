@@ -1,0 +1,19 @@
+# E231_001 (0:25): the school camp, 17 June at night; Chie and Yukiko slip into Yosuke and {player}'s tent as Mr. Morooka patrols.
+0:00.4 {player} and Yosuke sit by the lantern.
+^Hey... Are you guys => In the tent again, Kanji's mat is empty. {player} sits cross-legged at the left; Yosuke sits at the right.
+^What're you doing here => Yosuke stares, wide-eyed and startled.
+^A-Alright, hurry => Blue sweat drops fly beside Yosuke's head as he squeezes his eyes shut.
+0:04.9 Chie and Yukiko sit at the right; the four form a ring.
+^Well, it's Kanji-kun => Yukiko lowers her eyes.
+^That's all. Right => Chie gives a stiff smile and winks.
+^Huh? Y-Yeah => Yukiko gives a small, stiff smile.
+^Listen up => Four yellow exclamation marks burst over the group.
+^H-Hey, turn the light => Yosuke stares, mouth open.
+0:12.6 The lantern goes out. Four dim shapes sit very still.
+^Huh...? Ahhh => A white burst of marks flashes above {player}'s head.
+^Yessir => Yosuke's eyes go wide as he answers in a rush.
+0:20.4 The lantern is lit again. The four slump.
+^There goes a couple => A gray scribble cloud swirls above Yosuke's head as he sighs, eyes shut.
+^Hey, this is you guys => A red anger mark flashes above Yosuke.
+^Wh-What else were we => A red anger mark flashes beside Chie as she glares.
+^What're you so pissed => A blue sweat drop slides down beside Yosuke as he winces.

@@ -1,0 +1,11 @@
+# E540_040 (0:25): the rain shelter on the Samegawa flood plain, any day; Yukiko's rank 4 scene, her homemade boxed lunch, Nanako passes by.
+0:00.4 The rain shelter on the Samegawa flood plain.
+^Yukiko handed you => {player} and Yukiko sit side by side on the bench at the table, a red lunch box open in {player}'s hands.
+^You were finally able to swallow => A blue sweat drop slides down beside {player}'s head.
+@What are you doing => Nanako steps up beside the bench from the right.
+^Ooh, I want some => Small marks burst above Nanako's head as she leans in.
+^Oh. If you make a good one => Nanako closes her eyes in a bright smile.
+^Yay! I'm rooting for you => Yellow flowers float above Nanako's head.
+@I'm going to Mai-chan's house => Nanako turns and walks off to the right, out of the shelter.
+^You can sense that Yukiko is relying => {player} and Yukiko sit alone on the bench.
+^You handed Yukiko the rest => Black fills the screen.

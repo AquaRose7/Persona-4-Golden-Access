@@ -1,0 +1,2 @@
+# E465_001 (0:03): {player}'s room in the early morning, the morning message about the fog (its line depends on the date).
+0:00.1 {player}'s room; {player} stands by the door.

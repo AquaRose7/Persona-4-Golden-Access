@@ -41,6 +41,8 @@ internal unsafe class SkillReplaceMenu : IDisposable
     // replace screen is up (otherwise its camp Item poll bleeds a stale "name. HP. SP." through).
     private static long _lastActiveMs = -10000;
     internal static bool RecentlyActive => Environment.TickCount64 - _lastActiveMs < 300;
+    /// <summary>The row last said (I J K L read it over the battle results — Haru 12-27: they read the result rows while it was open).</summary>
+    internal static volatile string? LastLine;
 
     // FUN_140428D80(p1, p2, p3, menu, p5, p6, p7, p8). p2 is a full pointer for
     // the SPECIAL row (p5=0: the S.Link/incoming-skill row passes a context
@@ -90,6 +92,92 @@ internal unsafe class SkillReplaceMenu : IDisposable
         PerfDiag.End(PerfDiag.B.SkillRepRow, t0);
     }
 
+    // ── REORDER SKILLS (camp menu leftovers, 2026-12-29; Haru: "making the reorganize the skills accessible" and the next-level skill read
+    // in the wrong slot) ── the same drawer's struct, live on Ukobach (2 skills) and Takehaya Susano-o (8): +0x04 the cursor = the eight
+    // SLOTS (0-3 the left column, 4-7 the right; empty ones included) and 8 = the NEXT LV box; +0x68 the skills, +0x0A + i*0xC their ids;
+    // +0x6B = the PICKED slot as a BIT (slot 0 = 1, 2 = 4, 5 = 32 — live 12-29, Haru: "it might say the wrong skill or nothing": the first
+    // reading took it for slot + 1; 0 = none: Space picks, Space on another slot swaps the two, Back drops the pick); +0x6E the next level's
+    // skill, +0x1EC its level. The old reading took "cursor == skill count" for the next skill: a persona with free slots heard it on
+    // its first EMPTY slot and nothing on the box itself.
+    private int _pickedWas = -1;
+    private readonly short[] _pickSkills = new short[8];
+    private long _swapCheckUntil;
+    private bool _lineSinceDrop;                   // a slot was said after the pick cleared (Back moved the cursor): no second time
+
+    private void ReadReorder(nint menu, int count, int cursor)
+    {
+        if (count < 0 || count > 8 || cursor < 0 || cursor > 8 || !IsReadable(menu, 0x1F0)) return;
+        var skills = new short[8];
+        for (int i = 0; i < 8; i++) skills[i] = i < count ? *(short*)(menu + 0x0A + i * 0xC) : (short)0;
+        int picked = *(byte*)(menu + 0x6B);
+        long now = Environment.TickCount64;
+        if (_pickedWas < 0) _pickedWas = picked;
+        if (picked != _pickedWas)
+        {
+            if (picked != 0 && _pickedWas == 0)
+            {
+                Array.Copy(skills, _pickSkills, 8);                            // every pick: the swap is judged against THIS list
+                _swapCheckUntil = 0;
+                _pickedWas = picked;
+                int slot = Native.ReorderRules.PickedSlot(picked);
+                string? nm = slot is >= 0 and < 8 ? SkillName(skills[slot]) : null;
+                SayReorder(ModWords.Fill("camp.reorder.picked", "{skill}, picked", ("skill", nm ?? ModWords.Get("camp.reorder.empty", "Empty"))));
+                return;
+            }
+            if (picked == 0 && _pickedWas != 0) { _swapCheckUntil = now + 300; _lineSinceDrop = false; }   // a swap or a dropped pick: the list may change a frame late
+            _pickedWas = picked;
+        }
+        if (_swapCheckUntil > 0)
+        {
+            if (Native.ReorderRules.Swapped(_pickSkills, skills) is var (sa, sb))
+            {
+                _swapCheckUntil = 0;
+                _lastCursor = cursor;
+                string empty = ModWords.Get("camp.reorder.empty", "Empty");
+                SayReorder(ModWords.Fill("camp.reorder.swapped", "{a} and {b} swapped", ("a", SkillName(sa) ?? empty), ("b", SkillName(sb) ?? empty)));
+                return;
+            }
+            if (now > _swapCheckUntil) { _swapCheckUntil = 0; if (!_lineSinceDrop) _lastCursor = -1; }   // the pick dropped (Back): the slot you are on, once
+        }
+        if (cursor == _lastCursor) return;
+        _lastCursor = cursor;
+        string line;
+        if (cursor == 8)
+        {
+            int next = *(ushort*)(menu + 0x6E), level = *(short*)(menu + 0x1EC);
+            if (SkillName(next) is not { } nn) return;
+            line = ModWords.Fill("camp.reorder.next", "Next level {level}: {skill}", ("level", level), ("skill", nn));
+            if (SkillHelp(next) is { } nd) line += ". " + nd;
+        }
+        else if (cursor < count && SkillName(skills[cursor]) is { } nm)
+        {
+            line = SkillHelp(skills[cursor]) is { } d ? $"{nm}. {d}" : nm;
+            line += ". " + ModWords.Of(cursor + 1, 8);
+        }
+        else line = $"{ModWords.Get("camp.reorder.empty", "Empty")}, {ModWords.Of(cursor + 1, 8)}";
+        _lineSinceDrop = true;
+        SayReorder(line);
+    }
+
+    private static void SayReorder(string line)
+    {
+        LastLine = line;
+        Speech.Say(line, interrupt: true);
+    }
+
+    private static string? SkillName(int id)
+    {
+        if (id < 1 || id > 1024) return null;
+        string n = Skill.GetName(id);
+        return string.IsNullOrEmpty(n) || n.StartsWith("?") ? null : n;
+    }
+
+    private static string? SkillHelp(int id)
+    {
+        string d = Skill.GetDescription(id);
+        return string.IsNullOrWhiteSpace(d) || IsDummyText(d) ? null : d.TrimEnd('.', ' ');
+    }
+
     // ── Incoming-skill NAME capture (2026-07-06, v1.4.0 bug 2) ───────────────
     // For NON-level-up flows (S.Link / book / scooter) the menu struct does NOT
     // hold the incoming skill (see the header). The one reliable source is what
@@ -121,7 +209,7 @@ internal unsafe class SkillReplaceMenu : IDisposable
         {
             if (!RecentlyActive)
             {
-                if (_capWasActive) { _capWasActive = false; _drawnSkills.Clear(); _resolvedIncoming = 0; _wantNames = false; }
+                if (_capWasActive) { _capWasActive = false; _drawnSkills.Clear(); _resolvedIncoming = 0; _wantNames = false; _pendingIncomingSince = 0; }
                 return ret;
             }
             _capWasActive = true;
@@ -175,18 +263,32 @@ internal unsafe class SkillReplaceMenu : IDisposable
     }
 
     private static bool IsDummyText(string s)
-        => System.Text.RegularExpressions.Regex.IsMatch(s.Trim(), @"^Skill[0-9A-Fa-f]{3}$");
+        => System.Text.RegularExpressions.Regex.IsMatch(s.Trim(), @"^Skill[0-9A-Fa-f]{3}$");   // lang: id
 
     private void Read(nint menu)
     {
         if (!IsReadable(menu + 0x68, 2)) return;
         int count = *(short*)(menu + 0x68);
         int cursor = *(byte*)(menu + 0x04);
+        // In the camp's Persona and Status screens this drawer IS Reorder Skills (camp menu leftovers, 12-29): its own reading
+        if (CommandMenus.PlayerMenu.IsMenuOpen && CommandMenus.PlayerMenu.Focus is 3 or 4 && !FieldTracker.InBattle)
+        {
+            _lastActiveMs = Environment.TickCount64;
+            // the panel draws its skill grid with this same drawer: only Reorder Skills itself speaks (PlayerMenu names it: +0x64 / +0x3E = 32);
+            // outside it everything starts afresh, so going back into the reorder on the same slot speaks again (review 12-29 #5, live)
+            if (menu != _lastMenu || CommandMenus.PlayerMenu.Pane is not ("camp.persona.reorder" or "camp.status.reorder"))
+            {
+                _lastMenu = menu; _lastCursor = -1; _pickedWas = -1; _swapCheckUntil = 0; LastLine = null;
+                return;
+            }
+            ReadReorder(menu, count, cursor);
+            return;
+        }
         if (count < 1 || count > 16 || cursor < 0 || cursor > count) return;
         _lastActiveMs = Environment.TickCount64;   // overlay is up → mute the camp poll
 
         bool freshMenu = menu != _lastMenu;
-        if (freshMenu) { _lastMenu = menu; _lastCursor = -1; }
+        if (freshMenu) { _lastMenu = menu; _lastCursor = -1; _pendingIncomingSince = 0; LastLine = null; }   // hold reset (review 5, R5-4); no earlier row (merge review 12-27 #4)
 
         if (cursor == _lastCursor) return;
         _lastCursor = cursor;
@@ -198,12 +300,12 @@ internal unsafe class SkillReplaceMenu : IDisposable
             // A current skill (the 8-slot array: id at 0x0A + i*0xC).
             if (!IsReadable(menu + 0x0A + cursor * 0xC, 2)) return;
             int id = *(short*)(menu + 0x0A + cursor * 0xC);
-            string nm = (id >= 1 && id <= 1024) ? Skill.GetName(id) : $"Skill {cursor + 1}";
+            string nm = (id >= 1 && id <= 1024) ? Skill.GetName(id) : ModWords.Fill("num.skill", "Skill {n}", ("n", cursor + 1));
             string desc = (id >= 1 && id <= 1024) ? Skill.GetDescription(id) : "";
             if (IsDummyText(desc)) desc = "";   // never speak a "Skill06D" placeholder
             body = string.IsNullOrEmpty(desc)
                 ? $"{nm}. {cursor + 1} of {count}"
-                : $"{nm}. {desc}. {cursor + 1} of {count}";
+                : $"{nm}. {desc.TrimEnd('.', ' ')}. {cursor + 1} of {count}";
         }
         else
         {
@@ -219,9 +321,9 @@ internal unsafe class SkillReplaceMenu : IDisposable
                 if (string.IsNullOrEmpty(nnm) || nnm.StartsWith("?")) return;
                 string nds = Skill.GetDescription(nx);
                 if (IsDummyText(nds)) nds = "";   // never speak a "Skill06D" placeholder
-                Speech.Say(string.IsNullOrEmpty(nds)
-                    ? $"Next level skill: {nnm}."
-                    : $"Next level skill: {nnm}. {nds}.", interrupt: true);
+                string next = ModWords.Fill("skill.next", "Next level skill: {skill}.", ("skill", nnm));   // the leftovers 12-30: English everywhere before
+                LastLine = string.IsNullOrEmpty(nds) ? next : $"{next} {nds.TrimEnd('.', ' ')}.";
+                Speech.Say(LastLine, interrupt: true);
                 return;
             }
             // FULL persona — the real replace screen. ONE RULE FOR BOTH FLOWS (2026-09-04,
@@ -309,7 +411,7 @@ internal unsafe class SkillReplaceMenu : IDisposable
             Log($"[SkillRepDiag] {(battle ? "battle" : "field")} major={FieldTracker.CurrentMajor} " +
                 $"count={count} lvlNext={lvlNext}({Skill.GetName(lvlNext)}) current=[{string.Join(",", current)}] " +
                 $"pool=[{pool.ToString().TrimEnd()}] floor={now - _poolFloorMs}ms ago -> {nid}({Skill.GetName(nid)}) via {via}" +
-                (via.StartsWith("FALLBACK") && _holdFirstLvlNext != lvlNext
+                (via.StartsWith("FALLBACK") && _holdFirstLvlNext != lvlNext   // lang: id
                     ? $" ⚠ +0x6E CHANGED during the hold: first frame {_holdFirstLvlNext}({Skill.GetName(_holdFirstLvlNext)})" : ""));
             _poolFloorMs = now;   // everything drawn so far belongs to THIS prompt — fence it off for the next one
             _pendingIncomingSince = 0;
@@ -318,9 +420,10 @@ internal unsafe class SkillReplaceMenu : IDisposable
             string nm = Skill.GetName(nid);
             string desc = Skill.GetDescription(nid);
             if (IsDummyText(desc)) desc = "";   // never speak a "Skill06D" placeholder
-            body = string.IsNullOrEmpty(desc) ? $"{nm}." : $"{nm}. {desc}.";
+            body = string.IsNullOrEmpty(desc) ? $"{nm}." : $"{nm}. {desc.TrimEnd('.', ' ')}.";
         }
 
+        LastLine = body;
         Speech.Say(body, interrupt: true);
     }
 

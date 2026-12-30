@@ -1,0 +1,26 @@
+# E580_020 (0:25): Chinese Diner Aiya, any day after school; Kanji's rank 2 scene, a policeman needles him and he speaks of his mother.
+0:00.3 Chinese Diner Aiya. Kanji and {player} sit side by side on stools at the long counter.
+^Man, I'm starving => Kanji turns his scowl toward {player} as he grumbles about the food.
+0:02.8 A lean man with short brown hair, in a gray suit and a yellow tie, steps in through the glass door at the back.
+^Aren't you Kanji Tatsumi => The man in gray stands behind them, looking down at Kanji.
+^Can't you tell => Kanji twists round on his stool and scowls up at him.
+^Just what I said => The officer keeps his stance, calm and level-eyed.
+^Well maybe => Kanji glares up at him, mouth wide in a sneer.
+^Y-You need to fix => The officer's face tightens in a frown.
+^I didn't... => Kanji turns his glare aside.
+^I'm gonna eat somewhere else => The officer lets his shoulders drop and turns away.
+0:12.0 The officer walks back out through the glass door at the back.
+^Asshole => Kanji scowls after him, turned on his stool.
+^Meh, I'm used to it => The anger drains from Kanji's face.
+^Sorry for gettin' => Kanji's brow knits; he looks at {player}, uneasy.
+^I really am just => Kanji's eyes drop to the counter.
+^She's always apologizing => Worry settles on Kanji's face.
+^I-I know, but => Kanji shifts on his stool, uncomfortable, looking away.
+^Or so I thought => Kanji's frown lifts and his eyes come back to {player}.
+^use this power => Kanji grins, his eyes bright.
+^let's get to it => Kanji beams, sure of himself.
+^Hey Chief => Kanji turns on his stool toward the counter, calling to the man in white behind the counter.
+^You ordered something => The owner, a man with dark hair under a small white cook's cap, in a white tunic, looks over at Kanji.
+^I told you not to call me => Kanji glares at the owner, mouth wide.
+^Oh, uh, well => Kanji's anger falters; his eyes go wide.
+^RENOVATE => Kanji's glare turns fierce again.

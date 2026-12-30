@@ -1,0 +1,11 @@
+# E340_001 (0:18): the Dojima living room, 31 October evening; Nanako watches the news and falls ill.
+^It's cold today => The Dojima living room again, dim at night; Nanako kneels at the low table with a steaming cup, {player} across from her.
+^It's cold today => In the corner the small TV glows green-blue.
+^Now for our next story => On the TV a newsreader in a dark suit sits before a pale blue-green backdrop.
+^...Achoo => Nanako's eyes squeeze shut as she sneezes.
+^My head hurts => A gray scribble cloud floats over Nanako's head; her cheeks are flushed.
+0:03.9 {player} rises and walks off toward the TV.
+0:06.5 He returns and kneels beside Nanako, leaning close.
+^You gave Nanako some medicine => A dim room: Nanako lies under an orange blanket, her head on a pink pillow, {player} kneeling at her side.
+^Let's play all the time => Nanako's eyes close in a soft smile.
+^seems to have fallen asleep => Nanako lies still under the blanket, eyes shut.

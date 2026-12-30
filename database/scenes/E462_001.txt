@@ -1,0 +1,7 @@
+# E462_001 (0:11): the Yasogami Front Gate, 25 May early morning; {player} overhears two schoolgirls.
+0:00.3 Bright morning sun lights the Yasogami Front Gate.
+0:01.9 Students in dark uniforms cross the forecourt: a boy with a red rucksack, a girl with a blue bag.
+0:04.2 {player} walks in behind them, bag in hand, and stops near the gatepost.
+^overhear students => Two schoolgirls stand by the gatepost, before a rusty blue gate and a rack of bicycles.
+^overhear students => One has long light-brown hair, a black blazer, a gray pleated skirt, black thigh socks and a blue bag.
+^overhear students => The other has a short auburn bob, a yellow neckerchief, dark stockings and a black bag.

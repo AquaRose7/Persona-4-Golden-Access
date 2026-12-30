@@ -1,0 +1,8 @@
+# E233_001 (0:09): the Dojima living room, June 19 evening; the family eats dinner with the TV on.
+^The three of you are sitting => The Dojima living room, dim at evening. Dojima, Nanako and {player} kneel around the low table, laden with dinner: rice bowls, miso soup and boxed dishes.
+^An entertainment news show => The small TV on its stand in the corner shows a hall of seated people and bright lights at a press conference.
+^No, my health isn't => On the TV, the young woman at the press table is Rise: auburn hair in two high pigtails, hazel eyes, an orange strappy top and a gold necklace.
+^Is Rise-chan quitting => Nanako lifts her head toward the TV, chopsticks in hand.
+0:04.4 The three keep eating, their eyes on the screen.
+^I'm tired of diets => On the TV, an advertisement: a woman in a bikini beside bold blue and yellow lettering.
+@Rise Kujikawa, huh => Dojima frowns at the TV, a bowl of rice in his hand.

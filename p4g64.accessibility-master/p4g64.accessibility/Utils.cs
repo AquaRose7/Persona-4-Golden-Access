@@ -122,6 +122,30 @@ internal class Utils
     private static ILogger _logger;
     private static Config _config;
     internal static Config Config => _config;
+    internal static void SetConfig(Config config) => _config = config;
+
+    /// <summary>The extracted GameData matches this game (Components/GameDataSetup.cs sets it; GameData.Path reads it).</summary>
+    internal static volatile bool GameDataReady;
+
+    /// <summary>The byte after a task name in the registry: an exact match = the name followed by ANY
+    /// non-printable byte, not necessarily NUL (an == 0 test silently missed real tasks).</summary>
+    internal static bool IsNameEnd(byte b) => b < 0x20 || b > 0x7E;
+
+    private static readonly object _atomicWriteLock = new();
+
+    /// <summary>Writes a file so a crash mid-write can never leave it cut short: into &lt;path&gt;.tmp, then swapped in
+    /// (review 4 #15, review 1 M5 — a truncated JSON failed to load and the next save wiped what was learned).
+    /// One writer at a time.</summary>
+    internal static void WriteAllTextAtomic(string path, string text)
+    {
+        lock (_atomicWriteLock)
+        {
+            string tmp = path + ".tmp";
+            System.IO.File.WriteAllText(tmp, text);
+            if (System.IO.File.Exists(path)) System.IO.File.Replace(tmp, path, null);
+            else System.IO.File.Move(tmp, path);
+        }
+    }
     private static IStartupScanner _startupScanner;
     internal static nint BaseAddress { get; private set; }
 
@@ -181,6 +205,86 @@ internal class Utils
     /// Background key-poll threads MUST early-return when this is false so the mod's
     /// hotkeys + speech/audio don't fire while the user is alt-tabbed to another app.
     /// </summary>
+    // ── REMOTE-SAFE KEY PRESSES (2026-12-10, for the background control server) ─────────────────────────────────
+    // The server runs the game BEHIND Haru's windows and answers GetForegroundWindow / GetFocus / GetActiveWindow with
+    // the game's window, so GameHasFocus() says "in front". A key the mod presses through Windows (keybd_event) goes to
+    // the REAL front window — Haru's. So every mod key press goes through SynthKey, which asks Windows itself through
+    // win32u (under the server's answer) and drops a key-DOWN unless the game really is in front (a key-UP always
+    // passes, so nothing can stay held). Normal play: the game is in front, nothing changes.
+    [DllImport("win32u.dll")] private static extern nint NtUserGetForegroundWindow();
+    [DllImport("user32.dll", EntryPoint = "keybd_event")]
+    private static extern void KeybdEventRaw(byte bVk, byte bScan, uint dwFlags, UIntPtr dwExtraInfo);
+    private static bool _win32uMissing;
+    private static long _lastDroppedLogMs;
+
+    // ⚠ 2026-12-23: the server's hook on user32!GetForegroundWindow (a jump into win32u) patched win32u's
+    // NtUserGetForegroundWindow too — inside the game BOTH said "the game" while Haru's reader was in front, and the
+    // dungeon walker's W A S D / Enter reached his window. The active window of the FOREGROUND thread (GetGUIThreadInfo,
+    // thread 0 — a call the server does not answer) must say the game as well.
+    [StructLayout(LayoutKind.Sequential)]
+    private struct GuiThreadInfo
+    {
+        public int cbSize, flags;
+        public nint hwndActive, hwndFocus, hwndCapture, hwndMenuOwner, hwndMoveSize, hwndCaret;
+        public int left, top, right, bottom;
+    }
+    [DllImport("user32.dll", SetLastError = true)] private static extern bool GetGUIThreadInfo(uint idThread, ref GuiThreadInfo info);
+
+    /// <summary>The active window of the foreground thread (0 when Windows cannot say).</summary>
+    private static nint ForegroundThreadActive()
+    {
+        var gi = new GuiThreadInfo { cbSize = Marshal.SizeOf<GuiThreadInfo>() };
+        return GetGUIThreadInfo(0, ref gi) ? gi.hwndActive : 0;
+    }
+
+    private static bool OursWindow(nint h)
+    {
+        if (h == 0) return false;
+        GetWindowThreadProcessId(h, out uint pid);
+        return pid == GetCurrentProcessId();
+    }
+
+    /// <summary>True only when the game's window REALLY is the front window (not the remote server's answer): win32u's
+    /// foreground window AND the foreground thread's active window are both the game's.</summary>
+    internal static bool GameReallyInFront()
+    {
+        if (!OursWindow(ForegroundThreadActive())) return false;
+        if (_win32uMissing) return GameHasFocus();
+        nint h;
+        try { h = NtUserGetForegroundWindow(); }
+        catch (Exception) { _win32uMissing = true; return GameHasFocus(); }   // an old Windows without the export
+        return OursWindow(h);
+    }
+
+#if DEBUG
+    /// <summary>[FrontDiag] (2026-12-23 incident): both foreground answers, the game's pid, the guard's verdicts.</summary>
+    internal static string FrontReport()
+    {
+        nint nt = 0, u = GetForegroundWindow();
+        string ntErr = "";
+        try { nt = NtUserGetForegroundWindow(); } catch (Exception ex) { ntErr = " (" + ex.GetType().Name + ")"; }
+        GetWindowThreadProcessId(nt, out uint ntPid);
+        GetWindowThreadProcessId(u, out uint uPid);
+        nint g = ForegroundThreadActive();
+        GetWindowThreadProcessId(g, out uint gPid);
+        return $"win32u {nt:X} pid {ntPid}{ntErr} | user32 {u:X} pid {uPid} | gui active {g:X} pid {gPid} | ours {GetCurrentProcessId()} | win32uMissing {_win32uMissing} | reallyInFront {GameReallyInFront()} | hasFocus {GameHasFocus()}";
+    }
+#endif
+
+    /// <summary>The ONE way the mod presses a key through Windows: a key-down is dropped (logged at most every 5 s)
+    /// unless the game really is in front; a key-up always passes.</summary>
+    internal static void SynthKey(byte vk, byte scan, uint flags, UIntPtr extra)
+    {
+        const uint KEYEVENTF_KEYUP = 0x0002;
+        if ((flags & KEYEVENTF_KEYUP) == 0 && !GameReallyInFront())
+        {
+            long now = Environment.TickCount64;
+            if (now - _lastDroppedLogMs > 5000) { _lastDroppedLogMs = now; Log("[Keys] a mod key press was dropped: the game is not really in front (remote?)"); }
+            return;
+        }
+        KeybdEventRaw(vk, scan, flags, extra);
+    }
+
     internal static bool GameHasFocus()
     {
         nint hwnd = GetForegroundWindow();
@@ -226,46 +330,6 @@ internal class Utils
         });
     }
 
-    // Pushes the value of an xmm register to the stack, saving it so it can be restored with PopXmm
-    public static string PushXmm(int xmmNum)
-    {
-        return // Save an xmm register 
-            $"sub rsp, 16\n" + // allocate space on stack
-            $"movdqu dqword [rsp], xmm{xmmNum}\n";
-    }
-
-    // Pushes all xmm registers (0-15) to the stack, saving them to be restored with PopXmm
-    public static string PushXmm()
-    {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < 16; i++)
-        {
-            sb.Append(PushXmm(i));
-        }
-
-        return sb.ToString();
-    }
-
-    // Pops the value of an xmm register to the stack, restoring it after being saved with PushXmm
-    public static string PopXmm(int xmmNum)
-    {
-        return //Pop back the value from stack to xmm
-            $"movdqu xmm{xmmNum}, dqword [rsp]\n" +
-            $"add rsp, 16\n"; // re-align the stack
-    }
-
-    // Pops all xmm registers (0-7) from the stack, restoring them after being saved with PushXmm
-    public static string PopXmm()
-    {
-        StringBuilder sb = new StringBuilder();
-        for (int i = 7; i >= 0; i--)
-        {
-            sb.Append(PopXmm(i));
-        }
-
-        return sb.ToString();
-    }
-
     /// <summary>
     /// Gets the address of a global from something that references it
     /// </summary>
@@ -276,20 +340,4 @@ internal class Utils
         return (nuint)((*(int*)ptrAddress) + ptrAddress + 4);
     }
 
-    /// <summary>
-    /// Gets the length of a null terminated string
-    /// </summary>
-    /// <param name="stringPtr">The pointer to the string</param>
-    /// <param name="maxLength">The maximum possible length of the string</param>
-    /// <returns>The length of the string</returns>
-    public static unsafe int GetStringLength(byte* stringPtr, int maxLength)
-    {
-        for (int i = 0; i < maxLength; i++)
-        {
-            if (stringPtr[i] == 0)
-                return i;
-        }
-
-        return maxLength;
-    }
 }

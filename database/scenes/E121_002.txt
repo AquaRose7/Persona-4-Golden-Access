@@ -1,0 +1,6 @@
+# E121_002 (0:15): April 13 midnight, {player}'s room; he falls into an old TV and Nanako checks on him.
+0:00.6 An old TV glows pale yellow-white in the dark room.
+0:02.2 {player} dives head first into the glowing screen, bare legs trailing.
+0:04.4 He is back on the floor, one hand pressed to his head.
+@Are you okay => Small marks flick above {player}'s head as he jerks upright.
+^What just happened => {player} sits motionless in the dark, staring ahead.

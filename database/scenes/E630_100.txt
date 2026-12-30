@@ -1,0 +1,7 @@
+# E630_100: the school field, Daisuke's Social Link rank 10; Daisuke coaches with passion, then gives {player} a gift.
+0:01.9 The school field. Players in orange and green bibs kick balls near the goal.
+^C'mon guys, you haven't even finished => A few tired players stand in a huddle, hands on their hips.
+0:04.7 The players jog off for another lap, Daisuke running with them, while {player} stays where he is.
+0:08.0 {player} and Daisuke sit on a green bench by orange cones.
+^Haha... Pretty lame => Daisuke gives a rueful half-smile.
+^...Come on, let's grab some grub => Daisuke grins broadly at {player}.

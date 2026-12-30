@@ -1,0 +1,6 @@
+# E109_002 (0:07): the Yasogami Front Gate, April 12 early morning in the rain; {player} walks in among the students.
+0:00.2 Rain falls on the Yasogami Front Gate, a wide gray road between tall stone gateposts and a low mossy wall.
+^main gates => A flat gray school building waits ahead in the mist, its windows pale.
+^main gates => {player} walks up the road under a clear umbrella, school bag in hand, among students in black uniforms under dark umbrellas.
+@main gates => A girl with a red umbrella hurries past on the right, carrying a black bag.
+@student life awaits => {player} stops at the gate and looks up at the school through the rain.

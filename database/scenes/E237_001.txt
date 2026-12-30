@@ -1,0 +1,36 @@
+# E237_001 (0:42): the shopping street, June 22 after school; Adachi directs traffic, then Dojima finds the friends there.
+0:00.3 A black tire rolls past, then the side of a green mini truck with a canvas-covered bed.
+0:02.8 Adachi waves a red traffic baton at the passing cars.
+^Huh? Um => The shopping street again, now in dull cloudy daylight: pinkish-brown pavement along low dark shopfronts, a red postbox and a red vending machine at the left.
+^Huh? Um => Ahead, a shop with a dark awning and white lettering, a green-topped counter inside, and passers-by in white shirts and dark clothes milling on the pavement.
+^Oh, it's you guys => Adachi turns to them, his brows drawn together, the red baton in his hand.
+^Huh...? We're askin' => Kanji's scowl fills the screen, one brow raised.
+^Oh... Uh, well => Adachi's eyes go wide and his mouth tightens, flustered.
+0:08.6 Adachi hurries off down the road, baton in hand, while {player}, Yosuke and Kanji watch him go.
+^Dude... You managed => A blue sweat drop slides down beside Yosuke as he looks sideways at Kanji, his brows low.
+^I wasn't trying => Kanji glowers back, unbothered.
+^Hey... You think the police => Yosuke lowers his voice and glances uneasily along the street.
+^Alright, clear out => Dojima shoulders through the passers-by at the back, one hand raised.
+0:16.5 Dojima pushes along the pavement toward them, scanning the street.
+^Dammit... I told him => Dojima's jaw is set, his brow furrowed in irritation.
+^Hm? Kanji Tatsumi => Dojima stops, eyebrows raised, his eyes fixed on Kanji.
+^Like it's any of your business => Kanji glares back at him with his arms hanging stiff.
+^Is that so => Dojima studies them with narrowed eyes.
+^Oh, um => Yosuke flusters, a nervous grin on his face, one hand fluttering at his chest.
+^...... => Dojima gives Yosuke a long, flat stare.
+^But remember => Dojima's brows lower, his tone stern as he points a finger at the group.
+0:26.3 Dojima turns and walks off along the pavement, leaving the three standing.
+^That cop's your uncle => Kanji frowns, his thick brows knitted, looking after Dojima.
+^Well, they did take us in once => Yosuke shuts his eyes and tilts his head, grimacing.
+^If we say anything about => Yosuke's brows draw down as he talks, glancing around.
+0:28.7 Two men in plain shirts walk past the three.
+^Man, there's no one in there => The two men, one in a gray T-shirt and a cap, shuffle along the street with drooping shoulders.
+0:33.5 The pavement empties until only {player}, Yosuke and Kanji are left in front of the shop.
+^A rumor!? => Yosuke's mouth drops open and his eyes go wide in dismay.
+^Pfft, you sound => Kanji's brows lift, unimpressed.
+^Shuddup => Yosuke swings an arm out at Kanji, a red anger mark flaring beside them.
+^Oh yeah... I can't eat tofu => Yosuke's face falls into an embarrassed grimace.
+^Is that the kind with a rice cake => Yosuke tilts his head, eyes wide, one hand held out as if holding something small.
+^There's no rice cakes => Kanji frowns and explains, his brows knitted.
+^Ohhh, okay => Yosuke winks and beams, one hand raised.
+@I think I can eat that => Black closes in a shrinking circle over the stone wall.

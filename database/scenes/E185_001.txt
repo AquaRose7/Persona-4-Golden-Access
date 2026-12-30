@@ -1,0 +1,20 @@
+# E185_001 (1:20): a rooftop at golden evening, April 30 after school; Yukiko joins the group, then a noodle quarrel.
+0:00.2 A flat rooftop in warm golden light under an orange sky: gray concrete tiers step up and down, a fat pipe along the left.
+0:01.3 Two tilted solar panels stand by a chain-link fence, green mountains roll behind it, and a square gray fan unit sits at the right.
+^Sorry to keep you waiting => Chie sits on a low concrete ledge on the left, a noodle cup beside her. Yosuke perches on the higher ledge, gesturing; {player} stands next to him, one hand on his hip.
+@Sorry to keep you waiting => Yukiko sits at the end of the ledge beside Chie, a red-and-white noodle cup in her hands.
+^I thought I might remember => Yukiko looks down at her cup, her shoulders drooping.
+^Heh, as if the culprit => Yosuke gives a crooked shrug and waves a hand, half joking.
+^I'm helping out too => Chie thrusts one fist into the air.
+0:21.5 Small marks flash above Yukiko as she sits very still beside Chie, her eyes on her friend.
+0:25.0 She lifts her head and sits straighter, hands tight around her cup.
+^Alright! Then let's => Yosuke grins and winks, spreading one arm wide.
+0:33.4 Yosuke holds out both hands, palms up; Chie smiles.
+^Yeah, that might work => Yosuke raps his knuckles together and paces a step.
+^That happened right before => Chie sits forward, brows knit.
+0:43.8 Chie snatches up her green cup and peels back the lid; Yukiko lifts her red-and-white one.
+0:50.0 Yosuke steps in and takes a mouthful of noodles from a green cup.
+0:55.0 Yukiko stands and holds her red cup out to {player} and Yosuke, who take bites.
+1:05.6 Chie marches over, cup in hand. Yosuke flinches, a blue sweat drop flying above his head.
+^Filet, filet, filet => Yellow flowers sparkle around Chie as she beams.
+1:18.2 Yosuke spreads his arms in protest, Chie glares at him, and the light dims to black.

@@ -1,0 +1,5 @@
+# E374_002 (0:05): Nanako's hospital room, 3 December evening; Teddie speaks beside her bed.
+@Nanako's hospital room => Dim, blinds shut: Nanako sleeps under a white sheet; Teddie stands beyond the bed rail.
+^I was always watching => Teddie looks down at Nanako, eyes wide, mouth pressed thin.
+@...... => Teddie stays motionless, gaze lowered toward the bed.
+0:03.0 Only the bed and its monitor remain in view as the room goes dark.

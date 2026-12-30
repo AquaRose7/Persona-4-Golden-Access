@@ -1,0 +1,11 @@
+# E075_503 (0:17): Mr. Edogawa's TV classroom, lecture 4 (TV Listings bonus lecture, no date).
+0:01.0 Red and orange shapes sweep across a dark screen.
+0:03.9 The tall title card appears: "Mr. Edogawa's TV Classroom. Everyone Loves Jungian Psychology!"
+^Hello there, everyone => Mr. Edogawa's TV classroom. He stands behind the lectern.
+^Jung says that "the collective unconscious => The board is a white slide again: the triangle in its blue block, with the yellow tip labelled "Conscious".
+^Jung says that "the collective unconscious => Below the line are the orange "Personal Unconscious" and the red "Collective Unconscious" bands.
+^Jung says that "the collective unconscious => In the red band lies a heap of cyan circles, marked "Archetype".
+^I told you earlier => The class is back.
+^The "Wise Old Man" => A small mark flashes above his head; he holds one hand out.
+^The idea of the "archetype" => Little lines flash above his head.
+0:15.8 The screen fades to black.

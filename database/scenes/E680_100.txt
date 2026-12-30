@@ -1,0 +1,21 @@
+# E680_100 (0:20): the Nakajima home study; Shu returns a keepsake, says he is quitting the tutoring for a club; Social Link rank 10, the last.
+^Thank you very much for what you did last time => The Nakajima study. {player} sits on a cushion at the low table; Shu sits opposite, his face open.
+^It's my own fault => Shu lowers his eyes and nods firmly.
+^Mom bought me cake => Shu smiles shyly, glancing up at {player}.
+^I also told her => Shu's brows draw together and his eyes drop.
+^I wasn't paying attention to Mom => Shu frowns at the table, then lifts his head.
+^But that wasn't true => Shu looks up, his eyes bright.
+^I have to thank you => Shu looks at {player}, his face earnest.
+^Thank you for recognizing => Shu smiles, his eyes crinkling.
+0:05.2 Shu gets up and goes to the desk; {player} stays seated at the table.
+^I got this for getting the best score => Shu stands by the desk, facing {player}.
+^But... it wasn't something I can see => Shu looks down at the floor.
+^I cheated on a test => Shu gives a crooked smile.
+^But... I can see now => Shu's face brightens; he stands straighter.
+^I feel... like my life is just beginning => Shu laughs softly, his eyes shut.
+@You feel a tight bond => A card with a blue-green figure turns in the air above the low table in a burst of white shards, and the study darkens around it.
+^I have a favor to ask of you => The study is bright again. Shu faces {player}.
+^I was thinking of joining a club => Shu grins, his eyes squeezed shut.
+^So I want to try a bunch of things => Shu laughs, grinning at {player}.
+0:14.8 Shu stands by the desk, small white lines flaring above his head.
+0:17.8 Black closes in a shrinking circle.

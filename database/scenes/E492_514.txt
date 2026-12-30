@@ -1,0 +1,8 @@
+# E492_514 (0:05): the Dojima living room, 6 January daytime; friends check on the sick {player}.
+0:00.2 The Dojima living room, dim; the friends sit around {player}, asleep on a futon.
+^Will Senpai be all right => Rise kneels beside the futon, her hands in her lap, looking down at {player}.
+^Dammit => Kanji, sitting at the back, scowls and slams a fist into his open palm.
+^It will still take a few more days => Naoto kneels at {player}'s side, steady and serious.
+^Leave it to Teddie => Teddie throws one arm high, grinning, and thumps his chest.
+^Fat lot of help => Kanji looks at Teddie with a flat, sour stare.
+0:02.4 Teddie spreads both arms wide beside the others,, then everything fades to black.

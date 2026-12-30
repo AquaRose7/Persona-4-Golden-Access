@@ -1,0 +1,19 @@
+# E333_001 (0:40): 30 October, daytime; the pageant stage again, the girls and Naoto introduced in costume, then Teddie judges.
+@You decided to watch => The pageant stage again, the pink-wigged host at the left; Hanako in her black uniform and Ms. Kashiwagi, arms folded, already stand at the right.
+^But that's not all => In the audience, {player} watches the stage with Yosuke and Kanji.
+0:05.0 Chie walks on from the right in a yellow jacket, white skirt and yellow boots.
+^U-Um, I'm kind of shy => Chie clasps her hands at her chest, smiling shyly.
+0:12.7 Yukiko walks on in a red knee-length dress, red scarf and black boots.
+^Um, my family runs => Yukiko stands with her hands at her sides, smiling politely.
+0:16.5 Rise skips on in a short orange dress, puffed sleeves, brown boots.
+^Hi-hi => Eyes closed in a bright smile, Rise waves.
+0:23.3 Naoto walks on bare-headed in a navy coat, blue ribbon tie, green plaid trousers.
+^I'm Naoto Shirogane => Naoto stands stiffly, one hand on a hip, cheeks flushed.
+^And with that, all six => The six contestants stand in a row, left to right: Naoto, Rise, Yukiko, Chie, Hanako and Ms. Kashiwagi.
+0:30.4 Teddie, back in his own clothes, strides on.
+^Well, Ms. Chie => Teddie stands before the row, his back to the audience.
+^Huh...!? S-Stop it => Yukiko's cheeks flush bright red, her eyes wide.
+^What kind of a question => A blue sweat drop slides down beside Rise's head.
+^A-Anyways, I have a surprise => The host sweeps an arm toward the line.
+^And it's all thanks => The host gestures at Teddie.
+^We'll take a brief break => Yellow flowers burst above Teddie's head.

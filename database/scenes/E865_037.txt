@@ -1,0 +1,5 @@
+# E865_037 (0:03): {player}'s room; the model-building job.
+0:00.3 In {player}'s room, {player} sits at the low orange table among red and green plastic parts, small paint pots and printed instructions.
+@silently assembled => He picks up a part and fits it into place.
+@almost made the mistake => He holds a part against the others, then leans in.
+@not complete => The screen is black.

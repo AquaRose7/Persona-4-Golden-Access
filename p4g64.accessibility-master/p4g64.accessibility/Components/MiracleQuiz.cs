@@ -145,7 +145,7 @@ internal sealed unsafe class MiracleQuiz
             _spokenRec = rec;
             _lastCursor = cursor;
             _curChoices = c;
-            string line = $"Question {qn}. {q}";
+            string line = ModWords.Fill("quiz.question", "Question {n}. {q}", ("n", ModWords.Number(qn)), ("q", q));
             for (int k = 0; k < 4; k++)
                 line += $" {(char)('A' + k)}: {c[perm[k]]}.";
 #if DEBUG
@@ -159,7 +159,7 @@ internal sealed unsafe class MiracleQuiz
         {
             _lastCursor = cursor;
             if (cursor >= 0 && cursor < 4 && _curChoices.Length == 4)
-                Speech.Say($"{(char)('A' + cursor)}: {_curChoices[perm[cursor]]}.", true);
+                Speech.Say(ModWords.WithPlace($"{(char)('A' + cursor)}: {_curChoices[perm[cursor]]}", cursor + 1, 4), true);   // lang: id (the answer's letter as drawn) — its place at the end (12-30)
             return;
         }
 
@@ -279,7 +279,7 @@ internal sealed unsafe class MiracleQuiz
         return 0;
     }
 
-    private static bool IsKeyDown(int vKey) => (GetAsyncKeyState(vKey) & 0x8000) != 0;
+    private static bool IsKeyDown(int vKey) => Input.Keys.Down(vKey);
 
     [System.Runtime.InteropServices.DllImport("user32.dll")]
     private static extern short GetAsyncKeyState(int vKey);

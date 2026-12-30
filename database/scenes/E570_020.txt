@@ -1,0 +1,10 @@
+# E570_020 (0:21): the empty hospital room; Sayoko finds {player} cleaning again.
+^Inaba Municipal Hospital, empty hospital room => The empty hospital room again. {player} leans over a bed table, wiping it with a cloth.
+0:03.2 A yellow exclamation mark flashes over {player}'s head.
+0:05.0 Sayoko stands at the left, clipboard to her chest, watching him.
+^Oho... You're an honest guy => Sayoko steps close to {player}, eyes closed, smiling.
+@smirks at you => Sayoko stands right in front of him, her clipboard against her chest.
+0:18.4 Sayoko turns and walks away across the room while {player} stays by the bed.
+^I'll make sure you learn => Sayoko stays close in front of {player}, clipboard to her chest, smiling.
+^This is the trapezius => The room goes black; only Sayoko's smiling portrait is left beside the text box.
+@You spent some time with Sayoko => The room returns, Sayoko standing close beside {player}.

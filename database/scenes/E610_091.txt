@@ -1,0 +1,23 @@
+# E610_091: the hill overlooking town, Naoto's Social Link rank 9 (variant); the last tool, a confession of feelings.
+0:01.6 {player} and Naoto stand by a wooden bench, a round trash can beside it.
+^I forgot this thing => Naoto looks down at what is held in her hands.
+^It's the last of the seven tools => Naoto's gaze stays fixed on it.
+^All the things I had forgotten => Naoto's expression softens a little.
+^This childish game => Naoto's brow lowers and the jaw sets.
+^Not to be underestimated => Naoto's eyes narrow, her lips pressed tight.
+0:06.5 Black fills the screen.
+^If I solved => {player} and Naoto sit side by side on a log bench under the timber shelter.
+^I just wanted to be accepted => Naoto's gaze drops, her face grave.
+^But the original reason => Naoto lifts her eyes with a faint smile.
+^Do you recall the time => Naoto turns toward {player}, calm.
+^But my "reason to stay" => Naoto's eyes shine and her voice shakes.
+@You gave me a place to stay => Naoto smiles, tears in her eyes.
+^I have to be an adult => Naoto's eyes close and her head bows.
+^I only need => Naoto's eyes open, steady.
+0:17.2 Naoto stands up beside the bench; {player} stays seated.
+^I finally think I can accept => Naoto's eyes close and her chin lifts.
+^I... I am a woman => Naoto's eyes open, bright and sure.
+^When I'm with you => Naoto's gaze falls, uncertain.
+^But... I need to say it => Naoto looks up at {player}, her cheeks reddening.
+^I love you => Naoto's face is crimson.
+^Hrmph... I'm so embarrassed => Naoto's face burns red, her eyes darting away.

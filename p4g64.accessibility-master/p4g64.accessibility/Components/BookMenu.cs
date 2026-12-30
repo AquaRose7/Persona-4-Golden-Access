@@ -56,35 +56,43 @@ internal unsafe class BookMenu : IDisposable
         try { Read(menu); } catch { /* never let a hook throw */ }
     }
 
+    private bool _showing;
+    private long _lastDrawAt;
+
     private void Read(nint menu)
     {
         if (!IsReadable(menu + 0x28, 1)) return;
-        // The render itself only draws when this flag bit is set; mirror that so
-        // we never announce a closing/hidden menu.
-        if ((*(byte*)(menu + 0x28) & 0x4) == 0) { _lastMenu = 0; _lastCursor = -1; _lastInfo = -1; return; }
+        // The render itself only draws when this flag bit is set; mirror that so we never announce a closing/hidden menu.
+        if ((*(byte*)(menu + 0x28) & 0x4) == 0)
+        {
+            if (_showing) { Shop.ShopScreen.Leave(); _showing = false; }
+            _lastMenu = 0; _lastCursor = -1; _lastInfo = -1;
+            return;
+        }
 
         if (!IsReadable(menu + 0x1D8, 6)) return;
         int count  = *(short*)(menu + 0x1D8);
-        // +0x1DA is the WINDOW-relative row (caps at the visible-row count); the list
-        // scrolls via +0x1DC. The +0x78 array is the FULL book list, so the true book
-        // index = cursor + scroll. Using cursor alone read the wrong entry and (worse)
-        // dedupe-silenced every book reached by scrolling. Verified live 2026-06-30.
+        // +0x1DA is the WINDOW-relative row (caps at the visible-row count); the list scrolls via +0x1DC. The +0x78 array is the FULL
+        // book list, so the true book index = cursor + scroll (verified live 2026-06-30).
         int cursor = *(short*)(menu + 0x1DA);
         int scroll = IsReadable(menu + 0x1DC, 2) ? *(short*)(menu + 0x1DC) : 0;
         if (scroll < 0) scroll = 0;
         int abs = cursor + scroll;
         if (count < 1 || count > 64 || abs < 0 || abs >= count) return;
+        // review 12-30 #4: back after a draw gap over 400 ms (the watchdog withdrew the rows): say the book again
+        long now = Environment.TickCount64;
+        if (now - _lastDrawAt > 400) { _lastCursor = -1; _lastInfo = -1; }
+        _lastDrawAt = now;
+        Shop.ShopScreen.Alive();
+        _showing = true;
 
-        // +0x348 = the "Show Info"/Help panel flag (1 = description showing, 0 = list).
-        // Set by FUN_140153000 (list state -> 0, info state -> 1).
+        // +0x348 = the "Show Info"/Help panel flag (1 = description showing, 0 = list), set by FUN_140153000.
         int info = IsReadable(menu + 0x348, 2) ? *(short*)(menu + 0x348) : 0;
 
         // New menu instance -> force a re-announce of the current row.
         if (menu != _lastMenu) { _lastMenu = menu; _lastCursor = -1; _lastInfo = -1; }
-
-        // Re-announce when the cursor moves OR when we toggle between list <-> info.
         if (abs == _lastCursor && info == _lastInfo) return;
-        bool infoChanged = info != _lastInfo;
+        bool boxClosed = abs == _lastCursor && _lastInfo == 1 && info == 0;
         _lastCursor = abs;
         _lastInfo = info;
 
@@ -94,32 +102,42 @@ internal unsafe class BookMenu : IDisposable
         int read  = *(short*)(entry + 0x04);
         int total = *(short*)(entry + 0x06);
 
+        // THE READING MENU ON THE CONTRACT (shops part 4, 12-29; live: "Which will you read?" = cmpBookHelp 0, each book's chapter buttons
+        // grey when read, keys F Show Info / Space OK / C Back): one row "name, 2 chapters, 1 unread", the help only while F shows it.
         string name = Item.GetName(id);
-        if (string.IsNullOrEmpty(name)) name = $"Book {abs + 1}";
+        if (string.IsNullOrEmpty(name)) name = ModWords.Fill("book.unnamed", "Book {n}", ("n", ModWords.Number(abs + 1)));
+        string head = $"{name}, {Chapters(read, total)}";
+        string desc = info == 1 ? Item.GetDescription(id) : "";
+        var rows = new List<Native.RowCursor.Row> { new(head, new[] { name, Chapters(read, total) }) };
+        rows.AddRange(Shop.ShopScreen.Parts(info == 1 ? desc : null));
+        rows = ModWords.RowsWithPlace(rows, abs + 1, count)!;   // the place, first row (Haru 12-30)
+        Log($"[BookMenu] id=0x{id:X} '{name}' {read}/{total} info={info}");
+        if (boxClosed) { Shop.ShopScreen.Rows("book.read", rows, id.ToString()); return; }
+        Shop.ShopScreen.Say("book.read", Prompt(), ModWords.WithPlace(info == 1 ? ShopMenu.Sentences(head, desc) : head, abs + 1, count), rows, id.ToString());
+    }
 
-        if (info == 1)
-        {
-            // Description / Help panel is open: speak the book's flavor text.
-            string desc = Item.GetDescription(id);
-            if (string.IsNullOrEmpty(desc))
-                Speech.Say($"{name}. No description.", interrupt: true);
-            else
-                Speech.Say(infoChanged ? $"{name}. {desc}" : desc, interrupt: true);
-            Log($"[BookMenu] info id=0x{id:X} '{name}' desc=\"{desc}\"");
-            return;
-        }
+    private static string? _prompt;
+    private static int _promptLang = -2;
 
-        Speech.Say($"{name}. {Chapters(read, total)}. {abs + 1} of {count}.", interrupt: true);
+    /// <summary>"Which will you read?" — the camp's own table (cmpBookHelp row 0), once per language.</summary>
+    internal static string Prompt()
+    {
+        int lang = Native.Text.GameText.LanguageId;
+        if (_prompt != null && lang == _promptLang) return _prompt;
+        string? t = Camp.CampData.Text(Camp.CampData.Tables()?.BookHelp(0));
+        if (t == null) return "Which will you read?";
+        _promptLang = lang;
+        return _prompt = t;
     }
 
     private static string Chapters(int read, int total)
     {
-        if (total <= 0) return "no chapters";
+        if (total <= 0) return ModWords.Get("book.ch.none", "no chapters");
+        string ch = ModWords.Plural("book.ch", total, "{n} chapter", "{n} chapters").Replace("{n}", ModWords.Number(total));   // lang: mod text
         int unread = total - read;
-        string ch = total == 1 ? "1 chapter" : $"{total} chapters";
-        if (read <= 0)    return $"{ch}, none read";
-        if (unread <= 0)  return $"{ch}, all read";
-        return $"{ch}, {unread} unread";
+        if (read <= 0) return ModWords.Fill("book.ch.unread_all", "{chapters}, none read", ("chapters", ch));
+        if (unread <= 0) return ModWords.Fill("book.ch.read_all", "{chapters}, all read", ("chapters", ch));
+        return ModWords.Fill("book.ch.unread", "{chapters}, {n} unread", ("chapters", ch), ("n", ModWords.Number(unread)));
     }
 
     [DllImport("kernel32.dll")]

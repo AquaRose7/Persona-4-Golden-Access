@@ -1,0 +1,40 @@
+# E228_001 (1:12): the school camp, June 17 at dusk; Chie and Yukiko serve their curry.
+^School camp, at dusk => An open-sided camp dining pavilion under a low dark wooden roof, lit in deep orange-red dusk light.
+^School camp, at dusk => Rows of long brown wooden tables with benches stretch back toward a line of dark trees glowing red behind them.
+^School camp, at dusk => On the bare dirt floor in front, a fire pit of black blocks burns with a pot on its grate, beside open cardboard boxes, black pots and a sheet of newspaper.
+^School camp, at dusk => Dry grass tufts edge the packed earth, and students in dark green tracksuits sit and stand all across the tables.
+0:01.0 White stripes run down the tracksuits; Chie and Yukiko stand by the fire pit.
+0:03.6 {player}, in the same tracksuit, sits at a long table, Yosuke near him.
+^Ugh, picking up all that trash => Yosuke screws his eyes shut, grimacing, his shoulders sagging.
+^Anyways, time for dinner => Yosuke opens his eyes, grinning and winking.
+^Dude, the girls cooked => Yosuke grins, bright-eyed, his head cocked toward {player}.
+@Ohhh, no way => Yosuke winks and smirks, shaking his head.
+0:09.3 Chie and Yukiko stand at the fire pit, Chie with her hands on her hips, a black pot at their feet.
+^Should we... taste this => Yukiko turns to Chie, a blue sweat drop above her head.
+^Huh? O-Only if you do it first => Blue sweat drops appear over both girls, and Chie stiffens.
+0:14.8 Both girls stand stiffly at the pot, sweat drops over their heads and purple wisps curling around their legs.
+0:19.0 Yukiko and Chie carry plates of curry over to the table where {player} and Yosuke sit.
+^Uhhh, sorry for the wait => Chie sets a plate down, glancing away, uneasy.
+0:23.4 Plates of rice and a little curry sit on the table; Chie and Yukiko stand by it.
+^Whoa, really? => Yosuke winks, beaming broadly.
+0:31.8 A brown cloud puffs up beside Yosuke's plate as he screws up his face.
+^H-Hey...? => Chie leans in, eyes wide.
+^WHAT THE HELL IS THIS => Yosuke recoils, mouth wide open, eyes round.
+^Well, it just didn't mix => A blue sweat drop appears beside Chie's head.
+^It's nauseating => Yosuke's face twists in disgust.
+^C'mon, it's not THAT bad => Chie frowns, brows drawn together.
+^I'm telling you as a friend => Yosuke turns his head away, brows pinched.
+0:49.6 Chie, Yukiko and Yosuke stand by the table, heads bowed.
+^Something smells good => At the far end of the table, a girl in a green tracksuit bends over a huge plate of steaming curry.
+0:56.8 A yellow exclamation mark flashes over Chie as she turns toward the girl.
+^Hanako...! => She raises a round, freckled face, dark hair pinned with a small pink clip, a white top under her green jacket, her cheeks full.
+^I don't have any choice => Yosuke closes his eyes and lets out a long breath.
+0:59.0 Yosuke, Chie and Yukiko cross to Hanako's end of the table.
+^I'm on a diet => Hanako pouts, lips pursed, chin lifted.
+^All that you made => Chie stares at the plate, wide-eyed.
+^I wonder if there's any way => Yosuke sighs, eyes closed.
+^But our cell phones => Yukiko lowers her eyes.
+^And dinnertime's almost over => Chie looks off to one side.
+^You guys are gonna pay => Yosuke scowls, mouth open.
+^A-Ahaha => Chie gives a nervous laugh.
+1:07.0 The group drifts away from the table into the dusk, leaving Hanako hunched over her plate.

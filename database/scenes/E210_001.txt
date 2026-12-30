@@ -1,0 +1,11 @@
+# E210_001 (0:15): the TV studio stage, May 18 after school; Teddie cannot smell Kanji out and asks for a clue.
+0:00.3 The yellow-hazed TV studio again; the friends stand on the gold circle.
+0:02.0 The four walk up beside Teddie, his round back turned.
+^Oh... Yep => Teddie turns his big white face toward them, eyelids drooping.
+^Well, I sniff => Teddie lifts his nose and sniffs the air, round shoulders slumped.
+^Aren't you thinking too much => Yosuke waves a hand at him, an easy grin on his face.
+@You're right => Teddie hangs his head, his back sagging.
+0:08.0 Chie and Yukiko watch the slumped bear.
+0:10.2 The friends glance at one another and at Teddie.
+^I know what might help => Teddie springs upright, big black eyes wide and bright.
+^Why don't we ask around => Yukiko raises a hand, her face earnest, as the others turn toward her.

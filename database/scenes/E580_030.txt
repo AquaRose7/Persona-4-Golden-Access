@@ -1,0 +1,14 @@
+# E580_030 (0:15): the north shopping street outside Tatsumi Textiles, any day after school; Kanji's rank 3 scene, his mother is not at the shop.
+0:00.3 The north shopping street, outside Tatsumi Textiles: a long dark wooden shopfront with a low eave and a row of paned windows, beside the gray house with the red postbox.
+0:02.9 Kanji walks toward the shopfront, {player} standing back near the red postbox.
+^Hey Ma => Kanji faces the dark shopfront and calls toward it.
+^......? => Kanji's brow furrows and he looks about.
+0:06.3 Kanji turns away from the shop and comes back toward {player}.
+^She ain't here => Kanji frowns, glancing back at the shop.
+^Kan-chan => A man in a white tunic and pale trousers hurries in from the right.
+0:09.3 He stops in front of Kanji, shoulders heaving.
+^The hospital...? => Kanji's eyes go wide and his face goes blank.
+0:11.2 White burst marks flash over {player}'s head.
+^I only heard from a customer => Blue sweat drops fly from the Aiya owner's head.
+^Hurry, go => Kanji's face hardens and he turns to run.
+0:14.5 Black closes in a shrinking circle round the street.

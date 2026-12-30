@@ -1,0 +1,23 @@
+# E106_001 (0:49): the Dojima house, the dining room, April 11 evening; dinner with Dojima and Nanako.
+0:00.2 The Dojima house dining room from above: green tatami floor, a low wooden table, a wooden-floored kitchen corner beyond.
+^have a toast => A kitchen table and chairs stand on the left, blue curtains on the right; the low table holds sushi trays and bottles.
+0:04.4 Dojima, his jacket off, and Nanako sit with {player} around the low table. All three raise their glasses.
+^Your mom and dad => Dojima sets his glass down and talks with one open hand held out toward {player}.
+^Good. => Dojima grins at {player} across the table.
+^no need to be so formal => Small marks flash beside {player}'s head; Dojima waves an open hand, smiling.
+@making Nanako all tense => Nanako sits stiff on her cushion, hands in her lap, small drops of sweat by her head.
+^Uhh... Right => Small marks flash beside {player}'s head; Dojima frowns at him, brows drawn together.
+^Are you shy too => Dojima grins at {player}, one hand waving loosely toward him.
+@Well, anyway => The three take up chopsticks and bend over the sushi.
+@Who's calling => Dojima lifts a hand to his ear, a phone against it, and frowns.
+0:17.3 Dojima stands, phone at his ear, and paces away.
+^Sorry, but I gotta => Dojima stands by the table, phone lowered, his loose tie hanging, and speaks down to {player} and Nanako.
+0:22.8 Nanako stands up beside the table, watching Dojima walk out of sight.
+0:32.5 The view swings round the table: a small TV on a wooden stand sits in the corner, Nanako left, {player} right.
+^for this week => On the TV a blue weather map of Japan shows, with a woman presenter standing in one corner.
+^And now for the local news => The TV changes to a news studio, a presenter at a desk.
+^City council secretary => A blue-tinted portrait card appears on the screen: a man in a dark suit and tie.
+^His wife, enka => The card changes to a woman in a kimono, her hair swept up.
+^Until allegations => The card changes again: a smiling woman with short hair.
+^At Junes => The TV flashes a bright, colorful commercial, then the word JUNES fills the screen.
+0:47.6 The scene closes in a shrinking circle around {player}, chopsticks in hand, while Nanako looks his way across the table.

@@ -1,0 +1,6 @@
+# E492_512 (0:08): the Dojima living room, 3 January evening; Teddie nurses a sick {player}.
+0:00.2 The Dojima living room, dim at night; the kotatsu with its blue quilt.
+^tucked him in => Teddie, in his human form, stands beside a futon laid next to the kotatsu, counting on his fingers.
+^cold pillow => Teddie's blue eyes go wide and he thrusts a finger up, struck by an idea.
+@Hang in there => Teddie hurries out of sight; {player} lies in the futon, only his head showing on the pillow.
+0:04.0 The room is quiet; {player} lies still beside the kotatsu, a pink cushion at the edge of the tatami.

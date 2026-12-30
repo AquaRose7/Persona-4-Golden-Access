@@ -1,0 +1,11 @@
+# E630_081: the Samegawa flood plain, Daisuke's Social Link rank 8 (part); Kou and Daisuke quarrel over the blind date.
+0:01.5 The Samegawa flood plain. Daisuke storms along the path, with {player} and Kou hurrying after.
+^I said wait => Daisuke has stopped and turned, hands on his hips; {player} and Kou halt a few steps from him.
+^I did it for you => Kou strides toward Daisuke, shouting.
+^Whaddaya mean => Daisuke steps up to Kou, glaring.
+^He's right... Sorry => {player} steps between the two boys, a hand raised, and a small white burst mark flashes over {player}'s head.
+@He's right... Sorry => Kou lowers his eyes, and his shoulders drop.
+^Scared...? Of what => Daisuke's face is stunned, his brows knit tight.
+^Wha...? N-Now you're just making things up => Daisuke bares his teeth in a snarl and takes a step forward.
+^Of course we do => Kou walks straight up to Daisuke, face to face.
+^I'm sorry... => Daisuke's scowl softens and he looks down at the ground.

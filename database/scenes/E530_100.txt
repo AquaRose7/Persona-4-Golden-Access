@@ -1,0 +1,22 @@
+# E530_100 (0:37): {player}'s room, any day; Rise's rank 10 scene, she means to return to showbiz, her Persona is reborn and she says she loves him.
+^Your room => {player}'s room. {player} stands by the window; Rise stands nearer the orange door.
+^Uh, ummm => Rise looks around the room, her eyes wide.
+^Now then, where could the goods => Rise leans forward and scans the room.
+^I'll ask the man himself => Rise spins to face {player}, one finger raised.
+^You're leaving in the spring => Rise looks at {player}, her face serious.
+^I am Risette, after all => Rise lifts her chin, her eyes shining.
+^I want you to have it => Rise holds out a small photograph to {player}.
+^I won't make the same mistake => Rise smiles gently, her eyes steady.
+0:13.8 The room is gone. Rise stands alone in a night of stars.
+0:16.0 Her Persona rises behind her in blue light.
+0:18.4 Blinding white light fills the air.
+^Rise's Persona has been reborn => The reborn Persona towers over her: a tall woman in a long gown striped dark red and white, the great screen of her face rising on a red frame, smaller screens floating at her shoulders like wings.
+0:22.2 The glow fades and the room returns.
+^my powers have changed => Rise looks down at her hands, then up at {player}.
+^Umm... Senpai => Rise's cheeks flush and she fidgets.
+^I've confessed my love hundreds of times => Rise waves her hands in front of her, her face red.
+0:26.6 Rise shifts from foot to foot, a small gray puff above her head.
+^You're special to me => Rise looks up at {player} through her bangs, blushing.
+@Senpai... I love you => Rise steps right up against {player} and wraps her arms around him.
+^Look at me => Rise stays pressed against him, her face turned up, flushed.
+^If we were on a TV set => Rise lowers her red face.

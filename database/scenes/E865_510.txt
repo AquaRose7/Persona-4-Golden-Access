@@ -1,0 +1,4 @@
+# E865_510 (0:04): the Junes electronics department; the cleaning job.
+0:00.3 The Junes electronics department. {player}, in a white cap and a pale blue work shirt, wipes a big TV screen with a cloth.
+^what're you doing => Yosuke's face looks out from the screen's corner, startled.
+0:02.9 Black closes in a shrinking circle round {player}.

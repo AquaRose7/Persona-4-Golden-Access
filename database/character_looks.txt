@@ -1,0 +1,258 @@
+# What each CHARACTER looks like in their dialogue portrait (plan database/plans/2026-12-20-looks.md): heard with Shift+/ while
+# they speak. Portraits = bustup/b<char>_<expr>_<outfit>.bin; the dialogue picks (char, expr, outfit) by func 4,6, outfit 65535 =
+# the game picks it by the date. Keys: C<char> = face and hair (when the outfit is not known); C<char>_<group>_<outfit> = the
+# whole look in expression group <group> (= expr / 10: 0 everyday, 1 with glasses, 6 at work, 2-5 / 7-8 special clothes) and
+# that outfit. Written from the portraits (tools/looks/bustup.py) and checked against the scenes' cast notes. Only what is seen;
+# no names (the name plate says who it is), no story. Lookup: C<char>_<group>_<outfit>, else C<char>_0_<outfit>, else C<char>
+# (a group that only changes the expression has no line of its own). <key>@joined = the line once that person has JOINED the
+# team (Naoto only, Haru 2026-12-20: no gender before joining, as the game reveals it); the mod picks it by the game's own state.
+C2	A lean boy with tousled light brown hair falling to his ears and brown eyes.
+C2_0_1	A lean boy with tousled light brown hair and brown eyes, in a white short-sleeved school shirt worn open over a red V-neck T-shirt, orange headphones around his neck.
+C2_1_1	A lean boy with tousled light brown hair and brown eyes, wearing glasses with orange frames, in a white short-sleeved school shirt worn open over a red V-neck T-shirt, orange headphones around his neck.
+C2_6_1	A lean boy with tousled light brown hair and brown eyes, in a white store apron trimmed in red with a name tag, over a pale shirt.
+C2_0_2	A lean boy with tousled light brown hair and brown eyes, in a white V-neck T-shirt, orange headphones around his neck.
+C2_1_2	A lean boy with tousled light brown hair and brown eyes, wearing glasses with orange frames, in a white short-sleeved school shirt worn open over a red V-neck T-shirt, orange headphones around his neck.
+C2_6_2	A lean boy with tousled light brown hair and brown eyes, in a white store apron trimmed in red with a name tag, over a pale shirt.
+C2_0_3	A lean boy with tousled light brown hair and brown eyes, in an open black school jacket over a white shirt and a red V-neck T-shirt, orange headphones around his neck.
+C2_1_3	A lean boy with tousled light brown hair and brown eyes, wearing glasses with orange frames, in an open black school jacket over a red V-neck T-shirt, orange headphones around his neck.
+C2_6_3	A lean boy with tousled light brown hair and brown eyes, in an orange store apron trimmed in yellow with a name tag.
+C2_8_3	A lean boy with tousled light brown hair and brown eyes, in a pink striped T-shirt with a pendant on a cord around his neck.
+C2_0_4	A lean boy with tousled light brown hair and brown eyes, in a white winter jacket with a fur-trimmed hood over an orange shirt, orange headphones around his neck.
+C2_1_4	A lean boy with tousled light brown hair and brown eyes, wearing glasses with orange frames, in an open black school jacket over a red V-neck T-shirt, orange headphones around his neck.
+C2_6_4	A lean boy with tousled light brown hair and brown eyes, in an orange store apron trimmed in yellow with a name tag.
+C2_0_5	A lean boy with tousled light brown hair and brown eyes, in a dark school jacket over a blue hooded top, orange headphones around his neck.
+C2_0_6	A lean boy with tousled light brown hair and brown eyes, in a red jacket with a gray hood over a striped shirt, orange headphones around his neck.
+C2_2_0	A lean boy with tousled light brown hair and brown eyes, in a dark blue yukata over a white undershirt.
+C2_3_0	A lean boy with tousled light brown hair and brown eyes, in a teal tracksuit jacket with white stripes over a white T-shirt.
+C2_4_0	A lean boy with his light brown hair tied up in a little topknot with a strawberry clip, cheeks blushing, in a girl's school blouse with a big red bow and a cream sweater vest.
+C2_5_0	A lean boy with tousled light brown hair and brown eyes, bare-chested.
+C2_7_0	A lean boy with tousled light brown hair and brown eyes, under a white knit cap with orange goggles pushed up on it, in a red-and-white ski jacket with a teal scarf.
+C2_8_0	A lean boy with tousled light brown hair and brown eyes, in a pink striped T-shirt with a pendant on a cord around his neck.
+C3	A girl with a short, honey-brown bob and big brown eyes.
+C3_0_1	A girl with a short, honey-brown bob and big brown eyes, in a white short-sleeved sailor blouse with a dark collar trimmed in yellow and a yellow neckerchief.
+C3_1_1	A girl with a short, honey-brown bob and big brown eyes, wearing glasses with yellow frames, in a white short-sleeved sailor blouse with a dark collar trimmed in yellow and a yellow neckerchief.
+C3_0_2	A girl with a short, honey-brown bob and big brown eyes, in a green tank top over a yellow top, a thin necklace at her throat.
+C3_1_2	A girl with a short, honey-brown bob and big brown eyes, wearing glasses with yellow frames, in a white short-sleeved sailor blouse with a dark collar trimmed in yellow and a yellow neckerchief.
+C3_0_3	A girl with a short, honey-brown bob and big brown eyes, in a green track jacket with yellow stripes, little round pins on its front.
+C3_1_3	A girl with a short, honey-brown bob and big brown eyes, wearing glasses with yellow frames, in a green track jacket with yellow stripes, little round pins on its front.
+C3_0_4	A girl with a short, honey-brown bob and big brown eyes, in a bright green jacket open over a striped top, an orange collar and a pendant at her throat.
+C3_1_4	A girl with a short, honey-brown bob and big brown eyes, wearing glasses with yellow frames, in a green track jacket with yellow stripes, little round pins on its front.
+C3_0_5	A girl with a short, honey-brown bob and big brown eyes, in a dark green parka with a fur-trimmed hood and patches on its sleeve.
+C3_0_6	A girl with a short, honey-brown bob and big brown eyes, in a teal parka with a white fur hood, a pink scarf and a patterned sweater.
+C3_3_0	A girl with a short, honey-brown bob and big brown eyes, in a teal tracksuit jacket with white stripes.
+C3_4_0	A girl with a short, honey-brown bob and big brown eyes, in a yellow striped bikini top.
+C3_5_0	A girl with a short, honey-brown bob and big brown eyes, wrapped in a white strapless towel.
+C3_6_0	A girl with a short, honey-brown bob and big brown eyes, in a white yukata patterned with bright round flowers.
+C3_7_0	A girl with a short, honey-brown bob and big brown eyes, in her green track jacket, a pair of joke glasses with swirly lenses, a big nose and a mustache on her face.
+C3_8_0	A girl with a short, honey-brown bob and big brown eyes, under a white knit cap with ear flaps, tassels and a yellow pompom, green goggles pushed up on it, a pink scarf and a green jacket.
+C3_9_0	A girl with a short, honey-brown bob and big brown eyes, in a yellow top under a light blue patterned jacket, a black ribbon choker at her throat.
+C3_10_0	A girl with a short, honey-brown bob and big brown eyes, in a white kimono patterned with pink blossoms, a flower ornament in her hair.
+C4	A girl with long, straight black hair, blunt bangs and a red headband, her eyes dark.
+C4_0_1	A girl with long, straight black hair, blunt bangs and a red headband, her eyes dark, in a red cardigan over a sailor uniform with a dark collar and a yellow neckerchief.
+C4_1_1	A girl with long, straight black hair, blunt bangs and a red headband, her eyes dark, her cheeks flushed, in a red cardigan over a sailor uniform with a dark collar and a yellow neckerchief.
+C4_2_1	A girl with long, straight black hair, blunt bangs and a red headband, her eyes dark, wearing glasses with thin red frames, in a red cardigan over a sailor uniform with a dark collar and a yellow neckerchief.
+C4_0_2	A girl with long, straight black hair, blunt bangs and a red headband, her eyes dark, in a dark jacket over a white lace top, a thin necklace at her throat.
+C4_1_2	A girl with long, straight black hair, blunt bangs and a red headband, her eyes dark, her cheeks flushed, in a dark jacket over a white lace top, a thin necklace at her throat.
+C4_2_2	A girl with long, straight black hair, blunt bangs and a red headband, her eyes dark, wearing glasses with thin red frames, in a red cardigan over a sailor uniform with a dark collar and a yellow neckerchief.
+C4_0_3	A girl with long, straight black hair, blunt bangs and a red headband, her eyes dark, in a red cardigan over a sailor uniform with a dark collar and a yellow neckerchief.
+C4_1_3	A girl with long, straight black hair, blunt bangs and a red headband, her eyes dark, her cheeks flushed, in a red cardigan over a sailor uniform with a dark collar and a yellow neckerchief.
+C4_2_3	A girl with long, straight black hair, blunt bangs and a red headband, her eyes dark, wearing glasses with thin red frames, in a red cardigan over a sailor uniform with a dark collar and a yellow neckerchief.
+C4_0_4	A girl with long, straight black hair, blunt bangs and a red headband, her eyes dark, in a red jacket with a red scarf tied at the neck over a dark top.
+C4_1_4	A girl with long, straight black hair, blunt bangs and a red headband, her eyes dark, her cheeks flushed, in a red jacket with a red scarf tied at the neck over a dark top.
+C4_2_4	A girl with long, straight black hair, blunt bangs and a red headband, her eyes dark, wearing glasses with thin red frames, in a red cardigan over a sailor uniform with a dark collar and a yellow neckerchief.
+C4_0_5	A girl with long, straight black hair, blunt bangs and a red headband, her eyes dark, in a tan coat with a red tartan scarf.
+C4_1_5	A girl with long, straight black hair, blunt bangs and a red headband, her eyes dark, her cheeks flushed, in a tan coat with a red tartan scarf.
+C4_0_6	A girl with long, straight black hair, blunt bangs and a red headband, her eyes dark, in a white coat with a high collar and big buttons.
+C4_1_6	A girl with long, straight black hair, blunt bangs and a red headband, her eyes dark, her cheeks flushed, in a white coat with a high collar and big buttons.
+C4_3_0	A girl with long, straight black hair, blunt bangs and a red headband, her eyes dark, in a teal tracksuit jacket over a white T-shirt.
+C4_4_0	A girl with long, straight black hair, blunt bangs and a red headband, her eyes dark, in a white bikini top with thin red straps.
+C4_5_0	A girl with long, straight black hair, blunt bangs and a red headband, her eyes dark, wrapped in a white strapless towel.
+C4_6_0	A girl with long, straight black hair, blunt bangs and a red headband, her eyes dark, in a dark blue yukata patterned with white flowers.
+C4_7_0	A girl with long, straight black hair, blunt bangs and a red headband, her eyes dark, in a pink kimono patterned with blossoms.
+C4_8_0	A girl with long, straight black hair, blunt bangs and a red headband, her eyes dark, in a red cardigan over a sailor uniform with a dark collar and a yellow neckerchief, a pair of joke glasses with swirly lenses, a big nose and a mustache on her face.
+C4_9_0	A girl with long, straight black hair, blunt bangs and a red headband, her eyes dark, in a white puffy jacket with a fur-trimmed hood.
+C4_10_0	A girl with her black hair gathered up in a bun, blunt bangs over dark eyes, in a light blue cardigan with a thin necklace.
+C4_11_0	A girl with her long black hair tied up high with red flower ornaments, blunt bangs over dark eyes, in a red kimono patterned with flowers.
+C5	A girl with long, wavy auburn hair in two high pigtails, gray-brown eyes and small pearl earrings.
+C5_0_1	A girl with long, wavy auburn hair in two high pigtails, gray-brown eyes and small pearl earrings, in a white sailor blouse with a dark collar and a yellow neckerchief.
+C5_1_1	A girl with long, wavy auburn hair in two high pigtails, gray-brown eyes and small pearl earrings, wearing glasses with thin pink frames, in a white sailor blouse with a dark collar and a yellow neckerchief.
+C5_0_2	A girl with long, wavy auburn hair in two high pigtails, gray-brown eyes and small pearl earrings, in an orange camisole with a necklace of gold beads and an orange ribbon at her throat.
+C5_1_2	A girl with long, wavy auburn hair in two high pigtails, gray-brown eyes and small pearl earrings, wearing glasses with thin pink frames, in a white sailor blouse with a dark collar and a yellow neckerchief.
+C5_0_3	A girl with long, wavy auburn hair in two high pigtails, gray-brown eyes and small pearl earrings, in a dark sailor jacket with a yellow-trimmed collar and a yellow neckerchief over a white turtleneck.
+C5_1_3	A girl with long, wavy auburn hair in two high pigtails, gray-brown eyes and small pearl earrings, wearing glasses with thin pink frames, in a dark sailor jacket with a yellow-trimmed collar and a yellow neckerchief over a white turtleneck.
+C5_0_4	A girl with long, wavy auburn hair in two high pigtails, gray-brown eyes and small pearl earrings, in an orange top with puffed sleeves and a red bow over a white turtleneck.
+C5_1_4	A girl with long, wavy auburn hair in two high pigtails, gray-brown eyes and small pearl earrings, wearing glasses with thin pink frames, in a dark sailor jacket with a yellow-trimmed collar and a yellow neckerchief over a white turtleneck.
+C5_0_5	A girl with long, wavy auburn hair in two high pigtails, gray-brown eyes and small pearl earrings, in a coat with a brown fur collar and a long pink scarf.
+C5_0_6	A girl with long, wavy auburn hair in two high pigtails, gray-brown eyes and small pearl earrings, in a green coat with a brown fur collar over a white turtleneck.
+C5_3_0	A girl with long, wavy auburn hair in two high pigtails, gray-brown eyes and small pearl earrings, in a red kimono patterned with pale butterflies.
+C5_4_0	A girl with long, wavy auburn hair in two high pigtails, gray-brown eyes and small pearl earrings, wrapped in a white strapless towel.
+C5_5_0	A girl with long, wavy auburn hair in two high pigtails, gray-brown eyes and small pearl earrings, in an orange bikini top patterned with yellow flowers, tied with red strings.
+C5_6_0	A girl with long, wavy auburn hair in two high pigtails, gray-brown eyes and small pearl earrings, a white kerchief tied over her hair, in a white T-shirt.
+C5_7_0	A girl with long, wavy auburn hair in two high pigtails, gray-brown eyes and small pearl earrings, pink sunglasses pushed up on her head, in a pink-and-white hooded jacket with a varsity patch.
+C5_8_0	A girl with long, loose, wavy auburn hair, pink sunglasses pushed up on her head, gold hoop earrings and a beaded necklace, in a ruffled top.
+C5_9_0	A girl with her auburn hair tied up in a side ponytail with blue rose ornaments, gray-brown eyes, in a purple kimono patterned with blue roses.
+C6	A tall boy with bleached pale-blond hair swept back, narrow gray eyes under a scowling brow, a small scar on his brow and a stud in one ear.
+C6_0_1	A tall boy with bleached pale-blond hair swept back, narrow gray eyes under a scowling brow, a small scar on his brow and a stud in one ear, in a black tank top printed with orange flames, a bullet pendant on a cord, a skull and crossbones on his shoulder.
+C6_1_1	A tall boy with bleached pale-blond hair swept back, narrow gray eyes under a scowling brow, a small scar on his brow and a stud in one ear, wearing thin silver-framed glasses, in a black tank top printed with orange flames, a bullet pendant on a cord, a skull and crossbones on his shoulder.
+C6_0_2	A tall boy with bleached pale-blond hair swept back, narrow gray eyes under a scowling brow, a small scar on his brow and a stud in one ear, in a black tank top trimmed in orange and a chain necklace, a skull and crossbones on his shoulder.
+C6_1_2	A tall boy with bleached pale-blond hair swept back, narrow gray eyes under a scowling brow, a small scar on his brow and a stud in one ear, wearing thin silver-framed glasses, in a black tank top printed with orange flames, a bullet pendant on a cord, a skull and crossbones on his shoulder.
+C6_0_3	A tall boy with bleached pale-blond hair swept back, narrow gray eyes under a scowling brow, a small scar on his brow and a stud in one ear, in an open black school jacket with a houndstooth collar over a navy T-shirt printed with a skull, a bullet pendant on a cord.
+C6_1_3	A tall boy with bleached pale-blond hair swept back, narrow gray eyes under a scowling brow, a small scar on his brow and a stud in one ear, wearing thin silver-framed glasses, in an open black school jacket with a houndstooth collar over a navy T-shirt printed with a skull, a bullet pendant on a cord.
+C6_0_4	A tall boy with bleached pale-blond hair swept back, narrow gray eyes under a scowling brow, a small scar on his brow and a stud in one ear, in a black leather jacket with a brown fur collar over a yellow shirt, a chain necklace.
+C6_1_4	A tall boy with bleached pale-blond hair swept back, narrow gray eyes under a scowling brow, a small scar on his brow and a stud in one ear, wearing thin silver-framed glasses, in an open black school jacket with a houndstooth collar over a navy T-shirt printed with a skull, a bullet pendant on a cord.
+C6_0_5	A tall boy with bleached pale-blond hair swept back, narrow gray eyes under a scowling brow, a small scar on his brow and a stud in one ear, in an open black school jacket over a purple hooded top.
+C6_0_6	A tall boy with bleached pale-blond hair swept back, narrow gray eyes under a scowling brow, a small scar on his brow and a stud in one ear, in a black leather jacket over a yellow T-shirt, a bullet pendant on a cord.
+C6_2_0	A tall boy with bleached pale-blond hair swept back, narrow gray eyes under a scowling brow, a small scar on his brow and a stud in one ear, in a dark blue yukata over a white undershirt.
+C6_3_0	A tall boy with bleached pale-blond hair swept back, narrow gray eyes under a scowling brow, a small scar on his brow and a stud in one ear, in a teal track jacket over a white tank top.
+C6_4_0	A tall boy with bleached pale-blond hair swept back, narrow gray eyes under a scowling brow, a small scar on his brow and a stud in one ear, bare-chested, his eyes wide and his cheeks bright red.
+C6_5_0	A tall boy in a curly blond wig, a pearl earring and red lipstick, blush on his cheeks and a scowl on his face, in a white halter-neck dress.
+C6_6_0	A tall boy with bleached pale-blond hair swept back, narrow gray eyes under a scowling brow, a small scar on his brow and a stud in one ear, in an open black school jacket with a houndstooth collar over a navy T-shirt printed with a skull, a bullet pendant on a cord, a pair of joke glasses with swirly lenses, a big nose and a mustache on his face.
+C6_7_0	A tall boy with bleached pale-blond hair, his face hidden behind a blur, in an open black school jacket with a houndstooth collar over a navy T-shirt printed with a skull, a bullet pendant on a cord.
+C6_8_0	A tall boy in a dark knit cap pulled low, narrow gray eyes, in a dark jacket over a red hooded top.
+C6_9_0	A tall boy with neat black hair parted at the side and thin glasses, narrow gray eyes, in a white shirt over a yellow T-shirt.
+C7	A slim young figure with short, dark blue hair and steady gray-blue eyes.
+C7_0_1	A slim young figure with short, dark blue hair and steady gray-blue eyes, under a navy peaked cap, in a white short-sleeved shirt with a stand-up collar.
+C7_1_1	A slim young figure with short, dark blue hair and steady gray-blue eyes, under a navy peaked cap, wearing thin glasses with pale blue frames, in a white short-sleeved shirt with a stand-up collar.
+C7_0_2	A slim young figure with short, dark blue hair and steady gray-blue eyes, under a navy peaked cap, in a bright blue jacket with a loose yellow tie.
+C7_1_2	A slim young figure with short, dark blue hair and steady gray-blue eyes, under a navy peaked cap, wearing thin glasses with pale blue frames, in a white short-sleeved shirt with a stand-up collar.
+C7_0_3	A slim young figure with short, dark blue hair and steady gray-blue eyes, under a navy peaked cap, in a dark school jacket over a white shirt.
+C7_1_3	A slim young figure with short, dark blue hair and steady gray-blue eyes, under a navy peaked cap, wearing thin glasses with pale blue frames, in a dark school jacket over a white shirt.
+C7_0_4	A slim young figure with short, dark blue hair and steady gray-blue eyes, under a navy peaked cap, in a navy coat trimmed in blue over a white shirt with a ribbon tie.
+C7_1_4	A slim young figure with short, dark blue hair and steady gray-blue eyes, under a navy peaked cap, wearing thin glasses with pale blue frames, in a dark school jacket over a white shirt.
+C7_0_5	A slim young figure with short, dark blue hair and steady gray-blue eyes, under a navy peaked cap, in a buttoned coat of dark blue plaid with a high collar.
+C7_0_6	A slim young figure with short, dark blue hair and steady gray-blue eyes, under a navy peaked cap, in a teal coat over an argyle vest and a white shirt, a bolo tie with a blue stone at the collar.
+C7_2_0	A slim young figure with short, dark blue hair and steady gray-blue eyes, a cream towel held around the chest, the shoulders bare.
+C7_3_0	A slim young figure with short, dark blue hair and steady gray-blue eyes, cheeks flushed, in a dark sailor uniform with a yellow-trimmed collar and a yellow neckerchief.
+C7_4_0	A slim young figure with short, dark blue hair and steady gray-blue eyes, under a white knit cap, in a blue plaid ski jacket with goggles hanging at the neck.
+C7_5_0	A slim young figure with short, dark blue hair and steady gray-blue eyes, in a white sleeveless blouse with a blue top beneath and a thin pendant necklace.
+C7@joined	A slim girl with short, dark blue hair and steady gray-blue eyes.
+C7_0_1@joined	A slim girl with short, dark blue hair and steady gray-blue eyes, under a navy peaked cap, in a white short-sleeved shirt with a stand-up collar.
+C7_1_1@joined	A slim girl with short, dark blue hair and steady gray-blue eyes, under a navy peaked cap, wearing thin glasses with pale blue frames, in a white short-sleeved shirt with a stand-up collar.
+C7_0_2@joined	A slim girl with short, dark blue hair and steady gray-blue eyes, under a navy peaked cap, in a bright blue jacket with a loose yellow tie.
+C7_1_2@joined	A slim girl with short, dark blue hair and steady gray-blue eyes, under a navy peaked cap, wearing thin glasses with pale blue frames, in a white short-sleeved shirt with a stand-up collar.
+C7_0_3@joined	A slim girl with short, dark blue hair and steady gray-blue eyes, under a navy peaked cap, in a dark school jacket over a white shirt.
+C7_1_3@joined	A slim girl with short, dark blue hair and steady gray-blue eyes, under a navy peaked cap, wearing thin glasses with pale blue frames, in a dark school jacket over a white shirt.
+C7_0_4@joined	A slim girl with short, dark blue hair and steady gray-blue eyes, under a navy peaked cap, in a navy coat trimmed in blue over a white shirt with a ribbon tie.
+C7_1_4@joined	A slim girl with short, dark blue hair and steady gray-blue eyes, under a navy peaked cap, wearing thin glasses with pale blue frames, in a dark school jacket over a white shirt.
+C7_0_5@joined	A slim girl with short, dark blue hair and steady gray-blue eyes, under a navy peaked cap, in a buttoned coat of dark blue plaid with a high collar.
+C7_0_6@joined	A slim girl with short, dark blue hair and steady gray-blue eyes, under a navy peaked cap, in a teal coat over an argyle vest and a white shirt, a bolo tie with a blue stone at the collar.
+C7_2_0@joined	A slim girl with short, dark blue hair and steady gray-blue eyes, a cream towel held around her chest, her shoulders bare.
+C7_3_0@joined	A slim girl with short, dark blue hair and steady gray-blue eyes, cheeks flushed, in a dark sailor uniform with a yellow-trimmed collar and a yellow neckerchief.
+C7_4_0@joined	A slim girl with short, dark blue hair and steady gray-blue eyes, under a white knit cap, in a blue plaid ski jacket with goggles hanging at her neck.
+C7_5_0@joined	A slim girl with short, dark blue hair and steady gray-blue eyes, in a white sleeveless blouse with a blue top beneath and a thin pendant necklace.
+C8	A round, chubby bear costume: a big white face with wide black oval eyes and a small smile, little blue ears and a blue top, a silver zipper running around the face, and a red-and-white body with big round red buttons.
+C8_0_0	A round, chubby bear costume: a big white face with wide black oval eyes and a small smile, little blue ears and a blue top, a silver zipper running around the face, and a red-and-white body with big round red buttons.
+C8_1_0	A boy with fluffy, golden-blond hair and bright blue eyes, in a white ruffled shirt with a red rose at the chest.
+C8_2_0	A boy with fluffy, golden-blond hair and bright blue eyes, the red bear suit unzipped and slipping off his bare shoulders.
+C8_3_0	A young figure with long golden-blond hair, a blue headband and bright blue eyes, in a blue dress with a white apron and a ribbon at the collar.
+C8_4_0	A round bear costume flattened and battered, its white face scuffed and torn, its red body dirty and its ears flopping.
+C8_5_0	A boy with fluffy, golden-blond hair and bright blue eyes, in a dark blue yukata over a white undershirt.
+C8_6_0	A boy with fluffy, golden-blond hair and bright blue eyes, bare-chested.
+C8_7_0	A boy with fluffy, golden-blond hair and bright blue eyes, in a white ruffled shirt with a red rose at the chest and a red apron.
+C8_8_0	A boy with fluffy, golden-blond hair and bright blue eyes, white earmuffs on his head, in a pink-and-blue plaid ski jacket.
+C8_9_0	A boy with fluffy, golden-blond hair and bright blue eyes, in a blue-and-white striped shirt.
+C10	A little girl with brown hair in two short pigtails tied with pink ribbons, straight bangs and big brown eyes.
+C10_0_1	A little girl with brown hair in two short pigtails tied with pink ribbons, straight bangs and big brown eyes, in a white camisole trimmed with lace and a small pink bow.
+C10_0_2	A little girl with brown hair in two short pigtails tied with pink ribbons, straight bangs and big brown eyes, in a white camisole trimmed with lace and a small pink bow.
+C10_0_3	A little girl with brown hair in two short pigtails tied with pink ribbons, straight bangs and big brown eyes, in a pink vest over a white turtleneck.
+C10_0_4	A little girl with brown hair in two short pigtails tied with pink ribbons, straight bangs and big brown eyes, in a pink vest over a white turtleneck.
+C10_0_5	A little girl with brown hair in two short pigtails tied with pink ribbons, straight bangs and big brown eyes, in a white coat with a quilted pink collar and a red button.
+C10_0_6	A little girl with brown hair in two short pigtails tied with pink ribbons, straight bangs and big brown eyes, in a white coat with a quilted pink collar and a red button.
+C10_1_0	A little girl with brown hair in two short pigtails tied with pink ribbons, straight bangs and big brown eyes, in a white T-shirt, her eyes closed and her face pale and tired.
+C10_2_0	A little girl with brown hair in two short pigtails tied with pink ribbons, straight bangs and big brown eyes, wrapped in a white strapless towel.
+C10_3_0	A little girl with brown hair in two short pigtails tied with pink ribbons, straight bangs and big brown eyes, in a pink-and-white checked yukata.
+C10_4_0	A girl with long, straight brown hair falling past her shoulders, a pink clip in it, straight bangs and big brown eyes, in a white camisole patterned with flowers and trimmed in pink.
+C11	A rugged man with short, messy dark hair, stubble along his jaw and a stern brow.
+C11_0_0	A rugged man with short, messy dark hair, stubble along his jaw and a stern brow, in a gray shirt with a loose red tie.
+C11_3_0	A rugged man with short, messy dark hair, stubble along his jaw and a stern brow, in a white T-shirt.
+C12	A young man with messy black hair and a mild, sleepy face.
+C12_0_0	A young man with messy black hair and a mild, sleepy face, in a dark suit with a white shirt and a crooked red tie.
+C13	A girl with long, wavy ash-brown hair parted in the middle and gray eyes.
+C13_0_0	A girl with long, wavy ash-brown hair parted in the middle and gray eyes, in a white store apron trimmed in red with a name tag.
+C13_1_0	A girl with long, wavy ash-brown hair parted in the middle and gray eyes, in a dark sailor uniform with a yellow-trimmed collar and a yellow neckerchief.
+C14	A gaunt man with dark hair slicked back, a small mole on his brow and tired eyes.
+C14_0_0	A gaunt man with dark hair slicked back, a small mole on his brow and tired eyes, in a white collared shirt.
+C14_1_0	A gaunt man with dark hair, a small mole on his brow and tired eyes, under a green cap, in a green delivery jacket with a red logo.
+C14_2_0	A gaunt man with dark hair slicked back, a small mole on his brow and wide, frightened eyes, in a white T-shirt.
+C15	A pale boy with short dark hair, blank dark eyes and a mole by one eye.
+C15_0_0	A pale boy with short dark hair, blank dark eyes and a mole by one eye, in a yellow T-shirt printed with three black symbols.
+C15_1_0	A pale boy with short dark hair, blank dark eyes and a mole by one eye, in a dark school jacket with a green tie.
+C15_2_0	A creased photograph of a pale boy with short dark hair in a dark suit and a blue tie, a name printed below it.
+C16	A gaunt older man with slicked gray-black hair, a jutting jaw and a wide sneer of teeth, in a blue pinstripe suit with a yellow checked tie.
+C17	A woman with brown hair in a low ponytail, heavy-lidded eyes, red lipstick and a mole under one eye.
+C17_0_0	A woman with brown hair in a low ponytail, heavy-lidded eyes and red lipstick, in a lilac blouse open at the chest and a thin necklace.
+C17_1_0	A woman with brown hair in a low ponytail, heavy-lidded eyes and red lipstick, in a red jacket over a low-cut patterned top.
+C17_2_0	A woman with brown hair in a low ponytail, heavy-lidded eyes and red lipstick, in a black halter top with a gold choker.
+C18	A young woman with short black hair, dark eyes and red lipstick, in a white blouse.
+C19	A bald man with a scarred face, a white bandage tied around his head, bushy red brows and a red mustache, a cigarette in his mouth, in a white T-shirt.
+C20	A plump, smiling old woman with small round glasses, a red kerchief with white polka dots tied over her hair, in a light blue apron over a red collar.
+C20_1_0	A plump, smiling woman with curly dark hair, pink eyeshadow and red lipstick, in a red strappy top with a jeweled necklace.
+C21	A middle-aged man with swept dark hair and heavy-lidded eyes, in a gray-green suit with a striped orange tie.
+C22	A young nurse with dark hair in a low ponytail and a white nurse's cap, red lipstick, in a pink uniform with a name tag, holding a clipboard.
+C23	A boy with dark, blue-black hair falling over his brow and calm gray eyes.
+C23_0_1	A boy with dark, blue-black hair falling over his brow and calm gray eyes, in a white school shirt.
+C23_0_2	A boy with dark, blue-black hair falling over his brow and calm gray eyes, in a white school shirt.
+C23_0_3	A boy with dark, blue-black hair falling over his brow and calm gray eyes, in a dark school jacket with a stand-up collar.
+C23_0_4	A boy with dark, blue-black hair falling over his brow and calm gray eyes, in a dark school jacket with a stand-up collar.
+C23_1_0	A boy with dark, blue-black hair falling over his brow and calm gray eyes, in a white shirt open over a blue striped shirt.
+C23_2_0	A boy with dark, blue-black hair falling over his brow and calm gray eyes, in a white sleeveless top.
+C23_3_0	A boy with dark, blue-black hair falling over his brow and calm gray eyes, in a black-and-yellow basketball jersey.
+C24	A stocky boy with short sandy-brown hair, thick brows and a bandage across his nose.
+C24_0_0	A stocky boy with short sandy-brown hair, thick brows and a bandage across his nose, in a teal tracksuit jacket over a white T-shirt.
+C24_1_0	A stocky boy with short sandy-brown hair, thick brows and a bandage across his nose, in an orange soccer jersey striped in black and yellow.
+C25	A slim boy with ash-blond hair swept up and back, gray eyes and a quiet, downcast look.
+C25_0_1	A slim boy with ash-blond hair swept up and back, gray eyes and a quiet, downcast look, in a cream jacket open over a teal shirt.
+C25_0_2	A slim boy with ash-blond hair swept up and back, gray eyes and a quiet, downcast look, in a cream jacket open over a teal shirt.
+C25_0_3	A slim boy with ash-blond hair swept up and back, gray eyes and a quiet, downcast look, in a dark school jacket with a houndstooth collar over a teal shirt.
+C25_0_4	A slim boy with ash-blond hair swept up and back, gray eyes and a quiet, downcast look, in a dark school jacket with a houndstooth collar over a teal shirt.
+C26	A stooped old woman with lilac-gray hair under a small black hat with a black net veil over her face, a string of pearls, in black clothes.
+C28	A girl with long, wavy honey-brown hair, orange eyes, glossy lips, pearl earrings and a choker.
+C28_0_1	A girl with long, wavy honey-brown hair, orange eyes, glossy lips, pearl earrings and a choker, in a white sailor blouse with a dark collar and a yellow neckerchief.
+C28_0_2	A girl with long, wavy honey-brown hair, orange eyes, glossy lips, pearl earrings and a choker, in a white sailor blouse with a dark collar and a yellow neckerchief.
+C28_0_3	A girl with long, wavy honey-brown hair, orange eyes, glossy lips, pearl earrings and a choker, in a dark sailor jacket with a yellow-trimmed collar and a yellow neckerchief over a pink top.
+C28_0_4	A girl with long, wavy honey-brown hair, orange eyes, glossy lips, pearl earrings and a choker, in a dark sailor jacket with a yellow-trimmed collar and a yellow neckerchief over a pink top.
+C28_1_0	A girl with long, wavy honey-brown hair, orange eyes, glossy lips, pearl earrings and a choker, in a white cardigan over a pink top with a big pink bow.
+C29	A boy with neat brown hair and large glasses, in a blue plaid shirt.
+C30	A girl with dark green-black hair swept to one side and pinned with a blue clip, sharp brown eyes.
+C30_0_1	A girl with dark green-black hair swept to one side and pinned with a blue clip, sharp brown eyes, in a white sailor blouse with a dark collar and a yellow neckerchief.
+C30_0_2	A girl with dark green-black hair swept to one side and pinned with a blue clip, sharp brown eyes, in a white sailor blouse with a dark collar and a yellow neckerchief.
+C30_0_3	A girl with dark green-black hair swept to one side and pinned with a blue clip, sharp brown eyes, in a dark sailor jacket with a yellow-trimmed collar and a yellow neckerchief.
+C30_0_4	A girl with dark green-black hair swept to one side and pinned with a blue clip, sharp brown eyes, in a dark sailor jacket with a yellow-trimmed collar and a yellow neckerchief.
+C30_1_0	A girl with dark green-black hair swept to one side and pinned with a blue clip, sharp brown eyes, in a white turtleneck with a thin necklace.
+C31	A girl with a short dark green bob, straight bangs, big brown eyes and round rosy cheeks.
+C31_0_1	A girl with a short dark green bob, straight bangs, big brown eyes and round rosy cheeks, in a white sailor blouse with a dark collar and a yellow neckerchief.
+C31_0_2	A girl with a short dark green bob, straight bangs, big brown eyes and round rosy cheeks, in a white sailor blouse with a dark collar and a yellow neckerchief.
+C31_0_3	A girl with a short dark green bob, straight bangs, big brown eyes and round rosy cheeks, in a dark sailor jacket with a yellow-trimmed collar and a yellow neckerchief.
+C31_0_4	A girl with a short dark green bob, straight bangs, big brown eyes and round rosy cheeks, in a dark sailor jacket with a yellow-trimmed collar and a yellow neckerchief.
+C31_1_0	A girl with a short dark green bob, straight bangs, big brown eyes and round rosy cheeks, in a red cardigan over a pink blouse.
+C32	A young woman with wavy brown hair pulled back, gray eyes and red lipstick, in a dark brown jacket over a pink top, a round pendant at her throat.
+C9	A fox with tan-and-white fur and sharp eyes, a red bib patterned with pink hearts tied at its neck and a red cord around one ear.
+C33	An old man with a very long, pointed nose, bulging bloodshot eyes, a bald head fringed with wild white hair and a wide toothy grin, in a dark suit and white gloves.
+C34	A young woman with curly platinum-blond hair, a blue headband, golden eyes and red lips, in a blue dress with a high black collar and round gold-rimmed fastenings.
+C35	A boy with tousled light brown hair, glowing golden eyes and a wide, leering grin, in an open black school jacket over a red V-neck T-shirt, orange headphones around his neck.
+C36	A girl with a short, honey-brown bob, glowing golden eyes and a thin, sly smile, in a green track jacket with yellow stripes.
+C37	A girl with long, straight black hair, blunt bangs and a thin tiara, glowing golden eyes and a sly smile, in an off-the-shoulder white gown with a red rose at the chest.
+C38	A girl with long, wavy auburn hair in two high pigtails, glowing golden eyes and a teasing smile, in an orange bikini top.
+C39	A tall boy with bleached pale-blond hair, glowing golden eyes, flushed cheeks and a simpering smile, bare-chested.
+C40	A slim young figure with short, dark blue hair under a navy peaked cap, glowing golden eyes and a cold stare, in a white lab coat over a blue shirt with a loose yellow tie.
+C41	A round bear costume, its white face with glowing golden eyes and a flat, blank mouth, little blue ears and a blue top, a silver zipper around the face, and a red-and-white body.
+C42	A pale boy with short dark hair, glowing golden eyes and a wide, mocking grin, in a yellow T-shirt printed with three black symbols.
+C43	A gaunt man with dark hair, glowing golden eyes and a sneering grin, under a green cap, in a green delivery jacket.
+C44	A young man with messy black hair, glowing golden eyes and a thin, twisted smile, in a dark suit with a white shirt and a red tie.
+C45	A slim young man with a pale face and dark hair under a red cap, sharp eyes, in a red-and-yellow gas station uniform.
+C45_0_0	A slim young man with a pale face and dark hair under a red cap, sharp eyes, in a red-and-yellow gas station uniform.
+C45_1_0	A pale figure with straight gray hair falling to the shoulders and glowing red eyes, in a loose white robe.
+C46	A girl with long, straight brown hair parted in the middle and thin glasses, in a dark school jacket with a big red bow at the collar.
+C47	A big, round-faced girl with puffy cheeks, freckles, pursed lips and light brown hair with a small clip.
+C47_0_0	A big, round-faced girl with puffy cheeks, freckles, pursed lips and light brown hair with a small clip, in a dark sailor jacket with a yellow-trimmed collar and a yellow neckerchief.
+C47_1_0	A big, round-faced girl with puffy cheeks, freckles, pursed lips and light brown hair with a small clip, in a teal tracksuit jacket over a white T-shirt.
+C47_2_0	A big, round-faced girl with puffy cheeks, freckles, pursed lips and light brown hair with a small clip, red bows in her hair, in a pink striped bikini top.
+C47_3_0	A big, round-faced girl with puffy cheeks, freckles, pursed lips and light brown hair with a small clip, in a red jacket over a patterned kimono.
+C47_4_0	A big, round-faced girl with puffy cheeks, freckles, pursed lips and light brown hair with a small clip, in a white sailor blouse with a dark collar and a yellow neckerchief.
+C48	A pale photograph shown on a screen: a woman with her hair pinned up, her eyes lowered, in a kimono, a name written below.
+C50	A man with short dark hair, thick glasses and stubble, his hand at his chin, in a white lab coat over a yellow T-shirt.
+C60	A girl with short, choppy dark hair, green eyes and a red choker.
+C60_0_0	A girl with short, choppy dark hair, green eyes and a red choker, under a blue peaked cap with a gold emblem, in a sleeveless white blouse with a loose black tie and a blue strap across her chest.
+C60_1_0	A girl with short, choppy dark hair, green eyes and a red choker, in a white hood over a red top.
+C60_2_0	A girl with short, choppy dark hair, green eyes and a red choker, in a sleeveless white blouse with a loose black tie.
+C60_3_0	A girl with short, choppy dark hair, green eyes and a red choker, wearing thin glasses, in a black pinstripe jacket over a ruffled shirt.

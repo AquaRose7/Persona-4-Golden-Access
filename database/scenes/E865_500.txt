@@ -1,0 +1,12 @@
+# E865_500 (0:11): a small bar at night; the dish-washing job.
+0:00.3 A dim, narrow bar lit in purple and pink; a long red counter runs along the left with pink swivel stools.
+^decided to work part time => Beyond the counter a huge glowing blue-and-white shape, like a bullet train, fills the wall, and a disco ball hangs overhead beside round pink paper lanterns.
+^decided to work part time => Behind the counter, shelves of sake bottles and a framed portrait; at the left, a table with a lace-edged white cloth, an ice bucket and a big stuffed toad in a purple scarf.
+^decided to work part time => Customers sit along the counter: a white-haired old man in green, a man in a gray suit, a boy in a dark top, and one in an orange hooded jacket and knit cap.
+^decided to work part time => At the end sits a woman with dark curled hair in a red sleeveless dress, beside a vase of red flowers. {player} stands behind the counter in an apron.
+^silently washed => {player} bends over the sink and washes dishes among stacked glasses.
+0:05.0 The scene fades back in: {player} stands behind the counter, a tall pile of glasses beside him.
+^pleasantly sprinkling => The customers sit still along the counter.
+0:10.2 Black closes in a shrinking circle round the counter.
+^Let's see if I can sing => The woman in the red dress smiles broadly; she is round-faced, with a pile of dark curls, pink eye shadow, red lips and a jewelled necklace.
+^belting out enka => The hostess stands at the end of the counter, a microphone at her mouth, one hand held out as she sings.

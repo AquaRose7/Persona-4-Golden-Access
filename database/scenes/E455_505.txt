@@ -1,0 +1,27 @@
+# E455_505 (0:39): the Hollow Forest; the friends find Marie, who tells them what she is.
+0:00.3 The Hollow Forest, white with mist.
+^Look...! => A wide path of cracked dark stone slabs lies strewn with white petals and orange leaves.
+^Look...! => {player}, Chie, Yukiko, Rise, Kanji, Yosuke, Naoto and Teddie run along it in a line.
+0:04.0 The friends hurry on and bunch together at the path's end.
+^Who's there => Alone before them stands a figure in a long white coat, a deep hood over the head.
+^Who's there => A red collar shows at the neck, red cord trims the shoulders, and the feet are bare.
+@Who's there => Marie lifts her face from the hood's shadow: pale, black hair framing it, green eyes.
+^That voice => Yosuke's brows shoot up.
+^We've been looking => Yosuke tilts his head, one brow raised.
+0:13.0 Marie has backed away down the path and stands far ahead, a small white figure.
+^Dude => One of Marie's eyes shines bright green.
+^Marie-chan, listen => Chie steps up, her eyes fierce.
+0:20.4 Marie comes closer and stands with her arms hanging, eyes lowered under the hood.
+^Yeah, Senpai's right => Rise's eyes go wide and her mouth opens.
+^Emmy-chan => Teddie's eyes droop, his mouth a flat line.
+^is our... enemy => Chie's eyes widen, her mouth open.
+^You serious => Yosuke grimaces and looks aside.
+^those guys that came out => Teddie scowls, his brows low.
+^That's what you remember => Kanji leans in, mouth wide.
+^You were spying => Rise's gaze drops, her lips parted.
+^That's so cruel => Yukiko lowers her eyes, her mouth tight.
+0:30.8 A blinding white light floods the screen.
+0:33.6 The white fades from the path; the friends stand bunched in a row.
+^What does she mean => Naoto frowns, eyes narrowed.
+^Now's not the time => Chie glares, her mouth wide open.
+0:38.3 The screen fades to black.

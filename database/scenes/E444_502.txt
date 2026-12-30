@@ -1,0 +1,21 @@
+# E444_502 (0:57): Tatsuhime Shrine, 1 January daytime in snow; New Year's visit with Yukiko (one of three alternatives).
+0:00.8 Snow blankets Tatsuhime Shrine under a pale gray sky; bare trees and snow-dusted pines stand around a red wooden torii capped in white.
+^Tatsuhime Shrine => A stone-paved path, patched with snow, leads to a few dark wooden steps and a low shrine hall whose tiled roof is heaped with snow.
+^Tatsuhime Shrine => Across the hall's front hangs the straw rope with white zigzag streamers, now with small orange ornaments in rows beside it.
+^Tatsuhime Shrine => Stone fox statues and a stone lion-dog sit in the snow, and flat round stepping stones lie across the courtyard.
+^It appears => {player} waits alone on the path, his hands in his pockets, looking off to one side.
+^Sorry to keep you waiting => Yukiko hurries in from the left in a bright red kimono with white and pink flowers on its sleeves and skirt.
+^Sorry to keep you waiting => Her long black hair is gathered in a high ponytail with two red flowers pinned at its top.
+0:06.5 Small blue drops fly beside Yukiko's head as she stops in front of {player}.
+0:13.0 They walk off toward a stone lion-dog.
+^Many people talked => They stop beside the lion-dog statue under bare trees, Yukiko facing {player}.
+@heart's pounding => Yukiko's cheeks flush pink.
+0:16.4 {player} and Yukiko cross to the hall steps.
+^What wish will you make => The two stand together at the foot of the steps.
+0:26.3 They stand side by side before the hall, facing it.
+0:31.8 They walk back across the courtyard over the round stepping stones.
+0:34.6 They stop at a small snow-capped shrine between two stone foxes.
+0:43.8 Yukiko walks away from the box past a stone fox, and {player} follows.
+^Our visit to the shrine => Back on the path below the steps, Yukiko stands a few paces from {player}.
+0:53.7 They turn and walk off side by side past the stone lion-dog.
+^Yukiko's lips are smiling => A big blue sweat drop hangs over {player}'s head.

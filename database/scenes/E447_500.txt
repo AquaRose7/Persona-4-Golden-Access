@@ -1,0 +1,17 @@
+# E447_500 (0:36): {player}'s room in the winter break before the ski trip; Yosuke comes to do homework and Teddie pokes about.
+0:01.0 {player}'s room: ringing marks flash above {player}'s head as he lifts a phone to his ear.
+0:07.8 {player} lowers the phone and stands in the room.
+0:13.2 {player}'s room again: {player} and Yosuke sit at the low table, papers and books spread between them.
+^Dammit... Winter break => A gray scribble cloud swirls above Yosuke's head.
+0:16.5 Teddie strolls across the room behind them.
+0:19.6 Teddie pokes along the black metal shelf and the long chest at the back.
+^H-Hey! What're you looking for => Yosuke jumps up from the table and thrusts a hand toward Teddie.
+^Hm? Which is it => An orange question mark pops up over Teddie's head.
+^Ugh, why am I getting mad => Yosuke scowls at Teddie, one hand raised.
+^All those babes => Teddie flings up both arms, a pink heart floating above him.
+^Man, you sure do like => Blue sweat drops run beside Yosuke's head.
+^Hey, Sensei! Which babe => Teddie points toward {player}, grinning.
+^Wait, Teddie. How are you at skiing => An orange question mark pops up over Yosuke.
+^Oh, for Pete's sake => Blue sweat drops run beside Yosuke's head.
+^Come on, partner => Yosuke closes his eyes and nods, one hand flat on the table.
+0:33.2 {player} and Yosuke bend over the papers at the low table; Teddie stands by the shelf.

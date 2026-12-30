@@ -1,0 +1,15 @@
+# E640_050 (0:10): Naoki's Social Link, rank 5: Chinese Diner Aiya; he says he may quit school and take over the liquor store, then asks why his sister died.
+0:00.3 Chinese Diner Aiya. {player} and Naoki at the counter.
+^Yeah... So that thing => Naoki turns on his stool toward {player}, hands resting by his bowl.
+^I'm thinking about quitting => He says it with his eyes down, then glances up to see how it lands.
+^I might take over => Naoki stares ahead at the counter, his face set and serious.
+^I really wasn't interested => He grimaces and shakes his head slowly.
+^When that woman told me => He pauses, lips pressed together, then looks at {player}.
+^It is, huh...? => Naoki gives a slow nod, his gaze drifting off.
+^Up until now => He lowers his eyes to the counter and talks in a low, even voice.
+^But... Now I think => Naoki draws a breath and lifts his chin, jaw tight.
+0:04.6 Naoki sits very still, looking down at the counter; {player} watches him.
+^Why did Sis die => His voice cracks; he does not look at {player}, and his hands tighten on the counter.
+^Inadvertently dragging me => Naoki shuts his eyes for a moment and bows his head.
+^I'll talk with my parents => He opens his eyes and gives a thin, forced smile, nodding to himself.
+^Then I'll be a productive => Naoki lets out a short, hollow laugh and looks at the counter.

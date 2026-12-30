@@ -1,0 +1,7 @@
+# E272_001 (0:12): the Dojima living room, July 23 evening; Nanako and {player} watch a news report.
+^Tonight, we have => The Dojima living room at evening, dim: Nanako sits on a purple cushion at the low table, {player} cross-legged beside her.
+@Tonight, we have => On the small TV in the corner, a newsreader in a dark suit sits before a pale blue-green backdrop, and a little electric fan turns beside it.
+^bizarre serial murder => Nanako watches the screen, her small shoulders hunched.
+^They still haven't caught => Nanako turns toward {player}, her face worried.
+0:05.2 Nanako gets to her feet and walks slowly around the low table.
+0:07.6 She kneels close against {player}'s side, head bowed.

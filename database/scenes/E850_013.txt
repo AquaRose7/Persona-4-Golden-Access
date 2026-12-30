@@ -1,0 +1,15 @@
+# E850_013 (0:22): Okina Station, a Sunday outing with Ai.
+^Okina Station... => Okina Station. {player} and Ai stand side by side before the wide stairs.
+^I wanna go to that shop first => Ai turns to {player}, a hand at her hip.
+^Wha...? I-I'm just kidding => Ai blinks, startled, then flaps a hand.
+@But thanks anyways => Ai smiles, looking at {player}.
+^It promises to be an entertaining day => Yellow music notes pop up above the two.
+^You spent some time with Ai => The screen fades to black.
+^What a coincidence => Yukiko walks up on {player}'s other side and smiles at him.
+^Nope! We go to the same school => Ai frowns at Yukiko, her mouth open.
+@Nope! We go to the same school => Yukiko looks back at Ai, wide-eyed.
+^I didn't ask you => Yukiko narrows her eyes at Ai.
+@I'm outta here => Ai turns and runs off across the forecourt, out of sight.
+^Well? What do you have to say => Yukiko turns to {player}, a stern look on her face.
+^That's not fair => Yukiko lowers her eyes.
+^since we're here => Yukiko looks up at {player} with a small smile.

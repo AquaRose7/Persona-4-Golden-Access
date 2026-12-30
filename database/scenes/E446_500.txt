@@ -1,0 +1,21 @@
+# E446_500 (0:44): 3 January daytime, the Dojima house entrance hall and living room; Yosuke and Teddie visit.
+0:01.1 The entrance hall: white tiles, a dark lattice door, a step up, a green mat.
+0:03.6 {player} stands at the step, back turned, facing Teddie and Yosuke.
+^Oh wait => Yosuke, in a white jacket with a fur collar and an orange scarf, winks.
+0:11.2 In the living room, Teddie, Yosuke and {player} sit round the kotatsu; snow shows through the tall windows.
+^plans during the break => Yosuke sits with his arms crossed and talks across the low table.
+^another overnight event => Teddie sways on his cushion, orange flowers floating above him.
+^Why are you assuming => A blue sweat drop slides down beside Yosuke, who screws up his face.
+^Ah, you guys are here => Across the room, Dojima stands at the back by the dark stairs, one hand raised to his shoulder, and Nanako stands in the middle of the floor.
+0:30.8 Dojima and Nanako are gone; the three sit round the kotatsu again.
+^Woooweee => Small orange flowers bloom in the air by Teddie as he beams toward {player}.
+^You're agreeing, just like that => Yosuke, arms still crossed, gapes at {player}, mouth open in disbelief.
+^Now that that's decided => Teddie springs up from his cushion and runs off.
+^he's out of our control => A gray scribble cloud swirls beside Yosuke.
+^Actually, I've already asked Chie => Yosuke winks at {player} and grins.
+^Hey, what's the matter => Yosuke's brows draw together and his mouth opens wide.
+^Don't worry! If you go => Yosuke winks at {player} and grins.
+^No, you're not => Yosuke frowns, brows drawn together, mouth open as he scolds Teddie.
+^Are you really okay with this => A blue sweat drop slides down above Yosuke as he frowns.
+^I wanna smack you => A red anger mark flares above Yosuke, who clenches his teeth.
+^Man, I'm glad that I could help => Small yellow flowers float up beside Teddie as he beams.

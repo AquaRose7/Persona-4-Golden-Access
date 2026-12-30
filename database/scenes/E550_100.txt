@@ -1,0 +1,19 @@
+# E550_100 (0:56): the Samegawa riverbank, any day; Yosuke's rank 10 scene, the fist fight, the gift, his Persona reborn.
+^Samegawa riverbank => The Samegawa riverbank. A flight of old stone steps climbs the bank behind them.
+^Samegawa riverbank => {player} stands by a round stump; Yosuke faces him a few paces off, arms crossed.
+^Somewhere deep down => Yosuke squints and winces, as if the words hurt.
+^But as soon as you got here => Yosuke's eyes close, his face pained, arms still crossed.
+^I want you to hit me => Yosuke lowers his arms and plants his feet wide, facing {player}.
+0:12.5 Yosuke strides away across the grass, turns, and sets his feet.
+^Okay, here I come => Yosuke rushes back toward {player}, fist drawn back.
+0:16.5 A white flash fills the screen.
+^Ugh... => {player} and Yosuke lie sprawled on their backs in the grass, arms flung wide.
+^But thanks, man => Yosuke lies on his back, smiling and winking.
+^Phew... The sky's so high up => Yosuke lies still, speaking softly to himself.
+0:32.5 Blue flames rise round Yosuke where he lies, and the scene fills with a starry blue dark.
+^Yosuke's strong will => Jiraiya, tall and slender, stands in the blue dark, its magenta scarf streaming.
+^Yosuke's Persona has been reborn => White light bursts; a taller figure stands in its place, a ring of spiked blades round its waist and a tall flame of red hair.
+0:43.0 The glare fades. {player} and Yosuke sit up on the grass, side by side.
+^Let's keep at it => Yosuke grins and winks.
+^counting on ya => Yosuke gives a broad, easy grin and winks.
+0:52.5 Yosuke holds out a hand and {player} takes it, the two still seated on the grass.

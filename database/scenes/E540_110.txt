@@ -1,0 +1,7 @@
+# E540_110 (0:05): {player}'s room, any day after the Social Link is maxed; Yukiko is shy and says she loves him.
+0:00.4 {player}'s room, with its sofa and low table.
+^Ummm... Wh-What should we do => {player} stands by the sofa; Yukiko stands near the door with a bashful face.
+^Don't stare at me so much => A small white mark flicks beside {player}; Yukiko's cheeks flush pink and she looks aside.
+^Sh-Sheesh... It's so embarrassing => Yukiko smiles shyly with her eyes half closed.
+^I love you => Her face turns deep red and she lowers her eyes.
+^You passed a long while with Yukiko => Black closes in a shrinking circle round {player} and Yukiko.

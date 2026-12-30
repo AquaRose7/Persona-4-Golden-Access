@@ -1,0 +1,40 @@
+# E244_001 (1:36): the shopping street outside the tofu shop, 23 June after school; the group catches the man spying on Rise, and Rise is gone.
+0:00.6 The shopping street again, under heavy gray cloud; the dull light falls on dry, pinkish-brown pavement.
+0:02.0 Chie and Yukiko stand together at the right, beside the shop's low step, in their summer clothes.
+^Rise is tending the shop => The tofu shop fills the middle: a wooden front with glass doors, paper posters pasted inside, and a dark blue awning bearing a white circle and white lettering.
+^Rise is tending the shop => To its right, a low concrete-block wall with a green hedge, a black rubbish bin and a sandwich board showing a green picture. To its left, a gray house with a tiled eave, a red postbox and a black-and-yellow striped pole.
+^Rise is tending the shop => Farther left stands a building covered in green ivy, with a satellite dish and a small shop sign. The road runs in front, marked with white lines.
+0:04.2 {player}, Kanji and Yosuke stroll slowly along the pavement toward the shop.
+@Don't stop => Yosuke folds his arms, still eyeing the shop out of the corner of his eye.
+@But we've walked past => Kanji scowls, a blue sweat drop at his temple, hands hanging at his sides.
+0:08.4 Adachi stands half-hidden in the dark doorway of the shop, watching the street.
+^Oh... Look => Chie, Yukiko and the others turn to stare down the street.
+0:15.0 A slight man in an orange plaid shirt clings to a utility pole across the road.
+0:17.4 Gray hair, round red-rimmed glasses, a red headband, purple rucksack, blue jeans, a camera on a strap at his chest.
+0:23.6 The man bolts down the street; Yosuke runs past the shop front after him, Kanji close behind.
+0:29.4 A green mini truck rumbles past as Kanji sprints along the pavement after the man.
+^D-Don't come near me => The suspicious man stops in the road, arms stiff; the group fans out along the kerb.
+^I-I'll do it, you know => A green car glides by close behind the suspicious man.
+^N-No! => Adachi's eyes go wide and his brow pinches.
+^what should we do => Yosuke glances back over his shoulder at the others, uneasy.
+0:40.4 The view goes dark.
+0:43.8 The suspicious man crouches on the pavement, hemmed in by the group.
+^Shut the hell up => Kanji jabs a finger at him, a red anger mark flaring.
+^What do you mean, "murderer" => The suspicious man crouches lower, his hands splayed in alarm.
+^Look, see => He holds out his open hands.
+0:50.2 A yellow exclamation mark flashes above Adachi, who strides to the man's side.
+^P-Please! Let me go => Adachi has a grip on the suspicious man's arm; the man hunches, struggling.
+0:53.4 Adachi marches the suspicious man along the kerb, a hand clamped on his arm.
+@C'mon, let's go => Adachi walks off with the suspicious man while the others watch them go.
+0:59.9 The group turns and ambles back along the pavement, the girls beside the boys.
+1:06.2 Back before the tofu shop, Adachi walks the man in plaid past along the road.
+1:10.4 Yosuke grins and gives a wink.
+1:11.6 The group gathers before the shop door.
+^Oh, hello. Would you like some tofu => The old woman of the tofu shop stands in the doorway, facing them.
+@Oh, did you come to see Rise => Rise's grandmother stays in the doorway while Yosuke turns toward her, frowning.
+1:17.2 Adachi leads the man in plaid away down the street, farther and farther from the shop, as the group watches.
+@She left... without saying anything => Yukiko lowers her eyes, her face grave.
+1:21.4 The group splits up and hurries off in different directions along the street.
+1:26.4 Yosuke jogs back to the others waiting before the shop.
+^Well, we did everything we can => Kanji shrugs, one hand held out.
+1:34.2 They stand in a loose row in the dull light before the dark shopfront; no one speaks.

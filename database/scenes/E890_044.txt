@@ -1,0 +1,5 @@
+# E890_044 (0:05): the Junes Food Court, summer break; Chie calls out grilled meat.
+0:00.3 The Junes Food Court, stalls under blue awnings.
+^Welcome, everyone => Chie flings out an arm, grinning and calling out.
+^Try our tender => Chie beams, one brow lifted.
+0:03.5 The screen fades to black.

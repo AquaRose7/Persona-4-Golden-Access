@@ -1,0 +1,11 @@
+# E530_061 (0:17): Tatsuhime Shrine, any day; a variant of Rise's rank 6 scene, she talks about the fan letter and quitting.
+^Tatsuhime Shrine => Tatsuhime Shrine. Rise and {player} sit side by side on the dark wooden steps of the hall.
+^Rise seems to be deep in thought => Rise looks down, lost in thought.
+^I'm so glad you were here => Rise turns her head toward {player}, a small, tired smile on her face.
+^Before I quit => Rise looks out ahead of her, her hands in her lap.
+^Anyway, Risette doesn't exist => Rise's eyes drop to the steps.
+0:09.2 Rise steps down onto the paving and turns to {player}.
+^Thank you, Senpai => Rise looks at {player} with a soft, warm face.
+^You can sense Rise's quiet will => Rise turns half away and gazes off across the shrine grounds.
+0:15.2 Rise stands quietly beside the steps, her back to {player}.
+^I'll let you go now => Rise faces {player} again and gives a small wave.

@@ -1,0 +1,24 @@
+# E403_001 (0:32): Namatame's hospital suite, 5 December evening; the friends and Dojima decide to search for Adachi through the TV.
+0:00.3 Namatame's hospital suite again, dim, with its black TV and lilac curtains; the friends and Dojima gather.
+0:02.0 The nurse waits at the left with her folder as the friends fan out.
+^What the...!? I swear he ran this way => Yosuke looks about the room, brows high, head turning.
+^Dammit... Where the hell'd he go => Kanji scowls, fists tight, glaring round the room.
+0:08.0 Dojima stands among the friends, looking around the room.
+^I contacted security => Dojima speaks with a hard, tired face.
+^He's still here...? But we looked => Chie turns to Dojima with a worried frown.
+^That bastard => Dojima bares his teeth, his face twisting in pain as he bends slightly.
+^Dojima-san! => The nurse hurries over, her face stern.
+^Do you even want to get better => The nurse wags a finger at Dojima as he hangs his head; a blue sweat drop slides beside him.
+@You're right... Sorry => The nurse takes Dojima by the arm.
+0:15.0 The nurse steers Dojima by the arm toward the left of the room, past Chie.
+0:19.0 The nurse stands close beside Dojima, her head bowed toward him as he keeps his eyes on the friends.
+@You've got to find Adachi => The friends turn back toward the TV, Yukiko and Rise at the right, Yosuke and Chie near the middle.
+^He hasn't left this ward yet => Yukiko looks up, her brows drawn together.
+^Yeah, I think so => Chie nods, her face serious.
+^You mean he went in through here => Rise tilts her head toward the TV, eyes wide.
+^We searched every inch => Yosuke spreads one hand and shakes his head.
+^He was cornered => Naoto looks straight ahead with a level, calm expression.
+^Damn, so I guess we were right => Kanji scowls, jaw set.
+^Let's go in from Junes => Rise looks round at the friends with a firm, confident face.
+^It'll be fine => Rise gives a small, determined nod.
+@crush that jerk in one strike => The friends stand quietly round the room, and the screen fades to black.

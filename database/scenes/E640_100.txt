@@ -1,0 +1,24 @@
+# E640_100 (0:22): Naoki's Social Link, rank 10 (max): the Samegawa riverbank; he speaks of his sister, thanks {player} and gives a Junes receipt.
+0:00.3 The Samegawa riverbank. {player} and Naoki by the water.
+^I played with Sis here once => Naoki looks out over the river, his face quiet and far away.
+^Sis was pretty agile => He lifts one hand and traces a hopping line in the air.
+^I was scared => He shrinks his shoulders and points toward the trees across the water.
+^I cried like hell => He gives a rueful laugh and scratches his cheek.
+^While I was crying => He grins, embarrassed, then looks down at the stones.
+^Haha... Lately => His smile fades and he stares at the water.
+0:04.0 Naoki walks to the water's edge and looks out over the river.
+^There's a river separating us => He keeps his back half turned and speaks steadily to the water.
+^Sis has crossed over => His voice drops; he lowers his head.
+^No matter how much I cry => He shakes his head slowly.
+^I've been trying not to think => He turns around and faces {player}, his face clear and resolved.
+^No, you did everything => Naoki gives {player} an earnest, steady look.
+^I... I thought that there was no point => He looks down and speaks quietly, then raises his eyes again.
+^But I was really happy => A warm, shy smile spreads across his face.
+0:11.6 Naoki walks up to {player}, takes a slip of paper from his pocket and holds it out.
+^It's not just a receipt => He holds the paper out with both hands, looking at {player}.
+^I wanted... to give it to you => He ducks his head, smiling, a little red in the face.
+^You feel as if you and Naoki => Naoki beams at {player}.
+^I'm thinking of helping out => He stands straight, speaking with a firm, steady voice.
+^The rest of our family => His expression turns serious for a moment and he looks at the river.
+^I thought we all needed => He turns back to {player} and nods firmly.
+^you'll think => He gives a broad, confident grin and a small bow.

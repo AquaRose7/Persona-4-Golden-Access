@@ -1,0 +1,8 @@
+# E235_001 (0:29): {player}'s room, June 21 at midnight; the Midnight Channel, then Yosuke phones.
+0:01.2 {player}'s room at night, dark: he stands barefoot by the curtains.
+0:04.5 {player} crosses the checkered carpet, past the low table, toward the old TV in the dark corner.
+0:10.0 He stops before it; the screen glows a dim green.
+^...A figure appeared => The static clears a little: a blurred, slim figure stands in the middle of the screen.
+0:16.8 The figure wavers and fades, leaving a dull gray screen.
+0:21.5 He lifts a phone to his ear.
+0:25.6 {player} lowers the phone and stands in the dark room.

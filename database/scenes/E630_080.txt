@@ -1,0 +1,9 @@
+# E630_080: Okina Station front, Daisuke's Social Link rank 8; Kou has set up a group blind date and Daisuke walks out on it.
+^Okina City, in front => Okina Station front. {player}, Kou and Daisuke stand beside a long stone planter, a bicycle leaning at Daisuke's side.
+^Hey! Sorry for calling you here => Three girls walk up from the left. One has long light-brown hair, a lilac top with ruffled sleeves and a short skirt. One has long auburn hair and a pink dress over a white blouse. One has short auburn hair and a red flower-patterned dress.
+@Hey! Sorry for calling you here => Kou lifts a hand in greeting, grinning.
+^What's going on => Daisuke frowns at Kou, brows drawn together, and shifts his weight.
+^They're from Yasogami High => The three girls stand with their heads together beside the planter, glancing sideways at the boys.
+^...I'm outta here => Daisuke's jaw sets and he turns away from the group.
+0:08.5 Daisuke walks off to the right and out of sight; Kou stretches a hand after him, then rubs his chin.
+^S-Sorry ladies => Kou faces the girls with an anxious grin, one hand raised in apology.

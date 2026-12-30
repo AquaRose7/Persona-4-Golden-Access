@@ -1,0 +1,21 @@
+# E535_100 (0:36): the hill overlooking the town, any day; Rise's rank 10 scene, she means to return to showbiz, her Persona is reborn and she says she loves him.
+0:00.5 The hill overlooking the town.
+0:01.4 {player} and Rise stand on the grass beside a bench, a fence of rails behind them.
+^Look! That line over there => Rise looks out over the town, smiling.
+^You're leaving in the spring => Rise turns to {player}, her face earnest.
+^I am Risette, after all => Rise smiles, her eyes shining.
+^Senpai, this... => Rise holds a small photograph out to {player}.
+^It's the one we took at school => Rise stands close beside {player}, smiling.
+^I won't make the same mistake => Rise's face turns solemn, her gaze steady on {player}.
+^I quit thinking about such stupid things => Rise grins at {player}.
+0:16.0 A yellow exclamation mark and question mark flash above Rise's head.
+0:17.6 Rise stands alone in a night of stars.
+0:19.4 A tall pale figure in a white gown rises behind her.
+0:23.4 Blinding white light fills the air.
+^Rise's Persona has been reborn => The reborn Persona towers over her: a tall woman in a long gown striped dark red and white, the great screen of her face rising on a red frame, smaller screens floating at her shoulders like wings.
+0:27.0 The glow fades and the hill returns.
+^This means... My powers have changed => Rise looks at {player} with wide eyes.
+^Thanks to you... being with me => Rise smiles warmly at {player}.
+^Thank you, Senpai => Rise beams at {player}.
+^Now that I got that out => Rise stands beside {player}, grinning.
+^Let's go, Senpai => Rise raises both arms, smiling.

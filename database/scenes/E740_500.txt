@@ -1,0 +1,20 @@
+# E740_500 (0:38): Souzai Daigaku, a Social Link outing; Marie tries a steak skewer and meets Yosuke.
+^Phew. I can finally breathe => Marie stands at the roadside, looking about her; {player} waits a little way off with his back turned.
+0:04.4 Marie turns her head slowly, taking in the street, then stands still.
+0:09.2 Marie walks to the stall's glass counter and gazes at the food; {player} follows a step behind.
+^Oh, hello. That'll be 320 yen => A woman stands behind the glass counter, facing Marie.
+@Awesome => Marie's eyes go wide and her face lights up.
+^steak on, huh => Yosuke jogs up from the left, grinning and waving.
+@She's cute => Yosuke leans toward Marie, looking her over.
+^What's going on here => Sweat drops fly off Yosuke's head as he looks from Marie to {player}.
+^I'm Yosuke Hanamura => Yosuke grins, eyes shut, and taps his own chest.
+0:19.2 Yosuke walks to the counter and talks to the woman.
+^Whew! Is that a bellyful => Beside the stall, {player} sits at the folding table with his back turned; Marie sits across from him on a crate, and Yosuke stands at the back.
+^Hey, why's it called => Marie tilts her head, curious.
+@Beefsteak"? Huh => A question mark floats above Marie's head.
+0:30.6 Yosuke taps his chin, then jolts upright as if struck by a thought.
+0:33.3 Yosuke dashes off to the left, waving over his shoulder.
+0:35.8 Marie gets up from her crate and stands beside the table.
+0:37.4 The screen fades to black.
+^don't know when I'll have => Marie's eyes drop and the corners of her mouth turn down.
+^I really don't have any => Marie looks at {player}, her brows drawn together in a puzzled frown.

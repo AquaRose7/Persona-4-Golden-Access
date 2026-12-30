@@ -1,0 +1,1 @@
+# E465_003 (0:02): only a black screen that fades in and out; nothing is drawn to describe.

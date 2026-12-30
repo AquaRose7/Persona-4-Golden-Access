@@ -1,0 +1,14 @@
+# E424_001 (0:22): the Junes food court, December 25 daytime; the friends hear Dojima's news and plan a Christmas cake.
+0:00.1 The Junes food court again.
+^Near the end of the year => The long dark wooden table stands under the striped awning, benches along both sides, white tables behind.
+^Near the end of the year => Eight friends sit along it. On the near bench, left to right: Teddie, Rise, Kanji and Yosuke.
+^Junes, at the usual food court => Across from them sit Naoto, {player}, Chie and Yukiko. Teddie is human again.
+^Damn straight => Yosuke lifts one eyebrow and winks, a lopsided grin on his face.
+0:06.8 "Pi Pi" marks hang above {player}'s head as a phone rings.
+^Really!? Nanako-chan => Yukiko's dark eyes open wide and her mouth parts in a happy gasp.
+^Seriously... Thank heavens => Teddie throws his arms round Rise, blue tears flying, and clings to her.
+^Where're you touching => Rise shoves Teddie off, and he topples backward off the bench with a blue drop at his head.
+^Let's throw a big Christmas party => Chie grins, one fist raised, her eyes bright.
+^A party, you say => Yellow flowers drift beside Teddie's head.
+^G-Guys... Please say => Yosuke's eyebrows knit and his mouth tightens.
+@Neither have we => The scene shrinks to a small circle on the far side of the table, then goes black.

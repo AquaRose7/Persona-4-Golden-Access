@@ -1,0 +1,12 @@
+# E276_001 (0:13): 27 July; inside the TV, a new place built like an old video game; the team sets out for the boy.
+0:00.3 Everything is made of chunky square pixels, like an old video game: a tan wall with a red target emblem.
+0:02.9 Red pixel shapes drip down a black screen.
+0:04.4 White pixel letters appear: GAME START, with an arrow beside it, and CONTINUE.
+^What is this...? => The black clears. The friends stand on a pale gray bridge over rippling blue pixel water, seen from behind.
+^What is this...? => A brick path runs ahead across green pixel grass, past a small skull and blue flowers, toward a red target emblem. Low brick walls stand at the right.
+^What is this...? => {player} stands in the middle, with Kanji, Yosuke, Rise, Yukiko and Chie beside him, Teddie in his bear suit again at the front, all facing the emblem.
+^Well, he did taunt us => A blue sweat drop slides beside Yosuke's head.
+^Ohhh, this pisses me off => A red anger mark flares beside Chie, her fists planted on her hips.
+^Gotta admit => A small mark flashes above {player}'s head.
+^And all girls love Teddie => Teddie's round white face fills the corner, his eyes closed in a happy smile.
+0:09.1 They walk on along the brick path toward the emblem.

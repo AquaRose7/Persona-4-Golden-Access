@@ -1,0 +1,21 @@
+# E720_071 (0:22): the Samegawa flood plain road; rank 7; Yuuta asks what would please Eri, who comes late and speaks of her fear.
+^No one came for Yuuta => The Samegawa flood plain road. Yuuta, in the dark blue top, walks beside {player}.
+^You spilled the beans => Yuuta stands facing {player}, his hands at his sides.
+^I knew it! You've got a big mouth => Yuuta jabs a finger at {player}.
+^She bought me a robot => Yuuta raises one hand and waves it about.
+^Wh-What do you think => He fidgets, looking up at {player}, his face flushed.
+^I-In return for her gift => Yuuta's eyes drop to the ground.
+^Is Mother's Day => He kicks at the road, his head lowered.
+^Oh! A four-leaf clover => Yuuta points at the grass beside the road.
+^Alright! I'm going to find a bunch => He pumps a fist upward, beaming.
+0:10.9 Eri hurries up the road from the left.
+^I'm sorry for being late => Eri stops by Yuuta, one hand on her chest, breathing hard.
+^N-Nothing => Yuuta turns his face away from her, fists tight.
+0:13.8 Yuuta runs off down the road. Eri and {player} stay behind.
+^I guess it's not that easy => Eri's eyelids droop and her gaze lowers.
+^sigh* ...I knew it => She sighs, her eyes half closed.
+^Whenever I speak to him => Eri looks along the road after Yuuta, her shoulders low.
+^I wonder if time will be => She smiles wryly, her eyes half closed.
+^Thanks... I feel a bit better => Her eyes close in a gentle smile.
+^I'm going home now => Eri smiles, her eyes closed.
+^You finished your job => Black fills the screen.

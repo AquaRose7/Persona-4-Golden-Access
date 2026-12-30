@@ -1,0 +1,12 @@
+# E670_030 (0:24): Okina Station front; Ai talks about her team; a boy confesses to her and she turns him down; rank 3.
+^Okina City, in front of Okina Station => Okina Station front. Ai and {player} stand by a pillar near the foot of the wide stairs.
+^Hmmm... I don't really feel like buying => Ai wanders closer to the hedged planter, glancing aside, while {player} leans against the pillar.
+^Ai smiles with self importance => Ai lifts her chin with a proud, pleased smile.
+@It seems she's begun to like you => A card with a blue-green figure turns in the air in a burst of yellow shards.
+^H-Hey, u-um, Ai-san => A boy in the Yasogami uniform, with short dark hair, walks up from the left and stops in front of Ai.
+^Ha, are you kidding me => Ai tilts her head back, one eyebrow raised.
+0:12.0 The boy turns away and shuffles off, shoulders slumped.
+^Ai shrugs => Ai lifts her shoulders and spreads her hands.
+0:16.8 Ai and {player} stand together by the bench.
+0:21.0 Ai turns and walks off across the paving.
+0:23.0 The screen fades to black.

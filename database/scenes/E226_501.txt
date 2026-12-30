@@ -1,0 +1,28 @@
+# E226_501 (1:05): the Dojima living room, June 8 evening; dinner with Dojima and Adachi, a call, and a talk about a license.
+0:00.3 The Dojima living room at evening, dim: a low wooden table set with plates of eel and a bottle of green tea, purple and pink cushions on the tatami.
+^Ah, you're back => Dojima and Adachi sit at the low table; {player} stands at the left.
+^Hi there => Adachi turns to {player} with a bright smile, chopsticks in hand.
+^Well, excuse me => Dojima gives Adachi a sour, sidelong look.
+^I-It's delicious => Adachi's eyes go wide as he flusters.
+^Yes, sir => A blue sweat drop slides down beside Adachi's head.
+^Did my joke slip away => Adachi's face droops and his eyes fall.
+0:12.0 White marks flick above Dojima as Adachi bends over his plate.
+^What's the matter => A question mark floats up over the table as Dojima looks around.
+^A motorcycle? You mean a scooter => Dojima frowns, his gaze uncertain.
+^C'mon, don't be a spoilsport => Adachi grins and tilts his head toward Dojima.
+^You say that, but => A gray scribble of worry swirls above Dojima's head.
+^You moron => Dojima whips round to Adachi, eyes narrowed, teeth bared.
+0:22.5 Dojima rises from the table and stands with his back to the room.
+^Would you keep your mouth shut => Dojima raises one hand sharply.
+^Back... you mean => Adachi's mouth drops open in dismay.
+0:32.6 Adachi gets up and leaves the table, while Dojima waits.
+0:36.5 {player} crosses the tatami and stops in front of Dojima.
+^About this license => Dojima turns to {player} and holds out one open hand as he speaks.
+^Dojima seems troubled => Dojima presses a hand to his forehead.
+^Don't give me that face => Dojima gives a small, crooked smile and gestures with an open hand.
+0:46.6 Dojima turns and walks out of the room, leaving {player} alone beside the low table.
+0:51.5 Three small marks fly above {player}'s head as a phone rings.
+0:54.0 {player} pulls out his phone and looks at it.
+^Yo, it's me => {player} holds the phone to his ear.
+^Seriously!? Then let's go get ours => Yosuke's mouth opens wide in delight.
+1:00.8 {player} lowers the phone and stands quietly in the dim room.

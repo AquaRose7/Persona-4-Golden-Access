@@ -1,0 +1,8 @@
+# E830_012 (0:18): the school corridor at lunch, any day; Yosuke asks {player} to get something to eat after school.
+0:00.4 The school corridor, a staircase rising on the right.
+0:02.0 {player} comes down the stairs onto the dark wooden floor.
+0:08.0 Two girls in sailor uniforms talk by the tall window while {player} waits at the foot of the stairs.
+!2810 0:11.0 A boy in a black uniform strides past {player}.
+0:16.0 The screen fades to black.
+?2810 0:03.8 A yellow exclamation mark pops up above {player}'s head.
+?2810 0:05.5 A boy in a black uniform strides past {player}.

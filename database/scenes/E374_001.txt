@@ -1,0 +1,8 @@
+# E374_001 (0:11): the hospital corridor, 3 December evening; the friends demand to know where Namatame's room is.
+0:00.1 The hospital corridor again, dim, the friends in a cluster far down it.
+0:01.1 Rise, Chie, Yukiko and {player} hurry up to Adachi.
+^Wh-What are you getting mad => Adachi spreads his hands, eyes wide, backing half a step from Yosuke.
+^Just tell us where he is => A red anger mark flares beside Kanji's head; he glares at Adachi.
+^Cough it up => Kanji steps in and grips Adachi's collar; Adachi leans back, mouth open.
+@Urgh... T-Top floor => Adachi hunches his shoulders, eyes darting away.
+0:07.6 The friends run off down the corridor, Rise and Naoto in front. Adachi stays behind, hand to face.

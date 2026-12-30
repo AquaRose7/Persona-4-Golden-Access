@@ -1,0 +1,17 @@
+# E850_011 (0:17): the Junes food court, a Sunday outing with Ai; Teddie and Yosuke come by.
+^Junes, Food court => The Junes food court. A tall red yakisoba banner hangs by a stall under blue awnings.
+@You came here with Ai => {player} and Ai stand side by side before the stall.
+^Takoyaki, yakisoba => Ai tilts her head, one hand raised.
+^H-How'd you know => Ai starts, eyes wide and flustered.
+^Woooow, Sensei => Teddie hurries up to them from the right.
+@scored a hot girl => Teddie leans toward Ai, round eyes wide.
+^Let me in on the secret => Teddie's bear face scrunches into an angry frown.
+^"Teddie"...? => Ai looks down at him, puzzled.
+^Nooooo => Teddie reels back, mouth open.
+^Back to work, Teddie => Teddie droops and trudges off behind the bushes.
+^Huh? HUHU and Ai-san => Yosuke walks up from the right, eyebrows raised.
+^You know your store offers => Ai folds her arms, frowning.
+^No way! It's all soggy => Ai throws up a hand, scowling.
+^But I love it => Teddie's cheeks flush pink as he beams.
+@want to see even more => Yellow music notes pop up above the group.
+^You spend an afternoon => The screen fades to black.

@@ -1,0 +1,9 @@
+# E209 — the fight at the end of the world's edge (encounter 521). Written 2026-12-27 from the real fight (slot 12, test line
+# "battle 521"), a picture at each line; HP lines by tools/boss/boss_hp.py. Words as his look (boss_looks em109). A friend's line that
+# plays only when they are in the party adds nothing on screen.
+start => Under a blood-red sunset sky streaked with clouds, a flat ground of cracked, yellowed asphalt strewn with yellow warning tape, a dark rail around its edge and a glowing orange hill on the horizon.
+^The world is about to change => Adachi, a slim man in a loose dark suit, a red tie hanging slack, leans forward with a wide grin against the red sky.
+^Your existence won't belong there => Seen from behind, he walks among the party, a silver revolver hanging from his hand.
+^I thought I could just leave you be => He crouches and levels the revolver at one of the party, across the tape-strewn ground.
+^Damn brats => Seen from above, he crouches on the cracked asphalt, a red streak painted across the ground beneath his feet.
+^Dammit... You're all such a pain => He sways with a smirk, flicking the revolver out to his side.

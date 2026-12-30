@@ -1,0 +1,25 @@
+# E730_550 (0:35): Adachi's Social Link, rank 6; the elevator hall at Junes, the old woman's son and Dojima.
+^You sure have a lot of time => The elevator hall at Junes again. Adachi stands by the elevators facing {player}, looking weary.
+0:02.6 Green shopping baskets are stacked beside a trolley.
+0:04.2 The old woman shuffles in, bent forward.
+0:06.5 Adachi ducks behind {player}.
+^I'm right here, mother => A tall man with short dark hair and round glasses, in a dark suit, steps up beside the baskets.
+0:10.0 He checks his wristwatch.
+0:12.5 Adachi straightens up, stiff and still.
+^Tohru-chan, this is Adachi-san => The old woman sweeps one arm toward Adachi.
+^Hello. I hear you've been good => The man turns toward Adachi.
+^This is Tohru, my son => White marks flash above the old woman's head.
+^Tohru-chan works at a trading company => White marks flash above her head again.
+^Haha, come on, mother => Gray marks flash above the man's head.
+^Me? Sad? Why? => White burst marks flash above {player}'s head; Adachi's brows lift and his eyes open wide.
+^What? So you think she was using me => White burst marks flash above {player}'s head; Adachi's eyes are wide as he speaks.
+^I never said it doesn't => White burst marks flash above {player}'s head; Adachi's brows tilt up as he answers.
+^That son likes his renkon tough => Adachi's eyes lower and his brows draw together.
+^My own mother used to make nimono => Adachi keeps his eyes lowered, his brows tilted up.
+0:28.0 Dojima strides in from the left.
+^Aah! D-Dojima-san => Adachi flinches, blue sweat drops above his head.
+^Hmm? Oh, it's you => Dojima glances at {player}.
+^Don't waste your time => Dojima jabs a finger at Adachi, orange anger marks flashing above his head.
+^Hey, wait! => Dojima strides off to the left; Adachi stares after him, wide-eyed.
+^Well, see ya => Adachi smiles and turns to follow Dojima.
+0:33.0 Black closes in a shrinking circle.

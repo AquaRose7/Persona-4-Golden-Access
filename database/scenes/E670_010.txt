@@ -1,0 +1,14 @@
+# E670_010 (0:32): Okina Station front and Croco Fur; Ai drags {player} out of school to shop; the Moon Social Link begins.
+^Okina City, in front of Okina Station => Okina Station front.
+@Ai has dragged you here => Ai stands beside {player} at the foot of the wide station stairs.
+0:09.5 {player} trudges off across the paving.
+0:13.1 Croco Fur. A shop front under a gold-lettered sign.
+^It's nice to have a personal servant => Its windows glow with racks of clothes, and mannequins stand inside; a hedged planter and wooden bench sit beside it.
+^It's nice to have a personal servant => Ai strides across the pavement, her hands loose at her sides, while {player} follows.
+^Ai paid for everything with a gold card => {player} stands loaded with big black shopping bags printed with pink lettering.
+^Soon as school gets out => Ai faces {player}, one arm stretched out as she talks.
+@You feel a faint bond forming => The screen floods pale for a moment.
+0:25.2 Ai walks off across the pavement toward the shop windows.
+^Are you coming => Ai stands far down the pavement by the shop front, calling back over her shoulder.
+0:29.2 {player} shifts the bags and starts after her.
+0:31.3 The screen fades to black.

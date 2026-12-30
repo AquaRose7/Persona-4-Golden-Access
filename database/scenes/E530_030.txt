@@ -1,0 +1,13 @@
+# E530_030 (0:31): Okina Station and a shopping street in Okina City, any day; Rise's rank 3 scene, she is spotted as Risette.
+0:00.8 Okina Station: wide stairs between two escalators, the name board above.
+^Okina City, at Okina Station => {player} and Rise walk across the forecourt toward the stairs.
+^Whew, that was a long trip => Rise stands at {player}'s side and lets out a breath, smiling.
+0:08.5 Rise looks up, a yellow exclamation mark above her head.
+^Does he buy them online => Rise folds her arms and frowns, thinking.
+0:11.0 A man with short brown hair, in a black jacket with a dark green band at the neck, walks up to them.
+^A-Aren't you Risette => He stands close in front of them, his head ducked.
+0:15.6 Rise pulls {player} away; the man stays behind.
+^They just never learn => A shopping street of Okina City: shop windows in dark red frames, a rack of hanging clothes by a door, a long wooden bench beside a planted hedge, a yellow guide strip along the pavement.
+^They just never learn => {player} stands by the bench; Rise faces him, her mouth open in annoyance.
+^I love Inaba => Two passers-by walk along behind them.
+^Let's keep at it => Rise beams at {player}.

@@ -54,6 +54,7 @@ internal unsafe class Text
         /// <returns>The text of the specified seleciton option</returns>
         public string GetSelection(int option)
         {
+            if (Lines == (TextLine*)0) return "";   // the list can be set before its lines (review 1, C2)
             int curOption = 0;
             int lastY = Lines->YPos;
             StringBuilder sb = new();

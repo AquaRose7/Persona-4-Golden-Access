@@ -1,0 +1,21 @@
+# E900_007 (0:15): the north shopping street; Kanji and his mother, Kanji's Social Link, the last farewell.
+0:00.3 The north shopping street. {player} and Kanji stand in the road.
+^Oh, hello => Kanji's mother stands a few steps away and turns to {player}.
+^Sh-Shut up => Kanji swings an arm toward her, his face flushed and furious.
+^I told you not to speak => A small zigzag mark flicks above Kanji's head as his mother scolds him.
+^Anyway, have you told him => She turns back to {player}, her head tilted.
+^Thank you for being such a role model => Kanji's mother smiles gently at {player}.
+@Come visit here sometime => The screen fades to black, then returns on {player} and Kanji alone in the street.
+^You didn't hear what she said => Kanji glances sideways at {player}, his cheeks red.
+^Ugh... => A white burst of lines flicks above {player}'s head.
+@S-So... I-I'm gonna hold classes => A gray cloud of scribbles hangs over {player}'s head.
+^L-Laugh it up => Kanji's face flushes redder as he glares at {player}.
+^I didn't expect you to laugh => Kanji winces, his cheeks still red.
+^It was my decision => Kanji's frown eases and he looks away.
+^But, uhh => His eyes slide aside, cheeks still red.
+^Heh => He lets out a small embarrassed smile.
+^It's only 'cause of you => Kanji turns his face to {player}, steady and sincere.
+^refreshing smile => Yellow sparkles burst over Kanji's head.
+^Are you gonna say goodbye => Kanji faces {player}, his brows raised.
+^Yo Senpai => His expression turns serious, his eyes fixed on {player}.
+^See ya => Kanji gives a small tilt of his head, a faint smile on his lips.

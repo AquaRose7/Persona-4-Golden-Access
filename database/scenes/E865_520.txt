@@ -1,0 +1,14 @@
+# E865_520 (0:20): a coffee shop; the coffee that gives a skill card.
+0:00.3 In a coffee shop, {player} sits in a teal armchair at a table with a blue-and-white checked cloth.
+^Inside => The walls are striped warm wood. A long pink-gray counter with carved arches runs along the back, under an oval sign.
+^Inside => On the counter stand a cash register and a glass cake case; a chalkboard menu stands beside it and a potted plant at its end.
+^Inside => Teal armchairs ring more checked tables, and tall amber lamps hang from the ceiling over a floor of cream and brown tiles.
+^Inside => A bald man with dark sunglasses and a short dark goatee stands by {player}'s table, arms folded. He wears a white shirt with black suspenders and a black apron.
+@My name is Mumon => Mumon stands tall, arms still folded.
+@I've got an older brother => Mumon looks off to the side.
+@Heh... I caused => He lets out a short breath.
+0:03.5 Mumon walks off, and {player} sits alone with his cup.
+0:08.0 {player} bends over the table, his head sinking.
+0:13.0 The screen fades to black.
+0:14.7 The cafe fades back in; {player} sits slumped, head low.
+^closing up soon => Mumon stands behind the counter, facing him.

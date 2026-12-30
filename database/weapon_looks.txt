@@ -1,0 +1,286 @@
+# What each WEAPON looks like: W<item id, 3 hex><TAB><description> (plan database/plans/2026-12-28-weapon-looks.md).
+# The model is model\weapon\wp<id>.AMD (the first block 1..FF, Golden's second 900..9FF); a pair (_L / _R) is described once.
+# Exact copies (same model bytes, D:/P4G_GameData/looks/weapon_groups.json) name the shared line: W007<TAB>=W006.
+# Written from the model sheets (tools/looks/look_sheet.py): only what is seen, no lore; colours as the textures show them.
+
+# the hero
+W001	A golf driver: a dark wooden head with a pale face, a long dark shaft and a grip wrapped in tan tape.
+W002	=W001
+W003	A steel golf iron, bright silver from head to shaft, with a black rubber grip.
+W004	A long, slim curved blade like a katana, with a round bronze guard and a dark wrapped grip.
+W005	A wooden practice sword: a long tan staff ringed with white bands, a dark six-sided guard and a pale handle.
+W006	A straight, double-edged sword of reddish bronze, with curling bronze quillons and a ridged hilt.
+W008	A long curved katana with a bluish steel blade, a round gold-and-black guard and a grip wrapped in red-brown cord.
+W009	A broad straight sword of bright steel with a groove down its middle, a square steel crossguard and a steel hilt.
+W00A	=W006
+W00C	A long straight sword of bright steel with a thin gold line down the blade, a gold crossguard ending in round knobs, and a grip wrapped in black.
+W00D	A straight double-edged sword with a dark violet steel blade, curling bronze quillons and a bronze hilt.
+W012	=W008
+W014	=W008
+W017	=W00C
+W018	A straight sword with a pale, icy blue-white blade, a teal crossguard curling up at the ends and a ridged teal hilt.
+W019	A long curved katana with a bright steel blade, a round blue-and-silver guard and a blue-and-silver wrapped grip.
+W01A	A broad straight sword of bright steel with a groove down its middle, an ornate gold crossguard set with a small blue stone, and a gold hilt.
+W01B	=W019
+W01C	=W018
+W01D	=W019
+W01E	=W01A
+W021	=W00D
+W022	A baseball bat of pale tan wood with a dark logo printed along it.
+W023	A silver metal baseball bat with a brand name printed on it and a dark grip wrapped round the handle.
+W024	A straight silver sword with a gleaming blade, a crossguard of curling red horns around a gold eye, and a ridged golden hilt.
+W901	A closed beach parasol striped in red, yellow, green and blue, on a silver pole.
+W902	A wide floor broom: a bristly gray-tan head on a long wooden pole.
+W903	A red-and-silver light baton with a glowing white cap and a black ridged middle.
+W904	A black bass guitar, swung by its long wooden neck like a club.
+W905	A long dark cane topped with a silver skull with glowing pink eyes.
+W906	A black cheering banner with white and gold calligraphy, rolled on a pole and fringed with gold.
+W907	A battered wooden baseball bat studded with black nails, its handle wrapped in stained white tape.
+W908	A bus-stop sign: a round orange top over a timetable board, on a metal pole.
+W909	A fishing rod of pale blue steel with a blue reel and handle.
+W90A	A steel shovel on a wooden handle ending in a red grip.
+W90B	A bamboo broom: a bushy bundle of tan twigs bound to a long pole.
+
+# Yosuke (a pair, one in each hand)
+W027	A pair of silver adjustable wrenches.
+W02A	A pair of short knives with wavy-edged steel blades and dark handles banded in brass.
+W02B	A pair of dark steel kunai: diamond-shaped blades, cord-wrapped grips and a ring at each end.
+W02D	A pair of curved knives with broad, swept-back steel blades and dark wrapped grips.
+W03C	A pair of kunai with violet steel blades and ornate gold grips curling with scrollwork, a gold ring at each end.
+W045	A pair of kitchen knives: wide steel blades and dark wooden handles fixed with three rivets.
+W046	A pair of golden daggers with white feathered wings sweeping out from their hilts and pale double blades.
+W916	A pair of grilled corn cobs on sticks, browned and spotted.
+W917	A pair of gleaming gold-and-white hero daggers with sharp, flaring guards.
+W918	A pair of maracas painted blue, green and yellow, with pale wooden handles.
+W919	A pair of paper pinwheels in red and yellow on thin sticks.
+W91A	A pair of big pale bones, knobbed at both ends.
+W91B	A pair of orange megaphones.
+W91C	A pair of whole fish, green-backed and silver-bellied.
+W91D	A pair of white bowling pins with red stripes.
+W91E	A pair of broad steel cleavers with wooden handles.
+
+# Yukiko (fans)
+W04D	A folding fan of red and tan paper on black ribs.
+W04E	=W04D
+W04F	A folding fan of cream paper painted with flowers, edged with green peacock feathers.
+W051	A folding fan of black steel ribs, each tipped with a silver spike, red stitching across it.
+W052	A folding fan of white lace with pink roses, on pale ribs.
+W053	=W04D
+W054	A folding fan of pale pink paper painted with red plum blossoms, on light wooden ribs.
+W056	A folding fan of steel-gray ribs, each tipped with a silver spike.
+W057	=W051
+W058	=W054
+W059	=W052
+W05A	=W056
+W05B	=W04D
+W05C	=W056
+W05F	=W051
+W061	=W056
+W062	A folding fan of bright gold paper swirled with red-brown waves, on dark ribs.
+W063	=W056
+W064	=W062
+W066	=W054
+W067	=W051
+W068	A folding fan of shimmering blue water on pale gold ribs, its edge fading into white spray.
+W929	A flat orange frisbee printed with "Everyday Junes, Young Life".
+W92A	A soft pink feathery fan on pale ribs.
+W92B	A pink-and-black hero fan shaped like a sharp-edged blade, with a yellow emblem.
+W92C	A wooden tambourine with silver jingles round its rim.
+W92D	A folding fan of red paper with white snowflakes, trimmed with white fur.
+W92E	A round paper hand fan, blue waves around a big black character, on white ribs.
+W92F	A purple bat with wide orange-lined wings, held like a fan.
+W930	A table-tennis paddle, red on one side and green on the other, with a wooden handle.
+W931	A white folding fan brushed with the black characters for "certain victory".
+W932	A round silver serving tray.
+W933	A folding fan of purple lace with black lace edging.
+
+# Chie (on her feet)
+W070	Plain black school loafers over short white socks.
+W071	Red-and-black striped greaves strapped over black shoes.
+W072	Silver plate-armor greaves over the shins, with black cuffs at the top.
+W080	Tall gold greaves over black stockings dotted with pink flowers, with dark sandals.
+W083	Golden greaves with red bands and a gold star at each knee, ending in pointed golden toes.
+W08C	White boots with big pink ribbon bows at the tops.
+W08E	Tall red boots bound with white straps, silver blades fanning out from the heels like skates.
+W93F	=W070
+W940	Orange-and-red wrestling boots laced up the front, fringed at the top and patterned with flames.
+W941	Bright green-and-gold armored boots with sharp fins and gold medallions at the ankles.
+W942	Pink-and-white inline roller skates.
+W943	Black boots armored with silver plates and studded with spikes.
+W944	Silver-blue geta sandals on tall wooden teeth.
+W945	Baggy white loose socks bunched over black loafers.
+W946	Fuzzy pink animal slippers with yellow claws.
+W947	White sneakers with green trim and springs in the soles.
+
+# Kanji
+W096	A folding metal chair with a navy blue padded seat and back.
+W097	A big rectangular steel plate studded with rivets and crossed by a yellow stripe, held up as a shield.
+W09C	A shield of pearly, rainbow-sheened white in an eight-sided gold rim.
+W09E	A round silver shield carved with swirling patterns in a star shape, a gold spike at its center.
+W09F	A round shield of dark wooden planks stitched to a white rim with red cord, like a drumhead.
+W0AD	A school desk: a light wooden top on a frame of steel legs.
+W0AF	A domed shield of glowing white and violet, lightning-blue light radiating from its center.
+W951	A pale blue body board printed with pink flowers and the Junes logo.
+W952	A yellow roadworks sign reading "100 meters ahead: under construction", a black digging figure on it, on a metal stand.
+W953	A black-and-silver hero shield shaped like a pointed crest, lined with yellow.
+W954	=W096
+W955	A large golden cymbal with a leather strap for a handle.
+W956	A Christmas wreath of green leaves wrapped in red and gold ribbon, with a bow.
+W957	A gray coffin lid with a silver cross and white shell-like carving.
+W958	A long, low bench with a blue seat on metal legs.
+W959	A taiko drum with a brown wooden body and a white head painted with a red, green and black triple swirl.
+W95A	A huge fish with bronze-and-purple scales.
+
+# Naoto
+W0B7	A dark steel revolver with a short barrel and a red-brown grip.
+W0B9	A long-barreled dark steel revolver with a wooden grip.
+W0BA	A silver revolver with a pink grip.
+W0BD	A pale silver revolver with a black grip.
+W0BF	A long-barreled silver revolver with a wooden grip.
+W0C5	A dark revolver with a twisted barrel ending in a sharp blade with a red tip, its grip of brown wood.
+
+# Teddie (on his paws)
+W0D9	Dark round paw gloves covered with tan spikes.
+W0DA	Tan paw mitts with pink pads, three long steel claws curving up from each.
+W0DB	Dark gray paw mitts with three long steel claws.
+W0E0	Navy blue gloves with steel cuffs, three long steel blades rising from each.
+W0E1	Round silver paw gloves bristling with steel spikes.
+W0E4	Fluffy cream paw mitts with long, pale blue-steel claws.
+W0EE	White paw mitts with long crystal claws in red, green, blue and gold.
+W0EF	Dark green gloves with long green-steel claws.
+W95B	A low round wooden tea table on short legs.
+W95C	A tatami mat of woven straw edged in green.
+W967	A bright blue water pistol with a yellow water tank.
+W968	A blue ray gun trimmed with gold wings and glowing cyan lines.
+W969	A purple bat with wide orange-lined wings, shaped into a pistol with a red-brown grip.
+W96A	An old flintlock pistol with a brass barrel and a carved wooden stock.
+W96B	A pistol shaped like a little figure in a blue jester's hood with a grinning white face.
+W96C	A toy ray gun: a white body with red and black bands and a gold-ringed point.
+W96D	A rubber-band gun of light wooden sticks lashed with orange cord.
+W96E	A dark gray compact submachine gun.
+W979	A beach ball striped blue, pink, yellow and white.
+W97A	Fluffy white cat paws with pink pads.
+W97B	White-and-gold hero gauntlets with three long silver blades rising from each.
+W97C	Brown reindeer hooves with red-and-green cuffs buckled in gold.
+W97D	Jack-o'-lantern hand puppets: orange carved faces under dark pointed hats.
+W97E	Silver drills spiraling to a point.
+W97F	Big red-and-white crab claws.
+W980	Hand puppets with grinning white faces in blue jester's hoods.
+W982	=W008
+W983	=W02A
+W984	=W071
+W985	=W04D
+W986	=W09F
+W987	=W0B7
+W988	=W0DB
+
+# exact copies of a model above (same bytes)
+W007	=W006
+W00B	=W008
+W00E	=W008
+W00F	=W009
+W010	=W008
+W011	=W00C
+W013	=W009
+W015	=W00D
+W016	=W008
+W01F	=W019
+W020	=W019
+W028	=W027
+W029	=W027
+W02C	=W02B
+W02E	=W02A
+W02F	=W02B
+W030	=W02B
+W031	=W02D
+W032	=W02A
+W033	=W02B
+W034	=W02A
+W035	=W02B
+W036	=W02A
+W037	=W02B
+W038	=W02B
+W039	=W02D
+W03A	=W02B
+W03B	=W02B
+W03D	=W02D
+W03E	=W03C
+W03F	=W02D
+W040	=W02D
+W041	=W03C
+W042	=W02D
+W043	=W03C
+W044	=W03C
+W050	=W04F
+W055	=W052
+W05D	=W051
+W05E	=W04F
+W060	=W04F
+W065	=W062
+W073	=W071
+W074	=W070
+W075	=W072
+W076	=W071
+W077	=W070
+W078	=W070
+W079	=W072
+W07A	=W072
+W07B	=W071
+W07C	=W072
+W07D	=W071
+W07E	=W070
+W07F	=W072
+W081	=W070
+W082	=W072
+W084	=W080
+W085	=W083
+W086	=W080
+W087	=W083
+W088	=W080
+W089	=W083
+W08A	=W080
+W08B	=W083
+W08D	=W070
+W098	=W097
+W099	=W097
+W09A	=W097
+W09B	=W097
+W09D	=W09C
+W0A0	=W09C
+W0A1	=W09F
+W0A2	=W09E
+W0A3	=W09F
+W0A4	=W09F
+W0A5	=W09E
+W0A6	=W09E
+W0A7	=W09C
+W0A8	=W09C
+W0A9	=W09E
+W0AA	=W09E
+W0AB	=W09E
+W0AC	=W09E
+W0AE	=W09C
+W0B8	=W0B7
+W0BB	=W0B9
+W0BC	=W0B7
+W0BE	=W0B9
+W0C0	=W0BA
+W0C1	=W0BF
+W0C2	=W0BD
+W0C3	=W0BF
+W0C4	=W0BD
+W0DC	=W0DB
+W0DD	=W0D9
+W0DE	=W0D9
+W0DF	=W0D9
+W0E2	=W0E0
+W0E3	=W0DB
+W0E5	=W0E0
+W0E6	=W0E0
+W0E7	=W0E4
+W0E8	=W0E1
+W0E9	=W0E0
+W0EA	=W0E0
+W0EB	=W0E0
+W0EC	=W0E4
+W0ED	=W0E0

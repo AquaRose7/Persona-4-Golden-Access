@@ -1,0 +1,14 @@
+# E560_100 (0:16): the Dojima living room and kitchen, any day in the evening; Dojima's rank 10 scene, a personal mug and a family walk.
+0:00.3 The Dojima living room.
+^You know, I just looked outside => Dojima sits at the low table across from {player}.
+^Let's take a walk in a bit => Dojima smiles, easy and warm.
+^Oh, and => Dojima's eyes light up as he remembers something.
+0:03.5 Dojima gets up and walks around the table toward {player}.
+^It's the same kind that Nanako and I use => Dojima smiles at {player}, his hand held out with the mug.
+^No problem. Take good care of it => Dojima nods and smiles cheerfully.
+^We're family => Dojima's gaze is steady and warm, his face gentle.
+^Don't forget that => Dojima smiles, his eyes half closed, gentle.
+0:11.4 The Dojima kitchen; Nanako waits as {player} and Dojima join her.
+^Ready, Dad => Nanako smiles with her eyes closed.
+^Let's go, big bro => Nanako beams, small orange flowers floating beside her.
+0:14.8 Black fills the screen.

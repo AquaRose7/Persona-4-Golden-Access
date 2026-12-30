@@ -1,0 +1,8 @@
+# E860_074 (0:18): the Junes grocery department, shopping with Nanako and Dojima.
+0:00.3 The Junes grocery department. Dojima stands at a shopping cart with a teal basket.
+0:01.8 {player} stands beside him. Nanako waits by the shelves.
+0:05.9 Nanako walks over to the cart, smiling.
+0:08.5 Nanako stops between Dojima and {player} and looks up at them.
+0:12.2 Dojima and Nanako walk away across the checkered floor.
+0:14.5 {player} wheels the cart off, away from the shelves.
+^wait for Nanako and Dojima => Black closes in a shrinking circle.

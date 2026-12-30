@@ -1,0 +1,18 @@
+# E590_050: Chinese Diner Aiya, Chie's Social Link rank 5; Chie talks about training over a meal.
+^Chinese Diner Aiya => Chinese Diner Aiya again, steam over the counter bowls. {player} and Chie sit side by side on counter stools.
+^Mmmm => Chie shovels rice into her mouth, cheeks full, chopsticks flying, her face blissful.
+^The key to keeping up => Chie raises her chopsticks like a pointer and nods firmly.
+^need to work hard and pump => Chie's chopsticks pause above the bowl as she looks at {player}.
+^Especially Yukiko => Chie lowers her eyes to her bowl, her face turning serious.
+^I hope she's not straining => Chie turns her head toward {player}, brow creased.
+^Thanks... That's what makes => Chie's face relaxes into a soft smile.
+^I'll make myself stronger => Chie raises a fist beside her face, grinning.
+^I know me and Yosuke => Chie laughs sheepishly and scratches her cheek.
+^But we're all counting => Chie looks at {player} with a shy, warm smile.
+^All this talking => Chie rubs her stomach and glances at her bowl.
+^'Scuse me => Chie waves a hand high over her head toward the counter.
+^How about you => Chie turns on her stool, eyebrows raised, waiting for {player}'s order.
+^I can't recommend the steak bowl => Chie beams, her face glowing as she talks about the steak bowl.
+^On the happiness scale => Chie smiles dreamily, her gaze drifting off to the side.
+^You think...? => Chie tilts her head toward {player}, her brow lightly furrowed.
+^Huh... M-Me? => Chie's eyes widen and her lips part, startled.

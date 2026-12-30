@@ -1,0 +1,11 @@
+# E481_001 (0:11): Nanako's hospital room, a day in late November; the friends visit, Dojima at the bedside.
+^Inaba Municipal Hospital => Nanako's hospital room again. {player} and his friends crowd round the bed; Dojima sits beside it in his wheelchair.
+0:01.0 The friends stand close and quiet, their eyes on the bed.
+^Big... bro => Nanako turns her head toward {player}, her eyes half open.
+^Nanako is smiling weakly => A faint smile crosses Nanako's lips.
+^So, um... how are things => Dojima looks up at {player}, a tired frown on his face.
+^I see... Sorry about that => Dojima lowers his eyes.
+^She's gone to sleep => Nanako lies still, her eyes shut.
+^Well then, we'll be going now => Naoto bows slightly; the friends turn from the bed.
+^Yeah, thanks => Dojima nods, his eyes still on Nanako.
+0:09.6 The screen fades to black.

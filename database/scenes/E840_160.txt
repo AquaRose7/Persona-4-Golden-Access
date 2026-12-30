@@ -1,0 +1,3 @@
+# E840_160 (0:02): Tatsuhime Shrine, any day; {player} and the fox.
+0:00.3 Tatsuhime Shrine. {player} stands on the stone path before the hall; the fox sits facing {player}.
+?2778 ^quality time with the fox => {player} holds a pale umbrella over himself.

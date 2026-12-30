@@ -1,0 +1,4 @@
+# E860_502 (0:05): the plot beside the Dojima house; Teddie shows {player} where to dig.
+^Try digging here => The plot beside the Dojima house. {player} crouches at the dark soil, digging.
+^Something's coming out => Teddie's eyes go wide and his mouth falls open.
+@warm up with => The screen fades to black.

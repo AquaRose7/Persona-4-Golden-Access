@@ -1,0 +1,10 @@
+# E241_001 (0:28): {player}'s room, 22 June at midnight; the Midnight Channel shows Rise; a call to Yosuke.
+0:00.8 {player} stands by the dark curtains in his dim room.
+0:04.0 {player} turns from the window and walks barefoot across the checkered carpet.
+0:08.0 He crosses the dark room toward the old TV in the far corner, its screen faintly green.
+0:12.1 He stops before it, arms at his sides, and waits.
+^A figure appeared => The old TV fills the view: green and white static, and a hazy, slim dark shape standing in it.
+^It's Rise Kujikawa => The shape from the last time is clearer now, though the static still blurs it.
+^Should you try calling Yosuke => {player} stands still before the TV, its screen a small green glow.
+^Hey! We were right => {player} stands with a phone at his ear; Yosuke's portrait shows him wide-eyed, talking fast.
+@Let's all get together => {player} lowers the phone and looks down at it.

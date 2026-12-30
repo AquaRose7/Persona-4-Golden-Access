@@ -1,0 +1,23 @@
+# E640_090 (0:15): Naoki's Social Link, rank 9: the crossroads where his sister was found; he finally lets himself cry.
+^The scene of the second victim => A quiet country crossroads of dark tarmac, with white crossing stripes and a round manhole cover set in the road.
+^The scene of the second victim => Beside it lies a broad ploughed field, with rows of wooden racks hung with straw, and a bright blue-green sheet on the soil.
+^The scene of the second victim => A tall wooden utility pole stands at the corner, an orange-and-black band round it and a plate of writing above.
+^The scene of the second victim => A yellow school-crossing sign leans on a thin post, and a long hill rises far behind.
+0:01.2 {player} and Naoki stand by the pole.
+^This is it => Naoki looks out over the field, his face blank.
+?2778 ^This is it => {player} and Naoki each hold a clear umbrella.
+0:03.0 Naoki stands very still, then lowers his eyes to the road and does not move.
+^This whole time => He turns his head toward the road, mouth tight, as if he cannot bear to look at it.
+^I was afraid of remembering => He wraps his arms round himself and winces.
+^But now, I feel like I can finally => He lifts his head and looks steadily at the field.
+^You know how it is in TV dramas => He gives a thin, hollow smile and glances at {player}.
+^So I thought => His smile disappears; he stares at the ground.
+^Yes... I know now => Naoki turns to {player} with a soft, grateful look.
+^I was just trying not to think => He bows his head and speaks into his chest.
+^She must've wanted to live more => He looks up at the sky over the field, eyes unfocused, and his voice wavers.
+^Poor Sis => His face crumples; he presses a hand over his eyes and his shoulders begin to shake.
+^I wanted her to live more => His shoulders shake harder, and he bows his head.
+^It's so unfair => He grits his teeth and bows his head lower, the tears running down.
+^Thank you => He wipes his face with the back of his hand and looks up at {player}.
+^I finally... finally => A shaky breath leaves him, and the strain drains from his face.
+^I'm going to talk with my parents => Naoki stands straighter and nods to {player}, eyes red.

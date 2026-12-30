@@ -1,0 +1,10 @@
+# E351_001 (0:12): a hospital room, November 5 evening; Dojima wakes and asks the friends to save Nanako.
+^Later, in a room => A small hospital room in dull olive green and cream, lit by soft light through a window of tightly closed horizontal blinds.
+^Later, in a room => A bed with pale green side rails and white sheets stands in the middle; beside it, a drip stand with orange fluid bags and a gray machine.
+^Later, in a room => Along the left wall run counters and cabinets with yellow drawers, two dark screens, a pink tissue box and a teal bin; a pale blue chair stands in the far corner.
+^Later, in a room => {player} and Naoto stand side by side at the bedside, seen from behind, Naoto's blue cap on.
+^Dojima opened his eyes => Dojima lies in the bed in a white hospital gown, both forearms wrapped in bandages, his face drawn and unshaven.
+^She must be so scared => Dojima's brow knits and his jaw clenches.
+^I'll make Namatame pay => Dojima's eyes harden, brows pulled low.
+^You can save Nanako => Dojima lifts one bandaged hand a little from the sheet toward them.
+0:08.0 {player} leans over the bed, reaching toward Dojima's raised hand; the screen fades to black.

@@ -32,7 +32,6 @@ internal unsafe class CalendarReader : IDisposable
     // Full per-day weather schedule (community sheet, validated vs the live seg+0x06 read AND the TV
     // forecast). Keyed "month-day" (e.g. "5-19") -> name ("Sunny" / "Rainy, then Cloudy"). The static
     // weather_calendar.json was the WRONG data; this replaces it for arbitrary-day weather.
-    private static Dictionary<string, string>? _weather;
 
     private IHook<RenderDelegate>? _hook;
     private readonly WeekdayDelegate? _weekdayFn;   // game's day-of-week function FUN_14013bc80(month, day)
@@ -84,7 +83,8 @@ internal unsafe class CalendarReader : IDisposable
         _lastDay = cursorDay; _lastMonth = dispMonth;
 
         int mi = ((dispMonth - 1) % 12 + 12) % 12;   // 0-11, robust to an absolute-month encoding
-        string msg = $"{Months[mi]} {cursorDay}";
+        // The game's language (2026-12-29): the save list's month words and date order.
+        string msg = ModWords.Fill("save.date", "{month} {day}", ("month", ModWords.List("month", Months)[mi]), ("day", cursorDay));
         // Announce the YEAR when the displayed month changes (Q/E) so the year is clear without
         // repeating it every day. P4G runs Apr 2011 – Mar 2012: months 4-12 = 2011, months 1-3 = 2012.
         if (monthChanged) msg += $", {(mi + 1 >= 4 ? 2011 : 2012)}";
@@ -95,24 +95,25 @@ internal unsafe class CalendarReader : IDisposable
             try
             {
                 int wd = (((_weekdayFn(dispMonth, cursorDay) % 7) + 5) % 7 + 7) % 7;
-                msg += $", {Weekdays[wd]}";
+                msg += ", " + ModWords.List("weekday", Weekdays)[wd];
             }
             catch (Exception e) { Log($"[Calendar] weekday call failed: {e.Message}"); }
         }
 
-        // Per-day weather from the validated full schedule (any date, with morning/afternoon splits).
-        if (_weather == null) LoadWeather();
-        if (_weather != null && _weather.TryGetValue($"{mi + 1}-{cursorDay}", out var w) && w.Length > 0)
-            msg += $", {w}";
+        // Per-day weather from the game's own calendar (2026-12-16: the community sheet is gone).
+        if (GameWeatherCalendar.DayText(Native.WeatherWords.GameDay(mi + 1, cursorDay)) is string w && w.Length > 0)
+            msg += ", " + ModWords.Weather(w);
 
-        // Fusion Forecast for the selected day (v1.4.0 item E, user 2026-07-06):
-        // the same date-keyed table the Velvet Fusion Forecast screen reads.
-        // Days absent from the table stay silent.
-        if (_forecast == null) LoadForecast();
-        if (_forecast != null && _forecast.TryGetValue($"{mi + 1}-{cursorDay}", out var fc))
-            msg += fc.Trigger == "None" ? $", fusion: {fc.Effect}" : $", fusion, {fc.Trigger}: {fc.Effect}";
+        // Fusion Forecast for the selected day (v1.4.0 item E, user 2026-07-06; 2026-12-29: the game's own forecast — FusionForecastLive,
+        // Haru: the calendar keeps it from the game's by-date data): the Velvet Room's words; a day without one stays silent.
+        if (FusionForecastLive.For(mi + 1, cursorDay) is { Nothing: false } fc)
+        {
+            string effects = Native.AffinityWords.Commas(fc.Effects);
+            string text = fc.NoTrigger ? effects : ModWords.Fill("velvet.fc.when", "{trigger}: {effects}", ("trigger", fc.Trigger), ("effects", effects));
+            msg += ", " + ModWords.Fill("velvet.label", "{label}: {text}", ("label", ScreenWords.Get("velvet.forecast", "Fusion Forecast")), ("text", text));
+        }
 
-        if (dispMonth == todayMonth && cursorDay == todayDay) msg += ", today";
+        if (dispMonth == todayMonth && cursorDay == todayDay) msg += ", " + ModWords.Get("cal.today", "today");   // (leftovers 12-30: was English)
 
         // SELECTED day's schedule event NAME(s) — a null-terminated list of char* at struct+0xA0
         // (stride 8). Found live 2026-06-28: *(struct+0xA0) -> "Test Results" on 5/19, +0xA8 null.
@@ -134,45 +135,10 @@ internal unsafe class CalendarReader : IDisposable
                 string ev = ReadAscii(ep);
                 if (ev.Length > 0) events.Add(ev);
             }
-            msg += events.Count > 0 ? ", " + string.Join(", ", events) : ", event";
+            msg += ", " + (events.Count > 0 ? string.Join(", ", events) : ModWords.Get("cal.event", "event"));
         }
 
         Speech.Say(msg, interrupt: true);
-    }
-
-    // Fusion Forecast table (same file/format VelvetFusion reads) keyed "m-d".
-    private static Dictionary<string, (string Trigger, string Effect)>? _forecast;
-
-    private static void LoadForecast()
-    {
-        _forecast = new Dictionary<string, (string, string)>();
-        try
-        {
-            string p = DataPath("fusion_forecast.json");
-            if (!System.IO.File.Exists(p)) { Log("[Calendar] fusion_forecast.json not found"); return; }
-            using var doc = JsonDocument.Parse(System.IO.File.ReadAllText(p));
-            if (doc.RootElement.TryGetProperty("schedule", out var s))
-                foreach (var kv in s.EnumerateObject())
-                    _forecast[kv.Name] = (kv.Value.GetProperty("trigger").GetString() ?? "None",
-                                          kv.Value.GetProperty("effect").GetString() ?? "");
-            Log($"[Calendar] fusion forecast loaded ({_forecast.Count} days)");
-        }
-        catch (Exception e) { Log($"[Calendar] fusion forecast load failed: {e.Message}"); }
-    }
-
-    private static void LoadWeather()
-    {
-        _weather = new Dictionary<string, string>();
-        try
-        {
-            string p = DataPath("weather_schedule.json");
-            if (!System.IO.File.Exists(p)) { Log("[Calendar] weather_schedule.json not found"); return; }
-            using var doc = JsonDocument.Parse(System.IO.File.ReadAllText(p));
-            if (doc.RootElement.TryGetProperty("schedule", out var s))
-                foreach (var kv in s.EnumerateObject()) _weather[kv.Name] = kv.Value.GetString() ?? "";
-            Log($"[Calendar] weather schedule loaded ({_weather.Count} days)");
-        }
-        catch (Exception e) { Log($"[Calendar] weather schedule load failed: {e.Message}"); }
     }
 
     // Read a day's event name. 2026-10-02: decoded through the game's glyph table — the old

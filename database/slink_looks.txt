@@ -1,0 +1,84 @@
+# What the S.LINK page's pictures look like (camp menu part 2, 2026-12-29; plan database/plans/2026-12-29-camp-menu-part2.md).
+# A<card, 2 hex> = the arcana card (card\arcana\c_card%02x.tmx = the arcana from 0; the page's commu\card copy is the same picture);
+# B<member hex>_<variant>[_<s|w>] = the member's portrait (commu\bustup\com_kyara%02x_%c%s.tmx; variant b = a reversed link, c = broken;
+# s / w = the game's two outfits, picked by its own season). KEY<TAB>text; =KEY names an exact copy (Native/SocialLinkArt, Native/LookTexts).
+# Written from the textures themselves (2026-12-29): only what is seen, no lore; colours as drawn; no season words (rule 26). The portraits
+# use character_looks.txt's words for the same hair, eyes and clothes (rule 21; Haru 12-29: no conflict with their other descriptions).
+
+# the cards: P4's own drawing (not P5R's): a black silhouette picture on glowing colour, a patterned blue frame, the number in a half-circle
+A00	The card shows the black silhouette of a jester in a peaked cap striding along with a staff, a bundle on a stick over his shoulder and a small dog jumping at his heels, on a pale silver pattern; a blue frame, 0 at the bottom.
+A01	The card shows a black flame between two open hands reaching up, two eyes and an infinity sign above it, on rippling blue; a blue frame, I at the bottom.
+A02	The card shows a veiled woman in black seen from the side, a crescent moon over her head and the letters B and J beside her, on bands of pink and black; a blue frame, II at the bottom.
+A03	The card shows a round black figure with a crown and one ringed eye for a face, its arms spread among curling vines, on pale pink and green; a blue frame, III at the bottom.
+A04	The card shows a tall black king in a crown topped with a cross, a red sash across his chest and a long cloak, small symbols on either side, before purple and green stained glass; a blue frame, IV at the bottom.
+A05	The card shows a tall pointed blue arch with a triple-barred cross rising up its middle, a key in each top corner and a tiny kneeling figure in each bottom corner; a blue frame, V at the bottom.
+A06	The card shows a big black heart under a black sun, a man and a woman standing apart below it among pink and purple vines; a blue frame, VI at the bottom.
+A07	The card shows a helmeted warrior sitting in a curtained chariot, two sphinx heads in yellow and black at its front, on yellow and teal; a blue frame, VII at the bottom.
+A08	The card shows a sword standing point down between the two pans of a hanging scale, a chain across the top, on red and silver; a blue frame, VIII at the bottom.
+A09	The card shows a black lantern with a glowing ring inside it, held over a large open eye, within red circles; a blue frame, IX at the bottom.
+A0A	The card shows a spoked wheel with a sword standing up through it and a small yellow sphinx face at its hub, a beast and a snake curling around it, on green; a blue frame, X at the bottom.
+A0B	The card shows a black lion rearing up against a long-haired figure who reaches down to its jaws, on pale teal; a blue frame, XI at the bottom.
+A0C	The card shows a figure hanging upside down by one foot inside a ring of thorns, a yellow circle of light below its head, on yellow and silver; a blue frame, XII at the bottom.
+A0D	The card shows a white skull in the middle of a dark gray gate, black thorny branches across the top; a blue frame, XIII at the bottom.
+A0E	The card shows four fields of colour: a steaming black cup on blue, a triangle inside a triangle on red, a black bird on yellow and nested squares on black, a ringed circle where they meet; a blue frame, XIV at the bottom.
+A0F	The card shows a horned goat's skull under a pentagram, a chain hanging from it between two dark figures in profile, a man and a long-haired woman, on red; a blue frame, XV at the bottom.
+A10	The card shows a red-striped tower cracking apart under a bolt of lightning, its top flying off and two small figures falling, on green and gold; a blue frame, XVI at the bottom.
+A11	The card shows a big pale star with a calm face in its middle, inside a ring, smaller yellow stars all around, on purple and blue; a blue frame, XVII at the bottom.
+A12	The card shows a dark crescent moon with a face in profile inside a gold circle, a crayfish between two towers above it, on green and blue; a blue frame, XVIII at the bottom.
+A13	The card shows a blazing sun with a calm face, its black rays spreading out over red, pink and gold; a blue frame, XIX at the bottom.
+A14	The card shows a large dark figure leaning down from the top with a horn, three small figures standing in blue waves below, on blue and gold; a blue frame, XX at the bottom.
+A15	The card shows a bird-headed figure in a white kilt holding a staff, standing in an oval of orange light framed by black wings, a red jewel below, on purple, green and blue; a gold frame, XX at the bottom.
+A16	The card shows a bird-headed figure in a white kilt holding a staff, standing in an oval of orange light framed by black wings, a red jewel below, on purple, green and blue; a blue frame, XX at the bottom.
+A17	The card shows a twisting black figure inside an oval wreath, a winged figure, an eagle, a bull and a lion in its four corners, on bands of rainbow colours; a blue frame, XXI at the bottom.
+A18	The card shows a black jester in a pointed cap dancing on one foot with a staff, small creatures around him, inside a pale oval on purple; a blue frame, a gray 0 at the bottom.
+A19	The card shows a huge black figure sprawled over a crowd of black hounds with glowing pink eyes, a pale orb with a red flame above, under red and gold rays; a blue frame, a gray XI at the bottom.
+A1A	=A15
+
+# the portraits
+B02_a_s	Yosuke looks up past you, his tousled light brown hair falling over his brow, orange headphones around his neck, in a white short-sleeved school shirt worn open over a red V-neck T-shirt.
+B02_a_w	Yosuke looks up past you, his tousled light brown hair falling over his brow, orange headphones around his neck, in an open black school jacket over a white shirt and a red V-neck T-shirt.
+B03_a_s	Chie smiles at you, her short, honey-brown bob framing her face, in a white short-sleeved sailor blouse with a dark collar and a yellow neckerchief.
+B03_a_w	Chie smiles at you, her short, honey-brown bob framing her face, in a green track jacket with yellow stripes zipped up to her chin, two little round pins on its front.
+B04_a_s	Yukiko gives you a gentle look, her long, straight black hair with blunt bangs held by a red headband, in a red cardigan over a sailor uniform with a dark collar and a yellow neckerchief.
+B04_a_w	=B04_a_s
+B05_a_s	Rise smiles at you, her long, wavy auburn hair in two high pigtails, in a white short-sleeved sailor blouse with a dark collar and a yellow neckerchief.
+B05_a_w	Rise smiles at you, her long, wavy auburn hair in two high pigtails, in a dark sailor jacket with a yellow-trimmed collar and a yellow neckerchief.
+B06_a_s	Kanji glares at you, his bleached pale-blond hair swept back and a small scar on his brow, in a black tank top printed with orange flames, a bullet pendant on a cord and a skull and crossbones on his shoulder.
+B06_a_w	Kanji glares at you, his bleached pale-blond hair swept back and a small scar on his brow, in an open black school jacket with a houndstooth collar over a navy T-shirt printed with a skull.
+B07_a_s	Naoto looks at you calmly from under a navy peaked cap, her short, dark blue hair at her cheeks, in a white short-sleeved shirt with a stand-up collar.
+B07_a_w	Naoto looks at you calmly from under a navy peaked cap, her short, dark blue hair at her cheeks, in a dark school jacket over a white shirt.
+B07_b_s	Naoto speaks up with her mouth open from under a navy peaked cap, her short, dark blue hair at her cheeks, in a white short-sleeved shirt with a stand-up collar.
+B07_b_w	Naoto speaks up with her mouth open from under a navy peaked cap, her short, dark blue hair at her cheeks, in a dark school jacket over a white shirt.
+B08_a	Teddie peers at you: a round bear costume, its big white face with wide black oval eyes, little blue ears and a blue top, a silver zipper running around the face, and a red-and-white body below.
+B10_a	Dojima glances aside with a hard look, his short dark hair messy and stubble along his jaw, in a gray shirt with a loose red tie.
+B11_a	Sayoko tilts her head with a cool half-smile, her dark hair in a low ponytail under a white nurse's cap, red lipstick and a mole by her lips, in a pink nurse's uniform with a name tag.
+B12_a	The fox looks at you with narrowed eyes, its fur tan and white and a scar across its face, a red bib patterned with pink hearts tied at its neck and a red cord around one ear.
+B13_a_s	Kou smiles off to one side, his dark, blue-black hair falling over his brow, one hand at his chest, in a white school shirt.
+B13_a_w	Kou smiles off to one side, his dark, blue-black hair falling over his brow, one hand at his chest, in a dark school jacket buttoned up to its stand-up collar.
+B14_a	Daisuke looks straight at you with a firm face, his short sandy-brown hair over thick brows and a bandage across his nose, one hand at his chest, in a blue track jacket with white stripes.
+B15_a_s	Naoki looks down and away with a quiet face, his ash-blond hair swept up and back, in a cream jacket open over a teal shirt.
+B15_a_w	Naoki looks down and away with a quiet face, his ash-blond hair swept up and back, in a dark school jacket with a houndstooth collar over a teal shirt.
+B16_a	Hisano, a stooped old woman, looks down with a sad face behind a black net veil hanging from a small black hat, her lilac-gray hair curled, in black clothes with a string of pearls.
+B18_a_s	Ai turns her head with her lips parted, her long, wavy honey-brown hair falling past her shoulders, pearl earrings and a choker, in a white short-sleeved sailor blouse with a dark collar and a yellow neckerchief.
+B18_a_w	Ai turns her head with her lips parted, her long, wavy honey-brown hair falling past her shoulders, pearl earrings and a choker, in a dark sailor jacket with a yellow-trimmed collar and a yellow neckerchief over a pink top.
+B18_b_s	Ai frowns with her mouth wide open, her long, wavy honey-brown hair falling past her shoulders, in a white short-sleeved sailor blouse with a dark collar and a yellow neckerchief.
+B18_b_w	Ai frowns with her mouth wide open, her long, wavy honey-brown hair falling past her shoulders, in a dark sailor jacket with a yellow-trimmed collar and a yellow neckerchief over a pink top.
+B18_c_s	Ai looks aside with a pained, worried face, her lips parted and her long, wavy honey-brown hair falling past her shoulders, in a white short-sleeved sailor blouse with a dark collar and a yellow neckerchief.
+B18_c_w	Ai looks aside with a pained, worried face, her lips parted and her long, wavy honey-brown hair falling past her shoulders, in a dark sailor jacket with a yellow-trimmed collar and a yellow neckerchief over a pink top.
+B19_a	Shu, a small boy, looks at you blankly through large square glasses, his brown hair neat, in a blue plaid shirt.
+B1A_a_s	Yumi smiles at you, her dark green-black hair swept to one side and pinned with a blue clip, in a white short-sleeved sailor blouse with a dark collar and a yellow neckerchief.
+B1A_a_w	Yumi smiles at you, her dark green-black hair swept to one side and pinned with a blue clip, in a dark sailor jacket with a yellow-trimmed collar and a yellow neckerchief.
+B1B_a_s	Ayane looks at you shyly, her short dark green bob with straight bangs and round rosy cheeks, in a white short-sleeved sailor blouse with a dark collar and a yellow neckerchief.
+B1B_a_w	Ayane looks at you shyly, her short dark green bob with straight bangs and round rosy cheeks, in a dark sailor jacket with a yellow-trimmed collar and a yellow neckerchief.
+B1C_a	Eri gives you a small smile, her wavy brown hair pulled back and red lipstick, in a dark brown jacket over a pink top, a round pendant at her throat.
+B1D_a_s	Nanako looks at you with big brown eyes, her brown hair in two short pigtails tied with pink ribbons and straight bangs, in a white camisole trimmed with lace and a small pink bow.
+B1D_a_w	Nanako looks at you with big brown eyes, her brown hair in two short pigtails tied with pink ribbons and straight bangs, in a pink vest over a white turtleneck.
+B1E_a	Margaret looks at you coolly with golden eyes and red lips, her curly platinum-blond hair held by a blue headband, in a blue dress with a high black collar and round gold-rimmed fastenings.
+B1F_a	Adachi smiles at you with a loose, easy grin and a mild, sleepy face, his black hair messy, in a dark suit with a loosely knotted red tie.
+B20_a	Marie looks at you from under a blue cap, her short, choppy dark hair at her chin, green eyes and a red choker, in a white sleeveless top with a loose black tie and a blue strap across her chest.
+B21_a	A placeholder picture: a figure in a red cap and a red uniform, a black bar across the eyes and the word "dummy" written on the cap.
+
+# C01_<w|s> = the HERO's camp portrait (camp\bustup\c_cha01a / b — the Status screen, camp menu part 5, 12-29; members 2-8 there use their
+# B lines: the same pictures). His look in costume_looks.txt's words (K1, without the battle glasses).
+C01_w	A boy with neat, straight gray hair falling over his brow and gray eyes looks straight at you, in an open black school jacket with a stand-up houndstooth collar over a white shirt.
+C01_s	A boy with neat, straight gray hair falling over his brow and gray eyes looks straight at you, in a white short-sleeved school shirt with its collar turned up.

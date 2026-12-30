@@ -1,0 +1,9 @@
+# E850_015 (0:21): Okina Station, a Sunday outing with Yosuke and Daisuke.
+^Okina Station... => Okina Station. Yosuke, Daisuke and {player} stand in a row before the wide stairs.
+^I already told Daisuke about this => Yosuke winks, one arm crossed over his chest.
+^I saw something about a movie => Daisuke puts a hand to his chest, smiling.
+^I knew you'd like it => Small green music notes float up over the three.
+^I know I told you already => Blue sweat drops fall over Yosuke's head.
+^Let's watch it => Daisuke grins, a hand on his chest.
+^It promises to be an entertaining day => Yellow music notes pop up above the three.
+^You spend time with Yosuke and Daisuke => The screen fades to black.

@@ -1,0 +1,33 @@
+# E359_001 (0:45): the hospital corridor outside Nanako's room, 6 November evening; the friends blame themselves, then leave Teddie and {player} behind.
+0:00.3 The hospital corridor again, in dim blue-gray evening light.
+^Inaba Municipal Hospital => A tall gray-green door with a long black handle fills the left edge; a wooden handrail runs along the wall above a black bench, and tall windows line the right.
+^allowed any visitors => The friends wait along the left wall: Teddie by the door, Yosuke next to Teddie, Yukiko and Rise seated on the bench, Chie and Naoto standing.
+^allowed any visitors => {player} stands in front of the row, back turned; Kanji waits apart by the windows.
+^Nana-chan's still small => Teddie stands by the door, head low, arms hanging.
+^I mean, are the doctors => Yosuke looks away up the corridor, brow knit.
+^nothing more we can do => Chie stands with her eyes lowered.
+@If I hadn't stood there like a lump => Yosuke keeps his eyes turned away, mouth tight.
+@I hate myself => Chie bows her head.
+@I couldn't do anything either => Yukiko, seated, drops her head and closes her eyes.
+@I should've noticed sooner => Rise hunches on the bench, eyes on the floor.
+@This wouldn't have happened => Naoto stands rigid, eyes shut, brow tight under her cap.
+0:07.2 By the windows, Kanji scratches the back of his head, then turns toward the group with a scowl.
+^Sorry... You're absolutely right => Naoto glances at Kanji and lowers her eyes.
+@Yeah... That's true => Yukiko looks up with a faint, weary smile.
+@I'll come see Nana-chan => Teddie lifts his head, eyes brightening.
+@You sounded cool => Rise gives Kanji a small, sidelong smile.
+0:11.5 Adachi walks in from the left foreground, toward the group.
+^did they find out anything => Yukiko, still seated, looks up at him.
+^Dojima-san's speaking with the doctor => Adachi's brows draw together, his mouth uneasy.
+@The last thing we need => Adachi shuts his eyes in a tired grimace.
+0:16.2 Adachi turns and walks off up the corridor.
+0:18.2 The friends rise and gather in a knot.
+^When Nanako-chan's out of the hospital => Chie smiles now and looks round at the others.
+^That makes no sense => A blue sweat drop slides beside Yosuke's head.
+0:24.0 The friends file away up the corridor; {player} walks after them.
+0:28.5 {player} stops by Teddie, who lingers near the door while the others shrink into the distance.
+^She'll get better, right => Teddie looks up at {player}, blue eyes wide.
+^Thanks... I almost forgot => Teddie's face breaks into a smile.
+^H-Hey, where did everyone go => Teddie spins round, one arm flung up, a zigzag mark flashing beside him.
+0:38.0 Teddie dashes off up the corridor after the others.
+0:40.5 {player} stands alone in the empty corridor, beside a wall plate marked 404.

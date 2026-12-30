@@ -1,0 +1,14 @@
+# E114_001 (0:18): the Dojima living room, April 12 evening; Nanako and {player} watch the news.
+0:00.2 Evening in the Dojima living room; the small TV glows in the corner.
+@I wonder if Dad's => Nanako sits at the low table facing the TV; {player} kneels across from her.
+0:05.4 On the TV, a newsreader in a studio begins a bulletin.
+^The deceased has been => A pale blue picture of a smiling young woman with short dark hair fills the screen's corner.
+^Ah! The Inaba Police => Nanako looks up, eyes wide.
+^...Uh-uh => Three white spark lines flash above {player}'s head.
+^I know. That's his job => Three white spark lines flash above {player}'s head.
+^Oh, it's Junes => A bright, colorful advertisement flickers onto the TV.
+@get in touch with our products => The word Junes glows on the screen.
+^Nanako is looking at you => Musical notes float above Nanako as she sings along, eyes shut, smiling; then she turns to {player}, waiting.
+^Yep. It's popular => Nanako smiles with her eyes closed.
+^You memorized it already => Nanako beams, her eyes closed in a wide smile.
+^Nanako sings the song => Notes drift above her again as she sings, swaying a hand.

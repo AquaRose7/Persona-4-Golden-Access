@@ -1,0 +1,21 @@
+# E193_501 (0:29): the Dojima kitchen, May 8 evening; Nanako sits with paper flowers and talks about Mother's Day.
+^Hmm... => The kitchen is dim at evening, lit by a low warm glow; its parquet floor and the stairs at the left sink into shadow.
+^Hmm... => A wooden table stands in the middle with a blue thermos flask, a folded newspaper and small squares of green and red paper.
+^Hmm... => Behind it are a silver fridge with notes on its door, a sink with a tea towel, and a stove with a yellow pot.
+^Hmm... => At the right, a stuffed panda sits on a cardboard box beside a newspaper and a green leek.
+^Hmm... => Nanako sits small at the table, her hands among the paper squares, while {player} stands at the left in the shadows.
+^I made flowers at school => Nanako sits among the paper squares, her face lowered and her voice small.
+^I don't have a mom => Nanako's eyes drop to the paper in front of her.
+^Huh...? => A question mark pops up above Nanako's head.
+^Oh, you mean the family altar => Nanako's eyes widen and her mouth opens.
+^But it's Mother's Day => A question mark pops up above Nanako's head.
+^Okay! Then, I'll give them to him => Nanako beams, her eyes closed in a happy smile.
+^To you, big bro => A question mark pops up above Nanako's head as her eyes widen.
+^...Okay! I'll give you => Nanako beams, her eyes closed in a happy smile.
+^show thanks"... that you came => Nanako's cheeks flush pink as she smiles with her eyes closed.
+^I did a really good job on mine => Nanako beams, her eyes closed in a happy smile.
+^seems happy => Small yellow flowers float up beside her.
+^You should make a flower too => Nanako smiles brightly at {player} across the table, eyes closed.
+0:22.7 {player} and Nanako sit across the table, paper squares between them.
+^We did it => Yellow flowers float up around Nanako as she beams.
+@We did it => The screen fades to black.

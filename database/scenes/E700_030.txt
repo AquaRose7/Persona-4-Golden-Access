@@ -1,0 +1,11 @@
+# E700_030 (0:11): the drama club room after school; Yumi is called away to the hospital; Social Link rank 3.
+^Yasogami High drama club => The drama club room.
+^You participated in the acting exercises => The members stand about the room, scripts in their hands, practising lines in pairs.
+^school concours => Yumi smiles with her eyes closed, delighted.
+^Yumi! Your mother collapsed => A student in the Yasogami uniform, not a club member, hurries in at the right and stops in front of the club.
+^Huh...? Oh, er => Yumi's face crumples, her brows drawn together and her eyes wide.
+^Huh... oh, okay => Yumi's eyes lower, her brows knitted.
+@I-I'm going => Yumi runs across the room toward the door.
+^The hospital? I wonder => The club members stand where they are, looking toward the door.
+^I think we're all too worried => Nagai spreads his hands.
+^Did Yumi go to the hospital => Black fills the screen.

@@ -1,0 +1,5 @@
+# E474_002 (0:03): Class 2-2, May 12 morning; the last day of the exams.
+0:00.4 Class 2-2 in the morning: the students sit in rows, heads bowed over their test papers.
+^It's the last day of the exams => A man in a navy jacket and orange tie stands behind the teacher's desk, hands clasped, watching the room.
+^You don't quite understand => {player} sits in the middle of the room, head bowed over his paper, Chie at his side.
+@You decided to close your eyes => The screen fades to black.

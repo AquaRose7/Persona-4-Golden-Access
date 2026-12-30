@@ -1,0 +1,25 @@
+# E640_070 (0:16): Naoki's Social Link, rank 7: Chinese Diner Aiya; he apologises, tells of the cream puffs his sister used to steal, and asks {player} to come to Junes.
+0:00.3 Chinese Diner Aiya. {player} and Naoki at the counter.
+^Um, sorry about last time => Naoki turns toward {player}, hands in his lap, and ducks his head.
+^I wanted to apologize => He grimaces, shy and stiff.
+^You're so strange => Naoki studies {player} for a moment, then breaks into a small, surprised smile.
+^I feel comfortable => His shoulders loosen, and he lets out a quiet breath.
+0:03.0 Naoki smiles at the counter, {player} beside him.
+^You know, I like cream puffs => He rubs the back of his neck, embarrassed, eyes on his bowl.
+^She'd make up some lame excuse => He half laughs and shakes his head, smiling at the memory.
+^So we'd always get into fights => His grin widens a little, then fades.
+0:05.4 Naoki stares at the counter, his smile gone thin and wistful.
+^But now... the cream puffs => His face clouds; he looks away to the side.
+^So I threw them away => He lowers his eyes and sits very still.
+^I told you before => Naoki turns to {player}, his expression tight and serious.
+^I have a meaningless daily life => He looks down at his hands, voice dull.
+^How do I get out from that => He lifts his eyes to the ceiling, helpless, and shakes his head.
+^But the more I wait => Naoki winces, shoulders hunched.
+^I know I'm stagnating => He clenches one hand on the counter.
+^I know all that => He lowers his head until his face is half hidden.
+^Come to think of it => He raises his head and smiles weakly, gazing ahead.
+^Sis looked like she was having => His smile slips; he frowns and traces a finger on the counter.
+^That always irked me => He gives a small, rueful huff.
+^Umm... => Naoki fidgets on his stool and glances at {player}, then away.
+^N-Next time => He looks at {player}, flushed and hopeful.
+@I'd like to check it out => Naoki gives a nervous nod, relieved.

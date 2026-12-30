@@ -1,0 +1,6 @@
+# E310_001 (0:20): {player}'s room, midnight of October 5; he waits before the old TV.
+0:00.3 In {player}'s dim room he stands barefoot on the checkered carpet, in his night wear.
+0:03.0 He walks toward the orange door, then turns to the dark curtains and lifts a hand to them.
+0:09.0 {player} turns from the window and walks back across the carpet.
+0:11.5 He crosses the dark room toward the old TV on its stand.
+0:14.8 He stops before it; its screen gives off a faint, murky gray-green glow and shows no one.

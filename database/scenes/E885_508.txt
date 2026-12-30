@@ -1,0 +1,8 @@
+# E885_508 (0:11): the Samegawa flood plain road, April 26 early morning; Chie joins {player} and speaks of the rain to come.
+0:00.5 The Samegawa flood plain road again; a girl on a red bicycle rolls away along the grass.
+0:03.0 {player} walks on along the road, a black bag in his hand.
+^Morning... => Chie catches up and falls in at his side, her eyes cast down.
+^Looks like it's finally gonna start raining => Chie glances up at the sky with a tired frown, shoulders slumped.
+^I can't sleep at night => She rubs the back of her neck and sighs, her face drawn.
+^I'm not so sure => Chie shakes her head slowly, lips pressed thin, then sets her jaw.
+@But I can't give up => The two walk on side by side as a bespectacled student in black rushes past behind them.

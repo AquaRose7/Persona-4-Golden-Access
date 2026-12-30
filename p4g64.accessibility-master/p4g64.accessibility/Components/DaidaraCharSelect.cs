@@ -45,29 +45,37 @@ internal unsafe class DaidaraCharSelect
     private void OnCursorUpdate(void* arg0)
     {
         _hook.OriginalFunction(arg0);
+        try { OnCursorBody(arg0); }
+        catch (Exception ex) { Log($"[DaidaraCharSelect] hook failed (caught): {ex.GetType().Name}"); }   // review 5
+    }
 
-        if (!IsInDaidara()) return;
+    private long _lastHookMs;
+
+    private void OnCursorBody(void* arg0)
+    {
+        // review 5, R5-2: re-entering the screen on the same cursor was silent (the latch was never reset).
+        long nowMs = Environment.TickCount64;
+        if (nowMs - _lastHookMs > 1000) _lastCursor = -1;
+        _lastHookMs = nowMs;
+        if (!IsInDaidara()) { _lastCursor = -1; return; }
         // only speak while the char-select screen is actually up (shop state
         // 0x08) — this hook also fires once at shop open / during teardown
-        if (ShopMenu.ShopState != 0x08) return;
+        if (ShopMenu.ShopState != 0x08) { _lastCursor = -1; return; }
 
-        // Follow pointer chain confirmed by CE:  *arg0 → [+0x48] → cursor at +0xAC
-        nint ptrA = *(nint*)arg0;
-        if (ptrA == 0) return;
-        nint rdx = *(nint*)(ptrA + 0x48);
-        if (rdx == 0) return;
-
-        short cursor = *(short*)(rdx + 0xAC);
+        // Follow pointer chain confirmed by CE:  *arg0 → [+0x48] → cursor at +0xAC — each hop one RPM copy
+        // (it fires during teardown too; review 5).
+        nint ptrA, rdx; short cursor;
+        if (!TryReadRaw((nint)arg0, &ptrA, 8) || ptrA == 0) return;
+        if (!TryReadRaw(ptrA + 0x48, &rdx, 8) || rdx == 0) return;
+        if (!TryReadRaw(rdx + 0xAC, &cursor, 2)) return;
         if (cursor == _lastCursor) return;
         _lastCursor = cursor;
 
         // The cursor indexes Daidara's equippable-member list (recruited members in
         // join order, Rise excluded) → authoritative char id + name. Verified live
         // 2026-06-30; see ShopMenu.CharSelectCharId.
-        string name = ShopMenu.CharSelectName(cursor);
-
-        Log($"[DaidaraCharSelect] cursor={cursor} → {name}");
-        Speech.Say(name, true);
+        Log($"[DaidaraCharSelect] cursor={cursor} → {ShopMenu.CharSelectName(cursor)}");
+        ShopMenu.SayWho(cursor);                    // the member + their equipment rows + the drawn question (shops part 1, 12-29)
         // Signal ShopMenu that the char-select screen is active (not the item list).
         // This prevents stale item announces when the user backs out through here.
         ShopMenu.CharSelectIsActive = true;

@@ -1,0 +1,10 @@
+# E600_001: Tatsuhime Shrine, the Fox's Social Link; {player} spends time with the shrine fox, then goes home.
+0:01.0 Tatsuhime Shrine. {player} stands on the stone paving before the hall's steps.
+0:03.0 {player} tips his head back and looks up at the hall's roof.
+!2525 0:06.5 A fox trots up across the paving: orange-brown fur, a white chest, a bushy white-tipped tail and a red bib with white hearts round its neck.
+!2525 ^The fox looks at the offertory box => The fox stands on the paving and gazes at the red-railed offering box.
+!2525 0:19.0 The fox pads along the stone path past {player}, a small orange plate held in its mouth.
+^You told the fox that you granted => A fox stands on the paving beside {player}: orange-brown fur, a white chest, a bushy white-tipped tail and a red bib with white hearts.
+^The fox looks exuberant => The fox trots on along the paving with its head high, then passes {player}.
+^The fox looks at the offertory box and seems pleased => The fox stands beside the hall's steps, its nose toward the red-railed offering box.
+^You can sense the fox's gratitude => The fox settles low along the stone edge of the steps, head up, its tail stretched out behind.

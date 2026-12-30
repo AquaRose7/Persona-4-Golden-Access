@@ -12,11 +12,11 @@ namespace p4g64.accessibility.Components;
 /// the game's OWN word, never a guess.
 ///
 /// How it works: this hook latches the last plausible label drawn on a 2.5D field
-/// map (majors 1..19). FieldTracker's CHECK rise announcement calls
-/// <see cref="TakeForRise"/> — a fresh latch upgrades "Check" to "Check: Sofa";
-/// stale/no latch keeps the plain honest "Check". While the prompt STAYS up and the
-/// game draws a DIFFERENT label (sliding along adjacent objects), the hook speaks
-/// the new one itself. <see cref="OnPromptGone"/> (flag fall) resets.
+/// map (majors 1..19). FieldTracker's CHECK reading asks <see cref="LabelForReading"/>
+/// — a label on the bar now upgrades "Check" to "Check: Sofa"; none keeps the plain
+/// honest "Check" — and reports what it said (<see cref="NoteRead"/>). While the prompt
+/// STAYS up and the game draws a DIFFERENT label (sliding along adjacent objects), the
+/// hook speaks the new one itself. <see cref="OnPromptGone"/> (flag fall) resets.
 ///
 /// Filters (the field draws almost nothing through 450C60, but): full-string draws
 /// only (p6 == 0), length 2..32, not in battle/dungeon, not while a menu or
@@ -42,7 +42,6 @@ internal sealed unsafe class CheckLabel
 
     /// <summary>A rise-latch older than this is stale (the label draws the same
     /// frame the prompt appears; the poll sees the rise within ~500ms).</summary>
-    private const int FreshMs = 800;
 
     internal CheckLabel(IReloadedHooks hooks)
     {
@@ -82,6 +81,14 @@ internal sealed unsafe class CheckLabel
         }
         if (s == _areaBanner || IsAreaBanner(s)) return;
 
+        // The bar FADING OUT after its prompt fell redraws the old label (2026-12-13: "Velvet Room" drawn 110 ms after its
+        // prompt fell, then taken as the label of a student's prompt 2600 units away): a draw with no prompt up, just after
+        // one fell, is the old one going — never a new label. The fall is seen HERE, frame by frame (the bar redraws every
+        // frame while its prompt shows): the poll's _fallTick comes up to 500 ms late (review 2026-12-15, minor #9).
+        long now0 = Environment.TickCount64;
+        bool up = FieldTracker.CheckPromptActive;
+        if (up) _promptUpTick = now0;
+        else if (now0 - _promptUpTick < FadeMs || now0 - _fallTick < FadeMs) return;
         lock (Lock)
         {
             _label = s;
@@ -97,14 +104,20 @@ internal sealed unsafe class CheckLabel
             // label drawn TWICE IN A ROW counts as a real re-target, rate-limited;
             // a flickering pair never settles and stays silent (the per-rise
             // announcement still names one of them — honest enough at a corner).
+            // Review 2026-12-15, minor #6: only after a reading was SPOKEN for this prompt (a reading muted during a walk arms
+            // nothing), never during an auto walk, and a label that draws just after a plain "Check" is that prompt's own late
+            // label, not a new target ("Check" + "Check: Bulletin Board" — Haru 2026-12-14: "triggered twice").
             bool stable = s == _prevDraw;
             _prevDraw = s;
-            if (stable && _promptAnnounced && FieldTracker.CheckPromptActive && s != _spoken
-                && Environment.TickCount64 - _lastHookSayMs >= 1200)
+            long now = Environment.TickCount64;
+            bool walking = Navigation.OverworldNav.IsWalking || Navigation.AutoWalk.AutoWalker.IsActive;
+            if (stable && _promptAnnounced && up && s != _spoken && !walking
+                && (_spoken != null || now - _readMs >= LateLabelMs)
+                && now - _lastHookSayMs >= 1200)
             {
                 _spoken = s;
                 _lastHookSayMs = Environment.TickCount64;
-                Speech.Say($"Check: {s}", interrupt: false);   // queues after a zone name (user request)
+                Speech.Say(FieldTracker.CheckWord + ": " + s, interrupt: false);   // queues after a zone name (user request)
             }
         }
     }
@@ -147,18 +160,52 @@ internal sealed unsafe class CheckLabel
     }
     private static long _fallTick;
 
-    /// <summary>FieldTracker, on the CHECK flag RISE: the label to append, or null
-    /// for the plain honest "Check" (no fresh draw latched).</summary>
-    internal static string? TakeForRise()
+    /// <summary>The label the bar is drawing NOW (drawn within <paramref name="withinMs"/>, a prompt up), whatever the
+    /// focus value says: the bar redraws every frame while its prompt shows (2026-12-13: 0-16 ms old at three prompts) and
+    /// a talk prompt draws none. The focus value that <see cref="FreshLabel"/> checks changed under a store's prompt
+    /// while its label was being drawn, and the walk took the store's prompt for the housewife's.</summary>
+    internal static string? DrawingNow(int withinMs = NowMs)
+    {
+        lock (Lock)
+            return _label != null && FieldTracker.CheckPromptActive && Environment.TickCount64 - _labelTick <= withinMs ? _label : null;
+    }
+    private const long FadeMs = 500;
+#if DEBUG
+    internal static string DebugState()
     {
         lock (Lock)
         {
-            _promptAnnounced = true;
-            bool fresh = _label != null && Environment.TickCount64 - _labelTick <= FreshMs;
-            _spoken = fresh ? _label : null;
-            return _spoken;
+            long now = Environment.TickCount64;
+            return $"label='{_label}' drawn {now - _labelTick} ms ago, fall {now - _fallTick} ms ago, focus {_labelFocus}/{FieldTracker.FocusedInteractable}";   // lang: id
         }
     }
+#endif
+
+    /// <summary>The label ON THE BAR NOW for the check reading (the bar redraws every frame while its prompt shows; an
+    /// older label belonged to an earlier prompt — 2026-12-13: a stale "Bulletin Board" was taken for a girl's prompt), or
+    /// null. No side effect: the reading tells what it said through <see cref="NoteRead"/>.</summary>
+    internal static string? LabelForReading()
+    {
+        lock (Lock)
+            return _label != null && FieldTracker.CheckPromptActive && Environment.TickCount64 - _labelTick <= NowMs ? _label : null;
+    }
+
+    /// <summary>FieldTracker: the check reading for this prompt was SPOKEN, with this bar label (null = a plain "Check" or a
+    /// name the bar does not draw). Arms the label-change announcer for this prompt.</summary>
+    internal static void NoteRead(string? barLabel)
+    {
+        lock (Lock) { _promptAnnounced = true; _spoken = barLabel; _readMs = Environment.TickCount64; }
+    }
+    private static long _readMs;
+    private static long _promptUpTick;            // the last draw seen with the prompt up (minor #9)
+    private const long LateLabelMs = 1500;        // a label this soon after a label-less reading is that prompt's own
+
+    /// <summary>The auto walk arrived and had the check reading read the prompt (2026-12-14, Haru: the arrival = the
+    /// chime + the mod reading the check prompt): the zone names stay quiet a moment after.</summary>
+    internal static void NoteArrival() => _arrivedMs = Environment.TickCount64;
+    internal static bool ArrivedRecently => Environment.TickCount64 - _arrivedMs < 2000;
+    private static long _arrivedMs = -100000;
+    private const int NowMs = 150;
 
     /// <summary>FieldTracker, on the CHECK flag FALL: prompt gone, reset. The latched
     /// label is KEPT — the flag flickers 0/1 sliding between two adjacent objects,

@@ -1,0 +1,18 @@
+# E600_100: Tatsuhime Shrine, rank 10 of the Fox's Social Link; the shrine turns golden, visitors come and the fox gives {player} a plaque.
+0:00.4 Tatsuhime Shrine. {player} stands at the foot of the hall's steps.
+^The fox is trying to tell you something => The fox stands on the ridge of the hall's roof, small against the sky.
+0:04.4 {player} walks along the paving; the fox runs down and stops beside him.
+0:08.2 The fox trots to the foot of the hall's steps and {player} follows.
+0:11.4 The fox circles at the steps, its nose toward the offering box.
+^The offertory box and torii are now made of glittering gold => Light flares on the offering box and the little torii by the side shrine: both glitter gold.
+0:20.2 A boy walks in from the left: short auburn hair, a green top and blue jeans.
+0:22.6 He passes the fox and goes up toward the offering box.
+^The child threw in an offering => The boy leans over the gold box and drops in his offering.
+0:27.0 The boy turns from the box and walks back across the paving to the left.
+0:30.2 A woman walks in: long dark hair, a pale blouse, a teal skirt, a cream apron.
+0:33.0 She goes to the box.
+0:37.0 The woman turns away and walks back across the paving, past the fox.
+0:43.0 The fox trots out of sight beside the steps.
+^The fox went and picked up an ema => The fox stands at the foot of the steps with a wooden plaque in its mouth.
+@The ema has the fox's footprints => The fox stands beside {player}, looking up at him.
+^You said goodbye to the fox => The fox stays by the steps, facing {player}.

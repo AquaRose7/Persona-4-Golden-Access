@@ -1,0 +1,16 @@
+# E650_090 (0:09): Hisano's Social Link, rank 9; Hisano and {player} sit on the Samegawa riverbank and she admits she is not Death.
+0:00.1 The Samegawa riverbank, {player} by the water.
+^I was lying to you => Hisano and {player} sit side by side on the grass; she turns her face toward him, her eyes lowered.
+^I'm not really Death => She shakes her head slowly, a faint smile on her lips.
+^I did wish that he would die => Hisano looks down at her hands, her face tight.
+^I didn't want to accept => She presses her lips together and her eyes blur.
+^Do you have someone who you hold dear => Hisano turns to {player} and smiles gently.
+^But the truth is => She straightens a little and speaks plainly, looking straight ahead.
+^Before I knew it => Her eyes lower again, her voice thin.
+^Even if he did forget me => Hisano lifts her head, a calm light in her face.
+^I just didn't get it => She gives a small, rueful shake of her head.
+^Haha... But it's too late now => Hisano laughs softly and looks out toward the river.
+^I wonder if reincarnation really exists => A burst of marks flashes above {player}'s head; Hisano tilts her head, smiling.
+^The spark has returned => Her eyes shine, steadier than before.
+^The man I loved is gone => Hisano turns her whole face to {player}, firm and clear.
+^You left Hisano => The screen fades to black.

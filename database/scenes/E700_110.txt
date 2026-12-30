@@ -1,0 +1,5 @@
+# E700_110 (0:04): the drama club room after school; Yumi is no longer at the club; after the maximum.
+^Yasogami High drama club => The drama club room.
+^You participated in the acting exercises => The members stand about the room in pairs, scripts in their hands, practising lines.
+^The drama club feels like it's missing something => The members go on practising; Yumi is not among them.
+^The drama club feels like it's missing something => Black fills the screen.

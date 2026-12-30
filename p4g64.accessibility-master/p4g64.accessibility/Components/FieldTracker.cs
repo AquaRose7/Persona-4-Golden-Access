@@ -73,6 +73,8 @@ internal unsafe class FieldTracker
     /// added — they re-activate the instant the major re-enters range, mid-rebuild.</summary>
     public static bool InAreaTransition => Environment.TickCount64 - LastAreaChangeMs < 1500;
     private short _lastTimePeriod = -1;
+    private bool _afterSaveList;          // the save list was open: the next time change is a load, said as the time alone
+    private int _fieldPollsSinceList;
     private short _lastGameDay    = -1;
     private int   _npcCountdown   = 0;   // counts down poll ticks after area change; fires NPC count on 0
 
@@ -326,6 +328,78 @@ internal unsafe class FieldTracker
     // 2026-06-20: in-zone-facing-wrong → 0x720=1, 0x7F4=0. Lets us split arrival into "get in the
     // zone" (0x720) then "turn to face it" (0x7F4).
     private static readonly int* _inZoneFlag = (int*)0x1411BC720L;
+
+    private static int _riseGen;
+    private const int RiseLabelWaitMs = 450;
+
+    // The check announcement. Quiet while an auto-walk runs (2026-09-29): prompts passed on the way ("Check: Pharmacy" 5x at
+    // a corner, 8x "Check" beside a scooter) buried the walk's own arrival line; and right after the walk's own "Check: X"
+    // (2026-12-14). Queues after a zone name (user request 2026-09-02).
+    /// <param name="barLabel">The label the game draws on the bar (<see cref="CheckLabel.LabelForReading"/>), or null.</param>
+    /// <param name="name">Said when the bar draws none: whose prompt it is (a person, an unlabelled object), or null.</param>
+    /// <param name="atArrival">The walk arrived: it plays its own chime, and the walk's mute does not apply.</param>
+    /// <param name="afterWalk">A walk just ended in front of this prompt: the mute does not apply.</param>
+    private static void SayRise(string? barLabel, string? name = null, bool atArrival = false, bool afterWalk = false)
+    {
+        if (Volatile.Read(ref _readThisPrompt) != 0) return;   // ONE reading per appearance of a prompt
+        if (!atArrival && !afterWalk && (Navigation.OverworldNav.IsWalking || Navigation.AutoWalk.AutoWalker.IsActive)) return;
+        // Taken atomically: the poll, the 450 ms pool reading and the walk thread can all get here (review 2026-12-15, #7).
+        if (Interlocked.CompareExchange(ref _readThisPrompt, 1, 0) != 0) return;
+        string? lbl = barLabel ?? name;
+        _readWhat = lbl ?? "";
+        if (SoundSettings.CheckSoundOn && !atArrival) PlayCheckCue(SoundSettings.CheckVol);   // the walk plays its own chime
+        // PLACES (2026-12-15): the thing's description in the same line ("Check: Fridge. A tall white fridge …"), per its setting.
+        string? proc = lbl != null ? Navigation.OverworldNav.Instance?.PromptThingProc(lbl) : null;
+        string? thing = proc != null ? Describe.PlaceDescriber.ThingText(proc) : null;
+        string check = CheckWord;
+        Speech.SayCheck(lbl == null ? check : thing == null ? $"{check}: {lbl}" : $"{check}: {lbl}. {thing}");   // cuts a description (2026-12-23)
+        CheckLabel.NoteRead(barLabel);
+        if (thing != null) Describe.PlaceDescriber.ThingSpoken(proc!);
+    }
+
+    private static int _readThisPrompt;   // 1 = this appearance of the prompt was read (Interlocked)
+    private static volatile string _readWhat = "";   // what that reading named (the bar label, else the name, else "")
+
+    // The prompt up NOW is not the one last read (2026-12-22, a live test: Entrance → Save Point → TV, the flag down for
+    // less than the 500 ms poll — the poll never saw a fall, so the TV's prompt counted as the Entrance's, already read):
+    // a new appearance the poll missed. Only for the single readings below (the walk's), never per frame.
+    private static void ForgetIfAnother(string? barLabel, string? name)
+    {
+        if (Volatile.Read(ref _readThisPrompt) != 0 && (barLabel ?? name ?? "") != _readWhat)
+            Interlocked.Exchange(ref _readThisPrompt, 0);
+    }
+
+    /// <summary>The auto walk arrived at its target's prompt (2026-12-14, Haru: "make it read the prompt only when the auto
+    /// walk arrives"): the check reading reads it now — muted during the walk, it would wait for the prompt to come back.</summary>
+    internal static void ReadPromptAtArrival()
+    {
+        if (!CheckPromptActive) return;
+        CheckLabel.NoteArrival();
+        string? bar = CheckLabel.LabelForReading();
+        string? name = bar == null ? Navigation.OverworldNav.Instance?.UnlabeledPromptName() : null;
+        ForgetIfAnother(bar, name);
+        SayRise(bar, name, atArrival: true);
+    }
+
+    /// <summary>A town walk ended WITHOUT its arrival reading (the player took over, a stop, a give-up) while a prompt is up:
+    /// the reading muted during the walk is said now (review 2026-12-15, minor #8) — once, as on any rise.</summary>
+    internal static void ReadPromptAfterWalk()
+    {
+        if (!CheckPromptActive || !Utils.GameHasFocus()) return;
+        string? bar = CheckLabel.LabelForReading();
+        string? name = bar == null ? Navigation.OverworldNav.Instance?.UnlabeledPromptName() : null;
+        ForgetIfAnother(bar, name);
+        SayRise(bar, name, afterWalk: true);
+    }
+
+    /// <summary>The walk's own arrival line already named this prompt ("At Marie; the prompt here is Configure settings"):
+    /// it counts as read.</summary>
+    internal static void MarkPromptRead(string what)
+    {
+        if (!CheckPromptActive) return;
+        _readWhat = what;
+        Interlocked.Exchange(ref _readThisPrompt, 1);
+    }
     internal static unsafe bool InInteractZone
         => IsReadable((nint)_inZoneFlag, 4) && *_inZoneFlag == 1;
 
@@ -654,7 +728,6 @@ internal unsafe class FieldTracker
         _vfx = dx * n2; _vfz = dz * n2;
     }
 
-
     // Legacy spawn-point accessor (sub_obj+0x20/+0x24). Static — does NOT update while walking.
     // ⚠ CRASH FIX 2026-07-28 (dump P4G.exe.57608, 07-25): these two were the LAST unguarded
     // final derefs in the position stack — EnemyRadar's poll read LivePlayerZ during the
@@ -683,7 +756,6 @@ internal unsafe class FieldTracker
         }
     }
 
-    private bool _f1, _f1Was, _f2, _f2Was, _f3, _f3Was, _f4, _f4Was, _f5, _f5Was, _f6, _f6Was, _f7, _f7Was, _f8, _f8Was, _f9, _f9Was, _f10, _f10Was, _f11, _f11Was, _scrollLock, _scrollLockWas, _home, _homeWas, _end, _endWas, _pageUp, _pageUpWas, _pageDown, _pageDownWas, _numpad5, _numpad5Was, _numpad0, _numpad0Was, _numpad2, _numpad2Was, _numpad3, _numpad3Was, _numpad4, _numpad4Was, _numpad7, _numpad7Was, _numpad8, _numpad8Was, _numpad9, _numpad9Was;
     private volatile bool _npcMonitorActive = false;
 
     // ── Interactable-index capture via AsmHook ──────────────────────────────────
@@ -701,7 +773,6 @@ internal unsafe class FieldTracker
     //   +8  uint64  capturedEntry  (from RBX - 2)
     //   +16 uint64  capturedHitCount (incremented every time the hook fires)
     private static IntPtr _interactCaptureStorage = IntPtr.Zero;
-    private IAsmHook? _interactIndexAsmHook;
 
     internal static unsafe uint InteractableIndexCaptured
     {
@@ -872,12 +943,8 @@ internal unsafe class FieldTracker
     }
 
     // F7 snapshot comparison state (static globals, flags/enums only)
-    private int[]? _snapA = null;
-    private int[]? _snapB = null;
 
     // F8 heap position scanner state
-    private int[]? _heapSnapA = null;
-    private long   _heapSnapBase = 0;
 
     // Scan regions: (base address, count of ints)
     private static readonly (long Base, int Count)[] _scanRegions =
@@ -915,7 +982,7 @@ internal unsafe class FieldTracker
                 "cmp r12, 0",
                 "jne _epw_skip",
                 "push rax",
-                $"mov rax, 0x{(ulong)storAddr:X16}",
+                $"mov rax, 0x{(ulong)storAddr:X16}",   // lang: id
                 "mov [rax], rbx",
                 "pop rax",
                 "_epw_skip:",
@@ -944,7 +1011,7 @@ internal unsafe class FieldTracker
                 "use64",
                 "pushfq",
                 "push rax",
-                $"mov rax, 0x{(ulong)storAddr2D:X16}",   // see the truncation warning above
+                $"mov rax, 0x{(ulong)storAddr2D:X16}",   // see the truncation warning above ; lang: id
                 "mov [rax], r14",
                 "pop rax",
                 "popfq",
@@ -1048,7 +1115,7 @@ internal unsafe class FieldTracker
 
         new Thread(Poll)       { IsBackground = true, Name = "FieldTracker"     }.Start();
         new Thread(KeyPoll)    { IsBackground = true, Name = "FieldTrackerKeys" }.Start();
-        new Thread(NpcMonitor) { IsBackground = true, Name = "NpcMonitor"       }.Start();
+        // (the NpcMonitor thread is no longer started: nothing ever set _npcMonitorActive — review 4, #19)
     }
 
     // ── THE ANCHOR: the game's own collision query ────────────────────────────
@@ -1066,7 +1133,7 @@ internal unsafe class FieldTracker
 
     // Direct per-frame rotate (the routine the easing task itself calls): rotates the camera
     // basis by a delta around up and re-commits. fieldObj = *(0x1411AB2C8). Units probed live
-    // by CameraNorth (the eased wrapper's target param proved meaningless — log 2026-08-29).
+    // by CameraLock's servo (the old CameraNorth's; the eased wrapper's target param proved meaningless — log 2026-08-29).
     private delegate void CamRotDelegate(long fieldObj, float delta);
     private static CamRotDelegate? _camRot;
     private static volatile bool _camRotPending;
@@ -1511,7 +1578,10 @@ internal unsafe class FieldTracker
             {
                 long fieldObj;
                 unsafe { if (!Utils.TryReadRaw(unchecked((nint)0x1411AB2C8L), &fieldObj, 8)) fieldObj = 0; }
-                if (fieldObj != 0) _camRot?.Invoke(fieldObj, _camRotDelta);
+                // the mod's own turn: the camera lock lets it through (Navigation/CameraLock, 2026-12-23)
+                Navigation.CameraLock.OurCall = true;
+                try { if (fieldObj != 0) _camRot?.Invoke(fieldObj, _camRotDelta); }
+                finally { Navigation.CameraLock.OurCall = false; }
             }
             catch (Exception e) { Log($"[Camera] rotate error: {e.Message}"); }
         }
@@ -1543,78 +1613,6 @@ internal unsafe class FieldTracker
                 catch (Exception e) { Log($"[WalkProbe] error: {e.Message}"); }
             }
         }
-    }
-
-    /// <summary>RETIRED DIAGNOSTIC (Shift+B, sensor-rebuild era 07-16/17 — key
-    /// unbound at the 07-18 strip): height/direction hit survey. Kept as dead
-    /// code per the dump-method convention.</summary>
-    private static unsafe void DiagnoseAhead()
-    {
-        float px = LivePlayerX, py = LivePlayerY, pz = LivePlayerZ;
-        if (float.IsNaN(px) || float.IsNaN(pz)) { Speech.Say("Position unavailable.", true); return; }
-        var (cfx, cfz) = CameraForward3D();
-        if (cfx == 0 && cfz == 0) { Speech.Say("Facing unavailable.", true); return; }
-
-        // ★ FLOOR TEST (2026-07-16): dungeon floors are FLAT, so "is there floor
-        // here?" is a 2D question. The floor may ALREADY be in the collision scene —
-        // just BELOW where we've probed (we only ever probed at body height and up,
-        // never down). Probe straight DOWN under the player and at a spot AHEAD:
-        // floor = a hit, void/edge = nothing. If under-you HITS and ahead-over-a-
-        // known-edge MISSES, floor sensing needs NO new RE and works everywhere.
-        // Find the floor depth under the player (flat floors sit well below the
-        // position-Y — ~200u in the open-area test).
-        float floorY = float.NaN;
-        for (float yo = -20f; yo >= -320f; yo -= 15f)
-            if (SphereOverlapsWall(px, py + yo, pz, 0f, -1f, 0f, 30f, out _, out _, out _))
-            { floorY = py + yo; break; }
-        Log($"[FloorTest] floor under you: Y={(float.IsNaN(floorY) ? -9999f : floorY):F0} (playerY={py:F0})");
-
-        // ★ MINIMAP GRID RESEARCH DUMP: pin down flag legend, edge-bit→side mapping,
-        // cell size + grid↔world orientation. Per cell: f=flag(+0) s=state(+1)
-        // e=edge(+0x0A). Header logs cell world size + which world axis each grid
-        // step moves, so we can decode everything from a few known-spot dumps.
-        if (MinimapTracker.WorldToCell(px, pz, out int prow, out int pcol))
-        {
-            MinimapTracker.CellToWorld(prow, pcol, out float c0x, out float c0z);
-            MinimapTracker.CellToWorld(prow, pcol + 1, out float ccx, out float ccz);
-            MinimapTracker.CellToWorld(prow + 1, pcol, out float crx, out float crz);
-            Log($"[GridDump] world=({px:F0},{pz:F0}) cell r{prow}c{pcol} center=({c0x:F0},{c0z:F0}) camFwd=({cfx:F2},{cfz:F2})");
-            Log($"[GridDump] +col→worldΔ=({ccx - c0x:F0},{ccz - c0z:F0})  +row→worldΔ=({crx - c0x:F0},{crz - c0z:F0})");
-            var raw = new byte[16];
-            for (int r = prow - 2; r <= prow + 2; r++)
-            {
-                var g = new System.Text.StringBuilder($"[GridDump] r{r}:");
-                for (int c = pcol - 2; c <= pcol + 2; c++)
-                    g.Append(MinimapTracker.ReadCellRawBytes(r, c, raw)
-                        ? $" c{c}=f{raw[0]}/s{raw[1]:X2}/e{raw[0x0A]:X2}" : $" c{c}=--");
-                Log(g.ToString());
-            }
-        }
-        else Log("[GridDump] player not on the minimap grid");
-
-        // What the hum's grid-boundary marcher returns HERE, per camera direction
-        // (same call the hum uses). -1 = ∞ (no boundary found). Self-consistent with
-        // the dump above so we can debug why an edge is silent.
-        float GB(float dx, float dz) { float g = GridWallDist(px, pz, dx, dz, 2400f); return float.IsInfinity(g) ? -1f : g; }
-        Log($"[GridWall] gridWall ahead={GB(cfx, cfz):F0} behind={GB(-cfx, -cfz):F0} left={GB(cfz, -cfx):F0} right={GB(-cfz, cfx):F0}");
-
-        Log($"[AheadDiag] at ({px:F0},{py:F0},{pz:F0}) camFwd=({cfx:F2},{cfz:F2})");
-        (string name, float dx, float dz)[] dirs =
-            { ("ahead", cfx, cfz), ("left", cfz, -cfx), ("right", -cfz, cfx) };
-        float[] ys = { 0f, 40f, 80f, 120f };
-        foreach (var (name, dx, dz) in dirs)
-            foreach (float yo in ys)
-            {
-                var sb = new System.Text.StringBuilder($"[AheadDiag] {name} y+{yo:F0}:");
-                bool any = false;
-                for (float d = 30f; d <= 360f; d += 30f)
-                    if (SphereOverlapsWall(px + dx * d, py + yo, pz + dz * d, dx, 0f, dz, 25f,
-                            out float nx, out float ny, out float nz))
-                    { sb.Append($" [{d:F0}: n=({nx:F1},{ny:F1},{nz:F1})]"); any = true; }
-                if (!any) sb.Append(" (no hits)");
-                Log(sb.ToString());
-            }
-        Speech.Say("Diagnostic logged.", true);
     }
 
     /// <summary>March the game's sphere-overlap collision along the four
@@ -1668,33 +1666,28 @@ internal unsafe class FieldTracker
 
             if (!Utils.GameHasFocus()) continue;   // ignore hotkeys while alt-tabbed
 
-            // M key (rebound from F1 2026-06-12 — closer to the other mod keys).
-            // Shift+M is the dialogue-reader toggle (HistoryKeys), so plain M only when Shift is up.
-            _f1 = !SettingsMenu.IsOpen && IsKeyDown(0x4D) && !IsKeyDown(0x10);
-            if (_f1 && !_f1Was)
+            // WHERE AND WHEN, as the P5R mod's keys (Haru 2026-12-25; M before): COMMA = where you are, PERIOD = today (the date,
+            // the time of day, the weather), SLASH = the room or corridor you are in (H before) — plain, no Shift / Ctrl (Shift +
+            // Period is the wall sound, Shift + Slash the dialogue reader). The pad's RT + A / RT + Y / LT + B ask through the flags.
+            // the edge on the RAW key, the modifiers tested when it fires (review 3 #4: Shift + . with Shift let go first also said today)
+            bool plain = !SettingsMenu.IsOpen && !IsKeyDown(0x10) && !IsKeyDown(0x11) && !IsKeyDown(0x12);
+            bool comma = IsKeyDown(0xBC), period = IsKeyDown(0xBE), slash = IsKeyDown(0xBF);
+            bool where = (plain && comma && !_commaWas) || _whereReq, today = (plain && period && !_periodWas) || _todayReq,
+                 room = (plain && slash && !_slashWas) || _roomReq;
+            _commaWas = comma; _periodWas = period; _slashWas = slash;
+            _whereReq = _todayReq = _roomReq = false;
+            try
             {
-                Log($"[FieldTracker] F1 | major={_lastMajor} minor={_lastMinor} " +
-                    $"period={_lastTimePeriod} day={_lastGameDay}");
-                AnnounceStatus();
+                if (where) AnnounceWhere();   // review 4, #16: an exception here ended the thread — and the game
+                if (today) AnnounceToday();
+                if (room) AnnounceRoom();
             }
-            _f1Was = _f1;
+            catch (Exception ex) { Log($"[FieldTracker] where / today / room key failed (caught): {ex.GetType().Name}: {ex.Message}"); }
             // Developer diagnostic hotkeys (F2-F11, Home, Insert, Page Up/Down,
             // Scroll Lock, Numpad) REMOVED 2026-06-11 so the player can't trip a
             // memory dump. F1 (area/time/date) kept — it's player-facing. The
             // dump methods remain in the file as unused helpers (harmless).
         }
-    }
-
-
-    private static unsafe void ToggleHardwareWatchpoint()
-    {
-        var (sub, ok) = GetSubObjPtr();
-        if (!ok) { Speech.Say("Sub_obj unavailable.", true); return; }
-        if (!IsReadable(sub + 0x10, 8)) { Speech.Say("Xform pointer unreadable.", true); return; }
-        nint xform = *(nint*)(sub + 0x10);
-        if ((ulong)xform < 0x10000UL) { Speech.Say("Xform null.", true); return; }
-        long watchAddr = (long)(xform + 0x50);
-        HardwareWatchpoint.Toggle(watchAddr);
     }
 
     // Last interactable snapshot, per cat → list of (id, world XZ) for every
@@ -1703,214 +1696,6 @@ internal unsafe class FieldTracker
     // positions); a dict would silently collapse them and the diff would
     // miss real instance-level changes. Diff matches by id + position
     // tolerance to identify which instance is the same entity across presses.
-    private static Dictionary<int, List<(short id, float wx, float wz)>>? _lastInteractableSnapshot;
-
-    /// <summary>
-    /// Numpad 0: walk the per-frame interactable master table at
-    /// 0x146248560 and dump each loaded interactable's id + candidate
-    /// position fields. The table is one 8-byte pointer per category;
-    /// each pointer heads a linked list (next at +0xfc0). Found via
-    /// thunk_FUN_16ac1a140 (called from FUN_1402EDB70 — the per-frame
-    /// interactable scanner) — see memory/ghidra_interactable_findings.md
-    /// for context.
-    ///
-    /// Position candidates (+0x360, sub10+0x50, sub-fc8+0x50) are kept in
-    /// the per-entry log line for diagnostic continuity, but only +0x360
-    /// is treated as authoritative for the summary/diff/speech (matches
-    /// DoorRadar ground truth for cat=1).
-    /// </summary>
-    private static unsafe void DumpInteractableMasterTable()
-    {
-        const long TableBase = 0x146248560L;
-        const int  MaxCategories = 64;       // generous; observed up to ~28
-        const int  MaxEntriesPerCategory = 64;
-        const float StepUnits = 30f;          // DoorRadar convention
-        const float NearRadius = 1500f;       // 50 steps — diff/speech cutoff
-
-        Log("[FieldTracker] === Numpad0 INTERACTABLE MASTER TABLE DUMP ===");
-        float px = LivePlayerX, pz = LivePlayerZ;
-        Log($"[FieldTracker]   player pos=({px:F0},{pz:F0})  major={CurrentMajor} minor={CurrentMinor}");
-
-        if (!IsReadable((nint)TableBase, MaxCategories * 8))
-        {
-            Log("[FieldTracker]   master table address unreadable");
-            return;
-        }
-
-        var snapshot = new Dictionary<int, List<(short id, float wx, float wz)>>();
-        int totalEntries = 0;
-        for (int cat = 0; cat < MaxCategories; cat++)
-        {
-            nint head = *(nint*)((nint)TableBase + cat * 8);
-            if ((ulong)head <= 0x10000UL) continue;
-            if (!IsReadable(head, 0x1000)) continue;
-
-            int countInCat = 0;
-            nint cur = head;
-            while (cur != 0 && countInCat < MaxEntriesPerCategory)
-            {
-                if (!IsReadable(cur, 0x1000)) break;
-
-                short id = *(short*)(cur + 0x406);
-                uint flags = *(uint*)(cur + 0x408);
-
-                float p360x = 0, p360z = 0;
-                if (IsReadable(cur + 0x360, 12)) { p360x = *(float*)(cur + 0x360); p360z = *(float*)(cur + 0x368); }
-
-                float pSubX = float.NaN, pSubZ = float.NaN;
-                if (IsReadable(cur + 0x10, 8))
-                {
-                    nint sub = *(nint*)(cur + 0x10);
-                    if ((ulong)sub > 0x10000UL && IsReadable(sub + 0x50, 12))
-                    {
-                        pSubX = *(float*)(sub + 0x50);
-                        pSubZ = *(float*)(sub + 0x58);
-                    }
-                }
-
-                float pFcX = float.NaN, pFcZ = float.NaN;
-                if (IsReadable(cur + 0xfc8, 8))
-                {
-                    nint fc = *(nint*)(cur + 0xfc8);
-                    if ((ulong)fc > 0x10000UL && IsReadable(fc + 0x50, 12))
-                    {
-                        pFcX = *(float*)(fc + 0x50);
-                        pFcZ = *(float*)(fc + 0x58);
-                    }
-                }
-
-                static string F(float v) => float.IsNaN(v) ? "NaN" : v.ToString("F0");
-                float dx360 = p360x - px, dz360 = p360z - pz;
-                float dist360 = MathF.Sqrt(dx360 * dx360 + dz360 * dz360);
-
-                Log($"[FieldTracker]   cat={cat,2} id=0x{(ushort)id:X4} flags=0x{flags:X8} obj=0x{(ulong)cur:X12}  " +
-                    $"+360=({F(p360x)},{F(p360z)})|d={dist360:F0}  " +
-                    $"sub10=({F(pSubX)},{F(pSubZ)})  " +
-                    $"sub-fc8=({F(pFcX)},{F(pFcZ)})");
-
-                // Skip gaze cursor (cat=1 id=0x0001 tracks player facing, not a real entity).
-                // Filter (0,0) and out-of-range positions (cat=20+ system rows have garbage
-                // at +0x360 — values like 3.49e18 are finite but obvious noise; the game
-                // map fits in roughly ±20 000 units, so 1e6 is a safe ceiling).
-                bool isGaze = cat == 1 && id == 0x0001;
-                bool posOk = float.IsFinite(p360x) && float.IsFinite(p360z)
-                    && (p360x != 0f || p360z != 0f)
-                    && MathF.Abs(p360x) < 1e6f && MathF.Abs(p360z) < 1e6f;
-                if (!isGaze && posOk)
-                {
-                    if (!snapshot.TryGetValue(cat, out var list))
-                        snapshot[cat] = list = new List<(short, float, float)>();
-                    list.Add((id, p360x, p360z));
-                }
-
-                if (!IsReadable(cur + 0xfc0, 8)) break;
-                cur = *(nint*)(cur + 0xfc0);
-                countInCat++;
-                totalEntries++;
-            }
-        }
-
-        Log($"[FieldTracker]   total entries dumped: {totalEntries}");
-
-        var perCat = new List<(int cat, short nearestId, float dx, float dz, float dist, int count)>();
-        foreach (var kv in snapshot)
-        {
-            short bestId = 0;
-            float bestDist = float.PositiveInfinity, bestDx = 0, bestDz = 0;
-            foreach (var ent in kv.Value)
-            {
-                float dx = ent.wx - px, dz = ent.wz - pz;
-                float d = MathF.Sqrt(dx * dx + dz * dz);
-                if (d < bestDist) { bestDist = d; bestDx = dx; bestDz = dz; bestId = ent.id; }
-            }
-            perCat.Add((kv.Key, bestId, bestDx, bestDz, bestDist, kv.Value.Count));
-        }
-        perCat.Sort((a, b) => a.dist.CompareTo(b.dist));
-
-        Log("[FieldTracker]   per-category nearest (gaze + zero/out-of-range pos filtered):");
-        foreach (var c in perCat)
-        {
-            int steps = Math.Max(1, (int)MathF.Round(c.dist / StepUnits));
-            Log($"[FieldTracker]     cat={c.cat,2} count={c.count,2} nearest id=0x{(ushort)c.nearestId:X4} d={c.dist:F0} (~{steps} steps) rel=({c.dx:F0},{c.dz:F0})");
-        }
-
-        if (_lastInteractableSnapshot != null)
-        {
-            // Per-instance diff: greedy 1:1 match by id and proximity (≤MatchTol).
-            // An entry that moves ≤MatchTol = same instance. Unmatched old = LOST,
-            // unmatched new = NEW. Without per-instance matching, repeated ids
-            // (cat=4 0x07D0 ×9) would mask real changes.
-            const float MatchTol = 50f;
-            Log($"[FieldTracker]   diff vs last press (within {(int)(NearRadius / StepUnits)} steps, instance match tol {MatchTol}u):");
-            int diffCount = 0;
-            var allCats = new HashSet<int>(snapshot.Keys);
-            allCats.UnionWith(_lastInteractableSnapshot.Keys);
-            foreach (var cat in allCats.OrderBy(c => c))
-            {
-                snapshot.TryGetValue(cat, out var nowList);
-                _lastInteractableSnapshot.TryGetValue(cat, out var prevList);
-                nowList ??= new List<(short, float, float)>();
-                prevList ??= new List<(short, float, float)>();
-
-                var nowMatched = new bool[nowList.Count];
-                foreach (var prev in prevList)
-                {
-                    int bestIdx = -1; float bestD = MatchTol;
-                    for (int i = 0; i < nowList.Count; i++)
-                    {
-                        if (nowMatched[i] || nowList[i].id != prev.id) continue;
-                        float dx = nowList[i].wx - prev.wx, dz = nowList[i].wz - prev.wz;
-                        float d = MathF.Sqrt(dx * dx + dz * dz);
-                        if (d < bestD) { bestD = d; bestIdx = i; }
-                    }
-                    if (bestIdx >= 0) { nowMatched[bestIdx] = true; continue; }
-
-                    float pdx = prev.wx - px, pdz = prev.wz - pz;
-                    float pdist = MathF.Sqrt(pdx * pdx + pdz * pdz);
-                    if (pdist > NearRadius) continue;
-                    int steps = Math.Max(1, (int)MathF.Round(pdist / StepUnits));
-                    Log($"[FieldTracker]     cat={cat,2} LOST id=0x{(ushort)prev.id:X4} was at ({prev.wx:F0},{prev.wz:F0}) d={pdist:F0} (~{steps} steps)");
-                    diffCount++;
-                }
-                for (int i = 0; i < nowList.Count; i++)
-                {
-                    if (nowMatched[i]) continue;
-                    var n = nowList[i];
-                    float ndx = n.wx - px, ndz = n.wz - pz;
-                    float ndist = MathF.Sqrt(ndx * ndx + ndz * ndz);
-                    if (ndist > NearRadius) continue;
-                    int steps = Math.Max(1, (int)MathF.Round(ndist / StepUnits));
-                    Log($"[FieldTracker]     cat={cat,2} NEW  id=0x{(ushort)n.id:X4} at  ({n.wx:F0},{n.wz:F0}) d={ndist:F0} (~{steps} steps)");
-                    diffCount++;
-                }
-            }
-            if (diffCount == 0) Log("[FieldTracker]     (no near-player changes)");
-        }
-        _lastInteractableSnapshot = snapshot;
-
-        var (gfx, gfz) = PlayerForwardViaGaze();
-        string? facing = (gfx == 0 && gfz == 0) ? null
-            : (MathF.Abs(gfz) > MathF.Abs(gfx)
-                ? (gfz > 0 ? "north" : "south")
-                : (gfx > 0 ? "west"  : "east"));   // world +X is physically west
-
-        var sb = new System.Text.StringBuilder();
-        if (facing != null) sb.Append($"You face {facing}. ");
-        int spoken = 0;
-        foreach (var c in perCat)
-        {
-            if (c.dist > NearRadius) continue;
-            int steps = Math.Max(1, (int)MathF.Round(c.dist / StepUnits));
-            string dir = MathF.Abs(c.dz) > MathF.Abs(c.dx)
-                ? (c.dz > 0 ? "north" : "south")
-                : (c.dx > 0 ? "west"  : "east");   // world +X is physically west
-            sb.Append($"Cat {c.cat}: {steps} step{(steps == 1 ? "" : "s")} {dir}, id {(ushort)c.nearestId}. ");
-            if (++spoken >= 4) break;
-        }
-        if (spoken == 0) sb.Append($"No interactables within {(int)(NearRadius / StepUnits)} steps.");
-
-        Speech.Say(sb.ToString().TrimEnd(), true);
-    }
 
     // Last treasure-array snapshot, keyed by entry's (X,Z) position rounded to
     // ints (chests don't move, so position is a stable identity across presses).
@@ -1918,716 +1703,15 @@ internal unsafe class FieldTracker
     // surface the "opened" indicator. The first 0x60 of the master entry
     // didn't change when a chest was opened (test 2026-05-10) — the open
     // flag is most likely in the per-chest struct at +0x18.
-    private static Dictionary<(int x, int z), (byte[] entry, byte[] sub)>? _lastTreasureSnapshot;
 
-    /// <summary>
-    /// Numpad 2: probe the per-floor treasure array at <c>0x15E437730</c>.
-    /// Layout discovered 2026-05-10: stride 0x190; first 8 floats are
-    /// world position (X at +0x00, Y at +0x04, Z at +0x08) and rotation/
-    /// scale/active flag/per-chest ptr after that. Dumps the first
-    /// DumpBytes of each non-empty entry, computes distance from the
-    /// player, and diffs against the previous snapshot to highlight which
-    /// bytes change when a chest is opened.
-    /// </summary>
-    private static unsafe void DumpSuspectedTreasureArray()
-    {
-        const long Base = 0x15E437730L;
-        const int  Stride = 0x190;
-        const int  Count = 16;
-        const int  HexBytes = 0x60;        // bytes printed inline for readability
-        const int  SnapBytes = 0x190;      // full entry tracked in snapshot for diff
-        const int  SubHexBytes = 0x40;     // bytes of sub-struct printed inline
-        const int  SubSnapBytes = 0x100;   // wider sub-struct tracked for diff
-        const float MapRange = 50000f;
-        const float StepUnits = 30f;
-
-        Log("[FieldTracker] === Numpad2 TREASURE ARRAY DUMP ===");
-        float px = LivePlayerX, pz = LivePlayerZ;
-        Log($"[FieldTracker]   player pos=({px:F0},{pz:F0})  major={CurrentMajor} minor={CurrentMinor}");
-
-        if (!IsReadable((nint)Base, Count * Stride))
-        {
-            Log("[FieldTracker]   array address unreadable");
-            Speech.Say("Treasure array unreadable.", true);
-            return;
-        }
-
-        var snapshot = new Dictionary<(int x, int z), (byte[] entry, byte[] sub)>();
-        int populated = 0;
-        (int idx, float d, float dx, float dz)? nearest = null;
-
-        for (int i = 0; i < Count; i++)
-        {
-            nint entry = (nint)(Base + i * Stride);
-            float fx = *(float*)(entry + 0x00);
-            float fy = *(float*)(entry + 0x04);
-            float fz = *(float*)(entry + 0x08);
-
-            // Empty/garbage filter. Real chests: X/Z are world coords (thousands),
-            // Y is floor height (~3.0). Heap-noise entries past the array end
-            // showed denormal X/Z (~1e-19) and Y=0 — would slip past `== 0f`.
-            bool empty =
-                !float.IsFinite(fx) || !float.IsFinite(fy) || !float.IsFinite(fz)
-                || (MathF.Abs(fx) < 1f && MathF.Abs(fz) < 1f)
-                || MathF.Abs(fx) > MapRange || MathF.Abs(fz) > MapRange
-                || MathF.Abs(fy) > 1000f;
-            if (empty) continue;
-            populated++;
-
-            var entryBytes = new byte[SnapBytes];
-            for (int b = 0; b < SnapBytes; b++) entryBytes[b] = *(byte*)(entry + b);
-
-            byte[] subBytes = Array.Empty<byte>();
-            nint subPtr = *(nint*)(entry + 0x18);
-            bool subOk = (ulong)subPtr > 0x10000UL && IsReadable(subPtr, SubSnapBytes);
-            if (subOk)
-            {
-                subBytes = new byte[SubSnapBytes];
-                for (int b = 0; b < SubSnapBytes; b++) subBytes[b] = *(byte*)(subPtr + b);
-            }
-
-            var key = ((int)MathF.Round(fx), (int)MathF.Round(fz));
-            snapshot[key] = (entryBytes, subBytes);
-
-            float dx = fx - px, dz = fz - pz;
-            float d = MathF.Sqrt(dx * dx + dz * dz);
-            int steps = Math.Max(1, (int)MathF.Round(d / StepUnits));
-            if (nearest == null || d < nearest.Value.d) nearest = (i, d, dx, dz);
-
-            // e+0x4C was previously thought to be open/closed (1.0=unopened, 0=opened).
-            // Disproved 2026-05-10: chest [3] showed e+0x4C=0 across all 3 scans
-            // INCLUDING the scan right before the user opened it. The flag is a
-            // type marker (full-mesh chest vs sparkly point pickup), not state.
-            // Keeping the field in the log line as an observability hint.
-            uint type4C = *(uint*)(entry + 0x4C);
-
-            Log($"[FieldTracker]   [{i}] base=0x{(ulong)entry:X12} pos=({fx:F0},{fy:F0},{fz:F0}) d={d:F0} (~{steps} steps) sub=0x{(ulong)subPtr:X12} type4C=0x{type4C:X8}");
-            for (int row = 0; row < HexBytes; row += 16)
-            {
-                var hex = new System.Text.StringBuilder();
-                for (int col = 0; col < 16; col += 4)
-                    hex.Append($"{*(uint*)(entry + row + col):X8} ");
-                Log($"[FieldTracker]        e+0x{row:X2}: {hex.ToString().TrimEnd()}");
-            }
-            if (subOk)
-            {
-                for (int row = 0; row < SubHexBytes; row += 16)
-                {
-                    var hex = new System.Text.StringBuilder();
-                    for (int col = 0; col < 16; col += 4)
-                        hex.Append($"{*(uint*)(subPtr + row + col):X8} ");
-                    Log($"[FieldTracker]        s+0x{row:X2}: {hex.ToString().TrimEnd()}");
-                }
-            }
-            else
-            {
-                Log($"[FieldTracker]        (sub-struct unreadable)");
-            }
-        }
-
-        Log($"[FieldTracker]   populated entries: {populated}/{Count}  (snapshot tracks {SnapBytes}B entry + {SubSnapBytes}B sub for diff)");
-
-        if (_lastTreasureSnapshot != null)
-        {
-            Log("[FieldTracker]   diff vs last press (byte-level, matched by position):");
-            int diffEntries = 0;
-            foreach (var kv in snapshot)
-            {
-                if (!_lastTreasureSnapshot.TryGetValue(kv.Key, out var prev)) continue;
-                var changes = new System.Text.StringBuilder();
-                int changeCount = 0;
-                int en = Math.Min(prev.entry.Length, kv.Value.entry.Length);
-                for (int b = 0; b < en; b++)
-                    if (kv.Value.entry[b] != prev.entry[b])
-                    {
-                        changes.Append($"e+0x{b:X2}: {prev.entry[b]:X2}→{kv.Value.entry[b]:X2}  ");
-                        changeCount++;
-                    }
-                int sn = Math.Min(prev.sub.Length, kv.Value.sub.Length);
-                for (int b = 0; b < sn; b++)
-                    if (kv.Value.sub[b] != prev.sub[b])
-                    {
-                        changes.Append($"s+0x{b:X2}: {prev.sub[b]:X2}→{kv.Value.sub[b]:X2}  ");
-                        changeCount++;
-                    }
-                if (changeCount == 0) continue;
-                diffEntries++;
-                Log($"[FieldTracker]     pos=({kv.Key.x},{kv.Key.z}) {changes.ToString().TrimEnd()}");
-            }
-            foreach (var prev in _lastTreasureSnapshot)
-                if (!snapshot.ContainsKey(prev.Key))
-                {
-                    Log($"[FieldTracker]     pos=({prev.Key.x},{prev.Key.z}) DISAPPEARED");
-                    diffEntries++;
-                }
-            foreach (var now in snapshot)
-                if (!_lastTreasureSnapshot.ContainsKey(now.Key))
-                {
-                    Log($"[FieldTracker]     pos=({now.Key.x},{now.Key.z}) NEW");
-                    diffEntries++;
-                }
-            if (diffEntries == 0) Log("[FieldTracker]     (no entries changed)");
-        }
-        _lastTreasureSnapshot = snapshot;
-
-        if (nearest is { } n)
-        {
-            int steps = Math.Max(1, (int)MathF.Round(n.d / StepUnits));
-            string dir = MathF.Abs(n.dz) > MathF.Abs(n.dx)
-                ? (n.dz > 0 ? "north" : "south")
-                : (n.dx > 0 ? "west"  : "east");   // world +X is physically west
-            Speech.Say($"{populated} treasure{(populated == 1 ? "" : "s")} on floor. Nearest {steps} step{(steps == 1 ? "" : "s")} {dir}.", true);
-        }
-        else
-        {
-            Speech.Say("No treasures on this floor.", true);
-        }
-    }
-
-    /// <summary>
-    /// Numpad 3: teleport-to-nearest-treasure prototype + canonical-position
-    /// hunt. Writes the chest's XYZ to <c>*(sub_obj+0x10)+0x50/+0x54/+0x58</c>,
-    /// waits 200 ms (~12 frames), then re-reads. Test 2026-05-10 confirmed
-    /// the write LANDS in memory but the engine reverts it on the next physics
-    /// tick — meaning a separate canonical/source position field is upstream.
-    /// To find it: snapshot the xform struct + the sub_obj struct before AND
-    /// after the write, then list every (X, Y, Z) triple that matched the
-    /// player's old position in both snapshots. Those offsets are candidates
-    /// for the canonical source. We then try writing to each candidate to
-    /// find the one the engine actually reads from.
-    /// </summary>
-    private static unsafe void TeleportToNearestTreasure()
-    {
-        const long Base = 0x15E437730L;
-        const int  Stride = 0x190;
-        const int  Count = 16;
-        const float MapRange = 50000f;
-        const float MatchTol = 1.5f;
-        const int  XformScan = 0x200;
-        const int  SubScan = 0x1000;
-        const int  Sub18Scan = 0x400;
-
-        Log("[FieldTracker] === Numpad3 TELEPORT-TO-TREASURE TEST ===");
-
-        if (CurrentMajor < 20 || CurrentMajor >= 220)
-        {
-            Speech.Say("Treasure teleport only works in dungeons.", true);
-            return;
-        }
-        if (!IsReadable((nint)Base, Count * Stride))
-        {
-            Speech.Say("Treasure array unreadable.", true);
-            return;
-        }
-
-        float px = LivePlayerX, pz = LivePlayerZ;
-        if (float.IsNaN(px) || float.IsNaN(pz))
-        {
-            Speech.Say("Player position unavailable.", true);
-            return;
-        }
-
-        float bestDist = float.PositiveInfinity;
-        float tx = 0, ty = 0, tz = 0;
-        bool found = false;
-        for (int i = 0; i < Count; i++)
-        {
-            nint entry = (nint)(Base + i * Stride);
-            float fx = *(float*)(entry + 0x00);
-            float fy = *(float*)(entry + 0x04);
-            float fz = *(float*)(entry + 0x08);
-            bool empty =
-                !float.IsFinite(fx) || !float.IsFinite(fy) || !float.IsFinite(fz)
-                || (MathF.Abs(fx) < 1f && MathF.Abs(fz) < 1f)
-                || MathF.Abs(fx) > MapRange || MathF.Abs(fz) > MapRange
-                || MathF.Abs(fy) > 1000f;
-            if (empty) continue;
-            float dx = fx - px, dz = fz - pz;
-            float d = MathF.Sqrt(dx * dx + dz * dz);
-            if (d < bestDist) { bestDist = d; tx = fx; ty = fy; tz = fz; found = true; }
-        }
-        if (!found)
-        {
-            Speech.Say("No treasures on this floor.", true);
-            return;
-        }
-
-        var (sub, ok) = GetSubObjPtr();
-        if (!ok)
-        {
-            Speech.Say("Could not resolve sub_obj pointer.", true);
-            return;
-        }
-        nint xform = *(nint*)(sub + 0x10);
-        if ((ulong)xform < 0x10000UL || !IsReadable(xform + 0x50, 12))
-        {
-            Speech.Say("Xform struct invalid.", true);
-            return;
-        }
-
-        float pox = *(float*)(xform + 0x50);
-        float poy = *(float*)(xform + 0x54);
-        float poz = *(float*)(xform + 0x58);
-        Log($"[FieldTracker]   target=({tx:F2},{ty:F2},{tz:F2})  before=({pox:F2},{poy:F2},{poz:F2})  dist={bestDist:F0}  xform=0x{(ulong)xform:X12}  sub_obj=0x{(ulong)sub:X12}");
-
-        // Walk every 8-byte slot in the first 0x200 bytes of sub_obj. Any value
-        // that looks like a pointer to readable memory is a candidate "child
-        // struct" of sub_obj (xform at +0x10 and facing at +0x18 are two known
-        // examples — there may be more). For each, snapshot 0x300 bytes; we'll
-        // re-snapshot after the write to find the canonical position source.
-        var children = new List<(string label, nint addr, byte[] before, byte[] after)>();
-        const int ChildScan = 0x300;
-        for (int subOff = 0; subOff <= 0x200; subOff += 8)
-        {
-            if (!IsReadable(sub + subOff, 8)) continue;
-            nint p = *(nint*)(sub + subOff);
-            if ((ulong)p < 0x10000UL || (ulong)p > 0x7FFFFFFFFFFFUL) continue;
-            if (!IsReadable(p, ChildScan)) continue;
-            children.Add(($"sub+0x{subOff:X2}", p, ReadBytes(p, ChildScan), Array.Empty<byte>()));
-        }
-        Log($"[FieldTracker]   discovered {children.Count} sub_obj child structs to scan");
-
-        var xform1 = ReadBytes(xform, XformScan);
-        var sub1   = ReadBytes(sub, SubScan);
-
-        // Write only to xform+0x50/+0x58 (rendered position). Skip +0x90 since
-        // last test showed engine writes it too — it's downstream, not source.
-        // Keep Y (chest Y=3 was a per-entry constant, not a world height).
-        *(float*)(xform + 0x50) = tx;
-        *(float*)(xform + 0x58) = tz;
-        Log($"[FieldTracker]   wrote xform+0x50,+0x58 only (kept Y={poy:F2}), sleeping 200 ms");
-
-        Thread.Sleep(200);
-
-        var xform2 = ReadBytes(xform, XformScan);
-        var sub2   = ReadBytes(sub, SubScan);
-        for (int i = 0; i < children.Count; i++)
-        {
-            var c = children[i];
-            children[i] = (c.label, c.addr, c.before, ReadBytes(c.addr, ChildScan));
-        }
-
-        float npx = *(float*)(xform + 0x50);
-        float npy = *(float*)(xform + 0x54);
-        float npz = *(float*)(xform + 0x58);
-        bool reverted = MathF.Abs(npx - tx) > 5f || MathF.Abs(npz - tz) > 5f;
-        Log($"[FieldTracker]   after_settle=({npx:F2},{npy:F2},{npz:F2})  write {(reverted ? "REVERTED" : "STUCK")}");
-
-        int candidates = 0;
-        ScanForOldPosition("xform", xform1, xform2, XformScan, pox, poy, poz, MatchTol, 0x50, ref candidates);
-        ScanForOldPosition("sub", sub1, sub2, SubScan, pox, poy, poz, MatchTol, -1, ref candidates);
-        foreach (var c in children)
-            ScanForOldPosition($"{c.label}->", c.before, c.after, ChildScan, pox, poy, poz, MatchTol, -1, ref candidates);
-        Log($"[FieldTracker]   total source candidates: {candidates}");
-
-        int steps = Math.Max(1, (int)MathF.Round(bestDist / 30f));
-        if (!reverted)
-            Speech.Say($"Teleported to treasure {steps} steps away.", true);
-        else
-            Speech.Say($"Teleport reverted. {candidates} source candidates logged.", true);
-    }
-
-    private static unsafe byte[] ReadBytes(nint addr, int len)
-    {
-        var buf = new byte[len];
-        if (!IsReadable(addr, len)) return buf;
-        for (int b = 0; b < len; b++) buf[b] = *(byte*)(addr + b);
-        return buf;
-    }
-
-    private static void ScanForOldPosition(string regionName, byte[] before, byte[] after, int len, float ox, float oy, float oz, float tol, int skipOff, ref int candidates)
-    {
-        for (int off = 0; off + 12 <= len; off += 4)
-        {
-            if (off == skipOff) continue;
-            float bx = BitConverter.ToSingle(before, off);
-            float by = BitConverter.ToSingle(before, off + 4);
-            float bz = BitConverter.ToSingle(before, off + 8);
-            if (!float.IsFinite(bx) || !float.IsFinite(by) || !float.IsFinite(bz)) continue;
-            if (MathF.Abs(bx - ox) > tol || MathF.Abs(bz - oz) > tol) continue;
-            if (MathF.Abs(by - oy) > 5f) continue;
-            float ax = BitConverter.ToSingle(after, off);
-            float az = BitConverter.ToSingle(after, off + 8);
-            if (MathF.Abs(ax - ox) > tol || MathF.Abs(az - oz) > tol) continue;
-            Log($"[FieldTracker]   cand {regionName}+0x{off:X4}: ({bx:F2},{by:F2},{bz:F2}) unchanged across write+settle");
-            candidates++;
-        }
-    }
-
-    // setup_movement = FUN_1405143B0 (Ghidra-discovered 2026-05-10)
-    // Microsoft x64 fastcall — RCX=ctx, RDX=currentPos[3], R8=targetPos[3], R9=alignVec[3]|null
-    // Writes currentPos to *(ctx+8)+0x50/+0x54/+0x58.
-    private const long SetupMovementVA = 0x1405143B0L;
     private const long ActiveMovementCtxGlobal = 0x1462487C0L;
-
-    // cancel_movement = FUN_14050ACF0 (Ghidra v3 / v5)
-    // Microsoft x64 fastcall — RCX=xform_state (= sub_obj)
-    // Unlinks the active walk node from per-actor list at [xform_state+0x100].
-    // CRITICAL: without this, our writes get reverted within ~16 ms by the
-    // mode-3/4 AI path-walker re-running setup_movement from xform_state+0x114.
-    private const long CancelMovementVA = 0x14050ACF0L;
-
-    [UnmanagedFunctionPointer(CallingConvention.StdCall)]
-    private unsafe delegate void SetupMovementDelegate(nint ctx, float* current, float* target, float* align);
-
-    [UnmanagedFunctionPointer(CallingConvention.StdCall)]
-    private delegate void CancelMovementDelegate(nint xformState);
-
-    private static SetupMovementDelegate? _setupMovementCached;
-    private static CancelMovementDelegate? _cancelMovementCached;
-
-    private static SetupMovementDelegate GetSetupMovement()
-    {
-        if (_setupMovementCached == null)
-            _setupMovementCached = Marshal.GetDelegateForFunctionPointer<SetupMovementDelegate>(new IntPtr(SetupMovementVA));
-        return _setupMovementCached;
-    }
-
-    private static CancelMovementDelegate GetCancelMovement()
-    {
-        if (_cancelMovementCached == null)
-            _cancelMovementCached = Marshal.GetDelegateForFunctionPointer<CancelMovementDelegate>(new IntPtr(CancelMovementVA));
-        return _cancelMovementCached;
-    }
-
-    /// <summary>
-    /// Numpad 4: comprehensive bypass teleport (Approach D, completed).
-    /// Ghidra v5 (2026-05-11) concluded xform+0x50 IS the canonical position.
-    /// The "writes get reverted" symptom is caused by the per-frame mode-3/4
-    /// AI path-walker (FUN_1402D3790) re-running setup_movement each tick
-    /// using xform_state+0x114..+0x11C (scripted path buffer) as currentPos.
-    /// The fix:
-    ///   1. Call FUN_14050ACF0(sub_obj) to cancel the in-flight movement queue
-    ///   2. Apply BOTH dispatcher gates (sub+0x298=0, sub+4|=1) so the
-    ///      dispatcher exits at its prologue every frame.
-    ///   3. Call setup_movement(player_ctx, target, ...) — writes target to
-    ///      xform+0x50/+0x54/+0x58.
-    ///   4. Hold gates + re-cancel queue across 30 frames.
-    ///   5. Restore gates and original anchor.
-    /// </summary>
-    private static unsafe void TestSetupMovementTeleport()
-    {
-        const long Base = 0x15E437730L;
-        const int  Stride = 0x190;
-        const int  Count = 16;
-        const float MapRange = 50000f;
-        const int  CtxSpeedActive = 0x98;
-        const int  CtxSpeedMax = 0x9C;
-        const float BoostSpeed = 100000f;
-        const int  HoldFrames = 180;  // ~3 sec at 60 fps — enough time for the user to interact with the chest before the engine walks back
-
-        Log("[FieldTracker] === Numpad4 SPEED-BOOST TELEPORT TEST ===");
-
-        if (CurrentMajor < 20 || CurrentMajor >= 220)
-        {
-            Speech.Say("Teleport only works in dungeons.", true);
-            return;
-        }
-
-        if (!IsReadable((nint)Base, Count * Stride))
-        {
-            Speech.Say("Treasure array unreadable.", true);
-            return;
-        }
-
-        float ppx = LivePlayerX, ppz = LivePlayerZ;
-        float ppy = LivePlayerY;
-        if (float.IsNaN(ppx) || float.IsNaN(ppz))
-        {
-            Speech.Say("Player position unavailable.", true);
-            return;
-        }
-
-        float bestDist = float.PositiveInfinity;
-        float tx = 0, tz = 0;
-        bool found = false;
-        for (int i = 0; i < Count; i++)
-        {
-            nint entry = (nint)(Base + i * Stride);
-            float fx = *(float*)(entry + 0x00);
-            float fy = *(float*)(entry + 0x04);
-            float fz = *(float*)(entry + 0x08);
-            bool empty =
-                !float.IsFinite(fx) || !float.IsFinite(fy) || !float.IsFinite(fz)
-                || (MathF.Abs(fx) < 1f && MathF.Abs(fz) < 1f)
-                || MathF.Abs(fx) > MapRange || MathF.Abs(fz) > MapRange
-                || MathF.Abs(fy) > 1000f;
-            if (empty) continue;
-            float dx = fx - ppx, dz = fz - ppz;
-            float d = MathF.Sqrt(dx * dx + dz * dz);
-            if (d < bestDist) { bestDist = d; tx = fx; tz = fz; found = true; }
-        }
-        if (!found)
-        {
-            Speech.Say("No treasures on this floor.", true);
-            return;
-        }
-
-        float ty = float.IsNaN(ppy) ? 192f : ppy;
-
-        var (sub, ok) = GetSubObjPtr();
-        if (!ok) { Speech.Say("Sub_obj unavailable.", true); return; }
-        if (!IsReadable(sub + 0x10, 8)) { Speech.Say("Sub_obj+0x10 unreadable.", true); return; }
-        nint liveXform = *(nint*)(sub + 0x10);
-        if ((ulong)liveXform < 0x10000UL) { Speech.Say("Xform null.", true); return; }
-
-        // The global ActiveMovementCtxGlobal often points to a non-player ctx
-        // (whichever actor's movement was last processed). Find the actual
-        // player's ctx by scanning ±64 KB around the live xform for any slot
-        // holding a pointer == liveXform; that slot-minus-8 IS the player's
-        // movement context (matches setup_movement's expected layout).
-        nint ctx = 0;
-        if (IsReadable((nint)ActiveMovementCtxGlobal, 8))
-        {
-            nint maybeMatch = *(nint*)ActiveMovementCtxGlobal;
-            if ((ulong)maybeMatch > 0x10000UL && IsReadable(maybeMatch + 8, 8)
-                && *(nint*)(maybeMatch + 8) == liveXform)
-                ctx = maybeMatch;
-        }
-        if (ctx == 0)
-        {
-            const long Window = 0x10000;
-            nint searchStart = (nint)((ulong)((long)liveXform - Window) & ~7UL);
-            nint searchEnd = (nint)((long)liveXform + Window);
-            for (nint a = searchStart; a < searchEnd; a += 8)
-            {
-                if (!IsReadable(a, 8)) continue;
-                if (*(nint*)a == liveXform) { ctx = a - 8; break; }
-            }
-        }
-        if (ctx == 0)
-        {
-            Speech.Say("Could not find player movement ctx.", true);
-            return;
-        }
-
-        // Save state for restore
-        if (!IsReadable(sub + 0x298, 8) || !IsReadable(sub + 4, 1))
-        {
-            Speech.Say("Gate fields unreadable.", true);
-            return;
-        }
-        long oldAnchor = *(long*)(sub + 0x298);
-        byte oldGateByte = *(byte*)(sub + 4);
-        Log($"[FieldTracker]   target=({tx:F2},{ty:F2},{tz:F2})  before=({ppx:F2},{ppy:F2},{ppz:F2})  dist={bestDist:F0}");
-        Log($"[FieldTracker]   playerCtx=0x{(ulong)ctx:X12}  liveXform=0x{(ulong)liveXform:X12}  oldAnchor=0x{oldAnchor:X16}  oldGateByte=0x{oldGateByte:X2}");
-
-        SetupMovementDelegate setup;
-        try { setup = GetSetupMovement(); }
-        catch (Exception ex)
-        {
-            Log($"[FieldTracker]   delegate bind failed: {ex.Message}");
-            Speech.Say("Could not bind setup_movement.", true);
-            return;
-        }
-
-        // Snapshot the path buffer (first 12 bytes at sub+0x114) for restore.
-        // CancelMovement (FUN_14050ACF0) crashed with AVE — skip the function
-        // call and use memory writes only. Per agent v5, the AI path-walker
-        // re-runs setup_movement each tick with currentPos sourced from
-        // xform_state+0x114..+0x11C. Writing OUR target into that slot makes
-        // the re-run keep writing target to xform+0x50 instead of an old
-        // waypoint.
-        if (!IsReadable(sub + 0x114, 12))
-        {
-            Speech.Say("Path buffer unreadable.", true);
-            return;
-        }
-        float oldPathX = *(float*)(sub + 0x114);
-        float oldPathY = *(float*)(sub + 0x118);
-        float oldPathZ = *(float*)(sub + 0x11C);
-        Log($"[FieldTracker]   oldPath=({oldPathX:F2},{oldPathY:F2},{oldPathZ:F2})");
-
-        // Step 1: apply both dispatcher gates so the per-frame mover exits at
-        // its prologue every frame.
-        *(long*)(sub + 0x298) = 0;
-        *(byte*)(sub + 4) = (byte)(oldGateByte | 1);
-
-        // Step 2: pre-fill the path buffer with our target so any re-engage
-        // also targets the chest.
-        *(float*)(sub + 0x114) = tx;
-        *(float*)(sub + 0x118) = ty;
-        *(float*)(sub + 0x11C) = tz;
-
-        // Step 3: kick off the move (writes target to xform+0x50/+0x54/+0x58).
-        float* curr = stackalloc float[3] { tx, ty, tz };
-        float* tgt  = stackalloc float[3] { tx + 0.001f, ty, tz };
-        try { setup(ctx, curr, tgt, null); Log("[FieldTracker]   setup_movement(player_ctx, target, ...) called"); }
-        catch (Exception ex) { Log($"[FieldTracker]   setup threw: {ex.Message}"); }
-
-        // Announce immediately so the user can press Enter during the hold.
-        int announceSteps = Math.Max(1, (int)MathF.Round(bestDist / 30f));
-        Speech.Say($"At chest, {announceSteps} steps away. Press Enter now.", true);
-
-        // Step 4: hold gates + path buffer across the engine's frame loop.
-        for (int i = 0; i < HoldFrames; i++)
-        {
-            Thread.Sleep(16);
-            *(long*)(sub + 0x298) = 0;
-            *(byte*)(sub + 4) = (byte)(*(byte*)(sub + 4) | 1);
-            *(float*)(sub + 0x114) = tx;
-            *(float*)(sub + 0x118) = ty;
-            *(float*)(sub + 0x11C) = tz;
-        }
-
-        float npx = LivePlayerX, npy = LivePlayerY, npz = LivePlayerZ;
-        Log($"[FieldTracker]   after_hold=({npx:F2},{npy:F2},{npz:F2})  delta=({npx - ppx:F2},{npz - ppz:F2})");
-
-        // Step 5: restore gate state + path buffer so normal gameplay resumes.
-        *(long*)(sub + 0x298) = oldAnchor;
-        *(byte*)(sub + 4) = oldGateByte;
-        *(float*)(sub + 0x114) = oldPathX;
-        *(float*)(sub + 0x118) = oldPathY;
-        *(float*)(sub + 0x11C) = oldPathZ;
-        Log($"[FieldTracker]   restored anchor=0x{oldAnchor:X16} gateByte=0x{oldGateByte:X2} path=({oldPathX:F0},{oldPathY:F0},{oldPathZ:F0})");
-
-
-        // Already announced before the hold; no further speech needed.
-        // Log a final summary for diagnostics.
-        bool atTarget = MathF.Abs(npx - tx) < 50f && MathF.Abs(npz - tz) < 50f;
-        Log($"[FieldTracker]   final: atTarget={atTarget}");
-    }
-
-    /// <summary>
-    /// Numpad 7: diagnostic. Read the player's current (X, Z) from xform+0x50,
-    /// then scan wide memory regions for float pairs matching it. The matches
-    /// are candidates for "where the canonical player position lives". We've
-    /// confirmed xform+0x50 is downstream — the actual canonical source is
-    /// somewhere we haven't searched yet. This finds it.
-    /// </summary>
-    private static unsafe void ScanForPlayerPositionFields()
-    {
-        const float Tol = 5f;
-        const float MinPos = 50f;
-        const int  MainScan = 0x40000;  // 256 KB forward from each base
-        const int  ChildScan = 0x2000;  // 8 KB per sub_obj pointer-child
-
-        Log("[FieldTracker] === Numpad7 PLAYER POSITION FIELD SCAN ===");
-        float px = LivePlayerX, pz = LivePlayerZ;
-        if (float.IsNaN(px) || float.IsNaN(pz))
-        {
-            Speech.Say("Player position unavailable.", true);
-            return;
-        }
-        if (MathF.Abs(px) < MinPos || MathF.Abs(pz) < MinPos)
-        {
-            Speech.Say("Player too close to origin — move away first.", true);
-            return;
-        }
-        Log($"[FieldTracker]   target (X,Z)=({px:F2},{pz:F2})  tol={Tol}");
-
-        var (sub, ok) = GetSubObjPtr();
-        if (!ok) { Speech.Say("Sub_obj unavailable.", true); return; }
-        if (_fieldObjPtr == null) { Speech.Say("fieldObj global unavailable.", true); return; }
-        nint fobj = (nint)(*_fieldObjPtr);
-        nint xform = IsReadable(sub + 0x10, 8) ? *(nint*)(sub + 0x10) : 0;
-
-        Log($"[FieldTracker]   regions: fieldObj=0x{(ulong)fobj:X12}, sub_obj=0x{(ulong)sub:X12}, xform=0x{(ulong)xform:X12}");
-
-        int total = 0;
-        // Forward sweeps (same as before)
-        ScanRegion("fieldObj→",  fobj,  MainScan, px, pz, Tol, ref total);
-        ScanRegion("sub_obj→",   sub,   MainScan, px, pz, Tol, ref total);
-        if (xform != 0) ScanRegion("xform→", xform, MainScan, px, pz, Tol, ref total);
-
-        // Backward sweeps — scan the memory BEFORE each base. The earlier
-        // scan found the canonical isn't forward from any of these. The
-        // allocation pool likely extends backward too. Use SafeScanBackward
-        // which walks page-by-page to avoid AVE on unmapped boundaries.
-        ScanRegionBackward("←fieldObj", fobj,  MainScan, px, pz, Tol, ref total);
-        ScanRegionBackward("←sub_obj",  sub,   MainScan, px, pz, Tol, ref total);
-        if (xform != 0) ScanRegionBackward("←xform", xform, MainScan, px, pz, Tol, ref total);
-
-        // Sub_obj direct pointer-children
-        for (int off = 0; off <= 0x100; off += 8)
-        {
-            if (!IsReadable(sub + off, 8)) continue;
-            nint p = *(nint*)(sub + off);
-            if ((ulong)p < 0x10000UL) continue;
-            if (!IsRangeReadable(p, ChildScan)) continue;
-            ScanRegion($"sub+0x{off:X2}->", p, ChildScan, px, pz, Tol, ref total);
-        }
-
-        Log($"[FieldTracker]   total candidate hits: {total}");
-        Speech.Say($"Position scan: {total} candidate hits logged.", true);
-    }
 
     // IsReadable only checks the page containing addr — a multi-byte read that
     // spans a page boundary into unmapped memory will AVE despite IsReadable
     // saying true. This checks both ends AND every page boundary in between.
-    private static bool IsRangeReadable(nint addr, int size)
-    {
-        if (size <= 0) return true;
-        if (!IsReadable(addr, 1)) return false;
-        nint end = addr + size - 1;
-        if (!IsReadable(end, 1)) return false;
-        nint pageMask = ~(nint)0xFFF;
-        nint firstPage = addr & pageMask;
-        nint lastPage = end & pageMask;
-        for (nint p = firstPage + 0x1000; p <= lastPage; p += 0x1000)
-            if (!IsReadable(p, 1)) return false;
-        return true;
-    }
 
     // Scan a region going BACKWARD from baseAddr (down to baseAddr - len).
     // Walks pages backward, skipping unreadable pages without aborting.
-    private static unsafe void ScanRegionBackward(string name, nint baseAddr, int len, float px, float pz, float tol, ref int totalHits)
-    {
-        if ((ulong)baseAddr < 0x10000UL) return;
-        int hits = 0;
-        long start = (long)baseAddr;
-        long end = (long)baseAddr - len;
-        if (end < 0x10000) end = 0x10000;
-        for (long addr = start - 12; addr >= end; addr -= 4)
-        {
-            nint a = (nint)addr;
-            if (!IsRangeReadable(a, 12))
-            {
-                long pageBase = addr & ~0xFFFL;
-                addr = pageBase - 4;     // jump to bottom of prev page; loop's -=4 brings us into it
-                continue;
-            }
-            float fx = *(float*)a;
-            float fz = *(float*)(a + 8);
-            if (!float.IsFinite(fx) || !float.IsFinite(fz)) continue;
-            if (MathF.Abs(fx - px) > tol) continue;
-            if (MathF.Abs(fz - pz) > tol) continue;
-            float fy = *(float*)(a + 4);
-            Log($"[FieldTracker]   hit {name}-0x{(start - addr):X4}: ({fx:F2},{fy:F2},{fz:F2})  abs=0x{(ulong)a:X12}");
-            hits++;
-            totalHits++;
-            if (hits >= 100) { Log($"[FieldTracker]   ({name} hit cap reached, stopping)"); break; }
-        }
-    }
-
-    private static unsafe void ScanRegion(string name, nint baseAddr, int len, float px, float pz, float tol, ref int totalHits)
-    {
-        if ((ulong)baseAddr < 0x10000UL) return;
-        int hits = 0;
-        // Step 4 bytes, but verify the 12-byte window is fully readable each
-        // time (the spam of IsRangeReadable is cheap and avoids AVE crashes
-        // when the scan crosses an unmapped page).
-        for (int off = 0; off + 12 <= len; off += 4)
-        {
-            if (!IsRangeReadable(baseAddr + off, 12))
-            {
-                // Skip to next page boundary
-                long stepUp = 0x1000 - ((long)(baseAddr + off) & 0xFFF);
-                off += (int)stepUp - 4;     // -4 because the for-loop adds 4
-                continue;
-            }
-            float fx = *(float*)(baseAddr + off);
-            float fz = *(float*)(baseAddr + off + 8);
-            if (!float.IsFinite(fx) || !float.IsFinite(fz)) continue;
-            if (MathF.Abs(fx - px) > tol) continue;
-            if (MathF.Abs(fz - pz) > tol) continue;
-            float fy = *(float*)(baseAddr + off + 4);
-            Log($"[FieldTracker]   hit {name}+0x{off:X4}: ({fx:F2},{fy:F2},{fz:F2})  abs=0x{(ulong)(baseAddr + off):X12}");
-            hits++;
-            totalHits++;
-            if (hits >= 100) { Log($"[FieldTracker]   ({name} hit cap reached, stopping)"); break; }
-        }
-    }
 
     /// <summary>
     /// Numpad 8: resolve the floor entry-point table (Ghidra v6 2026-05-14) and
@@ -2731,7 +1815,7 @@ internal unsafe class FieldTracker
         {
             for (int off = 0; off < 0x200; off += 0x40)
             {
-                var sb = new System.Text.StringBuilder($"[FieldTracker]     +0x{off:X3}: ");
+                var sb = new System.Text.StringBuilder($"[FieldTracker]     +0x{off:X3}: ");   // lang: id
                 for (int q = 0; q < 8; q++)
                 {
                     nint v = *(nint*)(firstNode + off + q * 8);
@@ -2743,292 +1827,6 @@ internal unsafe class FieldTracker
         }
 
         return (0, 0);
-    }
-
-    private static unsafe void ReadFloorEntryTable()
-    {
-        Log("[FieldTracker] === Numpad8 FLOOR ENTRY TABLE READ ===");
-        var (firstEntry, header) = ResolveEntryArrayBase();
-        if (firstEntry == 0)
-        {
-            Speech.Say("Entry table chain resolution failed.", true);
-            Log("[FieldTracker]   chain resolution returned (0, 0)");
-            return;
-        }
-
-        Log($"[FieldTracker]   entryArrayFirst=0x{(ulong)firstEntry:X12}  header=0x{(ulong)header:X12}");
-
-        // Read first 8 entries (more is unlikely; floors usually have 1-4 entries)
-        int validCount = 0;
-        for (int idx = 0; idx < 8; idx++)
-        {
-            nint entryAddr = firstEntry + idx * 0x70;
-            if (!IsReadable(entryAddr + 0x30, 12)) break;
-            float ex = *(float*)(entryAddr + 0x30);
-            float ey = *(float*)(entryAddr + 0x34);
-            float ez = *(float*)(entryAddr + 0x38);
-            if (!float.IsFinite(ex) || !float.IsFinite(ez)) break;
-            // Stop at all-zero entry (likely past end)
-            if (idx > 0 && ex == 0f && ey == 0f && ez == 0f) break;
-            Log($"[FieldTracker]   entry[{idx}] @0x{(ulong)entryAddr:X12} pos=({ex:F2},{ey:F2},{ez:F2})");
-            validCount++;
-        }
-
-        if (validCount == 0)
-        {
-            Speech.Say("No valid entries read.", true);
-            return;
-        }
-
-        // Speak entry 0 specifically for the user to verify
-        float e0x = *(float*)(firstEntry + 0x30);
-        float e0y = *(float*)(firstEntry + 0x34);
-        float e0z = *(float*)(firstEntry + 0x38);
-        float ppx = LivePlayerX, ppz = LivePlayerZ;
-        Log($"[FieldTracker]   player_now=({ppx:F0},?,{ppz:F0})  entry0=({e0x:F0},{e0y:F0},{e0z:F0})");
-        Speech.Say($"Entry 0: X {(int)e0x}, Z {(int)e0z}. {validCount} entries total.", true);
-    }
-
-    /// <summary>
-    /// F11: probe the 4 bytes immediately after the CHECK flag (0x1411BC7F8).
-    /// Hypothesis: that slot holds a pointer to the currently-active interactable,
-    /// which the game uses to dispatch the interact button. If so, following that
-    /// pointer gives us per-interactable data (position, type, name) that the
-    /// global CHECK flag alone can't tell us.
-    /// Press with "Check!!" visible at a known interactable (Daidara, Save Point,
-    /// an NPC). Compare the dumps across multiple interactables.
-    /// </summary>
-    private static unsafe void ProbeInteractablePointer()
-    {
-        // Addresses confirmed via Ghidra decompile of FUN_1402EDB70:
-        //   0x1411BC720 = real CHECK flag (set to 1 when a matching interactable
-        //                 is within range — the 0x1411BC7F4 we used before is a
-        //                 separate/mirror value)
-        //   0x1411BC724 = active-slot count
-        //   0x1411BC728 = array of 8-byte interactable pointers
-        //   0x1411BC7B0 = array of 0x38-byte slot info structs. Each slot has:
-        //                   +0x00 active flag
-        //                   +0x08 pointer to registry entry
-        //                   +0x10 interactable INDEX  (<-- unique per-interactable ID)
-        const long RealCheckAddr = 0x1411BC720L;
-        const long ActiveCountAddr = 0x1411BC724L;
-        const long PointerArrayBase = 0x1411BC728L;
-        const long SlotInfoBaseAddr = 0x1411BC7B0L;
-
-        int realFlag = IsReadable((nint)RealCheckAddr, 4) ? *(int*)RealCheckAddr : -1;
-        int slotCount = IsReadable((nint)ActiveCountAddr, 4) ? *(int*)ActiveCountAddr : -1;
-        nint ptrArray = IsReadable((nint)PointerArrayBase, 8) ? *(nint*)PointerArrayBase : 0;
-        nint slotInfo = IsReadable((nint)SlotInfoBaseAddr, 8) ? *(nint*)SlotInfoBaseAddr : 0;
-
-        uint capIdx = InteractableIndexCaptured;
-        nint capEntry = InteractableEntryCaptured;
-        ulong capHits = InteractableCaptureHits;
-
-        var sb = new System.Text.StringBuilder();
-        sb.AppendLine($"[FieldTracker] F11 | RealCHECK@0x{RealCheckAddr:X}={realFlag}  slotCount@0x{ActiveCountAddr:X}={slotCount}");
-        sb.AppendLine($"  ptrArrayBase=0x{ptrArray:X}  slotInfoBase=0x{slotInfo:X}");
-        sb.AppendLine($"  AsmHook captured: index={capIdx}  entry=0x{capEntry:X}  hits={capHits}");
-
-        float px = PlayerX2DLive, pz = PlayerZ2DLive;
-        float fx = ForwardX, fz = ForwardZ;
-        sb.AppendLine($"  player=({px:F2},{pz:F2}) forward=({fx:F3},{fz:F3})");
-
-        // Iterate slot info array: up to slotCount entries, each 0x38 bytes.
-        if (slotInfo != 0 && slotCount > 0 && slotCount < 64)
-        {
-            for (int i = 0; i < slotCount; i++)
-            {
-                nint slotAddr = slotInfo + i * 0x38;
-                if (!IsReadable(slotAddr, 0x38)) { sb.AppendLine($"  slot {i}: unreadable"); continue; }
-                int active = *(int*)slotAddr;
-                nint entryPtr = *(nint*)(slotAddr + 8);
-                uint interactableIndex = *(uint*)(slotAddr + 0x10);
-                sb.AppendLine($"  slot {i}: active={active}  entryPtr=0x{entryPtr:X}  INDEX={interactableIndex}");
-
-                // Peek at the registry entry — 0x20 bytes per entry
-                if (entryPtr != 0 && IsReadable(entryPtr, 0x20))
-                {
-                    sb.Append($"    registry bytes:");
-                    for (int k = 0; k < 0x20; k += 2)
-                        sb.Append($" {(*(ushort*)(entryPtr + k)):X4}");
-                    sb.AppendLine();
-                }
-            }
-        }
-
-        // Also keep the old dump for comparison — the legacy window-based probe.
-        const long WindowBase = 0x1411BC6F4L;
-
-        int flag = IsReadable((nint)(WindowBase + 0x100), 4) ? *(int*)(WindowBase + 0x100) : -1;
-
-        // Read likely identifier/category fields
-        int v_C4  = IsReadable((nint)(WindowBase + 0xC4),  4) ? *(int*)(WindowBase + 0xC4)  : 0;
-        int v_CC  = IsReadable((nint)(WindowBase + 0xCC),  4) ? *(int*)(WindowBase + 0xCC)  : 0;
-        uint id110 = IsReadable((nint)(WindowBase + 0x110), 4) ? *(uint*)(WindowBase + 0x110) : 0;
-
-        // The three per-interactable pointer candidates observed at +0xD4/+0xDC/+0xE4.
-        // In the captured data they are 32-bit heap addresses (high bits zero).
-        uint p_D4 = IsReadable((nint)(WindowBase + 0xD4), 4) ? *(uint*)(WindowBase + 0xD4) : 0;
-        uint p_DC = IsReadable((nint)(WindowBase + 0xDC), 4) ? *(uint*)(WindowBase + 0xDC) : 0;
-        uint p_E4 = IsReadable((nint)(WindowBase + 0xE4), 4) ? *(uint*)(WindowBase + 0xE4) : 0;
-
-        sb.AppendLine($"  legacy window: CHECK(mirror)@0x{WindowBase+0x100:X}={flag} +0xC4={v_C4} +0xCC={v_CC} +0x110=0x{id110:X8}");
-        sb.AppendLine($"  legacy ptrs  : +0xD4=0x{p_D4:X8} +0xDC=0x{p_DC:X8} +0xE4=0x{p_E4:X8}");
-
-        void DumpTarget(string label, uint ptr32)
-        {
-            if (ptr32 == 0) { sb.AppendLine($"  {label}: (null)"); return; }
-            nint ptr = (nint)ptr32;
-            if (!IsReadable(ptr, 0x100)) { sb.AppendLine($"  {label} @ 0x{ptr32:X}: not readable"); return; }
-            sb.AppendLine($"  {label} @ 0x{ptr32:X}:");
-            for (int row = 0; row < 0x100; row += 0x20)
-            {
-                sb.Append($"    +0x{row:X3}:");
-                for (int col = 0; col < 0x20; col += 4)
-                    sb.Append($" {(*(uint*)(ptr + row + col)):X8}");
-                sb.AppendLine();
-            }
-            // Any plausible floats in the first 0x80 (positions tend to live in there)
-            sb.Append($"    floats +0x00..+0x80:");
-            int hits = 0;
-            for (int i = 0; i < 0x80; i += 4)
-            {
-                float f = *(float*)(ptr + i);
-                if (!float.IsNaN(f) && !float.IsInfinity(f) && MathF.Abs(f) > 0.01f && MathF.Abs(f) < 1e5f)
-                {
-                    sb.Append($" +{i:X2}={f:F2}");
-                    if (++hits >= 16) break;
-                }
-            }
-            sb.AppendLine();
-        }
-
-        DumpTarget("follow +0xD4", p_D4);
-        DumpTarget("follow +0xDC", p_DC);
-        DumpTarget("follow +0xE4", p_E4);
-
-        Log(sb.ToString().TrimEnd());
-
-        string spoken = $"CHECK {realFlag}, captured index {capIdx}, hits {capHits}.";
-        Speech.Say(spoken, true);
-    }
-
-    // Scroll Lock: dereference 0x1411ACCE0 (a short** slot) and hex-dump the table it points at.
-    // First dump confirmed 0x1411ACCE0 itself holds a pointer, not the registry.
-    // Ghidra (FUN_1402EDB70): entries stride 0x20 bytes (0x10 shorts); cells with
-    // first short == -1 are group separators. Pure read — no patch, cannot crash.
-    private static unsafe void DumpInteractableRegistry()
-    {
-        const long RegistrySlot = 0x1411ACCE0L;
-        const int  EntrySize    = 0x20;
-        const int  MaxEntries   = 2048;
-        const int  StopAfterSeparators = 4;  // fewer than last time — groups should be short
-
-        Log($"[FieldTracker] ScrollLock | reading registry pointer from slot @0x{RegistrySlot:X}");
-
-        var sb = new System.Text.StringBuilder();
-        if (!IsReadable((nint)RegistrySlot, 8))
-        {
-            sb.AppendLine("  slot itself unreadable, aborting.");
-            Log(sb.ToString().TrimEnd());
-            return;
-        }
-
-        nint regPtr = *(nint*)RegistrySlot;
-        sb.AppendLine($"  registry pointer = 0x{regPtr:X}  (current area: major={CurrentMajor} minor={CurrentMinor})");
-
-        // Also dump 64 bytes of the slot itself to see neighbouring globals
-        sb.AppendLine($"  slot+neighbourhood @0x{RegistrySlot:X}:");
-        for (int row = 0; row < 4; row++)
-        {
-            nint ra = (nint)RegistrySlot + row * 16;
-            if (!IsReadable(ra, 16)) { sb.AppendLine($"    +0x{row*16:X2}: unreadable"); continue; }
-            sb.Append($"    +0x{row*16:X2}:");
-            for (int k = 0; k < 16; k += 2)
-                sb.Append($" {(*(ushort*)(ra + k)):X4}");
-            sb.AppendLine();
-        }
-
-        if (regPtr == 0 || !IsReadable(regPtr, EntrySize))
-        {
-            sb.AppendLine("  registry pointer is null or unreadable, aborting walk.");
-            Log(sb.ToString().TrimEnd());
-            return;
-        }
-
-        int consecutiveSeps = 0;
-        int entriesPrinted = 0;
-        int i = 0;
-        for (; i < MaxEntries; i++)
-        {
-            nint addr = regPtr + i * EntrySize;
-            if (!IsReadable(addr, EntrySize))
-            {
-                sb.AppendLine($"  #{i,4} @0x{addr:X}: UNREADABLE — stopping walk");
-                break;
-            }
-
-            short s0 = *(short*)addr;
-            if (s0 == -1)
-            {
-                consecutiveSeps++;
-                sb.AppendLine($"  #{i,4} @0x{addr:X}: ---- group separator ----");
-                if (consecutiveSeps >= StopAfterSeparators) break;
-                continue;
-            }
-            consecutiveSeps = 0;
-            entriesPrinted++;
-
-            sb.Append($"  #{i,4} @0x{addr:X}:");
-            for (int k = 0; k < EntrySize; k += 2)
-                sb.Append($" {(*(ushort*)(addr + k)):X4}");
-
-            ushort s1    = *(ushort*)(addr + 0x02);
-            uint   u0E   = *(uint*)  (addr + 0x0E);
-            short  s16   = *(short*) (addr + 0x16);
-            short  s1E   = *(short*) (addr + 0x1E);
-            sb.Append($"   | s0={s0} s2={s1} u0E=0x{u0E:X8} s16={s16} s1E={s1E}");
-            sb.AppendLine();
-
-            if (entriesPrinted >= 256) { sb.AppendLine("  … cap 256 entries reached, stopping"); break; }
-        }
-
-        sb.AppendLine($"  walked {i} cells, {entriesPrinted} non-separator entries printed.");
-        Log(sb.ToString().TrimEnd());
-        Speech.Say($"Registry dumped, {entriesPrinted} entries.", true);
-    }
-
-    /// <summary>
-    /// F10: find the player's facing/yaw by diffing several structs between two poses.
-    /// Structs scanned: sub_obj itself, *(sub_obj+0x10), *(sub_obj+0x18), and fieldObj.
-    /// First press  = snapshot A (e.g. after walking north).
-    /// Second press = snapshot B (e.g. after walking south). Reports the top candidate
-    ///                per struct: floats that changed and sit in a plausible range
-    ///                (unit-vector component, radians, or degrees).
-    /// Third press  = resets and takes a fresh snapshot A.
-    /// </summary>
-    private const int SubObjEnd = 0x3C0;
-    private const int LinkedEnd = 0x400; // size of scan for *(sub_obj+0x10) and *(sub_obj+0x18)
-    private const int FieldObjEnd = 0x200;
-
-    private sealed class FacingSnapshot
-    {
-        public (float x, float z) Pos;
-        public float[]? SubObj;
-        public float[]? SubLink10;
-        public float[]? SubLink18;
-        public float[]? FieldObjBuf;
-    }
-    private static FacingSnapshot? _facingA;
-
-    private static unsafe float[]? SnapshotFloats(nint basePtr, int start, int end)
-    {
-        if (basePtr == 0) return null;
-        if (!IsReadable(basePtr + start, end - start)) return null;
-        int n = (end - start) / 4;
-        var arr = new float[n];
-        for (int i = 0; i < n; i++) arr[i] = *(float*)(basePtr + start + i * 4);
-        return arr;
     }
 
     /// <summary>Scores and logs the top changed float offsets in a struct.</summary>
@@ -3073,277 +1871,8 @@ internal unsafe class FieldTracker
             if (score > bestScore) { bestScore = score; bestOff = off; bestA = a; bestB = b; }
         }
         if (printed == 0) sb.AppendLine("    (no plausible float changed)");
-        if (bestOff >= 0) sb.AppendLine($"    TOP: +0x{bestOff:X3}  A={bestA:F4}  B={bestB:F4}");
+        if (bestOff >= 0) sb.AppendLine($"    TOP: +0x{bestOff:X3}  A={bestA:F4}  B={bestB:F4}");   // lang: id
         return (bestOff, bestA, bestB);
-    }
-
-    private static unsafe void ProbePlayerTransform()
-    {
-        var (sub, ok) = GetSubObjPtr();
-        if (!ok) { Log("[FieldTracker] F10 | sub_obj not available"); return; }
-
-        // Pointer field-objects reachable from sub_obj
-        nint sub10 = 0, sub18 = 0;
-        if (IsReadable(sub + 0x10, 8)) sub10 = *(nint*)(sub + 0x10);
-        if (IsReadable(sub + 0x18, 8)) sub18 = *(nint*)(sub + 0x18);
-
-        nint fobj = 0;
-        if (_fieldObjPtr != null && IsReadable((nint)_fieldObjPtr, 8))
-        {
-            void* obj = *_fieldObjPtr;
-            fobj = (nint)obj;
-        }
-
-        var snap = new FacingSnapshot
-        {
-            Pos = (LivePlayerX, LivePlayerZ),
-            SubObj     = SnapshotFloats(sub,   0x00, SubObjEnd),
-            SubLink10  = SnapshotFloats(sub10, 0x00, LinkedEnd),
-            SubLink18  = SnapshotFloats(sub18, 0x00, LinkedEnd),
-            FieldObjBuf = SnapshotFloats(fobj, 0x00, FieldObjEnd),
-        };
-
-        if (_facingA == null)
-        {
-            _facingA = snap;
-            string l10 = snap.SubLink10 == null ? "null" : $"ok (0x{sub10:X})";
-            string l18 = snap.SubLink18 == null ? "null" : $"ok (0x{sub18:X})";
-            string lFO = snap.FieldObjBuf == null ? "null" : $"ok (0x{fobj:X})";
-            Log($"[FieldTracker] F10 | Snapshot A at X={snap.Pos.x:F2} Z={snap.Pos.z:F2}. " +
-                $"sub_obj=0x{sub:X}  sub+0x10={l10}  sub+0x18={l18}  fieldObj={lFO}. " +
-                $"Now turn/walk a DIFFERENT direction, then press F10 again.");
-            Speech.Say("Snapshot A. Change facing, press F10.", true);
-            return;
-        }
-
-        var A = _facingA; _facingA = null;
-
-        var sb = new System.Text.StringBuilder();
-        sb.AppendLine($"[FieldTracker] F10 | Diff A→B. A=({A.Pos.x:F2},{A.Pos.z:F2}) B=({snap.Pos.x:F2},{snap.Pos.z:F2})");
-
-        var r1 = ScoreStruct(sb, "sub_obj",        A.SubObj,      snap.SubObj,      0x00, 0xD0, 0xD4);
-        var r2 = ScoreStruct(sb, "*(sub_obj+0x10)", A.SubLink10,  snap.SubLink10,   0x00);
-        var r3 = ScoreStruct(sb, "*(sub_obj+0x18)", A.SubLink18,  snap.SubLink18,   0x00);
-        var r4 = ScoreStruct(sb, "fieldObj",       A.FieldObjBuf, snap.FieldObjBuf, 0x00);
-
-        // Announce the strongest single candidate across all structs
-        (string who, int off, float av, float bv) best = ("none", -1, 0, 0);
-        float bestScore = 0f;
-        void Consider(string name, (int off, float a, float b) r)
-        {
-            if (r.off < 0) return;
-            float aMag = MathF.Abs(r.a), bMag = MathF.Abs(r.b);
-            bool unit = aMag <= 1.01f && bMag <= 1.01f;
-            bool yaw  = aMag < 6.3f && bMag < 6.3f;
-            float score = (unit ? 4f : yaw ? 2f : 1f) * MathF.Abs(r.b - r.a);
-            if (score > bestScore) { bestScore = score; best = (name, r.off, r.a, r.b); }
-        }
-        Consider("sub_obj",        r1);
-        Consider("*(sub+0x10)",    r2);
-        Consider("*(sub+0x18)",    r3);
-        Consider("fieldObj",       r4);
-
-        if (best.off >= 0)
-        {
-            sb.AppendLine($"OVERALL BEST: {best.who} +0x{best.off:X3}  A={best.av:F4}  B={best.bv:F4}");
-            Speech.Say($"Best candidate in {best.who} at offset {best.off:X}, A {best.av:F2}, B {best.bv:F2}.", true);
-        }
-        else
-        {
-            Speech.Say("No candidates. Turn further and retry.", true);
-        }
-        Log(sb.ToString().TrimEnd());
-    }
-
-    /// <summary>
-    /// F9: announces live player position and logs it.
-    /// Live source: sub_obj+0xD0 (X) and sub_obj+0xD4 (Z), confirmed by Frida heap scan.
-    /// Press repeatedly while walking — values should change continuously.
-    /// </summary>
-    private static unsafe void LogPlayerPosition()
-    {
-        // Go through the dispatched PlayerX/PlayerZ so 3D dungeons route through
-        // the sub_obj+0x10 path instead of the 2D-only sub+0xD0.
-        float xLive = PlayerX, zLive = PlayerZ;
-        float xSpawn = PlayerX2DChain, zSpawn = PlayerZ2DChain;
-        float fx = ForwardX, fz = ForwardZ;
-
-        if (!float.IsNaN(xLive))
-        {
-            Log($"[FieldTracker] F9 | LIVE X={xLive:F2} Z={zLive:F2} forward=(fx={fx:F3}, fz={fz:F3}) (spawn X={xSpawn:F2} Z={zSpawn:F2})");
-            Speech.Say($"Position X {xLive:F0}, Z {zLive:F0}. Forward X {fx:F2}, Z {fz:F2}.", true);
-        }
-        else
-        {
-            Log("[FieldTracker] F9 | Live position not available");
-            Speech.Say("Position not available.", true);
-        }
-    }
-
-    /// <summary>
-    /// F7: snapshot comparison.
-    /// First press = take snapshot A (be far from any interactable).
-    /// Second press = take snapshot B (be near CHECK!! prompt), compare and log differences.
-    /// Third press = new A, and so on.
-    /// Only reports changes where old or new value is a small integer (0-255),
-    /// filtering out floats and pointers.
-    /// </summary>
-    private void TakeSnapshot()
-    {
-        int[] snap = SnapshotRegions();
-
-        if (_snapA == null)
-        {
-            _snapA = snap;
-            _snapB = null;
-            Log("[Snapshot] A taken. Now walk near CHECK!! prompt and press F7 again.");
-            Speech.Say("Snapshot A taken.", true);
-            return;
-        }
-
-        if (_snapB == null)
-        {
-            _snapB = snap;
-            Log("[Snapshot] B taken. Comparing...");
-            Speech.Say("Snapshot B taken, comparing.", true);
-            CompareSnapshots(_snapA, _snapB);
-            // Reset so next F7 starts a new A
-            _snapA = null;
-            _snapB = null;
-            return;
-        }
-    }
-
-    /// <summary>
-    /// F8: heap position scanner.
-    /// First press (while standing still) = snapshot 4 MB of heap memory around the game objects.
-    /// Second press (after walking around) = compare snapshots, log float values that changed
-    /// by a walking-plausible amount (0.1 – 5000 units). The changing floats are the X/Z position.
-    ///
-    /// Scan base = slot[0] pointer – 1 MB, scans forward 4 MB (1 M int reads).
-    /// Reads are done page-by-page (4 KB at a time) with exception handling so bad pages are skipped.
-    /// </summary>
-    private unsafe void HeapPositionScan()
-    {
-        const int TotalInts  = 1048576; // 4 MB / 4 bytes
-        const int PageInts   = 1024;    // 4 KB / 4 bytes — skip whole page on access fault
-
-        long slot0 = *(long*)0x1411AB330L;
-        if (slot0 < 0x10000L || (ulong)slot0 > 0x0007FFFFFFFFFFFFUL)
-        {
-            Speech.Say("Slot pointer not ready.", true);
-            return;
-        }
-        long scanBase = (slot0 - 0x100000L) & ~0xFFL; // 1 MB before slot[0], 256-byte aligned
-        if (scanBase < 0x10000L) scanBase = 0x10000L;
-
-        if (_heapSnapA == null)
-        {
-            _heapSnapA   = new int[TotalInts];
-            _heapSnapBase = scanBase;
-            int* p = (int*)scanBase;
-            for (int page = 0; page < TotalInts / PageInts; page++)
-            {
-                int off = page * PageInts;
-                try   { for (int j = 0; j < PageInts; j++) _heapSnapA[off + j] = p[off + j]; }
-                catch { /* guard / unmapped page — leave as 0 */ }
-            }
-            Log($"[HeapScan] Snapshot A taken. Base=0x{scanBase:X}, size=4 MB. Walk around, then press F8 again.");
-            Speech.Say("Heap snapshot A taken. Walk around, then press F8.", true);
-            return;
-        }
-
-        // Second press: take B and compare
-        long base2 = _heapSnapBase;
-        int* p2 = (int*)base2;
-        int[] snapA = _heapSnapA;
-        _heapSnapA = null; // reset so next F8 starts fresh
-
-        Log("[HeapScan] Comparing B vs A for moving float coordinates...");
-        int found = 0;
-        for (int page = 0; page < TotalInts / PageInts; page++)
-        {
-            int off = page * PageInts;
-            int[] pageB = new int[PageInts];
-            try   { for (int j = 0; j < PageInts; j++) pageB[j] = p2[off + j]; }
-            catch { continue; }
-
-            for (int j = 0; j < PageInts; j++)
-            {
-                int iA = snapA[off + j];
-                int iB = pageB[j];
-                if (iA == iB) continue;
-
-                float fA = BitConverter.Int32BitsToSingle(iA);
-                float fB = BitConverter.Int32BitsToSingle(iB);
-                if (!LooksLikeCoord(fA) || !LooksLikeCoord(fB)) continue;
-                float delta = MathF.Abs(fB - fA);
-                if (delta < 0.1f || delta > 5000f) continue;
-
-                long addr = base2 + ((long)(off + j)) * 4;
-                Log($"[HeapScan] 0x{addr:X}  {fA:F3} → {fB:F3}  (Δ{delta:F3})");
-                found++;
-            }
-        }
-        Log($"[HeapScan] Done. {found} float position candidate(s) found.");
-        Speech.Say($"Heap scan done. {found} candidates.", true);
-    }
-
-    /// <summary>
-    /// Counts active NPC slots in the global slot array at 0x1411AB330.
-    /// Each slot is an 8-byte pointer; a non-null, plausible pointer means an NPC is present.
-    /// Returns the number of occupied slots (0–11).
-    /// </summary>
-    private static unsafe int CountNpcSlots()
-    {
-        const long NPC_SLOT_ARRAY = 0x1411AB330L;
-        const int  SLOT_COUNT     = 11;
-        var arr = (nint*)NPC_SLOT_ARRAY;
-        int count = 0;
-        for (int i = 0; i < SLOT_COUNT; i++)
-        {
-            nint ptr = arr[i];
-            if (ptr > 0x10000 && (ulong)ptr < 0x0007FFFFFFFFFFFFUL)
-                count++;
-        }
-        return count;
-    }
-
-    private int[] SnapshotRegions()
-    {
-        int total = 0;
-        foreach (var r in _scanRegions) total += r.Count;
-        int[] buf = new int[total];
-        int pos = 0;
-        foreach (var r in _scanRegions)
-        {
-            int* p = (int*)r.Base;
-            for (int i = 0; i < r.Count; i++)
-                buf[pos++] = p[i];
-        }
-        return buf;
-    }
-
-    private void CompareSnapshots(int[] a, int[] b)
-    {
-        int pos = 0;
-        int found = 0;
-        foreach (var r in _scanRegions)
-        {
-            for (int i = 0; i < r.Count; i++, pos++)
-            {
-                if (a[pos] == b[pos]) continue;
-                uint uA = (uint)a[pos];
-                uint uB = (uint)b[pos];
-                // Only report if old or new looks like a flag/enum (not a float/pointer)
-                if (uA > 255 && uB > 255) continue;
-                long addr = r.Base + (long)i * 4;
-                Log($"[Snapshot] 0x{addr:X}  {a[pos]} → {b[pos]}");
-                found++;
-            }
-        }
-        Log($"[Snapshot] Done. {found} candidate(s) found.");
-        Speech.Say($"Snapshot done. {found} candidates.", true);
     }
 
     // ── Core logic ────────────────────────────────────────────────────────
@@ -3394,7 +1923,7 @@ internal unsafe class FieldTracker
                     Log($"[FieldTracker] Area -> major={major} minor={minor}: {name}");
                     // Battles start SILENT (v2.2.1, Haru: "in every battle we say battle floor one, no need for
                     // this"): the battle music says it, and AmbushCue speaks who struck first when someone did.
-                    if (!IsBattleMajor(major)) Speech.Say(name, true);
+                    if (!IsBattleMajor(major)) SayAreaWhenWalking(name, major, minor);   // when the hero can walk (2026-12-29)
                 }
                 _npcCountdown = 4;  // announce NPC count after ~2s (4 × 500ms poll ticks)
 
@@ -3426,6 +1955,8 @@ internal unsafe class FieldTracker
         // Try write site A first: day at +8, period at +6
         // (same layout as the now-removed _segTimePtr, but found at a WRITE site so it is live)
         ReadTimePrimary(out short curPeriod, out short curGameDay);
+        if (curPeriod >= 0 && inField) _periodStatic = curPeriod;   // TimePeriod (NpcGameNames: evening people)
+        if (curPeriod >= 0 && curGameDay > 0) { _liveDayStatic = curGameDay; _livePeriodStatic = curPeriod; }   // scenes run outside the field
 
         // Day-change read-out (the date screen the sighted see on a new day): announce
         // date + weekday (FormatDate) + live weather + period. ONLY advance _lastGameDay when
@@ -3449,16 +1980,35 @@ internal unsafe class FieldTracker
             Speech.Say(msg, true);
         }
 
-        if (curPeriod >= 0 && curPeriod != _lastTimePeriod)
+        // a LOAD from the save list is not a time change (review 12-29 #5: loading a save of the same day said "Evening to Early
+        // Morning"): after the list was open, the next change is said as the time alone; cleared after 3 s of the field with it closed
+        // (a load's transition takes the field away first, so the count never gets there before the loaded time is read)
+        if (LoadScreenTracker.PanelOpen || !inField) _fieldPollsSinceList = 0;
+        if (LoadScreenTracker.PanelOpen) _afterSaveList = true;
+
+        // review 4, #7: advance ONLY in the field, like the day above — a change during a transition is said on arrival.
+        if (curPeriod >= 0 && curPeriod != _lastTimePeriod && inField)
         {
+            short fromPeriod = _lastTimePeriod;
             _lastTimePeriod = curPeriod;
-            if (inField)
             {
-                var name = GetTimeName(curPeriod);
+                // Haru 2026-12-29: a time change is said as its change, "After School to Evening" (the P5R mod's way); the first
+                // read after a load says only the time.
+                var name = fromPeriod >= 0 && !_afterSaveList
+                    ? ModWords.Fill("time.change", "{from} to {to}", ("from", GetTimeName(fromPeriod)), ("to", GetTimeName(curPeriod)))
+                    : GetTimeName(curPeriod);
+                // …then the weather, only when the new time's differs from the old one's (Haru's P5R rule, 2026-11-09): the game's own
+                // per-period calendar.
+                int wday = curGameDay > 0 ? curGameDay : _lastGameDay;
+                if (fromPeriod is >= 0 and <= 5 && curPeriod <= 5 && GameWeatherCalendar.Codes(wday) is { } wc
+                    && wc[fromPeriod] != wc[curPeriod] && Native.WeatherWords.Name(wc[curPeriod]) is { } wnow)
+                    name += ". " + ModWords.Weather(wnow);
                 Log($"[FieldTracker] Time -> period={curPeriod}: {name}");
                 Speech.Say(name, true);
             }
         }
+
+        if (inField && !LoadScreenTracker.PanelOpen && ++_fieldPollsSinceList >= 6) _afterSaveList = false;
 
         // Live "actually standing in the world" flag (2026-09-02): CurrentMajor
         // goes STALE at the title screen / menus (never reset), which let the
@@ -3477,7 +2027,7 @@ internal unsafe class FieldTracker
                 {
                     float px = PlayerX;
                     float pz = PlayerZ;
-                    string posStr = float.IsNaN(px) ? "(position not captured)" : $"player X={px:F1} Z={pz:F1}";
+                    string posStr = float.IsNaN(px) ? "(position not captured)" : $"player X={px:F1} Z={pz:F1}";   // lang: id
                     Log($"[FieldTracker] Interactable nearby (flag={flag}) | {posStr}");
                     // DumpInteractableFingerprint() REMOVED 2026-06-12: it ran
                     // wide multi-hundred-byte reads behind single-page guards on
@@ -3497,18 +2047,27 @@ internal unsafe class FieldTracker
                     // interrupt:false (user request 2026-09-02): a zone-crossing name
                     // often speaks in the same instant — the check QUEUES after it
                     // instead of cutting it off ("Sofa." → "Check: Sofa").
-                    string? lbl = CheckLabel.TakeForRise();
-                    // Quiet while an auto-walk runs (2026-09-29): prompts passed on the way ("Check:
-                    // Pharmacy" 5x at a corner, 8x "Check" beside a scooter) buried the walk's own
-                    // arrival line. The label is still latched for the walker's identity check.
-                    if (!Navigation.OverworldNav.IsWalking && !Navigation.AutoWalk.AutoWalker.IsActive)
-                    {
-                        if (SoundSettings.CheckSoundOn) PlayCheckCue(SoundSettings.CheckVol);
-                        Speech.Say(lbl != null ? $"Check: {lbl}" : "Check", interrupt: false);
-                    }
+                    string? lbl = CheckLabel.LabelForReading();
+                    int gen = Interlocked.Increment(ref _riseGen);
+                    if (lbl != null) SayRise(lbl);
+                    else
+                        // No label on the bar YET: after a dialog the bar is ignored for 300 ms, so the board's prompt said
+                        // "Check" and then "Check: Bulletin Board" (2026-12-14, Haru: "triggered twice"). Decide ONCE, a
+                        // moment later: the label if it drew, else whose prompt it is (a person, an unlabelled object —
+                        // Haru: "can we do that with the NPCs and so on"), else plain "Check".
+                        ThreadPool.QueueUserWorkItem(_ =>
+                        {
+                            Thread.Sleep(RiseLabelWaitMs);
+                            if (gen != Volatile.Read(ref _riseGen) || !CheckPromptActive) return;
+                            SayRise(CheckLabel.LabelForReading(), Navigation.OverworldNav.Instance?.UnlabeledPromptName());
+                        });
                 }
                 else
+                {
+                    Interlocked.Increment(ref _riseGen);           // a pending late announcement is for a prompt now gone
+                    Interlocked.Exchange(ref _readThisPrompt, 0);
                     CheckLabel.OnPromptGone();
+                }
             }
         }
     }
@@ -3521,89 +2080,6 @@ internal unsafe class FieldTracker
     // Output is intentionally wide and POINTER-FOCUSED so two rises at different
     // interactables can be diffed quickly: any qword that differs across dumps in
     // the heap-pointer range is a candidate for "currently-active interactable".
-    private static unsafe void DumpInteractableFingerprint()
-    {
-        var sb = new System.Text.StringBuilder(4096);
-        float px = LivePlayerX, pz = LivePlayerZ;
-        sb.AppendLine($"[FieldTracker] [RISE] player=({px:F1},{pz:F1}) area={CurrentMajor}/{CurrentMinor}");
-
-        // --- 1. Slot area, read UNCONDITIONALLY (ignoring slotCount which reads 0) ---
-        const long PtrArrayBase  = 0x1411BC728L;
-        const long SlotInfoBase  = 0x1411BC7B0L;
-        nint ptrArray = IsReadable((nint)PtrArrayBase, 8) ? *(nint*)PtrArrayBase : 0;
-        nint slotInfo = IsReadable((nint)SlotInfoBase, 8) ? *(nint*)SlotInfoBase : 0;
-        sb.AppendLine($"  ptrArrayBase=0x{ptrArray:X}  slotInfoBase=0x{slotInfo:X}");
-        if (slotInfo != 0)
-        {
-            for (int i = 0; i < 16; i++)
-            {
-                nint slotAddr = slotInfo + i * 0x38;
-                if (!IsReadable(slotAddr, 0x38)) break;
-                int active    = *(int*)slotAddr;
-                nint entryPtr = *(nint*)(slotAddr + 8);
-                uint idx      = *(uint*)(slotAddr + 0x10);
-                // Stop once we run out of plausibly-valid slots
-                if (active == 0 && entryPtr == 0 && idx == 0 && i > 0) break;
-                sb.AppendLine($"  slot {i,2}: active={active,3} entryPtr=0x{entryPtr:X}  INDEX={idx}");
-            }
-        }
-
-        // --- 2. Pointer-only view of sub_obj +0x000..+0x3F8 ---
-        var (sub, ok) = GetSubObjPtr();
-        if (ok && IsReadable(sub, 0x400))
-        {
-            sb.Append($"  sub_obj=0x{(long)sub:X} ptrs: ");
-            byte* p = (byte*)sub;
-            for (int i = 0; i < 0x400; i += 8)
-            {
-                ulong q = *(ulong*)(p + i);
-                // plausible heap pointer: above 0x10_00000 and below 0x7FFF_FFFF_FFFF
-                if (q >= 0x10_000000UL && q < 0x7FFF_FFFF_FFFFUL)
-                    sb.Append($"+{i:X3}=0x{q:X} ");
-            }
-            sb.AppendLine();
-        }
-
-        // --- 3. Pointer-only view of fieldObj +0x000..+0x3F8 ---
-        if (_fieldObjPtr != null)
-        {
-            void* obj = *_fieldObjPtr;
-            ulong addr = (ulong)obj;
-            if (addr >= 0x10000UL && addr <= 0x7FFFFFFFFFFFUL && IsReadable((nint)obj, 0x400))
-            {
-                sb.Append($"  fieldObj=0x{addr:X} ptrs: ");
-                byte* p = (byte*)obj;
-                for (int i = 0; i < 0x400; i += 8)
-                {
-                    ulong q = *(ulong*)(p + i);
-                    if (q >= 0x10_000000UL && q < 0x7FFF_FFFF_FFFFUL)
-                        sb.Append($"+{i:X3}=0x{q:X} ");
-                }
-                sb.AppendLine();
-            }
-        }
-
-        // --- 4. Wide window around CHECK flag (expanded to 1024 bytes) ---
-        // NEW: pointer-tagged so we can spot heap refs among the noise.
-        nint flagBase = unchecked((nint)0x1411BC6F4L);
-        if (IsReadable(flagBase, 0x400))
-        {
-            sb.AppendLine($"  flag-window @0x{(long)flagBase:X} (flag at +0x100) qword view:");
-            byte* p = (byte*)flagBase;
-            for (int row = 0; row < 0x400; row += 0x20)
-            {
-                sb.Append($"    +0x{row:X3}:");
-                for (int i = 0; i < 0x20; i += 8)
-                {
-                    ulong q = *(ulong*)(p + row + i);
-                    sb.Append($" {q:X16}");
-                }
-                sb.AppendLine();
-            }
-        }
-
-        Log(sb.ToString().TrimEnd());
-    }
 
     /// <summary>
     /// Tries to read the live time period and game day from write-site pointers.
@@ -3660,36 +2136,47 @@ internal unsafe class FieldTracker
         }
     }
 
-    private void AnnounceStatus()
+    private bool _commaWas, _periodWas, _slashWas;
+    private static volatile bool _whereReq, _todayReq, _roomReq;
+    /// <summary>The pad's RT + A: where you are (comma).</summary>
+    internal static void RequestWhere() => _whereReq = true;
+    /// <summary>The pad's RT + Y: today (period).</summary>
+    internal static void RequestToday() => _todayReq = true;
+    /// <summary>The pad's LT + B: the room or corridor you are in (slash).</summary>
+    internal static void RequestRoom() => _roomReq = true;
+
+    /// <summary>COMMA: the area — on a dungeon floor with the piece you are in, in town with the spot you are at.</summary>
+    private void AnnounceWhere()
     {
-        if (_lastMajor <= 0)
-        {
-            Speech.Say("Not in a field area.", true);
-            return;
-        }
-
-        // Area: in a dungeon, use the dungeon name we resolved from the game's
-        // banner (the (major,minor) table is wrong for deep floors); else the table.
+        if (_lastMajor <= 0) { Speech.Say(ModWords.Get("where.none", "Not in a field area."), true); return; }
         var area = _lastDungeonFloorName ?? GetAreaName(_lastMajor, _lastMinor);
+        string here = Navigation.FloorMap.Active ? Navigation.FloorMap.ShortHere
+                    : Navigation.OverworldZones.CurrentZoneName ?? "";
+        string line = area.Length > 0 ? area : "No name for this place";
+        if (here.Length > 0 && line.Contains(here.TrimEnd('.'), StringComparison.OrdinalIgnoreCase)) here = "";   // "…, riverbank. Riverbank"
+        Speech.Say(here.Length > 0 ? $"{line}. {here}" : $"{line}.", true);
+    }
 
-        // Date/time/weather only mean something when the field clock is live.
-        // Inside dungeons / the TV-world hub those fields read 0 / out-of-range,
-        // which made M speak a stale date+time+weather ("weird reading",
-        // user 2026-06-17) — so announce just the area there.
+    /// <summary>PERIOD: today — the date, the time of day and the weather.</summary>
+    private void AnnounceToday()
+    {
         if (_lastTimePeriod >= 0 && _lastGameDay > 0)
         {
-            var time = GetTimeName(_lastTimePeriod);
             var date = FormatDate(_lastGameDay);
+            var msg = date.Length > 0 ? $"{date}, {GetTimeName(_lastTimePeriod)}" : GetTimeName(_lastTimePeriod);
             string weather = ReadWeatherName();
-            var msg = date.Length > 0 ? $"{date}, {time}" : time;
-            if (weather.Length > 0) msg = $"{msg}, {weather}";
-            if (area.Length > 0) msg = $"{msg}, {area}";
-            Speech.Say(msg, true);
+            Speech.Say(weather.Length > 0 ? $"{msg}, {weather}." : $"{msg}.", true);
         }
-        else
-        {
-            Speech.Say(area.Length > 0 ? area : "No name for this place.", true);
-        }
+        else Speech.Say(ModWords.Get("field.nodate", "No date here."), true);
+        Log($"[FieldTracker] today | major={_lastMajor} minor={_lastMinor} period={_lastTimePeriod} day={_lastGameDay}");
+    }
+
+    /// <summary>SLASH: the room or corridor you are in (a dungeon floor's piece in full), else the spot in town.</summary>
+    private void AnnounceRoom()
+    {
+        if (Navigation.FloorMap.Active) { Navigation.FloorMap.RequestHere(); return; }
+        if (Navigation.OverworldZones.CurrentZoneName is { Length: > 0 } zone) { Speech.Say(zone + ".", true); return; }
+        Speech.Say(ModWords.Get("field.noroom", "No room here."), true);
     }
 
     /// <summary>
@@ -3699,197 +2186,21 @@ internal unsafe class FieldTracker
     /// (7 behaves like heavy rain — umbrellas out). Unverified values are
     /// logged but not spoken.
     /// </summary>
-    // ── Weather: the game's calendar is FIXED — the per-day table was found
-    // in init.bin @0x6A8E1 (2026-06-12) and ships as
-    // database/weather_calendar.json (index = game-day field = days since
-    // 2011-04-01; verified: Apr15=2 rainy, Apr17=0 clear vs user reports).
-    // Codes: 0 Clear · 1 Rainy · 2 Pouring rain · 3-8 post-rain specials
-    // (announced "Foggy" — fog follows rain in P4; winter ones may be snow,
-    // labels refined from play reports).
-    private static int[]? _weatherCalendar;
-
-    private static void LoadWeatherCalendar()
-    {
-        try
-        {
-            // RELEASE: bundled in the mod folder. DEV: the game's database folder.
-            string p = DataPath("weather_calendar.json");
-            if (File.Exists(p))
-            {
-                using var doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(p));
-                var arr = doc.RootElement.GetProperty("codes");
-                _weatherCalendar = new int[arr.GetArrayLength()];
-                int i = 0;
-                foreach (var v in arr.EnumerateArray()) _weatherCalendar[i++] = v.GetInt32();
-                Log($"[FieldTracker] weather calendar loaded ({_weatherCalendar.Length} days)");
-                return;
-            }
-            Log("[FieldTracker] weather_calendar.json not found");
-        }
-        catch (Exception ex) { Log($"[FieldTracker] weather calendar load failed: {ex.Message}"); }
-    }
+    // (2026-12-10, review 4 #10: the weather_calendar.json loader is gone; 2026-12-16 the sheet weather_schedule.json too —
+    // every weather line now comes from the game itself.)
 
     private string ReadWeatherName()
     {
-        // Weather from the validated full schedule by the CURRENT date — the SAME source the calendar
-        // uses, so the M-key now matches it exactly. The earlier "live" read (seg+0x04/+0x06) was WRONG:
-        // those fields are constant (always 1/0), not the weather, so the M-key was stuck on "Sunny".
-        // The real live-weather global is elsewhere and not worth chasing — the sheet is accurate.
-        return WeatherFromSheet(_lastGameDay);
+        // TODAY's weather from the game itself (plan 2026-12-11-live-state 3b, Haru: real data over sheets): the date
+        // panel's weather code + story flag 138 for fog, the game's own rule (Native/GameWeather). When that cannot be trusted
+        // right now (the panel shows another day, an unseen code such as the thunderstorm, no panel), the game's own calendar
+        // answers (GameWeatherCalendar: its per-day lookup, today's actual weather) — 2026-12-16, the sheet is gone.
+        string? live = Native.GameWeather.Today(LiveGameState.PanelDay(), LiveGameState.Weather(),
+                                         LiveGameState.Bit(Native.GameWeather.FogFlag), _lastGameDay);
+        return ModWords.Weather(live ?? GameWeatherCalendar.DayText(_lastGameDay) ?? "");   // the game's language (2026-12-29)
     }
-
-    // Validated per-day weather schedule (community sheet) — "month-day" -> name. Used as the M-key
-    // fallback for unmapped live codes; the calendar uses the same file directly. See weather_schedule.json.
-    private static System.Collections.Generic.Dictionary<string, string>? _weatherSched;
-    private static void LoadWeatherSched()
-    {
-        _weatherSched = new();
-        try
-        {
-            string p = DataPath("weather_schedule.json");
-            if (!System.IO.File.Exists(p)) { Log("[FieldTracker] weather_schedule.json not found"); return; }
-            using var doc = System.Text.Json.JsonDocument.Parse(System.IO.File.ReadAllText(p));
-            if (doc.RootElement.TryGetProperty("schedule", out var s))
-                foreach (var kv in s.EnumerateObject()) _weatherSched[kv.Name] = kv.Value.GetString() ?? "";
-            Log($"[FieldTracker] weather schedule loaded ({_weatherSched.Count} days)");
-        }
-        catch (Exception e) { Log($"[FieldTracker] weather schedule load failed: {e.Message}"); }
-    }
-    private static string WeatherFromSheet(int gameDay)
-    {
-        if (_weatherSched == null) LoadWeatherSched();
-        if (_weatherSched == null || gameDay <= 0) return "";
-        var date = _epoch.AddDays(gameDay);
-        return _weatherSched.TryGetValue($"{date.Month}-{date.Day}", out var w) ? w : "";
-    }
-
-    /// <summary>
-    /// F2: dumps raw values from both write-site structs to the log.
-    /// Use this to figure out which offsets contain day/period if the defaults are wrong.
-    /// </summary>
-    private void DumpStructs()
-    {
-        Log("[FieldTracker] === F2 STRUCT DUMP ===");
-
-        if (_segTimeDayPtr != null && *_segTimeDayPtr != null)
-        {
-            var seg = *_segTimeDayPtr;
-            var sb  = new System.Text.StringBuilder("[FieldTracker] Write-A (segTimeDayPtr) shorts:\n");
-            for (int i = 0; i < 16; i++)
-                sb.AppendLine($"  +{i * 2:D2} (index {i}): {*(short*)(seg + i * 2)}");
-            Log(sb.ToString());
-        }
-        else Log("[FieldTracker] Write-A: not found or null");
-
-        if (_segTimeLivePtr != null && *_segTimeLivePtr != null)
-        {
-            var seg = *_segTimeLivePtr;
-            var sb  = new System.Text.StringBuilder("[FieldTracker] Write-B (segTimeLivePtr) shorts:\n");
-            for (int i = 0; i < 16; i++)
-                sb.AppendLine($"  +{i * 2:D2} (index {i}): {seg[i]}");
-            Log(sb.ToString());
-        }
-        else Log("[FieldTracker] Write-B: not found or null");
-
-        Log("[FieldTracker] === END DUMP ===");
-        Speech.Say("Struct dump written to log.", true);
-    }
-
-    /// <summary>
-    /// F3: dumps 128 bytes (32 ints) from the segMisc struct.
-    /// Press away from NPC, then near NPC — compare logs to find which offset changes.
-    /// </summary>
-    private void DumpSegMisc()
-    {
-        Log("[FieldTracker] === F3 SEGMISC DUMP ===");
-        if (_segMiscPtr == null || *_segMiscPtr == null)
-        {
-            Log("[FieldTracker] segMiscPtr is null — not in field?");
-            Speech.Say("Seg misc not available.", true);
-            return;
-        }
-
-        var seg = *_segMiscPtr;
-        var sb  = new System.Text.StringBuilder("[FieldTracker] segMisc ints (128 * 4 = 512 bytes):\n");
-        for (int i = 0; i < 128; i++)
-            sb.AppendLine($"  +{i * 4:D3} (index {i:D3}): {seg[i]}");
-
-        Log(sb.ToString());
-        Log("[FieldTracker] === END F3 DUMP ===");
-        Speech.Say("Seg misc dump written to log.", true);
-    }
-
-    /// <summary>
-    /// Insert: collision mesh / scene dump. Based on Ghidra's FUN_14032B810
-    /// decompile: sub_obj+0x10e0 is an inline "scene" struct with 6 groups,
-    /// each holding up to 1 primary actor + 7 extra actors. Each actor may
-    /// have a collision mesh at actor+0xf60. This dump walks every collider
-    /// in the scene and follows the mesh chain for each.
-    /// </summary>
-    private unsafe void DumpCollisionMesh()
-    {
-        var (sub, ok) = GetSubObjPtr();
-        if (!ok) { Log("[FieldTracker] COLMESH | sub_obj not available"); return; }
-
-        float px = LivePlayerX, pz = LivePlayerZ;
-        Log($"[FieldTracker] === COLMESH DUMP === player=({px:F1},{pz:F1}) major={CurrentMajor} minor={CurrentMinor} sub_obj=0x{(ulong)sub:X}");
-
-        nint scene = sub + 0x10e0;
-        Log($"  scene @ 0x{(ulong)scene:X}");
-
-        // Accumulate min wall distance across ALL colliders in the scene.
-        // Also track the hit location per direction so we can eyeball which
-        // wall is responsible for each number.
-        float dN = float.PositiveInfinity, dS = float.PositiveInfinity;
-        float dE = float.PositiveInfinity, dW = float.PositiveInfinity;
-        float hNx = 0, hNz = 0, hSx = 0, hSz = 0, hEx = 0, hEz = 0, hWx = 0, hWz = 0;
-        int totalColliders = 0, totalTris = 0;
-
-        for (int group = 0; group < 6; group++)
-        {
-            nint groupBase = scene + group * 0x38;
-            if (!IsReadable(groupBase, 0x38)) continue;
-
-            nint primaryPtr = *(nint*)groupBase;
-            byte count1 = *(byte*)(scene + 0x32 + group * 0x38);
-            byte count2 = *(byte*)(scene + 0x33 + group * 0x38);
-
-            if (count1 > 0 && (ulong)primaryPtr > 0x10000UL && IsReadable(primaryPtr, 0x1000))
-            {
-                Log($"  group {group}: primary=0x{(ulong)primaryPtr:X} count1={count1} count2={count2}");
-                int tris = InspectCollider($"group{group}.primary", primaryPtr, px, pz,
-                    ref dN, ref dS, ref dE, ref dW,
-                    ref hNx, ref hNz, ref hSx, ref hSz, ref hEx, ref hEz, ref hWx, ref hWz);
-                totalColliders++;
-                totalTris += tris;
-            }
-
-            for (int slot = 0; slot < count2 && slot < 7; slot++)
-            {
-                nint extraSlot = scene + 8 + (group * 7 + slot) * 8;
-                if (!IsReadable(extraSlot, 8)) break;
-                nint extraPtr = *(nint*)extraSlot;
-                if ((ulong)extraPtr <= 0x10000UL || !IsReadable(extraPtr, 0x1000)) continue;
-                int tris = InspectCollider($"group{group}.extra[{slot}]", extraPtr, px, pz,
-                    ref dN, ref dS, ref dE, ref dW,
-                    ref hNx, ref hNz, ref hSx, ref hSz, ref hEx, ref hEz, ref hWx, ref hWz);
-                totalColliders++;
-                totalTris += tris;
-            }
-        }
-
-        Log($"  TOTAL: {totalColliders} colliders, {totalTris} wall triangles");
-        Log($"  FINAL WALL DISTANCES: N={F(dN)}  S={F(dS)}  E={F(dE)}  W={F(dW)}");
-        if (!float.IsPositiveInfinity(dN)) Log($"    N hit @ ({hNx:F0},{hNz:F0})");
-        if (!float.IsPositiveInfinity(dS)) Log($"    S hit @ ({hSx:F0},{hSz:F0})");
-        if (!float.IsPositiveInfinity(dE)) Log($"    E hit @ ({hEx:F0},{hEz:F0})");
-        if (!float.IsPositiveInfinity(dW)) Log($"    W hit @ ({hWx:F0},{hWz:F0})");
-        Log("[FieldTracker] === END COLMESH DUMP ===");
-        Speech.Say(
-            $"N {FSpoken(dN)}, S {FSpoken(dS)}, E {FSpoken(dE)}, W {FSpoken(dW)}", true);
-    }
-
-    private static string FSpoken(float v) => float.IsPositiveInfinity(v) ? "none" : ((int)v).ToString();
+    // (2026-12-16: the community sheet weather_schedule.json and its loader are gone — every day's weather is the game's own,
+    // GameWeatherCalendar; plan database/plans/2026-12-15-places-ledger.md "The weather, from the game".)
 
     /// <summary>
     /// Given a collider actor, log its key transform fields and follow +0xf60 to the mesh.
@@ -4194,22 +2505,6 @@ internal unsafe class FieldTracker
         return result;
     }
 
-    private static void DumpDoorCandidates()
-    {
-        var doors = DetectDoorsInScene();
-        if (doors == null) { Log("[Doors] no scene / no triangles"); return; }
-        float px = LivePlayerX, pz = LivePlayerZ;
-        Log($"[Doors] player at ({px:F1},{pz:F1}); {doors.Count} candidate(s):");
-        var sorted = doors.OrderBy(d => MathF.Sqrt((d.x - px) * (d.x - px) + (d.z - pz) * (d.z - pz))).ToList();
-        for (int i = 0; i < sorted.Count; i++)
-        {
-            float dx = sorted[i].x - px, dz = sorted[i].z - pz;
-            float dist = MathF.Sqrt(dx * dx + dz * dz);
-            Log($"  [{i}] ({sorted[i].x:F1},{sorted[i].z:F1})  width={sorted[i].width:F1}  d={dist:F1}");
-        }
-        Speech.Say($"{doors.Count} door candidate{(doors.Count == 1 ? "" : "s")} detected.", true);
-    }
-
     private static string F(float v) => float.IsPositiveInfinity(v) ? "∞" : v.ToString("F0");
 
     // ── [XformDump] — actor transform capture (2026-07-15, option B) ────────
@@ -4252,7 +2547,7 @@ internal unsafe class FieldTracker
                     if (!_xformSeen.Add(actor)) continue;   // each actor once
                     if (!IsReadable(actor + 0x330, 0x90)) continue;
                     var sb = new System.Text.StringBuilder();
-                    sb.Append($"[XformDump] actor=0x{(ulong)actor:X} m330=[");
+                    sb.Append($"[XformDump] actor=0x{(ulong)actor:X} m330=[");   // lang: id
                     for (int i = 0; i < 16; i++)
                         sb.Append($"{*(float*)(actor + 0x330 + i * 4):F2}{(i < 15 ? "," : "")}");
                     sb.Append($"] s3B0=({*(float*)(actor + 0x3b0):F2},{*(float*)(actor + 0x3b4):F2},{*(float*)(actor + 0x3b8):F2})");
@@ -4275,7 +2570,7 @@ internal unsafe class FieldTracker
                                     ushort i0 = *(ushort*)iBuf;
                                     nint va = vBuf + 0xC + i0 * 0x18;
                                     if (IsReadable(va, 12))
-                                        sb.Append($" g{gI} tris={fCnt} v0=({*(float*)va:F0},{*(float*)(va + 4):F0},{*(float*)(va + 8):F0})");
+                                        sb.Append($" g{gI} tris={fCnt} v0=({*(float*)va:F0},{*(float*)(va + 4):F0},{*(float*)(va + 8):F0})");   // lang: id
                                     break;
                                 }
                             }
@@ -5193,473 +3488,6 @@ internal unsafe class FieldTracker
     }
 
     /// <summary>
-    /// Decode the 6-group face-array layout at (meshData + 0x20..+0x30 stride 0x38).
-    /// For each group, report vertex/face counts and a sample of the first triangle.
-    /// </summary>
-    private static unsafe void DumpMeshFaceGroups(nint meshData)
-    {
-        for (int g = 0; g < 6; g++)
-        {
-            int stride = g * 0x38;
-            nint vBufAddr = meshData + 0x20 + stride;
-            nint fCntAddr = meshData + 0x28 + stride;
-            nint iBufAddr = meshData + 0x30 + stride;
-
-            if (!IsReadable(vBufAddr, 8) || !IsReadable(fCntAddr, 2) || !IsReadable(iBufAddr, 8))
-            {
-                Log($"  face-group {g}: not fully readable — stopping");
-                break;
-            }
-
-            nint vBuf = *(nint*)vBufAddr;
-            short fCnt = *(short*)fCntAddr;
-            nint iBuf = *(nint*)iBufAddr;
-
-            Log($"  face-group {g}: vBuf=0x{(ulong)vBuf:X}  fCnt={fCnt}  iBuf=0x{(ulong)iBuf:X}");
-
-            if (fCnt <= 0 || fCnt > 100000) continue;
-            if ((ulong)vBuf < 0x10000UL || (ulong)iBuf < 0x10000UL) continue;
-            if (!IsReadable(vBuf, 0x40) || !IsReadable(iBuf, 0x20)) continue;
-
-            // First face = 8 bytes = 4 u16 indices (?). Read first 3 as triangle verts.
-            ushort i0 = *(ushort*)iBuf;
-            ushort i1 = *(ushort*)(iBuf + 2);
-            ushort i2 = *(ushort*)(iBuf + 4);
-            ushort i3 = *(ushort*)(iBuf + 6);
-            Log($"    face[0] indices = ({i0}, {i1}, {i2}, {i3})");
-
-            // Vertex stride 0x18, xyz floats at +0xC.
-            for (int k = 0; k < 3; k++)
-            {
-                ushort idx = (ushort)(k == 0 ? i0 : (k == 1 ? i1 : i2));
-                nint vAddr = vBuf + 0xC + idx * 0x18;
-                if (!IsReadable(vAddr, 12))
-                {
-                    Log($"    vert[{idx}] unreadable");
-                    continue;
-                }
-                float vx = *(float*)vAddr;
-                float vy = *(float*)(vAddr + 4);
-                float vz = *(float*)(vAddr + 8);
-                Log($"    vert[{idx}] = ({vx:F2}, {vy:F2}, {vz:F2})");
-            }
-        }
-    }
-
-    /// <summary>
-    /// Dump `size` bytes as qwords with offsets. Skips all-zero rows for brevity.
-    /// </summary>
-    private static unsafe void DumpBytesLabeled(string label, nint ptr, int size)
-    {
-        if (!IsReadable(ptr, 16))
-        {
-            Log($"  {label} @0x{(ulong)ptr:X}: NOT READABLE");
-            return;
-        }
-        var sb = new System.Text.StringBuilder();
-        sb.AppendLine($"  {label} @0x{(ulong)ptr:X}:");
-        for (int off = 0; off < size; off += 16)
-        {
-            if (!IsReadable(ptr + off, 16)) break;
-            ulong q0 = *(ulong*)(ptr + off);
-            ulong q1 = *(ulong*)(ptr + off + 8);
-            if (q0 == 0 && q1 == 0) continue;
-            sb.AppendLine($"    +{off:X3}: {q0:X16} {q1:X16}");
-        }
-        Log(sb.ToString());
-    }
-
-    /// <summary>
-    /// Home: environment dump. Hunt for room-AABB data in structures near sub_obj
-    /// and fieldObj. Prints all plausible-coord floats from multiple regions and
-    /// highlights any 4-tuple that brackets the player's live X/Z — those are
-    /// candidate (xMin, xMax, zMin, zMax) room bounds we can wire into wall audio.
-    /// Press in the middle of a dungeon room. Compare across rooms to narrow down.
-    /// </summary>
-    private unsafe void DumpEnvironment()
-    {
-        var (sub, ok) = GetSubObjPtr();
-        if (!ok) { Log("[FieldTracker] ENV | sub_obj not available"); return; }
-
-        float px = LivePlayerX, pz = LivePlayerZ;
-        if (float.IsNaN(px) || float.IsNaN(pz))
-        {
-            Log("[FieldTracker] ENV | player position is NaN - aborting"); return;
-        }
-
-        Log($"[FieldTracker] === ENV DUMP === player=({px:F1},{pz:F1}) major={CurrentMajor} minor={CurrentMinor} sub_obj=0x{(ulong)sub:X}");
-
-        // 1) sub_obj itself — 0x200 bytes
-        DumpRegionForBounds("sub_obj", sub, 0x200, px, pz);
-
-        // 2) *(sub_obj + 0x10) — entities / position struct
-        if (IsReadable(sub + 0x10, 8))
-        {
-            nint p = *(nint*)(sub + 0x10);
-            if ((ulong)p > 0x10000UL && IsReadable(p, 0x200))
-                DumpRegionForBounds("*(sub+0x10)", p, 0x200, px, pz);
-        }
-
-        // 3) *(sub_obj + 0x18) — facing / orientation struct
-        if (IsReadable(sub + 0x18, 8))
-        {
-            nint p = *(nint*)(sub + 0x18);
-            if ((ulong)p > 0x10000UL && IsReadable(p, 0x200))
-                DumpRegionForBounds("*(sub+0x18)", p, 0x200, px, pz);
-        }
-
-        // 4) fieldObj itself — 0x400 bytes (larger, contains many child pointers)
-        if (_fieldObjPtr != null)
-        {
-            void* obj = *_fieldObjPtr;
-            nint fobj = (nint)obj;
-            if ((ulong)fobj > 0x10000UL && IsReadable(fobj, 0x400))
-            {
-                DumpRegionForBounds("fieldObj", fobj, 0x400, px, pz);
-
-                // Follow fieldObj pointers at likely offsets. Collision/room data is
-                // often stashed at a child ptr rather than inline.
-                int[] childOffsets = { 0x28, 0x80, 0xB0, 0xC0, 0xD8, 0x108, 0x158, 0x168,
-                                       0x1E8, 0x1F8, 0x258, 0x2E8, 0x378, 0x3A8, 0x3A0 };
-                foreach (int off in childOffsets)
-                {
-                    if (!IsReadable(fobj + off, 8)) continue;
-                    nint child = *(nint*)(fobj + off);
-                    if ((ulong)child < 0x10000UL || (ulong)child > 0x00007FFFFFFFFFFFUL) continue;
-                    if (!IsReadable(child, 0x100)) continue;
-                    DumpRegionForBounds($"*(fieldObj+0x{off:X2})", child, 0x200, px, pz);
-                }
-            }
-        }
-
-        Log("[FieldTracker] === END ENV DUMP ===");
-        Speech.Say("Environment dump written to log.", true);
-    }
-
-    /// <summary>
-    /// Dump every "plausible coord" float in [base, base+size), then hunt for
-    /// candidate bound tuples that bracket (px, pz) within a small sliding window.
-    /// A bound candidate = any pair of floats with (a &lt;= px &lt;= b) AND another
-    /// pair with (c &lt;= pz &lt;= d) within the same window.
-    /// </summary>
-    private static unsafe void DumpRegionForBounds(string label, nint basePtr, int size, float px, float pz)
-    {
-        int nFloats = size / 4;
-        float[] vals = new float[nFloats];
-        bool[] valid = new bool[nFloats];
-        int readFloats = 0;
-
-        for (int i = 0; i < nFloats; i++)
-        {
-            // Re-check each 0x400-byte boundary in case the region isn't fully mapped.
-            if ((i & 0x3FF) == 0 && !IsReadable(basePtr + i * 4, 4)) break;
-            float fval = *(float*)(basePtr + i * 4);
-            vals[i] = fval;
-            // Accept floats in a coord-ish range. Dungeon coords go up to ~30000.
-            valid[i] = !float.IsNaN(fval) && !float.IsInfinity(fval) &&
-                       MathF.Abs(fval) > 0.5f && MathF.Abs(fval) < 100000f &&
-                       fval != 1.0f && fval != -1.0f;
-            readFloats++;
-        }
-
-        var sb = new System.Text.StringBuilder();
-        sb.AppendLine($"[ENV] {label} (base=0x{(ulong)basePtr:X}, {readFloats} floats scanned) plausible floats:");
-        int shown = 0;
-        for (int i = 0; i < readFloats && shown < 100; i++)
-        {
-            if (!valid[i]) continue;
-            // Mark floats close to player coords or that look like bounds candidates.
-            string tag = "";
-            if (MathF.Abs(vals[i] - px) < 1.0f) tag = " <-- matches player X";
-            else if (MathF.Abs(vals[i] - pz) < 1.0f) tag = " <-- matches player Z";
-            sb.AppendLine($"    +{i * 4:X3}  {vals[i]:F2}{tag}");
-            shown++;
-        }
-
-        // Bracket hunt: sliding window of 16 floats (64 bytes).
-        // Within each window, look for a pair that brackets px AND a pair that brackets pz.
-        const int window = 16;
-        int candFound = 0;
-        var candSb = new System.Text.StringBuilder($"[ENV] {label} BOUND CANDIDATES (window=0x40):\n");
-        for (int start = 0; start + window <= readFloats && candFound < 12; start++)
-        {
-            int xMinIdx = -1, xMaxIdx = -1, zMinIdx = -1, zMaxIdx = -1;
-            // Find one float below px and one above px in the window.
-            for (int j = start; j < start + window; j++)
-            {
-                if (!valid[j]) continue;
-                if (vals[j] < px && vals[j] > px - 20000f)
-                {
-                    if (xMinIdx == -1 || vals[j] > vals[xMinIdx]) xMinIdx = j;
-                }
-                if (vals[j] > px && vals[j] < px + 20000f)
-                {
-                    if (xMaxIdx == -1 || vals[j] < vals[xMaxIdx]) xMaxIdx = j;
-                }
-                if (vals[j] < pz && vals[j] > pz - 20000f)
-                {
-                    if (zMinIdx == -1 || vals[j] > vals[zMinIdx]) zMinIdx = j;
-                }
-                if (vals[j] > pz && vals[j] < pz + 20000f)
-                {
-                    if (zMaxIdx == -1 || vals[j] < vals[zMaxIdx]) zMaxIdx = j;
-                }
-            }
-
-            if (xMinIdx != -1 && xMaxIdx != -1 && zMinIdx != -1 && zMaxIdx != -1)
-            {
-                // Skip if the four indices overlap (we need 4 distinct floats).
-                var indices = new[] { xMinIdx, xMaxIdx, zMinIdx, zMaxIdx };
-                bool distinct = indices.Length == indices.Distinct().Count();
-                if (!distinct) continue;
-
-                candSb.AppendLine(
-                    $"    window@+{start * 4:X3}: " +
-                    $"xMin=+{xMinIdx * 4:X3}({vals[xMinIdx]:F1}) " +
-                    $"xMax=+{xMaxIdx * 4:X3}({vals[xMaxIdx]:F1}) " +
-                    $"zMin=+{zMinIdx * 4:X3}({vals[zMinIdx]:F1}) " +
-                    $"zMax=+{zMaxIdx * 4:X3}({vals[zMaxIdx]:F1})");
-                candFound++;
-                // Skip forward to avoid dumping overlapping windows.
-                start += window / 2;
-            }
-        }
-
-        if (candFound > 0) sb.Append(candSb);
-        else sb.AppendLine($"[ENV] {label}: no bound candidates found");
-
-        Log(sb.ToString());
-    }
-
-    /// <summary>
-    /// F4: dumps 128 shorts (256 bytes) from the field object struct pointed to by _fieldObjPtr.
-    /// Press once FAR from any NPC, then press again NEAR an NPC.
-    /// Compare the two log dumps to find which offset(s) changed — that offset likely holds
-    /// the "near interactable" flag or NPC proximity state.
-    /// SAFE: checks pointer range before dereferencing.
-    /// </summary>
-    private unsafe void DumpFieldObject()
-    {
-        Log("[FieldTracker] === F4 FIELD OBJECT DUMP ===");
-
-        if (_fieldObjPtr == null)
-        {
-            Log("[FieldTracker] _fieldObjPtr: SigScan not found yet");
-            Speech.Say("Field object not found.", true);
-            return;
-        }
-
-        void* obj = *_fieldObjPtr;
-        ulong addr = (ulong)obj;
-
-        if (addr < 0x10000UL || addr > 0x0007FFFFFFFFFFFFUL)
-        {
-            Log($"[FieldTracker] _fieldObjPtr derefs to 0x{addr:X} — null or invalid");
-            Speech.Say("Field object null.", true);
-            return;
-        }
-
-        Log($"[FieldTracker] fieldObj = 0x{addr:X}");
-
-        // Dump fieldObj as 64 ints (256 bytes) — only non-zero entries
-        var sb = new System.Text.StringBuilder($"[FieldTracker] fieldObj ints (256 bytes, non-zero only):\n");
-        for (int i = 0; i < 64; i++)
-        {
-            int val = *(int*)((byte*)obj + i * 4);
-            if (val != 0)
-                sb.AppendLine($"  +{i * 4:D3}: {val,12}  0x{(uint)val:X8}");
-        }
-        Log(sb.ToString());
-
-        // Follow sub-pointer at fieldObj+0x48
-        nint subPtr = *(nint*)((byte*)obj + 0x48);
-        Log($"[FieldTracker] fieldObj+0x48 (sub-ptr) = 0x{(ulong)subPtr:X}");
-
-        if ((ulong)subPtr >= 0x10000UL && (ulong)subPtr <= 0x0007FFFFFFFFFFFFUL)
-        {
-            var sb2 = new System.Text.StringBuilder($"[FieldTracker] sub-object ints (256 bytes, non-zero only):\n");
-            for (int i = 0; i < 64; i++)
-            {
-                int val = *(int*)((byte*)subPtr + i * 4);
-                if (val != 0)
-                    sb2.AppendLine($"  +{i * 4:D3}: {val,12}  0x{(uint)val:X8}");
-            }
-            Log(sb2.ToString());
-
-            // Also show +0x08 specifically (the index/count candidate)
-            int sub8 = *(int*)((byte*)subPtr + 0x08);
-            Log($"[FieldTracker] sub+0x08 = {sub8}  (candidate: selected interactable index or count)");
-
-            // Follow every pointer-looking field in the first 0x100 of sub_obj
-            // and dump 2 KB (512 ints) at each target. Goal: find the real
-            // interactable array. Previous findings expected sub+0xA8 to hold
-            // this pointer, but in live dumps it was null — sub+0x10 and
-            // sub+0x18 hold plausible heap pointers, and sub+0x08=3 matches
-            // "3 people" for the test area, so the array is likely at +0x10.
-            int[] ptrCandidates = { 0x10, 0x18, 0x20, 0x28, 0x60, 0x68, 0x70, 0x80, 0xA8 };
-            foreach (int off in ptrCandidates)
-            {
-                nint cand = *(nint*)((byte*)subPtr + off);
-                ulong cu = (ulong)cand;
-                if (cu < 0x10000UL || cu > 0x0007FFFFFFFFFFFFUL)
-                {
-                    Log($"[FieldTracker] sub+0x{off:X2} -> 0x{cu:X}  (skip: null/invalid range)");
-                    continue;
-                }
-                // CRITICAL: slot may hold a float bit-pattern (e.g. sub+0x20 = 0x432324ED = 163.14f)
-                // that passes the range check but is not a real pointer. Dereferencing crashes with
-                // AccessViolationException which cannot be caught on .NET 9 — the process dies.
-                // VirtualQuery is the only safe way to verify the address is mapped committed memory.
-                if (!IsReadable(cand, 4))
-                {
-                    Log($"[FieldTracker] sub+0x{off:X2} -> 0x{cu:X}  (skip: not mapped — likely float/int data, not a ptr)");
-                    continue;
-                }
-                Log($"[FieldTracker] sub+0x{off:X2} -> 0x{cu:X}  (following, 2 KB)");
-
-                const int kInts = 512;  // 2 KB
-                int[] vals = new int[kInts];
-                byte* lp = (byte*)cand;
-                int readCount = 0;
-                // Walk page-by-page — re-check each 4 KB boundary. This covers the case where
-                // the first page is mapped but the struct spans into an unmapped region.
-                for (int i = 0; i < kInts; i++)
-                {
-                    if ((i & 0x3FF) == 0 && !IsReadable(cand + i * 4, 4)) break;
-                    vals[i] = *(int*)(lp + i * 4);
-                    readCount++;
-                }
-
-                int nonZero = 0;
-                var sbC = new System.Text.StringBuilder($"[FieldTracker] sub+0x{off:X2} non-zero + coord-float entries:\n");
-                for (int i = 0; i < readCount; i++)
-                {
-                    int ival   = vals[i];
-                    if (ival == 0) continue;
-                    float fval = BitConverter.Int32BitsToSingle(ival);
-                    string floatStr = "";
-                    if (LooksLikeCoord(fval))
-                    {
-                        floatStr = $"  << float: {fval:F3}";
-                        if (i + 1 < readCount)
-                        {
-                            float fn = BitConverter.Int32BitsToSingle(vals[i + 1]);
-                            if (LooksLikeCoord(fn))
-                                floatStr += $"   (pair +{(i+1)*4:D4}: {fn:F3})";
-                        }
-                    }
-                    string enumStr = (ival >= 0 && ival <= 20) ? "  [small-int]" : "";
-                    sbC.AppendLine($"    +{i*4:D4} (idx {i:D3}): {ival,12}  0x{(uint)ival:X8}{enumStr}{floatStr}");
-                    nonZero++;
-                    if (nonZero >= 120) { sbC.AppendLine("    (...truncated at 120 non-zero)"); break; }
-                }
-                Log(sbC.ToString());
-
-                // Stride probe at this candidate: does +0 repeat as a small int at regular strides?
-                int[] strides = { 0x10, 0x20, 0x40, 0x80, 0x100, 0x200 };
-                var sbS = new System.Text.StringBuilder($"[FieldTracker] sub+0x{off:X2} stride probe:\n");
-                foreach (int stride in strides)
-                {
-                    int si = stride / 4;
-                    if (si * 3 >= readCount) continue;
-                    int t0 = vals[0], t1 = vals[si], t2 = vals[si * 2], t3 = vals[si * 3];
-                    bool allSmall = t0 >= 0 && t0 <= 20 && t1 >= 0 && t1 <= 20
-                                 && t2 >= 0 && t2 <= 20 && t3 >= 0 && t3 <= 20;
-                    sbS.AppendLine($"    stride 0x{stride:X3} -> +0={t0} +{stride:X}={t1} +{stride*2:X}={t2} +{stride*3:X}={t3} {(allSmall ? "<<< type-like" : "")}");
-                }
-                Log(sbS.ToString());
-            }
-
-            // sub+0x08 context: earlier thought to be selected index; if it is the
-            // entry count for sub+0x10 (area had 3 NPCs → sub+0x08=3 in last dump),
-            // log both together so the relationship is obvious.
-            int selCount = *(int*)((byte*)subPtr + 0x08);
-            Log($"[FieldTracker] NOTE: sub+0x08={selCount} (if this matches 'people count' for the area, sub+0x10 is likely the NPC array base)");
-        }
-
-        Log("[FieldTracker] === END F4 DUMP ===");
-        Speech.Say("Field object dump written to log.", true);
-    }
-
-    /// <summary>
-    /// F5: dumps the NPC object array and first NPC struct bytes.
-    /// Press ONCE far from any NPC (no CHECK!!), then ONCE near an NPC (CHECK!! visible).
-    /// Compare — the field that changes inside the NPC struct is the "player nearby" flag.
-    ///
-    /// 0x1411AB330 holds 11 pointer-slots to NPC objects (heap, each 0x90 bytes).
-    /// We dump slots + the first valid struct's 144 bytes (as 36 ints).
-    /// Also: F3 dumps the full segMisc struct (512 bytes) for the same comparison.
-    /// </summary>
-    private static void DumpInteractionCandidates()
-    {
-        Log("[FieldTracker] === F5 INTERACTION CANDIDATES DUMP ===");
-
-        // ── Entity chain (from Ghidra analysis of fieldObjPtr write site) ─────────
-        // Code at 0x1402CDB0D does:
-        //   rax = *_segMiscPtr        (segMisc struct)
-        //   rbp = *(rax + 8)          (pointer at segMisc[+8])
-        //   rbp = *(rbp + 0xa0)       (entity/actor struct pointer)
-        // Reads from entity: +0x164 float, +0x170 sub-ptr, +0x178 8-bytes, +0x184 speed float
-        // One of +0x10..+0x160 likely holds the X, Y, Z world position.
-        if (_segMiscPtr != null && *_segMiscPtr != null)
-        {
-            var segMiscBase = (byte*)(*_segMiscPtr);
-            long objAVal = *(long*)(segMiscBase + 8);
-            ulong objA = (ulong)objAVal;
-            Log($"[FieldTracker] segMisc+8 (objA ptr) = 0x{objA:X}");
-
-            if (objA >= 0x10000UL && objA <= 0x0007FFFFFFFFFFFFUL)
-            {
-                // Dump objA struct itself (1024 bytes) — this is the PARENT object.
-                // Looking for player X/Z position offsets that change when walking.
-                {
-                    var sb = new System.Text.StringBuilder();
-                    byte* op = (byte*)objA;
-                    sb.AppendLine($"[FieldTracker] objA struct at 0x{objA:X} (1024 bytes, int + float):");
-                    for (int i = 0; i < 256; i++)
-                    {
-                        int   ival = *(int*)  (op + i * 4);
-                        float fval = *(float*)(op + i * 4);
-                        string floatStr = LooksLikeCoord(fval) ? $"  << float: {fval:F3}" : "";
-                        if (ival != 0)
-                            sb.AppendLine($"  +{i * 4:D4} (idx {i:D3}): {ival,12}  0x{(uint)ival:X8}{floatStr}");
-                    }
-                    Log(sb.ToString());
-                }
-
-                long entityVal = *(long*)((byte*)objA + 0xa0);
-                ulong entity = (ulong)entityVal;
-                Log($"[FieldTracker] objA+0xa0 (entity/map-desc ptr) = 0x{entity:X}");
-            }
-            else Log($"[FieldTracker] objA ptr invalid: 0x{objA:X}");
-        }
-        else Log("[FieldTracker] _segMiscPtr not ready");
-
-        // ── Global range around NPC array ─────────────────────────────────────────
-        Log("[FieldTracker] Global range 0x1411AB200..0x1411AB600 (128 ints):");
-        {
-            var sb = new System.Text.StringBuilder();
-            int* g = (int*)0x1411AB200L;
-            for (int i = 0; i < 128; i++)
-            {
-                int val = g[i];
-                if (val != 0)
-                    sb.AppendLine($"  +{i * 4:D3} [0x{0x1411AB200 + i * 4:X}]: {val}  0x{(uint)val:X8}");
-            }
-            Log(sb.Length > 0 ? sb.ToString() : "  (all zero)");
-        }
-
-        Log("[FieldTracker] === END F5 DUMP ===");
-        Speech.Say("Interaction dump written to log.", true);
-    }
-
-    private static unsafe void ReadAndLog(string label, int* addr)
-    {
-        // All these addresses are in P4G's data section (ASLR disabled), safe to read directly
-        Log($"[FieldTracker] {label} = {*addr}");
-    }
-
-    /// <summary>
     /// F6: toggles live NPC struct monitor. While active, polls all 11 NPC slots every 100ms
     /// and logs immediately when any int value changes. Walk near/far NPCs to see what flips.
     /// Also monitors the segMisc struct for changes.
@@ -5715,7 +3543,7 @@ internal unsafe class FieldTracker
                             if (cur[i] != prev[i])
                             {
                                 float fNew = BitConverter.Int32BitsToSingle(cur[i]);
-                                string floatStr = LooksLikeCoord(fNew) ? $"  << float: {fNew:F3}" : "";
+                                string floatStr = LooksLikeCoord(fNew) ? $"  << float: {fNew:F3}" : "";   // lang: id
                                 Log($"[NpcMon] slot[{slot}] +{i*4:D3} (idx {i:D2}) CHANGED: {prev[i]} → {cur[i]}  (0x{(uint)prev[i]:X8} → 0x{(uint)cur[i]:X8}){floatStr}");
                             }
                         }
@@ -5737,7 +3565,7 @@ internal unsafe class FieldTracker
                             if (curChar[i] != prevChar[i])
                             {
                                 float fNew = BitConverter.Int32BitsToSingle(curChar[i]);
-                                string floatStr = LooksLikeCoord(fNew) ? $"  << float: {fNew:F3}" : "";
+                                string floatStr = LooksLikeCoord(fNew) ? $"  << float: {fNew:F3}" : "";   // lang: id
                                 Log($"[NpcMon] charObj +{i*4:D3} (idx {i:D2}) CHANGED: {prevChar[i]} → {curChar[i]}  (0x{(uint)prevChar[i]:X8} → 0x{(uint)curChar[i]:X8}){floatStr}");
                             }
                         }
@@ -5805,7 +3633,7 @@ internal unsafe class FieldTracker
                                 if (curEnt[i] != prevEntity[i])
                                 {
                                     float fNew = BitConverter.Int32BitsToSingle(curEnt[i]);
-                                    string floatStr = LooksLikeCoord(fNew) ? $"  << float: {fNew:F3}" : "";
+                                    string floatStr = LooksLikeCoord(fNew) ? $"  << float: {fNew:F3}" : "";   // lang: id
                                     Log($"[NpcMon] objA +{i*4:D4} (idx {i:D3}) CHANGED: {prevEntity[i]} → {curEnt[i]}  (0x{(uint)prevEntity[i]:X8} → 0x{(uint)curEnt[i]:X8}){floatStr}");
                                 }
                             }
@@ -5830,7 +3658,7 @@ internal unsafe class FieldTracker
 
     // ── Win32 ─────────────────────────────────────────────────────────────
 
-    private static bool IsKeyDown(int vKey) => (GetAsyncKeyState(vKey) & 0x8000) != 0;
+    private static bool IsKeyDown(int vKey) => Input.Keys.Down(vKey);
 
     [DllImport("user32.dll")]
     private static extern short GetAsyncKeyState(int vKey);
@@ -5969,7 +3797,7 @@ internal unsafe class FieldTracker
         [(8, 5)]  = (57,  "Chinese Diner Aiya"),
         [(8, 6)]  = (55,  "Shiroku Store"),
         [(11, 2)] = (112, "Croco Fur"),
-        // places the game has no label for (English only)
+        // places the game has no label for: the mod's own words (Unlabeled, every language — Haru 12-30: "Choose where to go" was English)
         [(1, 1)]  = (0,   "Choose where to go"),      // the travel stop picker (user request: a prompt)
         [(6, 9)]  = (0,   "Yasogami High field"),
         [(9, 3)]  = (0,   "Junes grocery department"),
@@ -5978,14 +3806,29 @@ internal unsafe class FieldTracker
         [(17, 7)] = (0,   "Hot springs"),
     };
 
+    /// <summary>A place the game has no label for, in the mod's own words (2026-12-30: they were English in every language).</summary>
+    private static string? Unlabeled(int major, int minor) => (major, minor) switch
+    {
+        (1, 1) => ModWords.Get("area.choose_destination", "Choose where to go"),
+        (6, 9) => ModWords.Get("area.school_field", "Yasogami High field"),
+        (9, 3) => ModWords.Get("area.junes_grocery", "Junes grocery department"),
+        (10, 3) => ModWords.Get("area.road_to_school", "Road to school"),
+        (17, 3) => ModWords.Get("area.station", "Yasoinaba Station"),
+        (17, 7) => ModWords.Get("area.hot_springs", "Hot springs"),
+        _ => null,
+    };
+
     /// <summary>The map's name, or "" when the game has none for it (nothing is spoken).</summary>
     private static string TownAreaName(int major, int minor)
     {
         if (!_townAreaNames.TryGetValue((major, minor), out var e)) return "";
-        string name = (e.label > 0 ? Native.Text.GameText.FieldLabel(e.label) : null) ?? e.english;
-        if (Native.Text.GameText.LanguageId is 1 or <= 0)
+        if (e.label == 0 && Unlabeled(major, minor) is { } own) return own;
+        string? gameLabel = e.label > 0 ? Native.Text.GameText.FieldLabel(e.label) : null;
+        string name = gameLabel ?? e.english;
+        // English text only: the game's English label, or our English fallback (review 4, #12 — 0 is Japanese).
+        if (Native.Text.GameText.LanguageId == 1 || gameLabel == null)
         {
-            name = name.Replace("Mountian", "Mountain");
+            name = name.Replace("Mountian", "Mountain");   // lang: English
             if (major == 10 && minor == 2) name += ", riverbank";
         }
         return name;
@@ -6010,21 +3853,22 @@ internal unsafe class FieldTracker
     /// Names come from the in-binary string table at 0x140931940+ — the
     /// game indexes into it for the on-screen banner.
     /// </summary>
-    private static readonly Dictionary<(int major, int minor), string> _confirmedAreaNames = new()
+    // Each with its floor id: the name said is the game's own for that id in its language (2026-12-29), the English the fallback.
+    private static readonly Dictionary<(int major, int minor), (int Id, string English)> _confirmedAreaNames = new()
     {
-        [(23, 1)] = "Yukiko's Castle, Gate",
-        [(23, 3)] = "Yukiko's Castle 2F",
-        [(40, 0)] = "Yukiko's Castle 1F",
-        [(20, 1)] = "Entrance", // TV-world hub entrance (user-confirmed 2026-06-14)
+        [(23, 1)] = (5, "Yukiko's Castle, Gate"),
+        [(23, 3)] = (7, "Yukiko's Castle 2F"),
+        [(40, 0)] = (6, "Yukiko's Castle 1F"),
+        [(20, 1)] = (1, "Entrance"), // TV-world hub entrance (user-confirmed 2026-06-14)
     };
 
     private static string GetDungeonAreaName(int major, int minor)
     {
-        if (_confirmedAreaNames.TryGetValue((major, minor), out var name))
-            return name;
+        if (_confirmedAreaNames.TryGetValue((major, minor), out var known))
+            return OverrideName(known);
 
         // battle majors (per-dungeon, 240-249) = battle; callers normally handle it but include for clarity
-        if (IsBattleMajor(major)) return $"Battle (floor {minor})";
+        if (IsBattleMajor(major)) return $"Battle (floor {minor})";   // lang: English
 
         // Unknown dungeon floor: the game itself shows "???" on screen for these
         // (hidden/mystery floors), so match it instead of speaking a major/minor
@@ -6042,31 +3886,33 @@ internal unsafe class FieldTracker
 
     // SCRIPTED floors the user wants announced by their DISTINCT name (not the stripped dungeon
     // name) — so a recognisable fixed-layout floor is identifiable by ear. Keyed (major,minor).
-    private static readonly Dictionary<(int, int), string> _floorNameOverrides = new()
+    // 2026-12-29: each carries its FIXED floor id — the name said is the game's own for that id (GameText.FloorName, the game's
+    // language); the English is only the fallback.
+    private static readonly Dictionary<(int, int), (int Id, string English)> _floorNameOverrides = new()
     {
-        [(61, 2)] = "Steamy Bathhouse, Bath number 3",   // scripted Bathhouse floor (events recorded)
-        [(61, 3)] = "Steamy Bathhouse, Bath number 7",   // next scripted floor (user-confirmed 2026-06-27)
+        [(61, 2)] = (23, "Steamy Bathhouse, Bath number 3"),   // scripted Bathhouse floor (events recorded)
+        [(61, 3)] = (27, "Steamy Bathhouse, Bath number 7"),   // next scripted floor (user-confirmed 2026-06-27)
         // Dungeon ENTRANCE/GATE floors (reached from the TV hub, major 20 → 23/24/25 minor 1). The game
         // gives each a distinct name; the generic banner-strip/dungeon fallback mangled them (Yukiko lost
         // its ", Gate"; the Bathhouse changing area scanned empty → "Steamy Bathhouse"). User-confirmed
         // from on-screen banners 2026-07-02.
-        [(23, 1)] = "Yukiko's Castle, Gate",
-        [(24, 1)] = "Bathhouse, Changing Area",
-        [(25, 1)] = "Marukyu Striptease Seats",
-        [(26, 1)] = "Void Quest Title Screen",   // on-screen name (user screenshot 2026-07-06); without
+        [(23, 1)] = (5, "Yukiko's Castle, Gate"),
+        [(24, 1)] = (20, "Bathhouse, Changing Area"),
+        [(25, 1)] = (40, "Marukyu Striptease Seats"),
+        [(26, 1)] = (60, "Void Quest Title Screen"),   // on-screen name (user screenshot 2026-07-06); without
                                                  // it the banner scan leaked Marukyu's stale banner here
-        [(26, 2)] = "Void Quest Endgame",        // final floor (floor id 70) — the game names it "Endgame",
+        [(26, 2)] = (70, "Void Quest Endgame"),        // final floor (floor id 70) — the game names it "Endgame",
                                                  // NOT "Chapter 10" as the id formula would give (user 2026-07-08)
-        [(27, 1)] = "Secret Laboratory Entrance",// on-screen name (user screenshot 2026-07-10, floor id 80);
+        [(27, 1)] = (80, "Secret Laboratory Entrance"),// on-screen name (user screenshot 2026-07-10, floor id 80);
                                                  // first visit leaked a stale Yukiko banner → "???" without it
-        [(28, 1)] = "Heaven, Pearly Gates",      // on-screen name (user screenshot 2026-07-11, floor id 100);
+        [(28, 1)] = (100, "Heaven, Pearly Gates"),      // on-screen name (user screenshot 2026-07-11, floor id 100);
                                                  // same stale-Yukiko-banner leak on first entry without it
-        [(21, 1)] = "Desolate Bedroom",          // Magatsu Inaba ENTRANCE (user screenshot 2026-07-24, floor
+        [(21, 1)] = (120, "Desolate Bedroom"),          // Magatsu Inaba ENTRANCE (user screenshot 2026-07-24, floor
                                                  // id 120 = base); its banner scans a stale "Yukiko's Castle,
                                                  // Gate" → would be "???" without this override.
-        [(31, 1)] = "Grave of Hollow Memories",  // Hollow Forest ENTRANCE/lobby (user screenshot + live read
+        [(31, 1)] = (160, "Grave of Hollow Memories"),  // Hollow Forest ENTRANCE/lobby (user screenshot + live read
                                                  // 2026-07-27, floor id 160 = base).
-        [(30, 2)] = "Ashihara Nakatsu",          // FINAL DUNGEON entrance (2026-08-03, live: major 30 minor 2,
+        [(30, 2)] = (140, "Ashihara Nakatsu"),          // FINAL DUNGEON entrance (2026-08-03, live: major 30 minor 2,
                                                  // floor id 140 = base 8 — the slot that sat as "???" since the
                                                  // id spaces were mapped). Name from the game's own string
                                                  // table @0x930C68, matching the on-screen banner.
@@ -6074,8 +3920,8 @@ internal unsafe class FieldTracker
         // Magatsu entry). Both minors' banners exist but the anti-leak rule rejects them (major 22
         // is unmapped), so both read "???" (user screenshots + log 2026-07-30). Banner-draw timing
         // in the log: the store's banner drew on ENTERING minor 2 → street = 1, store = 2.
-        [(22, 1)] = "Twisted Shopping District", // the street outside Konishi Liquors
-        [(22, 2)] = "Former Konishi Liquors",    // the store interior (the December elevator is here)
+        [(22, 1)] = (3, "Twisted Shopping District"), // the street outside Konishi Liquors
+        [(22, 2)] = (4, "Former Konishi Liquors"),    // the store interior (the December elevator is here)
     };
 
     /// <summary>
@@ -6097,6 +3943,9 @@ internal unsafe class FieldTracker
     // slot: no major maps to did 8 yet (spoiler rule), so the value is never read.
     // Base 160 = Hollow Forest (live 2026-07-27: lobby 31/1 = id 160, floor 1 = 69/4 = id 161).
     private static readonly int[] FloorIdBases = { 5, 20, 40, 60, 80, 100, 120, 140, 160 };
+
+    /// <summary>An override's name: the game's own for its floor id, else its English.</summary>
+    private static string OverrideName((int Id, string English) o) => Native.Text.GameText.FloorName(o.Id) ?? o.English;
     private static readonly string[] DungeonDisplayNames =
     {
         "Yukiko's Castle", "Steamy Bathhouse", "Marukyu Striptease", "Void Quest",
@@ -6168,6 +4017,17 @@ internal unsafe class FieldTracker
         _ => 0,
     };
 
+    /// <summary>PLACES (dungeon floors, 2026-12-16): the dungeon (1-9) and the floor number (1+) the hero stands on, from the
+    /// real floor id through <see cref="p4g64.accessibility.Native.DungeonFloor.TryFloor"/> (the bases, the id inference and the SAME spoiler caps as the
+    /// floor names — review 12-16 important 2). False off a maze or scripted floor; a lobby is floor 0, which is not a floor.</summary>
+    internal static bool TryDungeonFloor(out int dungeon, out int floor)
+    {
+        dungeon = floor = 0;
+        int major = CurrentMajor;
+        if (major < 21 || major > 69) return false;
+        return p4g64.accessibility.Native.DungeonFloor.TryFloor(DungeonIndexOf(major), DungeonFloorId(), out dungeon, out floor);
+    }
+
     /// <summary>The GAME's floor name from a floor id, matching the on-screen
     /// banners (user screenshots 2026-07-06): "Yukiko's Castle 1F", "Steamy
     /// Bathhouse, Bath #N", "Marukyu Striptease 1F", "Void Quest Chapter 1".
@@ -6191,21 +4051,26 @@ internal unsafe class FieldTracker
         if (did < 1 || did > FloorIdBases.Length) return false;
         int floor = id - FloorIdBases[did - 1];
         if (floor < 1 || floor > 29) return false;
+        // THE GAME'S OWN NAME first (2026-12-29, Haru: field areas read as the game): the banner's words in the game's language, by the
+        // real floor id. The spoiler rule stays: Yomotsu's ids past Path 9 (150-158, reused by scripted scenes) are "???" whatever the
+        // table holds (it names 150-153 Path 10-13). The English formulas below are the fallback (the table unreadable).
+        if (!(did == 8 && floor > 9) && Native.PlaceEntry.FloorIdInDungeon(FloorIdBases, did, id)   // never another dungeon's name (review 12-29)
+            && Native.Text.GameText.FloorName(id) is { } game) { name = game; return true; }
         name = did switch
         {
-            1 => $"Yukiko's Castle {floor}F",
-            2 => $"Steamy Bathhouse, Bath number {floor}",
-            3 => $"Marukyu Striptease {floor}F",
-            4 => $"Void Quest Chapter {floor}",
-            5 => $"Secret Laboratory B{floor}F",   // basement floors (on-screen "Secret Laboratory B1F", 2026-07-10)
-            6 => $"Heaven, Paradise number {floor}", // on-screen "Heaven, Paradise #1" (2026-07-11); "#" spoken as "number" (the Bath #N precedent)
+            1 => $"Yukiko's Castle {floor}F",   // lang: English
+            2 => $"Steamy Bathhouse, Bath number {floor}",   // lang: English
+            3 => $"Marukyu Striptease {floor}F",   // lang: English
+            4 => $"Void Quest Chapter {floor}",   // lang: English
+            5 => $"Secret Laboratory B{floor}F",   // basement floors (on-screen "Secret Laboratory B1F", 2026-07-10) ; lang: English
+            6 => $"Heaven, Paradise number {floor}", // on-screen "Heaven, Paradise #1" (2026-07-11); "#" spoken as "number" (the Bath #N precedent) ; lang: English
             // Dungeon 7 = Magatsu, ONE floor-id space (base 120) spanning TWO on-screen sections that
             // share majors 21/29/46/66 (live 2026-07-24, user-confirmed full layout): 3 "Magatsu Inaba"
             // floors = id 121, 122, and the FINAL boss floor id 129 (major 29); 6 "Magatsu Mandala World
             // {n}" floors = id 123-128 (World 1 = id 123). So ONLY 123-128 are Mandala; everything else in
             // range (incl. the id-129 boss floor that loops back to the base name) = "Magatsu Inaba".
             // Entrance id 120 = "Desolate Bedroom" via its _floorNameOverrides key.
-            7 => (id >= 123 && id <= 128) ? $"Magatsu Mandala World {id - 122}" : "Magatsu Inaba",
+            7 => (id >= 123 && id <= 128) ? $"Magatsu Mandala World {id - 122}" : "Magatsu Inaba",   // lang: English
             // Dungeon 8 = YOMOTSU HIRASAKA, the FINAL dungeon (2026-08-03, live: entrance
             // major 30 minor 2 = floor id 140 = base). 19 floors, on-screen "Yomotsu Hirasaka
             // Path 1..19" (the game's own strings @0x930C98+; its portal menu lists "Continue
@@ -6215,7 +4080,7 @@ internal unsafe class FieldTracker
             // are reused by SCRIPTED scenes — the game's opening dream sits on id 159 and its
             // screen shows "???" — so speak "???" too, never the dungeon's name (spoiler,
             // user-caught 2026-09-04).
-            8 when floor <= 9 => $"Yomotsu Hirasaka, Path {floor}",
+            8 when floor <= 9 => $"Yomotsu Hirasaka, Path {floor}",   // lang: English
             8 => "???",
             // Dungeon 9 = Hollow Forest: 10 fixed floors, each with a unique on-screen
             // "Memories of ___" name (no dungeon prefix, no floor number on screen).
@@ -6246,12 +4111,39 @@ internal unsafe class FieldTracker
         // generic "Chapter N" id formula — even when a stair change (not the area
         // handler) is what surfaced this floor.
         string name;
-        if (_floorNameOverrides.TryGetValue((major, CurrentMinor), out var ov)) name = ov;
+        if (_floorNameOverrides.TryGetValue((major, CurrentMinor), out var ov)) name = OverrideName(ov);
         else if (!TryFloorIdName(major, id, out name)) return;
         _lastDungeonFloorName = name;
         _lastDungeonFloorMajor = major;
         Log($"[FieldTracker] floor change (watch) id={id} -> \"{name}\"");
-        Speech.Say(name, true);
+        SayAreaWhenWalking(name, major, CurrentMinor);   // a stair change: when the hero can walk again (2026-12-29)
+    }
+
+    private static int _areaSayGen;   // SayAreaWhenWalking: a newer name replaces one still waiting
+
+    /// <summary>An area's name, said when the hero can WALK there (Haru 2026-12-29: "the description / the name for a place when you
+    /// go inside doesn't read when you [are] able to walk, it loads a little"): it was said the moment the area changed — during the
+    /// loading fade, apart from its description, which already waits for the walk. Now both come at the walk: the name, then the place
+    /// description (its object flags settle 0.7 s). Waits on its own thread for the game's free walk (PlaceDescriber.HeroWalksFree), through
+    /// an arrival scene too (10 min cap); dropped when the area changes first (a newer name is coming); an area with no floor to walk (a shop, the Velvet Room) says
+    /// it at once.</summary>
+    private static void SayAreaWhenWalking(string name, int major, int minor)
+    {
+        if (string.IsNullOrEmpty(name)) return;
+        int gen = Interlocked.Increment(ref _areaSayGen);   // a newer name replaces one still waiting
+        new Thread(() =>
+        {
+            // no game data for this area: its floor cannot be judged — said at once, the old way (review 12-29 #1)
+            bool knowable = Native.GameData.Path($"field\\pack\\f{major:000}_{minor:000}.arc") != null;   // lang: id
+            long until = Environment.TickCount64 + 600000;   // a long arrival scene still ends in its name (10 min cap)
+            while (Environment.TickCount64 < until)
+            {
+                if (CurrentMajor != major || CurrentMinor != minor || gen != Volatile.Read(ref _areaSayGen)) return;
+                if (Native.PlaceEntry.AreaNameNow(knowable, knowable && Describe.PlaceDescriber.NoWalkFloor(major, minor),
+                                                  InAreaTransition, Describe.PlaceDescriber.HeroWalksFree())) { Speech.Say(name, false); return; }   // queued: the load's date line is not cut
+                Thread.Sleep(50);
+            }
+        }) { IsBackground = true, Name = "AreaNameWhenWalking" }.Start();
     }
 
     private void ResolveAndAnnounceFloor(int major, int minor, string? prev)
@@ -6259,8 +4151,9 @@ internal unsafe class FieldTracker
         try
         {
             // Verbatim name for a recognised scripted floor wins over the banner/dungeon name.
-            if (_floorNameOverrides.TryGetValue((major, minor), out var fixedName))
+            if (_floorNameOverrides.TryGetValue((major, minor), out var fixedEntry))
             {
+                string fixedName = OverrideName(fixedEntry);
                 // Latch the settled floor id so WatchFloorId doesn't re-announce the
                 // generic "Chapter N"/"Bath number N" name over this override.
                 int oid = DungeonFloorId();
@@ -6268,7 +4161,7 @@ internal unsafe class FieldTracker
                 if (oid > 0) _floorIdAnnounced = oid;
                 _lastDungeonFloorName = fixedName; _lastDungeonFloorMajor = major;
                 Log($"[FieldTracker] Area resolved -> major={major} minor={minor}: override \"{fixedName}\"");
-                Speech.Say(fixedName, true);
+                SayAreaWhenWalking(fixedName, major, minor);
                 return;
             }
 
@@ -6290,7 +4183,7 @@ internal unsafe class FieldTracker
                             _floorIdAnnounced = id;
                             _lastDungeonFloorName = fname; _lastDungeonFloorMajor = major;
                             Log($"[FieldTracker] Area resolved -> major={major} minor={minor}: floor id={id} -> \"{fname}\"");
-                            Speech.Say(fname, true);
+                            SayAreaWhenWalking(fname, major, minor);
                             return;
                         }
                         Log($"[FieldTracker] floor id={id} unmapped for major {major} — banner fallback");
@@ -6342,7 +4235,7 @@ internal unsafe class FieldTracker
             _lastDungeonFloorName = name;
             _lastDungeonFloorMajor = major;
             Log($"[FieldTracker] Area resolved -> major={major} minor={minor}: banner=\"{banner}\" -> \"{name}\"");
-            Speech.Say(name, true);
+            SayAreaWhenWalking(name, major, minor);
         }
         catch (System.Exception ex) { Log($"[FieldTracker] floor scan error: {ex.Message}"); }
     }
@@ -6375,7 +4268,6 @@ internal unsafe class FieldTracker
         return d > 0 && i == t.Length - 1 && t[i] == 'F';
     }
 
-
     /// <summary>
     /// Time period names confirmed by F2 struct dump (April 16 Evening save):
     ///   struct +02 = 5 when game shows "Evening" → period 5 = Evening ✓
@@ -6383,18 +4275,22 @@ internal unsafe class FieldTracker
     /// Others are best guesses — press F2 and compare struct +02 value against
     /// whatever the game's top-right header shows to verify each one.
     /// </summary>
-    private static string GetTimeName(short period) => period switch
+    /// <summary>The prompt bar's word as each language draws it (camp.arc k_19: "CHECK!!" in English letters in JP / KR / TC / SC;
+    /// INSPECTER, ÜBERPRÜFEN, ESAMINA, OBSERVAR — 2026-12-29), the game's own label after it.</summary>
+    internal static string CheckWord => ScreenWords.Get("check.word", "Check");
+
+    internal static string GetTimeName(short period) => period switch
     {
-        0 => "Early Morning",
-        1 => "Morning",
-        2 => "Lunchtime",
-        3 => "Daytime",     // USER-CONFIRMED in-game label 2026-06-12 (not "Afternoon")
-        4 => "After School",
-        5 => "Evening",
-        6 => "Night",
-        7 => "Late Night",
-        _ => $"Time period {period}",
+        // 2026-12-29: the date panel's own words in the game's language — the picture each language draws (init_free.bin
+        // init/camp.arc in02_12 + in02_ex: Early Morning, Morning, Lunchtime, Daytime, After School, Evening), screen_words time.N.
+        >= 0 and <= 5 => ScreenWords.Get($"time.{period}", TimeEnglish[period]),
+        6 => ModWords.Get("time.night", "Night"),
+        7 => ModWords.Get("time.latenight", "Late Night"),
+        _ => ModWords.Fill("time.period", "Time period {n}", ("n", period)),
     };
+
+    // 3 = "Daytime": USER-CONFIRMED in-game label 2026-06-12 (not "Afternoon").
+    private static readonly string[] TimeEnglish = { "Early Morning", "Morning", "Lunchtime", "Daytime", "After School", "Evening" };
 
     // The game stores current day at struct +00 (CurrentDay).
     // Confirmed: day=15 on April 16 Evening save (F2 dump ✓).
@@ -6404,6 +4300,18 @@ internal unsafe class FieldTracker
     // Static mirror of the instance's _lastGameDay so other components can resolve the
     // in-game calendar date (VelvetFusion's Fusion Forecast reader, 2026-07-03).
     private static volatile short _gameDayStatic = -1;
+    /// <summary>The game's day number (0 = 2011-04-01; -1 unknown).</summary>
+    internal static int GameDayNow => _gameDayStatic;
+
+    // Static mirror of the time period read in the field (0 Early Morning … 5 Evening, 6 Night, 7 Late Night; -1 unknown):
+    // NpcGameNames picks the evening people table by it (2026-12-10).
+    private static volatile short _periodStatic = -1;
+    internal static short TimePeriod => _periodStatic;
+    private static volatile short _liveDayStatic = -1, _livePeriodStatic = -1;
+    /// <summary>The game day and period as last read, in or out of the field (engine scenes, 2026-12-16); -1 before the first read.</summary>
+    internal static (int Day, int Period) LiveTime => (_liveDayStatic, _livePeriodStatic);
+    /// <summary>The calendar date of game day <paramref name="day"/> (days since 2011-04-01).</summary>
+    internal static (int Month, int Day) DateOf(int day) { var d = _epoch.AddDays(day); return (d.Month, d.Day); }
 
     /// <summary>The in-game calendar date shifted by <paramref name="plusDays"/>
     /// (0 = today, 1 = tomorrow), or (0,0) when the day counter isn't known yet.</summary>
@@ -6416,23 +4324,32 @@ internal unsafe class FieldTracker
     }
 
     /// <summary>One Weather News forecast card as speech: "Saturday, February 4. Cloudy."
-    /// for today+plusDays, from the epoch date math + the validated weather schedule
-    /// (the panel's icons are baked art — our own data replaces them; 2026-07-30).</summary>
+    /// for today+plusDays, from the epoch date math + the game's own weather calendar (2026-12-16; the panel's icons are
+    /// baked art, drawn from the same lookup).</summary>
+    /// <summary>The in-game date shifted by <paramref name="plusDays"/>, said with its weekday in the game's language ("March 20,
+    /// Tuesday"); "" while the day counter is unknown (the Velvet Room's forecast, 2026-12-29).</summary>
+    internal static string DateSaid(int plusDays)
+    {
+        int gd = _gameDayStatic;
+        if (gd <= 0) return "";
+        var date = _epoch.AddDays(gd + plusDays);
+        return ModWords.Date(date.Month, date.Day, (int)date.DayOfWeek);
+    }
+
     internal static string ForecastLine(int plusDays)
     {
         int gd = _gameDayStatic;
         if (gd <= 0) return "";
         var date = _epoch.AddDays(gd + plusDays);
-        string w = WeatherFromSheet(gd + plusDays);
-        return string.IsNullOrEmpty(w)
-            ? $"{date.DayOfWeek}, {date:MMMM d}."
-            : $"{date.DayOfWeek}, {date:MMMM d}. {w}.";
+        string w = ModWords.Weather(GameWeatherCalendar.DayText(gd + plusDays) ?? "");   // the game's own calendar (2026-12-16)
+        string day = ModWords.Date(date.Month, date.Day, (int)date.DayOfWeek, weekdayFirst: true);   // the game's language (2026-12-29)
+        return string.IsNullOrEmpty(w) ? day + "." : $"{day}. {w}.";
     }
 
     private static string FormatDate(short gameDay)
     {
         if (gameDay <= 0) return "";
         var date = _epoch.AddDays(gameDay);
-        return $"{date:MMMM d}, {date.DayOfWeek}";
+        return ModWords.Date(date.Month, date.Day, (int)date.DayOfWeek);   // the game's language, not the PC's culture (2026-12-29)
     }
 }

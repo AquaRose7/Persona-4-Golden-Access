@@ -1,0 +1,11 @@
+# E075_508 (0:20): Mr. Edogawa's TV classroom, lecture 9 (TV Listings bonus lecture, no date).
+0:01.0 Red and orange shapes sweep across a dark screen.
+0:03.8 The tall title card appears: "Mr. Edogawa's TV Classroom. Everyone Loves Jungian Psychology! Interpreting Dreams. Lesson 9."
+^Hello there, everyone => Mr. Edogawa's TV classroom. He stands behind the lectern.
+^The first person to point out => A small mark flashes above his head.
+^Jung heard about dreams => Little lines flash above his head; he holds one hand out.
+^Putting it into graphics => The board is a white slide: a gray oval labelled "Unconscious" holds a smaller oval, "Dreams".
+^Putting it into graphics => A red arrow curves from it to a small sleeping figure in a pink nightcap, labelled "Conscious". A box above reads "Compensates errors and incomplete parts".
+^This is just a basic explanation => The class is back. A small mark flashes above his head.
+^Jung proposed a method => He holds one hand out.
+0:19.3 The screen fades to black.

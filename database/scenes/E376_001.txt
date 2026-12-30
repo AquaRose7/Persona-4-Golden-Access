@@ -1,0 +1,61 @@
+# E376_001 (0:56): a hospital suite, 3 December evening; the friends confront Namatame, and his double appears on the TV.
+0:01.8 Namatame sits on the floor before a large black TV in a dim hospital suite.
+0:03.9 The friends walk in from the left, Kanji at their head, and gather behind him.
+^Agh... Ugh... => A private hospital suite in blue evening dark: a floor of dark wooden planks, pale lilac curtains with a leaf pattern across the back wall, and a big black flat-screen TV on a dark blue stand between two windows.
+^Agh... Ugh... => Hospital beds with purple blankets and dark headboards stand along the left. At the right are an olive-green sofa and a low table with a cup and a newspaper. Framed pictures hang on the walls.
+^Agh... Ugh... => Namatame has changed: bare-headed, dark hair combed straight back, in a loose pale hospital top instead of his cap and green jacket. He is thin and hunched, his face pale.
+^The window in the room => White burst lines flash above {player}'s head.
+^You have your life => Yosuke glares at Namatame, brows drawn together, mouth open in anger.
+^It's your fault that Nanako-chan => A red anger mark flares above Chie's head; her eyes are wide.
+^I-I, I didn't => Namatame shrinks back, eyes darting down, his face drained of color.
+0:09.3 The big TV across the room flickers on, its screen glowing green.
+^12 o'clock => On the green screen stands a man in a green cap and green zip jacket, staring out at the room.
+^I failed to save her => The figure on the screen has Namatame's long face, glowing yellow eyes and a slow, crooked grin.
+^What... the... => Namatame stares at the screen, mouth open, eyes wide.
+^Huh? Stop what => A red anger mark flares above Kanji's head.
+^Do whatever you want => The double on the screen tilts its head and smirks, yellow eyes shining.
+^Wait a second! Y-You => Rise stares at the others, brows knit, lips parted.
+^This is crazy => An orange zigzag mark flashes beside Chie's head.
+^Chie! => Yosuke turns from the screen to the others, brow furrowed, speaking hard and fast.
+^If that happens, it'll be just like => Yosuke squeezes his eyes shut for a moment, his face pained.
+^J-Just... push him inside => Chie stares at Yosuke, eyes round.
+0:43.6 The friends stand in a half circle around the TV; Namatame crouches at its foot, head bowed.
+^Are you saying you forgive => Yosuke turns on {player}, brows drawn tight, mouth open in disbelief.
+^I thought you'd feel the same way => Naoto looks at {player}, cap low, eyes narrowed and steady.
+^You're gonna let this go => Kanji glares, teeth bared, his jaw thrust forward.
+^Look, just think about this => Yosuke's anger slips for a moment and his brow knots, pleading.
+^Something we don't know => A yellow question mark pops up above Yosuke as he throws an arm out toward {player}, glaring.
+@I don't understand you => Yosuke stands stiff, shoulders tense, as the friends around him go quiet and stay turned toward the TV.
+^Of course we're not => Chie turns on Yosuke, her eyes bright and fierce.
+^To kill someone because => Rise looks at Yosuke, lips parted, her face strained.
+^So we leave it to the cops => Kanji scowls, eyes narrowed, and throws the question at Yosuke.
+^Even if we can't trust them => Naoto, cap low over narrowed eyes, speaks evenly.
+^I'm proud that I could protect => Yukiko lowers her eyes, her face grave and gentle.
+^Nothing's happened yet => Yosuke looks away, his anger drained, brows lifted.
+@Let's go back to Nanako-chan's room => The friends turn from the TV and file out across the dark room, one after another; Namatame stays crouched at its foot.
+@Let's go back to Nanako-chan's room => The screen fades to black.
+^I already told you, there's no time => Yosuke screws his eyes shut for a moment, then glares at {player}, jaw tight.
+^Are you even getting at something => Yosuke leans forward, brows drawn, scornful.
+^He'll definitely escape if we => Yosuke throws the words back at {player}, mouth open, eyes hard.
+^Nnngh... => Namatame, hunched at the foot of the TV, groans with his head low.
+^H-He's right => Yukiko looks anxiously round at the others, lips parted.
+^I'm perfectly calm => Yosuke answers stiffly, jaw tight, his eyes still hard.
+^let's all take a deep breath => Rise speaks gently, her face worried.
+^You're right... We should calm down => Naoto, cap low, speaks quietly, steady and sure.
+^Yeah, the guy's not saying anything => Yosuke's anger has cooled; he speaks with brows lifted, his eyes turned aside.
+^Geez... How the hell can you stay => Yosuke closes his eyes and lets out a breath, his shoulders dropping.
+^If we leave any unanswered => Kanji looks away, still scowling but calmer.
+^*sigh* Thank you => Rise breathes out in relief, a small smile on her lips.
+^Sorry... and thanks => Yosuke bows his head a little, tired, his eyes half shut.
+^Hey... you guys => Adachi strides in from the front of the room and stops facing the friends, his back turned; they all turn to him.
+^Oh crap => Chie flinches, eyes wide.
+^W-We were keeping an eye => Naoto, cap low over steady eyes, answers Adachi calmly.
+^O-Oh... I see => Adachi's face loosens, uneasy and relieved.
+^How is he, Doctor => The doctor stands by the TV beside Namatame, who is crouched at its foot.
+^He seems fine for now => The doctor turns to the friends, stern and calm.
+^U-Understood => Adachi nods quickly, eyes lowered.
+@We should go too => The friends stand close in the dim room, Adachi before them with his back turned, the doctor by the TV and Namatame crouched below; the screen fades to black.
+^Do you seriously think that => Yosuke's brows draw together, his mouth open in disbelief.
+^That's bullshit => Yosuke's face hardens, brows pinched and mouth wide in anger.
+^So... that's your answer => Yosuke lets his head tilt back and his eyes slide aside, his mouth slack and bitter.
+^Sorry? About what => Yosuke's brows knit, his mouth open in a sharp question.

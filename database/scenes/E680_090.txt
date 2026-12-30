@@ -1,0 +1,14 @@
+# E680_090 (0:08): the Nakajima home study; Shu's mother arrives upset after a call from the school; Social Link rank 9.
+0:00.2 The Nakajima study. Shu's mother waits by the door.
+^Uh... Hey => Shu and {player} stand by the desk; Shu fidgets, his eyes on the floor.
+^Well, uhh, today => Shu glances up at {player}, then at his mother.
+^Sh-Sh-Shuuuuu => Shu's mother hurries toward him, panting.
+^It's not true, is it => She leans toward him, her face stricken.
+0:03.2 Shu stands rigid, head bowed.
+^Shu, look at me => Shu's mother clasps her hands tight, bending toward him.
+^It's true => Shu lifts his face; his mouth is tight and his eyes shine.
+^......! => Shu's mother freezes, stunned.
+^I'm sorry. Please go home today => Shu turns his face away, shoulders shaking.
+^Shu, what's going on => Shu's mother steps in and reaches for his arm.
+^Go home, please => Shu shakes his head hard.
+^You decided to go home => {player} stands to one side while Shu's mother stays beside her son, who stares at the floor.

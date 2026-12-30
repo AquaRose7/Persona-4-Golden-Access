@@ -1,0 +1,5 @@
+# E883_500 (0:05): a street; {player} rides the scooter.
+0:00.6 A white scooter idles at a wall of shopfronts; {player} sits on it in a white helmet.
+0:02.0 He rides along a quiet street of walls, hedges and tiled houses.
+0:03.4 Bags of rubbish sit at the kerb as the scooter goes by.
+0:04.2 The screen fades to black.

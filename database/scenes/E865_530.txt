@@ -1,0 +1,11 @@
+# E865_530 (0:13): Okina Station front, the cinema; a movie with Yosuke.
+0:00.3 Okina Station front. {player} stands on the paving before a cinema entrance and a red carpet, a phone at his ear.
+^The movies => Yosuke's face looks out from the corner of the screen, talking.
+0:03.0 The screen fades to black.
+0:05.0 Yosuke stands facing {player}, arms folded.
+@Well, let's go => {player} stands still, hands at his sides.
+^You felt white-knuckle => The screen is black.
+^enjoyed watching the movie => Yosuke and {player} stand outside the cinema again.
+^so psyched => Orange flowers burst above Yosuke's head as he lifts a hand.
+^haven't been this pumped => Yosuke grins and winks.
+^usually rent movies => Yosuke winks with a wide grin.

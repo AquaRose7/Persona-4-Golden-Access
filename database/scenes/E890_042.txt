@@ -1,0 +1,5 @@
+# E890_042 (0:05): the Junes Food Court, summer break; Chie calls out shaved ice.
+0:00.3 The Junes Food Court, stalls under blue awnings.
+^Welcome! We've got shaved ice => Chie leans forward, mouth wide, calling to the crowd.
+^Damn, it's hot => Chie winks and grimaces.
+0:03.5 The screen fades to black.

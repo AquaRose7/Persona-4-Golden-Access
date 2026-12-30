@@ -1,0 +1,28 @@
+# E452_500 (0:21): 13 February after school, snow; the school roof; the friends report what they found and decide to save Marie.
+0:00.3 The school roof again, now in snow: white drifts on the ledges, the chain-link fence, two solar panels and a pale sky with a few flakes.
+^it's cold => A tall snowman with a red bucket hat and stick arms stands on a snow bank at the right, a red shovel stuck in the snow beside it.
+^it's cold => Everyone wears a winter coat now. Yukiko wears a tan one with a red scarf, and Kanji a purple jacket.
+^it's cold => Chie wears a green coat with a fur collar and white leg warmers, and {player} a light gray belted coat.
+^it's cold => Yosuke wears a dark jacket with a teal hood, Rise a cream coat with a pink scarf, and Naoto a navy plaid coat and cap.
+^it's cold => Yukiko stands at the left; Kanji, Chie and {player} sit on the low ledge; Teddie, Naoto, Yosuke and Rise stand together at the right.
+^it's cold => Yosuke hunches with his arms crossed, shivering.
+^First, allow me => Naoto faces the others, standing straight.
+^Hey, no fair => Chie frowns and sulks, her lips pushed out.
+^I also tried asking => Yukiko's face stays calm and a little apologetic.
+^Ditto => Yosuke tilts his head with a wry grin.
+^I tried talking with some former => Kanji scowls, his brow low.
+^I can feel that => Rise gazes into the distance, her face serious.
+^I couldn't sense => Teddie's round face looks glum.
+^huh? Is that place => Chie leans forward, frowning in thought.
+^We heard that phrase => Yukiko's face turns thoughtful, her eyes narrowing.
+^Hold on => Yosuke straightens, his eyes wide.
+^Who is she, exactly => Kanji's brows draw together in a glare.
+^Our objective is to save => Naoto speaks with a serious face, eyes level.
+^I'm burning up => Teddie's eyes blaze, his round face fierce.
+0:14.3 The friends stand together in a row on the snowy roof, Teddie among them, all facing the same way.
+^Right, let's do it => Yosuke gives a quick wink.
+^If I come and save => Teddie's cheeks flush pink, his eyes wide.
+^I can't tell if you're being => Yosuke recoils, eyes wide and mouth open.
+0:19.0 Black closes in around a small red-and-white round shape.
+^Are you thinking that you're getting => Yosuke's brows lift as he looks over at {player}.
+^Nobody's thinking that => Yosuke winks with a warm grin.

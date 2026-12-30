@@ -1,0 +1,9 @@
+# E610_040: the school's shoe-locker hall, Naoto's Social Link rank 4; Naoto shows another card.
+0:00.1 The school's shoe-locker hall.
+0:01.2 Naoto draws a white card from a pocket and holds it up between two fingers.
+^Naoto is holding a card => Naoto turns the card toward {player}, expression grave.
+@No... nothing so simple => Naoto lets out a sigh and closes both eyes.
+^Do you remember the card => Naoto lifts the card a little higher, eyes fixed on {player}.
+^Judging by its appearance => Naoto runs a thumb along the card's edge, studying it closely.
+^Let's talk about this => Naoto lowers the card and glances toward the exit.
+0:04.9 Black fills the screen.

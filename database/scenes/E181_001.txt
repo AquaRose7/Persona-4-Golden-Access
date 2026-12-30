@@ -1,0 +1,23 @@
+# E181_001 (0:17): the Dojima living room, April 18 evening; Dojima brings Adachi home and Nanako meets him.
+^He's home => The Dojima living room at night: {player} kneels alone at the low table, a purple cushion beneath him, while Nanako stands facing the door.
+0:03.4 Nanako stands still, hands clasped, looking toward the entrance, where two men in dark suits appear.
+^Um... hello => Nanako fidgets, shoulders hunched, a drop of sweat at her brow.
+^Hi there => Adachi gives a friendly nod beside Dojima.
+^Nice to meet ya => He waves one hand, grinning.
+^I can still work you harder => Dojima narrows his eyes and folds his arms, a smirk tugging at his lips.
+^Haha, good one => Adachi laughs, but his smile stiffens and his hand drifts to the back of his neck.
+0:07.6 Adachi lowers his hand and stands up straighter, glancing at {player}.
+^Oh, I almost forgot => Adachi's eyes widen, and he snaps his fingers.
+^They found her safe and sound => He beams, spreading his arms, bright-eyed.
+@Tell all your friends at school => Nanako kneels at the table by a pink cushion, looking over at the three men.
+^But this doesn't mean the case is closed => Adachi's smile fades; his brows pinch and he rubs his chin.
+^It's all pretty fishy => He leans forward and lowers his voice, eyes narrowed in thought.
+^Stop blabbering => Dojima whips around and swats Adachi, an angry mark over his head.
+^S-Sorry => Adachi flinches and hunches, a drop of sweat at his temple, hands raised.
+^Ignore him => Dojima turns to {player} with a stern, tired scowl and jabs a thumb toward Adachi.
+^I'm hungry => Nanako looks up from the table, mouth a little open, one hand on her stomach.
+^you're right. My stomach's growling => Dojima's face softens into a crooked grin.
+^you do have a softer side => Adachi grins and pokes a finger in the air.
+^Shut up and siddown => Dojima scowls, an angry mark over his head, and points at the floor.
+^Hm, I should do the same => Dojima glances at his own hands, then toward the kitchen.
+@Hm, I should do the same => Dojima and Adachi head off while Nanako waits at the table with {player}.

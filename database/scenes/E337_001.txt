@@ -1,0 +1,23 @@
+# E337_001 (0:31): the guys in their room at the inn, 30 October evening; a sobbing voice scares them.
+^You changed into a yukata => The guys' room again, now with three futons laid out side by side, white pillows and quilts printed with flowers, beside the low table and its red pot.
+^I checked again => Yosuke sits hunched on the tatami at the left, eyes shut, a blue drop at his temple. {player} sits behind him, knees drawn up.
+^dunno why, but my head => Kanji sits in front with his legs out; Teddie lies sprawled on his back at the right.
+^guys...? => Yosuke twists round, wide-eyed and sheepish, asking.
+@Do you... hear something => Everyone goes quiet and still, listening.
+^Sobbing girl's voice => Yellow exclamation marks pop over three heads; all four freeze, eyes wide.
+^Wh-What was that => Yosuke stares around, face drained.
+^I-I heard it too => Teddie's blue eyes snap wide open, his mouth round.
+^Is there one here => A blue sweat drop slides down beside Kanji's pale face.
+^what are you talking about => Yosuke forces a stiff laugh, eyes darting.
+^announcer was staying => Kanji's eyes go wide, brows high.
+^Oh God, you said it => Yosuke tips his head back and grimaces.
+0:13.2 The three huddle close on the tatami, shoulders hunched.
+^S-So that's why => Narrow paper talismans, white with red tags, hang high on the lattice wall.
+@completely suckered => Yosuke screws up his face, eyes shut.
+^Ohhhh crap => Kanji stares ahead, eyes wide, mouth tight.
+^made up my mind => Teddie gets to his feet at the right and beams.
+^Are you gonna sneak => Yosuke twists toward Teddie, mouth open, brow furrowed.
+^what should we do => Blue sweat drops fall around Yosuke, {player} and Kanji, hunched on the tatami; Teddie stands by the screen.
+^Damn, that was fast => Kanji stares, brows up.
+^I can't stay here => Yosuke winces, eyes shut.
+^surprise awakening => Teddie beams, hands clasped, delighted.

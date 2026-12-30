@@ -1,0 +1,10 @@
+# E458_521 (0:41): 14 February after school; Yukiko gives {player} a huge box of chocolate on the beach, then they sit together on the steps.
+0:00.5 A sandy beach in low golden light, backed by a weathered stone sea wall of square sunken panels.
+0:02.8 Wide concrete steps climb the wall; above it, a railing, red banners with white lettering and a vending machine.
+0:04.2 Foam-edged waves slide up the sand. Spiky concrete wave-breakers line the wall, and an old boat rests beside the steps.
+^I bet you were surprised => {player} and Yukiko stand on the sand. Yukiko wears her tan coat with the red scarf, and hugs a large box wrapped in white and red.
+^This is a huge box => Yukiko holds the box out to {player}, who takes it in both hands.
+^That was good => Evening light slants over the wide stone steps, where the two now sit side by side; yellow flowers float above Yukiko's head.
+0:19.2 They sit close on the steps, a wave-breaker on the sand before them.
+0:31.8 Seen from behind, the two sit on the steps and look out over the sand toward the water.
+0:38.2 They sit still, small against the sea, as the screen fades to black.

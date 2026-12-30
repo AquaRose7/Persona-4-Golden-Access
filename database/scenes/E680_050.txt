@@ -1,0 +1,17 @@
+# E680_050 (0:10): the Nakajima home study; English tutoring, Shu asks about bullying; Social Link rank 5.
+^You tutored Shu => The Nakajima study. Shu writes at the desk; {player} stands beside his chair.
+^It comes after the word => Shu points at a line in his notebook with his pencil.
+0:01.9 {player} and Shu sit across the low table.
+^Is English all about memorization => Shu frowns at the table, hands on his knees.
+^Is there any bullying at your school => Shu raises his eyes to {player}, his face tight.
+@Hmm... So there are idiots => Shu gives a small crooked smile.
+^It's not like they're punching him => He speaks fast, looking at the table.
+^Maybe that's not the same thing as bullying => Shu raises his eyes, as if asking a question.
+@He is ignoring them => Shu looks down, his shoulders sagging.
+^It's about... the transfer student => Shu waves a hand quickly, flustered, his cheeks pink.
+^It seems that I've been talking to you => Shu drops his gaze, his hands in his lap.
+@It's not... like me => Shu blinks, his brow furrowed in confusion.
+^You'll come again => Shu looks at {player}, uncertain, his hands clasped together.
+^The Tutored Student Social Link has reached => A card with a blue-green figure turns in the air in a burst of yellow shards.
+^Then... take care => Shu looks up with a small, shy smile.
+@I wouldn't really expect => Shu's gaze slides to one side as he thinks it over.

@@ -1,0 +1,11 @@
+# E381_001 (0:12): the hospital, 3 December evening; the friends talk on the landing outside room 209 until the nurse calls them.
+0:00.2 The long hospital corridor again, dim; far down it, the friends stand small.
+^What's this thing => The landing outside room 209 again: Naoto and Kanji at the left, {player} by the door with Yosuke in front, Chie, Yukiko and Rise at the right.
+^Well he said himself => Chie sweeps one arm out as she speaks.
+^The police speculated => Naoto stands very still, eyes lowered, and speaks evenly.
+^Maybe he faked => Yosuke tilts his head and looks up, thinking.
+^still possible that he was crazy => Rise raises her eyebrows, her head tilted.
+^Uhhh => Kanji scowls; a gray scribble cloud swirls above his head.
+^Hey, we could hear you => Adachi appears among them by the door, one hand raised.
+0:06.9 The nurse hurries in, her back turned, and halts before them.
+0:08.9 The friends run off down the landing, Kanji and Yosuke first; Adachi stays by the door.

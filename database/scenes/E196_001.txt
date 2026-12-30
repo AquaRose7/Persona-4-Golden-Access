@@ -1,0 +1,8 @@
+# E196_001 (0:10): Class 2-2, May 14 after school, in rain; the friends agree to check the TV tonight.
+0:00.2 Class 2-2 under a gray rainy sky, rain on the tall windows, desks strewn with papers, a few students lingering.
+^Whoa, it started raining => Chie stands near the windows looking out at the rain.
+0:02.4 Chie crosses back to the others; Yosuke waits, arms folded.
+0:04.4 The friends gather beside {player}'s desk in a loose circle.
+^I hope we don't see anyone => Yukiko lowers her eyes, her face worried.
+^Yeah, that'd be best => Yosuke frowns thoughtfully, head tilted to one side.
+^Well everyone => Chie looks round at all of them, chin up.

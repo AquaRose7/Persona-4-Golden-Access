@@ -1,0 +1,16 @@
+# E396_001 (0:36): Namatame's hospital room, 4 December; he finishes his story and the friends learn he is not the killer.
+0:00.2 Namatame's hospital room, seen from the door; the friends stand at the front.
+^So, since you thought => Yukiko lowers her eyes, her mouth tight.
+^Mission!? => Chie's eyes go wide and she glares at Namatame.
+^I thought I was the only one => Namatame speaks with pinched brows, his eyes pleading.
+^If a person is still within => Naoto answers with a calm, grave look.
+^But the TV world was completely different => Namatame's eyes widen, his face full of distress.
+^See us...!? => Yosuke stares at him, startled.
+^But I ended up doing => Namatame winces and looks down.
+@I convinced myself that world => Yosuke looks away, his face troubled.
+^I didn't think for myself => Namatame closes his eyes and bows his head.
+^I'm... such a joke => Namatame lowers his head.
+^What're you all crammed in here => The policeman on guard steps in at the left, back turned, facing the crowd round the bed.
+0:25.0 The friends stand in a cluster by the bed's foot.
+^I beg you => Namatame looks up at them with pleading eyes.
+0:28.5 The friends gather in a tight group near the bed. The policeman stands apart at the left.

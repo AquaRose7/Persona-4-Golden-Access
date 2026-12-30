@@ -1,0 +1,20 @@
+# E144_001 (0:31): inside the TV, April 15 after school; in front of the liquor store, {player} has just called his Persona.
+0:00.8 {player}, in glasses now, faces the red-spiral shop; above him hangs a tall, glowing figure in a long dark coat, a polearm with a huge broad blade in hand.
+0:04.2 The glowing figure fades, leaving {player} alone before the shop.
+^He has obtained the facade => Blue light wraps {player} as he stands seen from behind, facing the shop.
+^Whoa => Yosuke has stepped up beside {player}, mouth open, one hand stretched toward him.
+^Did I hear you say => Yosuke leans in, eyes wide, glasses glinting.
+^Calm down, Yosuke => Teddie bounds close on the left, his big white face beaming.
+0:10.9 Teddie's round shape bobs up and down at {player}'s side, hands clasped.
+^Gosh almighty => Orange stars burst over Teddie's head, his black eyes wide and shining.
+^Hah! That's what I thought => Teddie hugs his round stomach, grinning wide, eyes huge.
+@Don't you think so => Yosuke wheels around on Teddie, scowling, fists clenched.
+0:15.6 Teddie sags, shoulders slumped and eyes drooping.
+^Huh? R-Really => Teddie's cheeks turn pink and bright flowers bloom above his head.
+0:18.2 Yosuke strides toward the shop, {player} and Teddie following.
+^Voices begin to echo => Seen from high above, the three stand tiny before the red spiral.
+^Wh-What the => Yosuke looks up, startled, as the voices roll over the street.
+@That poor father => Yosuke clenches his fists, head bowed, as Teddie looks on.
+^Hey... Hey, Ted => Back at the shop, Yosuke turns sharply toward Teddie, one arm swinging out.
+^I... only know => Teddie hangs his head, eyes down, hands clasped in front of him.
+@find out ourselves => Yosuke turns back to the shop and sets his jaw.

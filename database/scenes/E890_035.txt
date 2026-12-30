@@ -1,0 +1,8 @@
+# E890_035 (0:10): Class 2-2, 19 August, the last day of remedial classes; Ms. Kashiwagi lectures and Rise whispers about the festival.
+0:00.1 Class 2-2 again, a few students at desks in white short sleeves.
+^Today is the last day => Ms. Kashiwagi stands at the front with arms crossed over her chest, smiling broadly at the class.
+^To put it in biology terms => She uncrosses one arm and lifts it, eyes bright, clearly enjoying herself.
+@chuckle => She lets out a dreamy sigh and drifts a few steps to the side, hands clasped.
+^Rise whispers => Rise sits at a desk at the left, pigtails hanging, and leans sideways toward {player}, whispering behind her hand.
+@finally over => She slumps over her desk with a tired groan, then brightens and smiles as she mentions the shrine.
+@Sharing this painful => Yellow double music notes float up above two heads in the class, and the view shrinks to a small black circle.

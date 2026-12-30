@@ -1,0 +1,42 @@
+# E295_001 (1:21): the school trip, 9 September evening; a party room on the second floor of a music club; the friends play the King's Game while tipsy.
+0:00.2 Club Escapade again: the round dance floor in its ring of blue light.
+^Rise reserved => Upstairs, a dark lounge glows under purple and blue ceiling lights. Curved red leather sofas with deep tufting run along the walls.
+^Rise reserved => A round glass table with a glowing blue top stands in the middle, crowded with tall glasses of bright drinks and a small lamp.
+^Rise reserved => Posters with bold Japanese lettering and small glowing screens hang on the black walls.
+^Rise reserved => On the sofas sit, left to right: {player}, Kanji, Teddie, Yukiko, Chie, Naoto, Rise and Yosuke, arms crossed.
+^Awww, you're sho cold => Kanji leans back with a blue sweat drop at his temple, frowning.
+^Kanj-ecture... Snrk => Yukiko's cheeks are bright red as she laughs, shoulders shaking.
+0:05.6 Rise stands, cheeks flushed, swaying beside the table.
+^Wha--!? Why me => An orange exclamation and question mark float above Kanji, who stares at Rise.
+^C'mon, everyone draw => A glass of chopsticks stands on the table, a few sticks poking out.
+^Teddie's is red => Teddie jumps up from the sofa, eyes shining.
+^command thee to smooch => A pink heart floats above Teddie, who stands over the table with his lips pushed out.
+@Okay, but it's my first time => Teddie lunges at Kanji; the two tumble off the sofa and out of sight.
+^On to round two => Rise throws one arm high. Blue sweat drops appear over several of the others.
+^Everyone is staring at you => Every face on the sofas turns toward {player}.
+@Yesss! I'm number 1 => Rise skips round the table and drops onto the sofa beside {player}.
+^Heeheehee...! Senpai's lap => Rise lies on her side, her head in {player}'s lap, eyes closed and smiling. Orange flowers bloom over her.
+^Ahahaha, me next => Kanji and Teddie are back in their seats. Orange flowers bloom over Yukiko, who sits with her eyes shut, laughing.
+^No particularly embarrassing => Naoto sits upright, eyes lowered, speaking quietly.
+^Ahm... I fear you may => Yosuke tilts his head, eyebrows raised.
+^Phew... I'm sleepy => Rise slumps sideways against the sofa, eyes drooping; green Zs rise above her.
+^Weeeeell, we go rescuing => Yukiko waves one hand as she talks, orange flowers over her head.
+^Ish true => Rise stands again, swaying.
+^Personaaaa => Rise flings one arm into the air.
+^Sheesh! Somebody put => Blue sweat drops appear over {player} and Kanji; green Zs float over the two drunks.
+^Whee, I feel so good => Yukiko closes her eyes, smiling, and her head sinks.
+^Huh...? Does that mean => An orange exclamation and question mark pop up above Chie.
+^Lesh keep drinking => Teddie raises one fist, grinning, as orange flowers float above him.
+^As I said... you haven't => Naoto glares, a Z drifting up beside his cap. Blue sweat drops run down beside the others.
+@N-Number => Chie gets up from her seat and walks round the table toward {player}, her eyes down.
+^you gotta sit closer up => Chie sits on the sofa pressed against {player}'s side, her knees together and her hands in her lap.
+^Chie is cringing => Chie sits stiffly beside {player}, blue sweat drops hanging by her head.
+@I'm number 3 => Yukiko stands in front of {player} at his end of the sofa, her hands behind her back.
+^Y-Yukiko-san => Yukiko sits sideways across {player}'s lap, both arms wrapped round his neck and shoulders, her head beside his.
+^hugging you pretty tight => {player} sits stiffly in her hold, looking to one side.
+^Haaa! Yaaa => Yosuke rides on {player}'s shoulders beside the table, scratching his head, while {player} stands bent under him.
+^You suffered along with Yosuke => Yosuke stretches both arms out wide like wings, still perched on {player}'s shoulders.
+^Grant me a girl! Number 1 => Teddie stands over the sofa, an arm stretched out toward Kanji and {player}.
+^...Number 1!? => An orange exclamation and question mark pops up above {player}'s head.
+^A bear's chastity => {player} stands at the left end of the sofa; Kanji is between him and Teddie.
+^Ow, hey! Not me => Teddie and Kanji are out of sight; {player} stands alone at the left end of the sofa.

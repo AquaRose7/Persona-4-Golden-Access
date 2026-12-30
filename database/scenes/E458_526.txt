@@ -1,0 +1,17 @@
+# E458_526 (0:37): 14 February evening; {player} and Ayane at the winter beach, she gives him her chocolate, then they sit on the steps.
+0:00.5 A sandy beach in low golden light, backed by a weathered stone sea wall of square sunken panels.
+0:02.4 Wide concrete steps climb the wall; above it, a railing and red banners with white lettering. Foam-edged waves slide up the sand.
+0:04.2 Spiky concrete wave-breakers line the wall, and an old boat rests on the sand.
+^You came to the shore => {player}, in his light gray coat, stands on the sand close to a girl in dark clothes.
+^The sound of the waves => Ayane wears a black sailor uniform with a yellow neckerchief and a dark pleated skirt; she keeps her hands low and her gaze on the sea.
+^I want to make music => Ayane smiles with her eyes closed.
+^I haven't been to the beach => Ayane turns toward {player}, her cheeks pink and her eyebrows raised.
+^Anyway, so, uh => Ayane lifts both hands in front of her, holding something small.
+^Ayane's chocolate is wrapped neatly => Ayane holds out a small wrapped package in both hands, close to {player}.
+0:15.5 {player} takes the package from her hands, and they stand very close.
+^It's all gone => Evening light slants over the wide stone steps, where {player} and Ayane now sit side by side.
+^So I'm very happy => Ayane smiles with her eyes closed, her cheeks red.
+^Senpai, I love you => Ayane smiles with her eyes closed, her cheeks bright red.
+0:29.0 Seen from behind, the two sit on the steps and look out over the sand toward the water.
+^The only sound you hear => {player} and Ayane sit close together, small against the glinting sea.
+0:35.8 They sit still as the screen fades to black.

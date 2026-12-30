@@ -1,0 +1,14 @@
+# E264_001 (0:27): July 10, sunny afternoon, the front of the tofu shop; the slender youth in the blue cap speaks to the friends, then Rise appears.
+0:01.0 In bright sun, {player} and Yukiko stroll along the pavement before the tofu shop, then stop short.
+^Ah... I had a feeling => The slender youth in the blue cap steps up to {player} and Yukiko, now in a short teal jacket with a yellow tie and black trousers.
+^Are you here to ingratiate => Yellow exclamation marks flash over {player} and Yukiko.
+0:08.6 Yosuke and Chie walk up the pavement from the right and stop beside Yukiko.
+^Huh? W-Wait => Yosuke points at the youth in the blue cap.
+@My name is Naoto Shirogane => Naoto stands with feet apart, calm and still, facing the five.
+^What do you make of that => Naoto fixes the friends with a level stare.
+0:14.8 Naoto walks along the pavement, passing in front of the group.
+^For my part, I'd like => Naoto stops among them, then turns, cap tilted low.
+@until we meet again => Naoto walks off and out of sight.
+0:19.4 Rise appears by the red postbox, in an orange strappy top and white cropped trousers.
+0:23.1 Rise raises one hand. The four turn to face her.
+^Are you all here to check => An orange question mark pops up over Rise's head.

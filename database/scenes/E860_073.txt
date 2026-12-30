@@ -1,0 +1,6 @@
+# E860_073 (0:12): the Junes grocery department, shopping with Nanako.
+0:00.3 The Junes grocery department. Dojima walks by the meat counter.
+0:02.4 Nanako follows, stopping to look at the packs of meat.
+0:05.6 Dojima raises a hand to his face, studying a shelf.
+0:08.5 Dojima turns and walks off along the counter.
+^You went home and cooked => The screen fades to black.

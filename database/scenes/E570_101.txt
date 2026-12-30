@@ -1,0 +1,16 @@
+# E570_101 (0:25): the empty hospital room; Sayoko says goodbye and leaves the hospital.
+0:00.4 Sayoko stands beside {player}, clipboard against her chest.
+^Sayoko asked you to come here => The empty hospital room again. {player} stands by a bed, Sayoko a few steps off.
+^I'm sorry. You're already done => Sayoko faces {player}, her smile small and sad.
+^I grew to hate hospitals => Sayoko turns her eyes away toward the window.
+^I was lonely => Sayoko holds the clipboard tighter and looks down.
+^Then I remembered => Sayoko lifts her head, her expression softening.
+^Sayoko smiles gently => Sayoko's smile is warm; her eyes shine.
+^And to think that the one => Sayoko tilts her head toward {player} with a teasing glint.
+^So... I'm going => Sayoko straightens up, her face set.
+^I'm going to be my own guide => Sayoko looks straight ahead, resolute.
+^Will you take this => Sayoko steps toward {player} and holds out something small and yellow.
+^Sayoko looks at you gently => {player} takes it. Sayoko watches {player}, her eyes soft.
+^I'm going to say this => Sayoko lays a hand on her own chest.
+@So long => Sayoko turns and walks past {player} out of the room.
+0:22.6 Black closes in a shrinking circle round {player}.

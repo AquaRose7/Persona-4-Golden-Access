@@ -1,0 +1,6 @@
+# E415_001 (0:07): 7 December, a memory Adachi tells, in Namatame's dark room.
+0:00.4 The dark blue room again: the old TV glows with pale static, and Namatame stands by the curtained window, a phone at his ear.
+^B-But... it's true => Namatame's brows lift and his eyes slide aside, anxious.
+@If there's any way the police => Namatame keeps the phone pressed to his ear, his shoulders tight.
+^Where no one could find her => Namatame looks off to one side, lips parted, his brow furrowed.
+0:04.2 Namatame stays at the window, the phone still at his ear, as the room darkens.

@@ -1,0 +1,3 @@
+# E840_169 (0:02): the Junes food court rooftop, any day; {player} and Teddie.
+0:00.3 The Junes food court, under the green-and-white striped awning.
+@valuable time with Teddie => {player} sits at a long wooden table; Teddie sits at the far bench.

@@ -1,0 +1,4 @@
+# E840_520 (0:03): Souzai Daigaku, any day; {player} and Marie.
+0:00.3 The food stall Souzai Daigaku.
+@fun with Marie => {player} sits at the folding table; Marie sits on a crate across from {player}.
+0:01.7 They go on talking as the screen fades to black.

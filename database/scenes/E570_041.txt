@@ -1,0 +1,10 @@
+# E570_041 (0:15): the empty hospital room; Sayoko tells {player} about the patient who left.
+0:00.4 The empty hospital room again, its bed neatly made. Sayoko stands with her back turned.
+^Okay, everything's back => {player} waits by the far bed.
+^Oho, I was just kidding => Sayoko glances at {player} with a sly smile.
+^thanks to his perseverance => Sayoko gestures toward the bed with one hand.
+^Everyone leaves => Sayoko hugs her clipboard to her chest, looking down at the bed.
+^This, coming from a kid => Sayoko lifts her shoulders in a small shrug.
+^faint smile => Sayoko gives {player} a faint, tired smile.
+0:12.3 Sayoko turns toward the bed.
+0:13.6 Black closes in a shrinking circle round the bed.

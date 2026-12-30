@@ -1,0 +1,27 @@
+# E459_503 (0:45): the Junes food court in bright sun; the friends spring a surprise on {player}, then Dojima calls.
+0:00.4 Junes Food Court again in bright sun: red and yellow banners hang by its blue awnings.
+^Junes, Food court => A black bag lies on a round white table; brown bottles with yellow labels stand on the next one.
+^You don't see anyone you know => {player} looks round the tables, a hand on his hip.
+0:05.8 Two heads, one brown, one blond, peek over a hedge.
+^Wah! => Yosuke and Teddie spring up behind the hedge, arms flung wide.
+0:11.6 Yosuke wears a pink striped top and green cargo trousers; Teddie, blond, a blue striped T-shirt and gray shorts.
+^What are you guys doing => The other friends have gathered in a half circle round {player}.
+^What are you guys doing => Chie wears a yellow sleeveless top under an open pale jacket and black cropped leggings.
+^I knew we'd run into snags => Naoto stands, hands on hips, in a white sleeveless blouse over a blue top, short dark-blue hair framing her face.
+^Aaaahhhh! Senpai => Rise bounds forward, long auburn hair loose and wavy, red sunglasses pushed up on her head, in a frilly pink-and-white top and brown skirt.
+^It didn't go quite like we planned => Kanji now has short black hair and glasses, in a white short-sleeved shirt over a yellow T-shirt.
+^Were you surprised => Yukiko wears a pale blue cardigan and a short white skirt, her black hair cut short.
+0:26.2 {player} turns toward the others.
+^Pff... Ahahahahahaha => Yukiko laughs, her eyes shut.
+^Sorry, she laughs => Blue sweat drops fly over the friends' heads.
+^Whoo! So hey, Senpai => A spray of small white marks flashes above Rise's head.
+^No! Not a success => Chie frowns, mouth open in protest.
+^Oh, you mean Kanji-kun => Yukiko smiles as she starts to laugh.
+^...... => Kanji stands with a sour scowl, lips tight.
+^Gah! Will you asshats => Kanji glares at the others, mouth wide.
+^Well... we have all changed => Naoto's eyes close, her head bowed slightly.
+^As long as we're all here => Yosuke winks, arms still crossed.
+^Yosuke's still a show-off => Teddie grins, chin lifted.
+0:35.0 {player} steps aside and raises a phone to his ear while the others stand talking.
+^You told everyone that Dojima => {player} lowers the phone and turns to the others.
+@Shut up! I know! => The screen fades to black on the friends gathered round {player}.

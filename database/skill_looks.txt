@@ -1,0 +1,69 @@
+# A special skill's look, said after its banner; a boss's defeat, after its "defeated" (plan database/plans/2026-12-27-boss-fights-and-skills.md,
+# the P5R mod's skill_looks): <skill id><TAB><look>, defeat:<enemy id><TAB><look> (the enemy id of boss_looks.txt's em<id hex>, in decimal).
+# Written from the game's own pictures in a real battle (slot 12, the test lines). The F1 setting "Skill descriptions" says how often.
+defeat:256	The frog goes black from head to toe, sprawls flat across the glass cases, and breaks apart into rising red sparks.
+352	A green and teal gust tears through the party, smearing them into a blur, and the floor glows green beneath it.
+defeat:257	She goes black where she sits and collapses into a dark heap of blades over the carpet, dissolving into red haze.
+defeat:258	The hall goes dark; she drops toward the foot of the stairs, a dark heap of crimson wings, and only the candle flames still glow red.
+360	He crosses his huge arms over his chest as the floor beneath him glows red and dark shards fly up, then purple-white lightning bursts over the party inside a dark ring.
+defeat:259	The small man in the roses slumps forward, and the giant topples back onto the carpet among scattered petals, its vine-wound arms flung wide.
+361	She spins on the pole as the club's lights dim, red beams sweeping out from her across the stage, and the view passes over each of the party in turn.
+362	The stage turns blood red and dark, and a shockwave bursts out of him across the floor, throwing up shards around the party.
+363	He rears up out of the pit as the lights dim, and a burning red-orange sphere swells above his head.
+364	He turns his broken face toward one of the party, one glowing eye fixed on them, and a burst of red and white light cracks open in front of them, shards flying.
+defeat:261	He goes black and slumps down into the pit, only his claws left over its rim, dissolving into red haze.
+370	The screen goes dark and boxy white-bordered windows like an old video game's menu appear, a tiny sprite in one; then the block hero swings his sword.
+defeat:262	The blocks are gone: the pale, peach-skinned figure like a big-headed baby hangs in the air before the barred gate, a ring of glowing cyan symbols circling its head; it glows orange and drops to the floor amid red sparks.
+376	The hall goes dark and red, thin red beams cross the air, and the figure spins head-down above the party, its ray gun raised.
+96	The caster raises both arms in the dark, and a huge glowing blue eye opens in the air above, washing the party in pale blue light.
+defeat:263	It goes dark red and sinks toward the floor in front of the red banner, its wings sagging, and dissolves.
+378	It clasps its hands as a bright light flares at its head, and the sky behind turns dark and stormy, yellow rings spreading out across it.
+379	Its great ring of gears sweeps down over the party, and a glowing red ring of light closes around one of them.
+defeat:264	It sags forward and blurs into dark haze, its great gear ring tipping down onto the floor in front of the party, small gears scattered across the dais.
+143	The attacker drops into the middle of the targets in a red glow, and a Persona cuts all around in a burst of golden streaks.
+defeat:265	He doubles over, clutching his middle, his revolver fallen on the asphalt at his feet.
+381	The great eye turns and fires a blazing beam of white, pink and gold light across the field, sweeping past the party.
+defeat:266	Thin shafts of light rain down on it, and a ring of white mist bursts out around its base as it sinks, the party small before it.
+385	Everything turns blood red, and dark clawed hands reach up out of a glowing red pool beneath one of the party and drag them down.
+53	The sky turns deep red, and a blinding white orb of light swells among the targets.
+7	A great ring of fire blazes up around the floor beneath the targets, engulfing them in red flame.
+32	A dark winged Persona appears behind the caster, and huge pillars of ice burst up around the targets in a cold blue glow.
+56	The caster's Persona rises behind them, and the whole field explodes in blinding white light, feathers flying.
+defeat:274	She stands bent and winded on the round floor, clutching her side, her book and her cards fallen around her feet.
+393	A storm of blue-white lightning crashes down over the whole field from her raised limbs, the ground blazing white.
+277	The leader crushes a glowing card in a raised hand, and a tall white Persona with a long spear ringed in gold rises behind them; light gathers in its open hand and bursts against the foe, white rays shooting out across the dark.
+23	The hall darkens to red, and streaks of white light rush outward from her past the party.
+12	She swings her arms wide, and a choking red haze floods the hall over the party.
+# stage 3 (2026-12-27): the third-awakening skills and the strongest of each element, cast by the hero in the test game
+# (tools/boss/skill_rig.py), pictures by tools/boss/burst.py
+247	A green wind swirls up around each of the party, flecked with glowing green motes, and their wounds close.
+248	A golden dragon of light coils around one of the party in a blaze of yellow fire.
+8	The field glows red, and a towering column of fire erupts from the floor beneath the target, washing it in orange flame.
+33	Everything turns deep blue, and a blinding burst of icy white light erupts at the target's base, frost rising around it.
+46	A ball of blue-white lightning gathers above the target, then explodes into a blinding flash that floods the whole field with crackling light.
+21	A pale green whirlwind spirals up around the target, streaks of wind cutting through it and a green glow spreading over the floor.
+67	The field is engulfed in golden light, and columns of glowing golden script rise all around the target.
+78	A crowd of paper playing-card soldiers, each with a long spear, swarms up over the field and the foes, red flames flickering at their feet.
+249	Beams of red and gold fire sweep across the field from the caster, then a blinding wave of flame washes over the foes and everything turns orange-white.
+250	The field flushes hot pink, red-and-white striped festival curtains rise at its sides, and a storm of white shards bursts through the air around the foes, ending in a white flash.
+251	A shower of yellow stars, little rainbows and puffy clouds bursts out in a golden glow, then everything flashes white; what it does is left to chance.
+252	A blaze of violet-white light bursts around one of the party, shafts of light rising from the floor as a glowing plate forms before them like a shield.
+173	The field goes dark red, and a rain of blazing fireballs pelts the foes, exploding in bursts of orange flame.
+140	The caster's Persona brings down a single giant blow, and white rings of force spin out around the target from a blinding impact.
+139	The field darkens to purple, and a rain of thin white arrows of light streams straight down onto the foes, again and again.
+138	A single slash of light cuts down at the foe's base and bursts into white-gold flame along the ground.
+defeat:270	The light swells in the heart of her red tangle, swallowing her limbs, until everything is white.
+369	A blinding white flash bursts over the giant of blocks, and it stands remade, its blocky sword raised high.
+146	The caster's Persona lunges at the foe in a rush of blue light and strikes it hard, pieces flying from the blow.
+24	A swirl of red and blue light opens on the floor at the caster's feet, then a wall of blue-white lightning crashes down over the whole party.
+38	She flings her arms up and spins, wisps of blue-violet light circling her and swirling on the floor beneath her, then settles with one hand raised.
+25	She throws her arms wide and a dark orb swells above her; the hall darkens, streaks of violet light whip around the party, and a huge eye ringed in color looms overhead.
+55	The scene turns blood red, and a blast of dark crimson light swallows the foe, red rays shooting out from it.
+136	The caster's Persona appears in a blaze of blue light, glassy shards whirling around it, and the foe is left washed in red light from its blows.
+141	A sweeping slash of blue-white light tears across the foes, crackling with sparks where it strikes.
+142	The caster's Persona sweeps a wide arc of violet light through the foe, sparkles glittering in its wake.
+132	The caster's Persona drives a huge blow into the foe, knocking it reeling back in a burst of violet dust.
+358	The giant hunches over in a red glow; then the hall goes dark, a pool of blue light spreads beneath the party and violet tendrils lash up around them.
+13	The hall darkens and a deep red glow spreads across the floor, then a thick red haze bursts up over the party, swallowing them.
+383	Thick white fog billows up around the party, dark specks drifting through it, until they are nearly lost in white.
+defeat:276	She sinks to her knees on the glowing floor, head bowed, her vast red cape spread out around her, the pale mask drifting among the ropes above.

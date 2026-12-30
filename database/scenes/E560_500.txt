@@ -1,0 +1,4 @@
+# E560_500 (0:10): the Dojima kitchen, any day in the evening; a special scene after Dojima's link is complete, coffee with him.
+0:02.0 The Dojima kitchen. Dojima stands at the stove, back turned.
+0:05.0 Dojima turns and walks over to {player}.
+0:07.0 They stand close, talking quietly.

@@ -1,0 +1,13 @@
+# E530_060 (0:30): the shopping street, south, any day; Rise's rank 6 scene, Inoue brings a fan letter.
+^Central shopping district => The shopping street, south.
+0:04.5 Rise and {player} walk along the street side by side.
+^I placed lots of special orders => Rise turns to {player} with a mischievous grin.
+0:08.5 Rise hurries off down the street; {player} waits alone.
+0:11.5 A man in a dark suit walks up to {player} from the right.
+^Sorry about the other day => Inoue bows to {player}.
+^A fan letter came => {player} holds a white letter in one hand.
+0:18.0 Rise hurries back and stands beside {player}, facing Inoue.
+0:21.5 Inoue bows and hurries off; Rise watches him go.
+^Hounding me even after I quit => Rise's face flushes with anger.
+^This letter => Rise holds the letter in both hands and looks down at it.
+0:27.5 Rise stands reading the letter; {player} waits beside her.

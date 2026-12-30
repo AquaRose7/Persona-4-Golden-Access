@@ -1,0 +1,4 @@
+# E860_510 (0:07): Tatsuhime Shrine; bugs gathered round a tree (the net minigame starts).
+^Bugs have gathered => Tatsuhime Shrine. {player} stands before a great tree, a long bug net in his hand.
+^Press the Action button => A white net swings up into the air beside {player}.
+@Maybe you still managed => The screen fades to black.

@@ -1,0 +1,26 @@
+# E720_061 (0:26): the Samegawa flood plain road; rank 6; Yuuta fears his stepmother, Eri arrives late and offers gifts he refuses.
+^No one came for Yuuta => The Samegawa flood plain road. Yuuta, in the dark blue top, walks beside {player}.
+^Feather Vacuum... => Yuuta stands still with his head down, one hand making a small chopping motion.
+^I've never seen Phoenix Ranger => He looks up at {player}, then down at the road.
+^She's always watching TV => Yuuta scuffs his foot on the ground, eyes lowered.
+^No... I've never really asked => He bites his lip, his hands clenched at his sides.
+^She'll hate me => Yuuta shrinks, his shoulders drawn in.
+0:07.8 Eri runs up the road from the left, a hand to her chest.
+^I'm sorry I'm late => Eri stops beside Yuuta, breathing hard, her eyelids low.
+^Yuuta: ...... => Yuuta turns his face away from Eri.
+^That's not true => Small white marks flash above {player}'s head.
+^...I-I see => Eri's eyes drop and her brows tilt up, her face tired.
+^Oh... Y-You're right => Eri turns toward Yuuta, her brows tilting up and her eyes lowered.
+^...I'm sorry for being late => Eri keeps her gaze on Yuuta, her mouth tight.
+^I don't care => A gray scribble cloud swirls above Yuuta's head.
+@I don't care => Eri's eyelids droop and her lips press thin.
+^I-I'll make it up to you => Eri faces Yuuta, one hand held out to him.
+^You like to play outside => Her eyes close in an eager smile.
+^Oh, okay... Y-You don't want one => Her smile stays, strained,.
+^No! => Yuuta shouts up at her, fists tight at his sides.
+0:17.5 Yuuta runs off down the road, away from Eri and {player}.
+^Rejected... again => Eri stands alone with her shoulders slumped and her eyelids drooping.
+^Oh... I think I saw a commercial => White burst marks flash above {player}'s head; Eri's eyes open wide.
+^Well then, I think I'll buy him => Eri smiles, her eyes closed.
+^Then... I'll see you again => Eri smiles at {player}.
+^You finished your job => Black fills the screen.

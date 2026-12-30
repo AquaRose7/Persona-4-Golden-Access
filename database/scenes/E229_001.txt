@@ -1,0 +1,37 @@
+# E229_001 (0:35): the school camp, 17 June at night; Kanji sneaks into Yosuke and {player}'s tent and ends up storming out.
+^Inside => A small dome tent at night, almost black, its canvas walls curving overhead.
+^Inside => On the floor lies a dark blue patterned groundsheet. Flat gray-green sleeping mats and pillows are laid out along the front and sides.
+^Inside => A small camping lantern with a black cap stands against the back wall and throws a round yellow glow on the canvas.
+^Inside => Dark rucksacks and silver thermos bottles line the wall beside it. Yosuke crouches by the lantern, and {player} stands behind him, arms crossed.
+^so hungry => A gray scribble cloud swirls above Yosuke's head as he sags, eyes shut.
+^My teach threatened => Kanji sits at the left in a dark green tracksuit with white stripes, jacket open over a white T-shirt, scowling.
+^My teach threatened => {player} sits cross-legged in the middle, facing the lantern.
+0:02.5 Kanji hunches at the left, arms on his knees. Yosuke, at the right, cups something small.
+@So it's okay if I hang out => A white burst of marks flashes over {player}'s head as he looks from one to the other.
+^you're a stand-up => Small orange flowers float above Kanji's head.
+@Pipe down => Yosuke glares sideways at Kanji, one hand raised.
+^Hey... wasn't your teacher => Kanji leans forward, brow low, jaw set, as he starts to talk.
+^Even if it's only => A red anger mark flares above Kanji's head; he scowls, teeth showing.
+^Wait a sec => Another red anger mark flashes over Kanji as he jabs a finger at Yosuke's hands.
+^The secret animal cracker => Kanji jerks his head up, eyes wide.
+^A-Are you serious => Blue sweat drops run down beside Yosuke's face as he flinches.
+^Oh well => A gray scribble cloud swirls over Kanji's head as he sags.
+^Ahhh, don't waste => Yosuke holds a small paper box and munches.
+^That's all you got => Blue sweat drops slide down by Kanji's temple as he glares.
+0:21.8 Darkness. The lantern glows low.
+^Kanji, don't you have => The three lie in a row. Kanji on the left in his T-shirt, {player} in the middle with his hands behind his head, Yosuke on his side at the right.
+@Kanji, don't you have => Yosuke props his head on one hand and turns toward Kanji.
+@Oh... Okay => Yosuke lies still, staring up at the canvas.
+^Wha--!? => An orange exclamation and question mark pops over Kanji as he jerks upright.
+^Wh-Wh-What the hell's => Kanji scrambles to his feet, flinging out one arm. {player} and Yosuke get up as well.
+^W-Well then => Yosuke stands with his arms folded, eyes wide, lantern light on his face.
+^Hell no => A red anger mark flares over Kanji as he flings out an arm, red in the face.
+^Can you prove it => Yosuke thrusts out a flat hand toward Kanji.
+^Tch... To hell => Kanji stands rigid, fists clenched, scowling, an anger mark above him.
+^Huh? Wait => Yosuke waves both palms, then stops, eyes shut, wincing.
+@Hey man, you gotta stop him => Kanji turns away and stomps off across the mats toward the tent flap.
+^You tried to convince => {player} reaches out a hand toward Kanji, who twists away.
+^To hell with King Moron => Kanji bends forward, face twisted, shouting.
+^Uh, hey => Kanji is gone. Yosuke holds out one hand toward the empty space, with {player} beside him.
+@What a putz => Yosuke shrugs, eyes shut, lips pursed.
+^Hell yeah => {player} stands still beside Yosuke, who looks on, while Kanji scowls, mouth open, shouting.

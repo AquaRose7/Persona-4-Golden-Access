@@ -1,0 +1,31 @@
+# E720_081 (0:34): the Samegawa flood plain road; rank 8; Yuuta's teacher scolds Eri, Eri breaks down and Yuuta strikes {player}.
+^You decided to escort Eri and Yuuta => The Samegawa flood plain road. Eri and Yuuta walk along it beside {player}.
+^You decided to escort Eri and Yuuta => A woman with long straight black hair, in a pale blue top and a plaid skirt, walks up the road toward them.
+^Oh... Minami-san => She stops before them, hands clasped in front of her.
+^I'm going to play by the river => Yuuta turns and runs off down the road.
+0:06.0 Eri and {player} stand facing the woman.
+^Oh, I-I apologize => Eri's eyelids droop, her mouth tight.
+^Yuuta-kun really is rambunctious => Ms. Nakamura tilts her head and looks Eri up and down.
+^Lookin' after Yuuta-kun => She nods slowly, her hands still clasped.
+^Even so, he is quite young => She glances at {player} with her brows raised.
+^...... => Eri's gaze lowers and her shoulders sink.
+^It's sooo burdensome => Ms. Nakamura sighs and shakes her head.
+^I-I'm sorry... => Eri bows her head.
+^If it was just his grades => Ms. Nakamura waves a hand in the air as she speaks.
+^...Well, I must be on my way => Ms. Nakamura gives a small nod.
+0:14.6 Ms. Nakamura walks off along the road, past {player}.
+^All of the other mothers => Eri stands with her head bowed, a hand pressed to her chest.
+^And you know how Yuuta is => Her eyelids droop; she looks away.
+^If only... If only he was => Her face crumples and her brows draw together.
+^Then, what? It's all my fault => Eri's eyes narrow and her mouth opens wide.
+^I'm fed up => Her eyelids tremble and her mouth twists.
+0:21.3 Eri bows her head, a hand to her face.
+0:22.9 Yuuta runs up from the left and stops before {player}, fists clenched.
+^Yuuta punched you => Black fills the screen.
+^A-Are you all right => Eri stands by Yuuta, her hand at her cheek; Yuuta glares up at {player}.
+^wasn't bullying me => Eri's gaze lowers as she speaks, her mouth in a trembling smile.
+^*chuckle* => Her eyes close in a smile.
+^Eri is smiling through her tears => A tear runs down her cheek.
+^Bye, now => Eri smiles with her eyes closed.
+^Let's go home... Yuuta => Her eyes open and her smile softens.
+0:33.0 Black closes in a shrinking circle round Eri, Yuuta and {player}.

@@ -1,0 +1,7 @@
+# E378_001 (0:09): Nanako's hospital room, 3 December evening; the friends stand round her bed, then Teddie's note.
+0:00.2 Nanako's hospital room again, dim, blinds shut; Nanako lies asleep in the bed.
+^Nanako-chan => Chie, Yosuke, Yukiko, Rise, Naoto, Kanji and {player} stand close round the bed. Chie looks down at Nanako, head bowed.
+^avenged you => Yosuke turns toward the bed, his mouth tight.
+@such a kind girl => Yosuke lowers his head; Yukiko and Rise keep their eyes on the bed.
+^where's Teddie => Yosuke glances round the group; an orange question mark floats over his head.
+@where's Teddie => The screen fades to black.

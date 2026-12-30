@@ -1,0 +1,8 @@
+# E197_001 (0:28): {player}'s room, May 14 at midnight in rain; a Midnight Channel night, a call to Yosuke.
+0:00.5 In the dark room, {player} stands barefoot by the curtained window.
+0:04.5 He walks slowly across the checkered carpet toward the old TV.
+0:08.5 {player} stops before the black screen and waits.
+0:11 A faint green glow flickers on the screen.
+^A figure appeared => Green static flickers on the TV, a dark narrow shape blurred in its middle.
+^Oh, it's you => {player} holds a phone to his ear, his other hand resting on his hip.
+0:26.5 {player} stands in the dim glow, head bowed, as the room fades to black.

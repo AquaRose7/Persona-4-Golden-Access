@@ -1,0 +1,11 @@
+# E570_005 (0:23): Inaba Municipal Hospital's hallway; {player}'s first shift as a night janitor.
+^Inaba Municipal Hospital, hallway => The hospital hallway again, dark and quiet, its tall windows black. {player} stands at one, wiping the glass with a cloth.
+^Inaba Municipal Hospital, hallway => He wears a white cap with a pale blue peak, a pale blue work shirt and white trousers: the janitor's outfit.
+0:03.5 {player} walks along the windows, glancing down the hall. A man in a white coat sits on a bench far away.
+0:07.8 The man stands. A nurse in pink and white walks up the hall toward him.
+^Wh-What do you want => A doctor in a long white coat and the nurse face each other near the far end of the hall, the doctor stiff and unsettled.
+0:13.0 The nurse murmurs close to the doctor, then walks up the hall toward {player}, a clipboard against her chest.
+^Oh, were you listening => She is slim, with black hair in a ponytail under a small white cap, a beauty spot beside her mouth and half-lidded brown eyes.
+^Oh, were you listening => She wears a nurse's uniform: a pink top with a white collar and a name badge, and a white skirt.
+^Oho... You're cute => She smiles with one corner of her mouth, the clipboard still against her chest.
+@I'll see you again => The nurse stands close beside {player}, smiling.

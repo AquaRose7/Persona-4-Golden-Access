@@ -40,6 +40,7 @@ internal sealed unsafe class FishingReader
     private static readonly byte[] BaitSelectTask  = Encoding.ASCII.GetBytes("cmmFishingBaitSelect");
     private static readonly byte[] FishingTask     = Encoding.ASCII.GetBytes("cmmFishing");
     private static readonly byte[] GaugeTask       = Encoding.ASCII.GetBytes("cmmFishingHELP");
+    private static readonly byte[] DataTask        = Encoding.ASCII.GetBytes("cmmFishingDATA");
     private static readonly nint InvCountBasePtr   = unchecked((nint)0x141165930L);   // byte count per item id
 
     private const int BiteFlag = 0x40;
@@ -48,6 +49,7 @@ internal sealed unsafe class FishingReader
     private readonly GaugeVoice _voice = new();
     private int _lastBaitCursor = -1, _lastBaitId = -1;
     private bool _biteHeard;
+    private bool _guardianSaid;
     private bool _gaugeOn;
     private int _lastStrikes;
     private static bool _tipSpoken;
@@ -89,13 +91,43 @@ internal sealed unsafe class FishingReader
         }
         _biteHeard = bite;
 
+        if (state is 4 or 5) Guardian(fish); else _guardianSaid = false;
+
         if (state == 6 || state == 7) ReadGauge(fish);
         else StopGauge();
     }
 
+    // THE GUARDIANS' TELL (Haru 12-30: "sighted players see changing in the waves so they know it's that fish"). While the line waits for a
+    // bite (FUN_1401CC0E0, cmmFishing states 4-5) the water's effects follow the fish on the line — cmmFishingDATA work +0x80, the fish
+    // table's index (its item by the game's list 0x1409677C0: 0 Guardian 1008 … 6 Sea Guardian 1004 …). For fish 0 and 6 ONLY the game
+    // splashes (SPRAY_01) the moment its wait clock (cmmFishing +0x0C) reaches 1, and plays the one big wave of their wave pattern (WAVE_03 +
+    // WAVE_05 at 18); every other fish shows small ripples (WAVE_01). Said once per cast, as the splash shows.
+    private const int GuardianRiver = 0, GuardianSea = 6;
+
+    private void Guardian(nint fish)
+    {
+        if (_guardianSaid) return;
+        nint data = TaskWork(DataTask);
+        int which;
+        float clock;
+        if (data == 0 || !TryReadRaw(data + 0x80, &which, 4) || !TryReadRaw(fish + 0x0C, &clock, 4)) return;
+        if (!(clock >= 1f)) return;                    // judged as the game does: at 1 on its clock, with the fish on the line then
+        _guardianSaid = true;
+        if (which is not (GuardianRiver or GuardianSea)) return;   // any other fish: nothing to tell
+        string name = Item.GetName(which == GuardianRiver ? 1008 : 1004);
+        if (string.IsNullOrEmpty(name)) name = which == GuardianRiver ? "Guardian" : "Sea Guardian";   // lang: id (the game's item names first)
+        Speech.Say(ModWords.Fill("fish.guardian", "A big splash: the {fish} is here.", ("fish", name)), true);
+        Log($"[Fishing] the Guardian's splash (fish {which})");
+    }
+
     private void ReadBaitMenu()
     {
-        if (TaskNode(BaitSettingTask) == 0) { _lastBaitCursor = _lastBaitId = -1; return; }
+        if (TaskNode(BaitSettingTask) == 0)
+        {
+            if (_baitShowing) { Shop.ShopScreen.Leave(); _baitShowing = false; }
+            _lastBaitCursor = _lastBaitId = -1;
+            return;
+        }
         nint work = TaskWork(BaitSelectTask);
         if (work == 0) return;
         int cursor, count;
@@ -116,17 +148,21 @@ internal sealed unsafe class FishingReader
         _lastBaitCursor = cursor;
         _lastBaitId = id;
 
+        // THE BAIT MENU ON THE CONTRACT (shops part 4, 12-29; live: "Which bait will you use?" — the fishing event's own message
+        // MSG_SETTING, E860_510A, taken from each language's file into screen_words fish.bait.prompt — the list "Bait / Own", the Help box
+        // ALWAYS shown, no keys drawn, Back does nothing): one row "name, you have 9", the help as the screen shows it.
         string name = Item.GetName(id);
-        if (string.IsNullOrEmpty(name)) name = $"Bait {id}";
+        if (string.IsNullOrEmpty(name)) name = ModWords.Fill("fish.bait.unnamed", "Bait {n}", ("n", ModWords.Number(cursor + 1)));
         int owned = OwnedCount(id);
         string desc = Item.GetDescription(id);
-        var sb = new StringBuilder(name);
-        if (owned > 0) sb.Append(", ").Append(owned);
-        sb.Append('.');
-        if (!string.IsNullOrEmpty(desc)) sb.Append(' ').Append(desc.TrimEnd('.')).Append('.');
-        sb.Append(' ').Append(cursor + 1).Append(" of ").Append(count).Append('.');
-        Speech.Say(sb.ToString(), true);
+        string head = $"{name}, {ModWords.Fill("shop.owned", "you have {n}", ("n", ModWords.Number(owned)))}";
+        var rows = new List<Native.RowCursor.Row> { new(head, new[] { name, ModWords.Fill("shop.owned", "you have {n}", ("n", ModWords.Number(owned))) }) };
+        rows.AddRange(Shop.ShopScreen.Parts(desc));
+        rows = ModWords.RowsWithPlace(rows, cursor + 1, count)!;   // the place, first row (Haru 12-30)
+        _baitShowing = true;
+        Shop.ShopScreen.Say("fish.bait", ScreenWords.Get("fish.bait.prompt", "Which bait will you use?"), ModWords.WithPlace(ShopMenu.Sentences(head, desc), cursor + 1, count), rows, id.ToString());
     }
+    private bool _baitShowing;
 
     private void ReadGauge(nint fish)
     {
@@ -148,8 +184,8 @@ internal sealed unsafe class FishingReader
                 _tipSpoken = true;
                 // Haru 10-02: the game balances the analog stick against the fish's pull; keys now drive a
                 // virtual stick while reeling (OnInputFrame), so the same advice fits both.
-                Speech.Say("Reeling. Steer against the drift with left and right: a short press pushes gently, holding pushes harder. " +
-                           "The pitch tells you which way it moves. Hold Action only on the steady low sound.", false);
+                Speech.Say(ModWords.Fill("fish.reel_tip", "Reeling. Steer against the drift with left and right: a short press pushes gently, holding pushes harder. The pitch tells you which way it moves. Hold {action} only on the steady low sound.",
+                           ("action", KeyHelp.ActionKey())), false);
             }
         }
 
@@ -157,7 +193,7 @@ internal sealed unsafe class FishingReader
         float pos = Math.Clamp((offset + BarHalf) / (2f * BarHalf), 0f, 1f);
         _voice.Set(pos, seg == 3);
 
-        if (strikes > _lastStrikes && strikes <= 5) Speech.Say($"Strain {strikes}.", true);
+        if (strikes > _lastStrikes && strikes <= 5) Speech.Say(ModWords.Fill("fish.strain", "Strain {n}.", ("n", ModWords.Number(strikes))), true);
         _lastStrikes = strikes;
 
 #if DEBUG
@@ -289,6 +325,14 @@ internal sealed unsafe class FishingReader
 
         public int Read(float[] buffer, int offset, int count)
         {
+            // off and faded out: nothing to compute (BeaconVoice.Read, perf 2026-12-26) — it sat in the mixer making two sines a
+            // sample all the time, fishing or not
+            if (!_on && _gain < 1e-5f && _sub < 1e-5f && _tickLeft <= 0)
+            {
+                _gain = 0f; _sub = 0f;
+                Array.Clear(buffer, offset, count);
+                return count;
+            }
             int sr = WaveFormat.SampleRate;
             bool blue = _blue && _on;
             if (blue && !_wasBlue) _tickLeft = sr * 25 / 1000;   // entry tick

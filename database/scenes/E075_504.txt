@@ -1,0 +1,12 @@
+# E075_504 (0:17): Mr. Edogawa's TV classroom, lecture 5 (TV Listings bonus lecture, no date).
+0:01.0 Red and orange shapes sweep across a dark screen.
+0:04.0 The tall title card appears: "Mr. Edogawa's TV Classroom. Everyone Loves Jungian Psychology! Lesson 5."
+^Hello there, everyone => Mr. Edogawa's TV classroom. He stands behind the lectern.
+^Just to brush up => A small mark flashes above his head; he holds one hand out.
+^Jung explained the Shadow => He talks on with one hand out.
+^All right, then, say you're a student => Little lines flash above his head.
+^The hated Shadow is under pressure => The board is now a white slide: "Inside your mind is a creepy, unfamiliar person."
+^The hated Shadow is under pressure => Two simple figures: a worried white one with a sweat drop, and a black silhouette with a yellow smile.
+^The hated Shadow is under pressure => Beside them: "He represents things you don't wish to be; things that you hate."
+^Now then, it looks like it's time => The slide is gone and the class is back.
+0:15.8 The screen fades to black.

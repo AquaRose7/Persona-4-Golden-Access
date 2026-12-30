@@ -1,0 +1,7 @@
+# E492_500 (0:13): the Velvet Room, 27 December evening; Marie sits alone and murmurs a rhyme.
+0:01.4 The Velvet Room glows blue again, seen from the bar end.
+0:03.0 Marie sits alone on the far sofa, cap tipped low.
+^Leaves of green => Marie's eyes are lowered, her lips barely moving, her face sad and still.
+^It's... => Her eyes close halfway and her head sinks a little.
+0:08.3 Now the whole car is in view: Marie alone, head bowed.
+0:11.3 The room washes out to white, then black.

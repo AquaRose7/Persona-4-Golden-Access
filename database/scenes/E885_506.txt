@@ -1,0 +1,7 @@
+# E885_506 (0:08): the Samegawa flood plain road, April 22 early morning, sunny; Yosuke joins {player} on the way to school.
+0:00.3 Bright morning sun lights the Samegawa flood plain road. A girl cycles past on a red bicycle.
+^Morning => A few students and a woman in a pink dress stroll ahead along the gray stone bank.
+^Morning => Yosuke strides up beside {player}, an orange bag at his hip, and turns his face toward him with a smile.
+^Hey, you ever have nights => Yosuke leans his head to one side, brows lifted, asking the question with an awkward half-smile.
+^Haha => Yosuke grins and winks at {player}, one hand easy at his side.
+0:06.0 A student in a black uniform hurries past behind them as they walk on.

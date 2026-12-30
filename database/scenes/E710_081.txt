@@ -1,0 +1,23 @@
+# E710_081 (0:26): the Samegawa riverbank after school; Ayane opens her heart and confesses; Social Link rank 8, a variant.
+0:00.3 The Samegawa riverbank. Stumps and reeds stand in the still water.
+^After practice, Ayane took you here => Ayane crosses the stony path on the grassy bank, then stops and turns.
+^Senpai, over here => Ayane stands waiting, smiling with her eyes shut, her cheeks rosy.
+0:05.5 {player} walks up and stops beside Ayane, a little apart from her.
+^This is where I usually practice => Small yellow flowers float above Ayane's head as she smiles, eyes shut.
+^Sorry for dragging you out here => Ayane's eyes open, soft and apologetic.
+^I think I need to start being more selfish => Ayane's brows tilt up and her mouth tightens.
+^I'm finally starting to see that => Ayane looks down, her expression quiet.
+^Well, no, that's not true => Ayane's brows lift, her lips parted.
+^I was afraid of speaking my mind => Ayane's brows pinch together, her eyes wide.
+^But... then you came along => Ayane looks up at {player}, her face open.
+^I want people to notice me => Ayane glances aside, her cheeks flushed.
+^...That's me => Ayane gives a small, rueful nod.
+0:13.2 The two stand facing each other beside the gravel path.
+^But you helped me do a lot of things => Ayane smiles with her eyes shut, her cheeks glowing red.
+^So, from now on => Ayane's eyes open wide, her brows drawn together with resolve.
+^Ayane is smiling cheerfully => Ayane smiles with her eyes shut, her cheeks bright red.
+^That being said, um => Ayane's smile fades; her eyes drop and her cheeks go pink.
+^Senpai, I-I => Ayane's lips part, her eyes lowered and then raised to {player}.
+^Y-Yes... Um... I feel... the same way => Ayane smiles with her eyes shut, her face glowing red.
+^Umm... Then... You wanna walk home together => Ayane smiles broadly, eyes shut, cheeks burning.
+^You walked Ayane to her house => Black closes in a shrinking circle round {player} and Ayane.

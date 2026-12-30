@@ -1,0 +1,17 @@
+# E141_001 (0:15): inside the TV, April 15 after school; a foggy copy of a shopping street, ending at a liquor store.
+0:00.3 Red-and-black stripes sweep across the dark; then a cracked asphalt street glows sickly yellow under black sky.
+^What is this place => Dark old shopfronts line the street, with torn red awnings and blue-lit windows; a foggy, twisted copy of a shopping street.
+^What is this place => {player} and Yosuke stand side by side; Yosuke wears yellow-framed glasses now.
+^What is this place => Teddie stands off to the left, turned away from them.
+^Some weird places => Teddie turns his big white face toward them, eyes drooping and worried.
+@why are you standing so far => Yosuke glares over his shoulder at Teddie, arms folded tight.
+^Of course not => Teddie's white face swings toward them, eyes wide and round.
+^I can't stand too close => Teddie's cheeks flush pink and he looks off to one side.
+^Man, they really went all out => Yosuke turns away from Teddie and scans the empty street, frowning.
+0:05.9 They walk on, Teddie trailing behind.
+0:08.7 They stand before a worn shop with a green awning.
+^I knew it => A big red spiral is painted across the shop's front, beside two glowing vending machines; a sign above reads in Japanese characters.
+@Does this mean => Yosuke stares at the shop, one hand half raised, mouth open.
+^Th-They're here => Teddie jerks upright, his white face stricken, arms flung up.
+0:11.0 Teddie shrinks back behind them, wringing his stubby hands.
+@Shadows => Everything fades to black.

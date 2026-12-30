@@ -1,0 +1,15 @@
+# E157_001 (0:34): the Junes electronics aisle, April 16 after school; Chie tests the TV and Teddie answers.
+^You explained to Chie => The Junes electronics aisle is crowded: shoppers in dark clothes and a girl in a pale blue top browse the TVs.
+^You explained to Chie => {player} gestures toward a big black flat-screen while Yosuke and Chie, hands on her hips, listen.
+^Yeah. Too bad there's so many => Yosuke folds his arms and shakes his head at the crowd.
+0:08.2 Yosuke waves them over, and {player} and Chie follow him up to a wide, dark flat-screen.
+0:12.6 {player} and Chie stand before the black screen, Yosuke beside them.
+^You tried beckoning Teddie => {player} presses a hand against the black screen; a white ripple spreads from his fingers.
+^Something bit you => {player} flinches, snatching at his hand.
+^Wh-What's wrong => Yosuke swings round, eyes wide with alarm.
+^Hey, you! We know => Chie glares at the screen, a red anger mark flaring beside her head.
+^Ooh ooh, is this a game => A spiral of rings spins on the screen, and Teddie's big round white face looms out of it.
+^I-I'm not lying => Teddie droops, his eyes half shut.
+0:21.4 The rings fade and the TV is black again.
+0:26.2 {player} and Yosuke hold up their phones to each other.
+0:30.4 Chie, Yosuke and {player} stand in a row facing the dark TV.

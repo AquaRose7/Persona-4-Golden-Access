@@ -1,0 +1,18 @@
+# E700_051 (0:20): Inaba Municipal Hospital, hallway; Yumi opens up about her mother and her role; Social Link rank 5 (second part).
+^Inaba Municipal Hospital hallway => Inaba Municipal Hospital, the hallway.
+^Yumi is sitting here => {player} stands in the hallway, facing Yumi, who sits on a black bench with a script in her hand.
+^Why are you => Yumi looks up at {player}, her brows low and her eyes shadowed.
+^I'm sorry. You came because => Yumi sits with her hands on her knees, her gaze lowered.
+^...Mom collapsed => Yumi's eyes stay on the floor, her mouth tight.
+^She's pushing herself too far => Yumi's brows draw together and her eyes glisten.
+^...It is. => Yumi nods slightly, her eyes closed for a moment.
+^Nothing matters anymore => Yumi looks up, her mouth wide, her brows slanting.
+^I'm stepping down from my role => Yumi lifts one hand to her face and holds it there.
+^But there's no point now => Yumi sits with her head bowed, her eyes cast down.
+^What do you know!? => Yumi snaps her head up, her mouth wide open and her brows pinched in anger.
+^Why did he have to come back now => Yumi's eyes glisten and her brows stay pinched as she speaks.
+^I want to quit => Yumi's mouth is open, her brows pinched in anger.
+^I'm sorry for complaining like this => Yumi lifts her face, a faint, tired smile on her lips.
+^In for a penny => Yumi smiles with her eyes closed, a blush on her cheeks.
+^I'm going to visit my mom's room => Yumi stands and turns away, her script held at her side.
+^Yumi walks off sadly => Black fills the screen.

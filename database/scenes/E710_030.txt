@@ -1,0 +1,23 @@
+# E710_030 (0:18): the music room after school; Ayane returns with news of a performance, then stays to practise; Social Link rank 3.
+0:00.1 The music room. The band plays in rows behind their stands, the band captain conducting from the red podium.
+^Ayane isn't playing today => The band plays on, {player} among the players with a trumpet.
+^I'm back! Guess what => Ayane stands with the band captain and the players, her eyes closed in a broad smile, her cheeks rosy.
+^Ooh, where => The band captain stands facing Ayane.
+^Two places--Yuryoku-en => Ayane's smile settles into a shy, hopeful look as she speaks.
+^Did they request any specific songs => A small white burst of lines flashes above the band captain's head.
+^Oh, I-I'm sorry. I didn't ask => Ayane's face falls, her brows drawn up and together.
+^O-Okay. I'm sorry => Ayane's eyes go wide and her mouth opens.
+^A-All right => Ayane stands with her head lowered.
+^You can play with us next time => The band captain turns to {player}.
+^Alright, that's it for today => The players lower their instruments.
+^Oh... I haven't cleaned up yet => The room is empty, chairs and stands scattered in loose rows. {player} and Ayane stand among them.
+^I think I'll stick around and practice => Ayane gives a small, shy smile and looks at the floor.
+^Oh no! I'll be fine by myself => Ayane looks up at {player}, wide-eyed.
+^Trust me, I'm really bad => Her gaze droops and her brows tilt up.
+^Now that we've got a performance => Ayane lifts her head, her eyes brightening.
+^Not that I'll be in it => Ayane's eyes drop, her mouth tight.
+^W-Well, I'm not very good => Ayane glances to one side, her smile gone.
+^But, I think I'll make myself useful => Ayane looks up, her face quiet.
+^Thanks! => Ayane smiles with her eyes shut, her cheeks glowing.
+^A-Anyway, I better start practicing => Ayane beams, eyes closed.
+^Ayane is concerned about you => The room stays quiet, {player} and Ayane standing among the empty chairs.

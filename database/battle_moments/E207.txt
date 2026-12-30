@@ -1,0 +1,9 @@
+# E207 — the secret base's Shadow fight (encounter 519). Written 2026-12-27 from the real fight (slot 12, test line "battle 519"), a
+# picture at each line; HP lines by tools/boss/boss_hp.py. Words as the look (boss_looks em107). A friend's lines that play only when
+# they are in the party add nothing on screen.
+start => A dark hall of steel girders lit by spotlights, old televisions showing static hanging crooked among them; below, a metal floor of grates and panels striped yellow and black and streaked with green grime, the party on a raised square of pale yellow plates.
+^I am a shadow => Seen from below, Shadow Naoto, a slim figure, hovers among the girders on a rocket pack with long gray wings: one half a young detective in a teal shirt and dark cap with a glowing yellow eye, two white rocket boosters at its sides.
+^What? Are you sick of yourselves too => Seen from behind and above, the figure hovers over the hazard-striped floor, looking down at the party on the platform.
+^Very well... Then let's begin => It hangs in the air with its wings spread, in front of a great red banner bearing a golden bird in a ring.
+^No, no, that will never do => Seen from below, it aims a white ray gun ringed in yellow down at the party.
+^Why won't you lie down and die => Seen from its other side: a silver robot half with a round mechanical eye and checkered joints, small jets flaring at its feet.

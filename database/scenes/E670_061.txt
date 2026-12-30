@@ -1,0 +1,14 @@
+# E670_061 (0:14): the second-floor hallway; {player} goes to ask a boy about his crush; Ai is eavesdropping.
+0:01.0 The second-floor hallway. {player} walks down the stairs and stops beside the wooden wall.
+!1039 !1040 0:04.5 {player} stands still, looking along the hall.
+!1039 !1040 0:07.0 {player} looks about the hall.
+^You feel the presence of someone watching you => {player} stands still, listening.
+^Oh, hey => Kou stands by the wooden wall, facing {player}.
+^You asked Kou => {player} holds out one hand toward Kou.
+^Huh? You wanna know => Kou stiffens, small teal sweat drops flying from his head.
+^Chie-san, dammit => Kou flings both arms wide.
+@gotta go => Kou hurries off and leaves {player} alone.
+^Yo, => Daisuke stands by the wooden wall, hands at his sides, facing {player}.
+^You asked Daisuke => {player} holds out one hand toward Daisuke.
+^What's gotten into you => Daisuke frowns at {player}.
+@We done playing => Daisuke turns and strides off past {player}.

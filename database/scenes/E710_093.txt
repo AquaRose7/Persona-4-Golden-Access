@@ -1,0 +1,8 @@
+# E710_093 (0:06): {player}'s room after school; Ayane visits and the two sit in awkward silence; Social Link rank 9, a variant.
+^Your room => {player}'s room. {player} and Ayane sit side by side, a little apart.
+^Ayane is silent => Ayane sits with her eyes lowered, her face still.
+^Ummm... => Ayane's brows tilt up and she glances at {player}.
+^N-No, never mind => Ayane looks away, her cheeks pink.
+^I... I just thought => Ayane smiles with her eyes shut, her cheeks glowing red.
+^Time passes as the two of you try to make conversation => The two sit still, neither looking at the other for long.
+^It has gotten dark => Black fills the screen.

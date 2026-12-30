@@ -1,0 +1,23 @@
+# E243_001 (0:24): a cramped old-fashioned shop, 23 June after school; Adachi joins the group.
+0:03.9 The others wander toward the counter; Kanji waits at the left.
+0:06.4 Yosuke, Chie, Yukiko and {player} line up before the counter.
+0:09.0 Adachi walks in behind them.
+0:11.8 A yellow exclamation mark flashes above Adachi's head.
+0:14.3 He pauses, eyes darting about, a nervous smile on his lips.
+0:21.8 A shrinking circle closes around the group until it goes black.
+^We gotta go with donuts and milk => A cramped, old-fashioned shop in warm lamplight: dark green walls, dark wooden shelves, and hanging lamps with yellow shades.
+^We gotta go with donuts and milk => At the left, shelves of tins and boxed goods, a long glass chiller striped red and white, and a high shelf of small stone figurines beside a lucky cat.
+^We gotta go with donuts and milk => In the middle, a wooden table piled with small boxes of snacks carries a huge, warty, dark brown toad figure.
+^We gotta go with donuts and milk => At the back, a wooden counter holds an old cash register and glass cases of sweets.
+^We gotta go with donuts and milk => Framed pictures, posters and round clocks hang on the wall; big clay jars and baskets of sweets crowd the floor.
+^We gotta go with donuts and milk => Chie, Yosuke, Yukiko and {player} stand around the middle table, Yosuke with his arms folded.
+^You said it => Yosuke winks and grins.
+^For what => A blue sweat drop flies off Chie as her mouth drops open.
+^You guys finished yet => Kanji stands apart at the left, glowering, arms at his sides.
+^Huh? What brings you here => Yosuke and the others turn toward Adachi at the front of the shop.
+^Oh, uh... Well... I'm doing legwork => Adachi's brows pinch and his eyes slide aside.
+^I-I mean, it's nothing major => Adachi's eyes go wide, flustered.
+^So what are you kids up to => Adachi beams, head tilted.
+^H-Heyyy => Adachi grins, sheepish and eager.
+^Oh, then why don't we go there together => Chie smiles brightly at him.
+^C'mon, he's a detective => Chie grins, tilting her head.

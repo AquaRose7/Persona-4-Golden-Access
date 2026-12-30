@@ -1,0 +1,4 @@
+# E670_005 (0:05): the Classroom Building, 1F; Ai invites {player} to skip class.
+0:00.3 The first-floor hallway. {player} stoops at its side.
+0:01.9 Ai waits by a gray door as {player} walks up.
+^See you soon, then => Ai raises one hand to her head, a small mark beside it.

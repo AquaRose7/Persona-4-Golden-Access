@@ -1,0 +1,8 @@
+# E530_050 (0:21): the hill overlooking the town, any day; Rise's rank 5 scene, she talks about Risette.
+^The hill overlooking town => The hill overlooking the town: a timber shelter on tall wooden posts, over a wooden table with log-end benches, a fence of rails behind it, trees all around.
+^When I first got to town => {player} and Rise sit side by side on one bench, facing out.
+^Senpai, have you ever thought => Rise turns her head and looks at {player}.
+0:06.5 The two sit quietly side by side.
+^I was actually bullied => Rise lowers her eyes to the table.
+0:11.0 Rise sits with her eyes lowered.
+^The person everyone likes => Rise looks at {player}, her face serious.

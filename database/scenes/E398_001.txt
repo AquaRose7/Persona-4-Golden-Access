@@ -1,0 +1,28 @@
+# E398_001 (0:24): Chinese Diner Aiya, 5 December evening; the friends share what they learned; Naoto steps outside.
+^Chinese Diner Aiya => A small, cramped Chinese diner glows warm amber and red in the evening, the walls dark brown plaster and old wood.
+^Chinese Diner Aiya => On the left runs a long dark wooden counter with a lacquered front, round stools with red-and-green patterned cushions in front of it.
+^Chinese Diner Aiya => On the counter stand stacks of red-and-white patterned rice bowls, round bamboo steamers, an olive-green kettle and a small white lucky cat.
+^Chinese Diner Aiya => Above it hang long red banners printed with golden characters, framed menus, and green enamel lamp shades; steam drifts up from the bowls.
+^Chinese Diner Aiya => On the right, dark wooden tables and chairs with red seats; at the back, a paned glass door beside a poster of two smiling paper dolls.
+@Chinese Diner Aiya => The diner is quiet; chopsticks stand in red holders on the tables.
+^I'm seriously pooped => {player} sits on a counter stool, Yosuke on the next, turned toward the table.
+^I'm seriously pooped => At the table to the right sit Chie, Kanji, Rise and Yukiko; Naoto stands behind them.
+^I'm seriously pooped => Chie slumps back in her chair and lets her shoulders drop.
+^It was the same for me => Yukiko shakes her head slowly, eyes lowered.
+^Ditto for me => Rise raises one open hand and rolls her eyes tiredly.
+^What should we do => Yosuke looks around the table with a worried frown.
+^One steak bowl please => Chie lifts her hand and grins brightly.
+^That's not what I meant => Yosuke leans back, shocked, and a blue sweat drop appears above the table.
+^roast pork ramen => Kanji folds his arms, a hard scowl on his face.
+^Now that our tummies are full => Empty bowls and plates now sit on the table; Chie sits up, smiling, hands on the table.
+^police had an unusually large number => Naoto stands at the table's end, one hand at the chest, speaking calmly and firmly.
+^every time I tried to ask => Kanji scowls and jerks his chin, annoyed.
+^Yeah. That or the Midnight Channel => Rise waves a hand at the air, then lowers her eyes sadly.
+@Gee... I wonder where => A gray cloud of worry swirls above Rise's head.
+^Do you have anything, Naoto => Yosuke swivels toward the standing figure, eyebrows raised.
+^Finally, it must be someone => Naoto looks off to one side and falls silent; the others watch.
+0:13.6 Naoto turns and walks toward the back.
+0:15.0 Naoto reaches the glass door, a dark figure.
+0:16.8 Naoto steps out; the others sit quiet over empty bowls.
+^You decide to go outside => The friends sit hushed while {player} looks toward the door.
+0:21.0 {player} rises from the stool and heads for the door.

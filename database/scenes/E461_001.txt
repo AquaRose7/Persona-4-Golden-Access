@@ -1,0 +1,5 @@
+# E461_001 (0:07): the flood plain road, May 9 early morning; Chie walks to school beside {player}.
+0:00.4 Along the flood plain road, a tall gray stone bank patterned in diamonds rises beneath trees; a girl cycles by on a red bicycle.
+^Morning... => Chie falls in beside {player}, shoulders low and head drooping.
+^Can't you tell? => Chie lets her head hang and sniffles, a sulky pout on her face.
+0:05.5 A student in black runs past in front of them along the road as the screen fades to black.

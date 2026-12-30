@@ -1,0 +1,5 @@
+# E346_001 (0:04): the road to the Dojima house at night, 5 November evening, rain; Naoto runs, phoning Chie.
+^Meanwhile, on the road => A dark road at night in steady rain, beside a high stone bank patterned with zigzag diamonds.
+^Meanwhile, on the road => Black trees rise above the bank; the wet asphalt is edged by a thin white line.
+0:00.4 Naoto runs under a clear umbrella, phone at her ear.
+^I know what you're thinking => Naoto runs on through the rain, umbrella tilted, phone at her ear.

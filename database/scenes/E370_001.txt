@@ -1,0 +1,5 @@
+# E370_001 (0:09): Nanako's hospital room, 3 December evening; the doctor and nurse try to rouse her.
+^Daddy... => Nanako's hospital room again, dim, blinds shut. She lies in the bed, a white sheet to her chin, eyes closed.
+^Daddy... => The doctor and the nurse stand at the bed's foot, {player} beyond them at its far side.
+0:04.3 The doctor bends over the bed. {player} looks down at Nanako.
+^...Ngh... => Nanako's brow creases, her eyes still shut, her mouth slightly open.

@@ -1,0 +1,10 @@
+# E277_001 (0:19): inside the TV, deeper in the new place; July 27 daytime; the friends find a boy and a second figure like him; something huge rises.
+0:00.6 The friends hurry in a line down a narrow passage of glowing orange brick, Teddie in his bear suit among them.
+^Look! There he is => The passage opens into a vast courtyard, its floor and high walls all glowing orange brick, in a hot, deep light.
+^Look! There he is => Along the walls run rows of small dark arched openings, red-flamed torches and tall dark red doors; far off hangs a huge barred iron gate.
+0:03.8 Two boys stand in the courtyard, alike as twins in orange sweaters; one glows blue.
+^You Mitsuo => Both wear blue jeans. The unglowing boy is pale, with spiky black hair and a mole beside one eye.
+^So you don't accept me => The glowing figure walks forward alone, eyes closed, wrapped in blue flame.
+0:12.1 Black smoke and red sparks swallow the glowing figure.
+0:13.8 The sky floods cyan; a huge, pale, peach-skinned baby floats among blocky pixel clouds, ringed by cyan letters.
+^Dammit, here we go again => The friends bunch together, looking up at the baby's huge body.

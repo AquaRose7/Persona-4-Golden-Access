@@ -1,0 +1,22 @@
+# E580_040 (0:22): the hill overlooking town, any day after school; Kanji's rank 4 scene, he finds the quiet boy from the hospital crying.
+0:00.3 The hill overlooking town: a wooden picnic table with log benches under an open timber frame, trees all round, a fence behind.
+^I've always liked this place => Kanji and {player} sit side by side on a log bench at the table.
+^Being able to see my house => Kanji looks out over the town, calm.
+^Uhh... When you met Ma => Kanji glances at {player}, uneasy.
+^That's what I thought => Kanji gives an embarrassed smile.
+^Wish I could quit => Kanji's smile fades and his brow lowers.
+^I gotta get stronger => Kanji stares ahead, jaw set.
+0:05.2 Kanji walks off across the grass.
+0:06.8 {player} follows. A small boy with short brown hair, in a dark green jacket, sits on a fence-side bench.
+^Yo kid => Kanji sits down on the bench beside the boy, leaning toward him, {player} standing behind.
+^Uh... Ummm => The boy shrinks in on himself, head low.
+^Then how come => Kanji eyes the boy, scowling.
+^I... lost a doll => The boy's head droops lower.
+^What should I do => The boy sobs, shoulders shaking.
+^So why are you here => Kanji turns to the boy, brow tightening.
+^Ya dumb kid => Kanji glares at him.
+0:15.2 Kanji stands up from the bench.
+^Oh, uhh... I'm gonna go now => Kanji shifts, looking away from {player}.
+^You got it all wrong => Kanji snarls, mouth wide.
+^I'm gonna go look => Kanji's glare eases into a set, determined look.
+0:21.4 Black closes in a shrinking circle round Kanji and {player}.

@@ -1,0 +1,5 @@
+# E700_050 (0:06): the drama club room after school; Yumi is missing from practice; Social Link rank 5.
+^Yasogami High drama club => The drama club room.
+^You participated in the acting exercises => The members stand about the room in pairs, scripts in their hands, practising lines.
+^Yumi isn't here => The vice president stands among the members, a script open in her hand.
+^Did Yumi go to the hospital => Black fills the screen.

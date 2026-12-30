@@ -1,0 +1,12 @@
+# E325_001 (0:24): the school roof, 27 October lunchtime; Chie confronts Yosuke about the pageant entries.
+^You better have => The school roof again under heavy gray cloud, solar panels and chain-link fence behind the low concrete ledges.
+^You better have => Kanji and {player} stand at the left, Naoto beside them, then Yukiko; Rise waits at the right.
+^You better have => Chie, one fist on her hip and a red anger mark over her head, glares at Yosuke, who stands with arms crossed.
+^N-No! It wasn't me => Yosuke leans back, palms out, eyes wide.
+@Oh crap => A blue sweat drop slides beside Yosuke's head as Chie keeps glaring.
+0:07.7 Rise strolls toward the boys; a yellow exclamation mark flashes over Kanji.
+0:09.9 An orange question mark floats up among them.
+^say nothing => A red anger mark pops over Kanji, one arm flung out toward Naoto.
+^Make me a man => Kanji points straight at Naoto, glaring, cheeks flushed.
+@gasp => The screen darkens in a shrinking circle.
+^I thought you might be a little jealous => Rise smiles softly, head tilted, her eyes warm.

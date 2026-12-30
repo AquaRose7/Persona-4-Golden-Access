@@ -1,0 +1,7 @@
+# E360_001 (0:20): {player}'s room at midnight, 20 November; the old TV shows nothing.
+0:01.2 {player}'s room again, dim and dark.
+0:03.8 {player} walks across the room toward the curtained window.
+0:06.0 {player} stops at the curtains, one hand raised to them.
+0:09.5 {player} turns and crosses the room.
+0:12.6 Seen from the other side and nearly black, {player} faces the old TV on its black stand.
+0:15.4 The TV's screen glows a faint gray-green and shows nothing.

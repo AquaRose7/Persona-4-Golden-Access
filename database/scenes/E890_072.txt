@@ -1,0 +1,10 @@
+# E890_072 (0:08): the Dojima living room, 24 August evening; Yosuke and Teddie help Nanako with her proverbs.
+0:00.1 The Dojima living room again in the evening, dim, the fan humming at the left of the tatami.
+^You decide to look over => {player} sits at the low table in his white shirt; Nanako beside him writes in an open notebook.
+@Dad always tells => Nanako smiles with her eyes shut, then lifts her head, brows raised, as if she has heard someone.
+^We had a little event => Behind the table Yosuke winks and gestures with one hand; Teddie stands at his side, smiling.
+@I feel sorry for you => Yosuke folds his arms and eyes the notebook.
+^Alright! I'll help you => Teddie flings out one arm with a beaming grin, then scrunches his face in thought.
+^Where did you pick that up => A gray scribble cloud puffs over Yosuke's head as he frowns at Teddie, arms folded.
+^helped Nanako finish => Nanako kneels at the table and writes, {player} beside her; Yosuke and Teddie stand behind.
+^You became closer to everyone => Small yellow music notes float up above them.

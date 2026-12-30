@@ -1,0 +1,1 @@
+# E107_510: only the area of the test save (the Dojima house) is shown; no scene is drawn, no lines.

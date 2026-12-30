@@ -1,0 +1,6 @@
+# E121_001 (0:04): April 13 midnight, {player}'s room in the dark.
+^raining outside => A small room in near-total darkness: a floor of gray-and-black checkered carpet over green tatami, a dark blue sofa along one wall.
+^raining outside => A low wooden table shows faintly as a dull red-brown shape; a shelf of books is a faint pattern at the back.
+^raining outside => {player} sits on the floor in the middle of it, in a pale long-sleeved top, arms resting on his knees, head bowed.
+^almost midnight => The only light falls faintly on his top and hair.
+@Chie's story => {player} stays seated and still in the dark as everything fades to black.

@@ -1,0 +1,38 @@
+# What each BOSS looks like in battle: <model><TAB><description> (plan database/plans/2026-12-20-looks.md, branch boss-looks).
+# Model = model/pack/em<id hex>.pac (ids 256-277, the Reaper 288-297). Written from the model sheets AND the wiki's official
+# battle pictures (the "Shadow" cards, megamitensei.fandom.com), checked against the mod's scene descriptions. Only what is seen;
+# no story, no names of anyone (a Shadow self is never called by the friend's name in its look).
+em100	A giant frog in camouflage green, crouched on long, splayed legs ending in webbed toes tipped with yellow, its bulging eyes glowing orange-red, a toothed yellow collar around its neck. Rising from its back is a thin, dark figure with a red scarf streaming from its neck and huge yellow-gloved hands.
+em101	A woman in shining yellow armor, her head hidden in a tall, pointed yellow helmet with a small face drawn on it, a long red whip in her hand. She sits enthroned on gray, faceless girls in school uniforms piled beneath her, and behind her spreads a vast black cape of long, flowing strands, studded with curved silver blades.
+em102	A great bird with crimson feathers and a woman's head, her face red, with long straight black hair and a red headband, her legs long and yellow with clawed feet. She perches on an ornate golden birdcage hanging on a long chain, the cage the heart of a chandelier ringed with lit white candles, its little door swung open.
+em10C	A big round head that is mostly a mouth: a dome striped pink and black, with wide red lips and a row of white teeth, and a long, thick black tongue lolling out to the ground.
+em10D	A small, round prince with a smooth gray face like a visor, under a blond pageboy wig and a small gold crown. He wears a white ruff, a red tabard covered in gold fleurs-de-lis over striped puffed sleeves, a blue cape, and holds a thin rapier.
+em10F	A hero built entirely of square blocks like an old video game sprite: a red helmet with a white crest, a tan face with two black eyes, a blue-and-white tunic, yellow shoulder pads and red boots, a blocky white sword in his hand.
+em103	A huge, muscular figure split down the middle, one half black and the other white, wound about with thorny green vines, a white cloth at its waist. In place of a head sits a great mound of red and pink roses, and nestled among them is the small bare upper body of a pale young man with light hair. In its fists it holds two huge golden symbols, each a ring on a downward-pointing arrow, and rose petals drift around it.
+em104	A slender woman whose body is painted all over in swirling stripes of every color, like a psychedelic pattern, her fingers long and clawed. Her face is hidden by a cluster of white hexagonal panels like a satellite dish, and long wavy red hair flares from her head in two tails. She is wrapped around a tall golden pole that rises from a round golden base.
+em105	A huge, round bear-like head and body, dark navy fur with small round ears and a wild tuft of dark hair on top, and a red-and-white suit with a red button at its belly. Its face is broken open: the white shell cracked and peeling, showing black emptiness behind, two glowing blue-and-purple eyes staring out. A silver zipper runs around the face, and two huge dark paws end in long white claws.
+em106	A pale, peach-skinned, naked figure like a big-headed baby, plain and smooth, its head tapering to a little point and its yellow eyes half-closed. Around its head circles a glowing cyan ring of jumbled letters and symbols, like broken computer text.
+em107	A slim figure split down the middle: one half a young detective in a teal shirt with a yellow tie, a dark cap and a glowing yellow eye; the other half a silver robot with a blue cap, a round mechanical eye and checkered joints. A rocket pack with long gray wings rides on its back, orange tanks at the wingtips, two white rocket boosters hang at its sides, and small jets flare from its feet.
+em108	A tall, thin figure with long black arms and spindly legs, its head a dark, ridged cylinder with two glowing orange-red eyes, wearing a loose white shirt marked with a red heart and a peace sign. Above and around it floats a great red frame of rings and gears like a giant clock's works, with long spikes jutting outward.
+em109	A slim man in a loose dark suit, white shirt and red tie hanging slack, with messy black hair and brown shoes, a silver revolver in his hand.
+em10A	A gigantic sphere of dark metal latticed with glowing lines of every color, bristling with short black spikes all over. In its middle opens one enormous eye, a green iris around a glowing orange pupil, ringed in red and blue and framed by spiked lids.
+em115	A slender girl in a long hooded robe of shimmering white patterned with pale red hexagons, a red gown showing beneath it, her feet bare. Her face looks out from the hood: dark hair and green eyes, a small gold bell at her throat.
+em120	A tall, gaunt figure in a long, ragged black coat stained dark red, gold buttons down its front and a white ruff at its throat, its pale head wrapped in bandages with one bloodshot eye showing. Heavy silver chains cross over its chest and back, and in each hand it holds a revolver with an extremely long barrel.
+em10B	A tall, pale figure in vast pleated white robes that fan out at her sides like great wings and fall in long folds below, a red sash crossed in a big X over her front. Her face is pale and narrow, a mass of long black hair spreads behind her head, and long braided cords of black and white, tipped with tassels, rise from it like a crown.
+em10E	A colossal skeleton of dark red and purple bone: a long, spiked spine ringed by rows of long, many-jointed bony legs like a giant spider's, ending in claws. At its top, under a spray of long black hair, sits a small, red, skeletal figure in pleated white robes, pale ribbons hanging from it.
+em110	A huge, muscular man split down the middle, one half black and the other white, bald, with a thick mustache, wearing only a white loincloth.
+em112	A young woman with pale skin, curly silver-white hair and golden eyes, a thin dark headband in her hair. She wears a long blue coat-dress with big silver buttons and a belt, black tights and blue shoes. A heavy dark book floats beside her, and blue cards float in rows around her.
+em113	A drifting wall of pale blue mist.
+em114	A slender figure in a sleek black bodysuit armored in silver plates, her face behind a silver visor with a red slit, two branching red horns like antlers rising from her head over short dark hair. A vast cape of deep red falls from her shoulders in great pleated folds that spread around her like wings.
+
+# exact copies of a model above (same shape and pictures, D:/P4G_GameData/looks/enemy_unique.json): the same look — 2026-12-28, Haru: "Luxury Hand doesn't have description"
+em111	=em110
+em121	=em120
+em122	=em120
+em123	=em120
+em124	=em120
+em125	=em120
+em126	=em120
+em127	=em120
+em128	=em120
+em129	=em120

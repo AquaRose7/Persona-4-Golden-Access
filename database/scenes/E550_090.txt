@@ -1,0 +1,10 @@
+# E550_090 (0:20): the hill overlooking the town, any day; Yosuke's rank 9 scene, he speaks of being special.
+^The hill overlooking town => The hill overlooking the town. {player} and Yosuke stand side by side at the wooden rail fence, looking out over it.
+^I hated this place => Yosuke gazes out over the town, his face thoughtful.
+^I want to tell Saki-senpai => Yosuke turns his head a little toward {player}, his eyes troubled.
+0:08.2 Yosuke stretches one arm out over the rail toward the town below.
+^The important things are never far off => Yosuke lowers his arm and faces {player}, then glances shyly away.
+^I always wanted to be => Yosuke speaks low, his gaze on the town.
+^That's why I was really excited => Yosuke's brow lifts, a rueful smile on his face.
+^Alright, let's see if we can find => Yosuke points out over the town, grinning.
+^There's Junes => Yosuke leans over the rail, one arm stretched toward the distance.

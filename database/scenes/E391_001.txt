@@ -1,0 +1,15 @@
+# E391_001 (0:13): Namatame's memory, a dark room at night; he sees Mayumi in the TV.
+0:01.4 A memory. A small, untidy room in deep blue gloom; a man sits on the floor with his back turned, facing a small old TV.
+where ^Soon after my affair => A memory. A small, untidy room in deep blue gloom; Namatame sits on the floor with his back turned, facing a small old TV.
+0:02.6 It is Namatame, in a rumpled white shirt, hunched beside a low round wooden table.
+^Soon after my affair => On the table stand bottles and a cup; the TV is a boxy set with a rounded screen, dark and gray, on a black stand.
+^Soon after my affair => At the left, a tall window with drawn dark curtains and a low bookshelf crammed with books; a rolled cushion lies on the floor.
+^Soon after my affair => At the right, cardboard boxes, a black rubbish bag, and magazines and papers strewn over the dark floor; the room is silent and cluttered.
+^Mayumi... Where are you => Namatame sits slumped at the table, head bowed.
+^She'd been disgraced => He stays hunched, motionless in the dark.
+0:06.2 The old TV glows pale; Namatame rises and stands before it.
+^there was Mayumi => A small pale figure stands in the glowing screen; Mayumi's slim shape against the blue light.
+^Mayumi...? Is that you => Namatame stares at the screen, leaning toward it.
+^Mayumi... Mayumi! => He bends over the table and stretches a hand toward the glass.
+^My arm disappeared => His hand sinks into the screen; a white swirl spins on it, like ripples in water.
+0:12.0 He tips forward toward the screen as the room goes black.

@@ -1,0 +1,16 @@
+# E590_020: the Samegawa riverbank, Chie's Social Link rank 2; Chie proposes training together.
+^Samegawa riverbank => A grassy slope on the Samegawa riverbank, with a tree at its middle and a slatted park bench beneath it.
+^Samegawa riverbank => A flight of gray stone steps climbs the bank at the left.
+0:01.2 Chie and {player} walk over the grass toward the bench.
+^good spot => Chie stops by the bench and looks around the slope, nodding.
+^for training => Chie bounces on her toes and swings a kick through the air.
+@hole in the shoji => Chie winces and rubs the back of her head.
+^Still, now's the time => Chie puts her hands on her hips and grins at {player}.
+^You think so, too => Chie's fists clench in front of her chest and her whole face lights up.
+^Soooo => Chie steps toward {player}, hands clasped and eyes hopeful.
+^...No? => Chie tilts her head and her smile wavers as she waits.
+^Yesss! => Chie punches the air with one fist, beaming.
+^That thing => Chie lowers her eyes to the grass and her hands settle on her hips.
+^Allllright => Chie lifts her chin, plants her feet apart and raises a fist.
+^frog leaps => Chie crouches low and springs up with a bounce, then waves {player} over.
+^C'mon, you know => Chie's grin falters and she stammers, hands still on her hips.

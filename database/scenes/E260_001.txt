@@ -1,0 +1,10 @@
+# E260_001 (0:18): the Junes Food Court, July 10 daytime; the friends talk the murder through, and Teddie tries to take his head off.
+^Okay, just to make sure => The Junes Food Court again, in bright sun. Chie, Kanji and {player} sit at a round table crowded with drinks, Yukiko beside {player}.
+^Okay, just to make sure => Yosuke stands at the table with his arms crossed, and Teddie stands just behind him, round and still.
+^sigh* It's so hot out => Teddie slumps, a bead of sweat on his round white face.
+0:11.2 Teddie tips his head back, lifting it; Yosuke throws up an arm.
+^C-Can I... => A yellow flower blossoms beside Teddie's head.
+^No! => Teddie scowls, eyes narrowed.
+^Actually, I'm no longer a hollow bear => Teddie beams, eyes shut, sparkles flashing above him.
+^Yeah... good job with that => Chie winks, strained, a blue sweat drop by her head.
+^Agh, it's too hot => Teddie grimaces, teeth bared, sweat beading on his white face.

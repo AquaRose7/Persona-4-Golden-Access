@@ -1,0 +1,10 @@
+# E152_001 (0:14): the Dojima living room, April 15 evening; Nanako and {player} watch the news and then a report on Yukiko.
+^Dad's late => The Dojima living room is dim at night: gray tatami, dark blue curtains, pink and purple cushions on the floor.
+^Dad's late => Nanako kneels at the low wooden table with a glass of orange juice; {player} sits across from her, his back turned.
+^Dad's late => A small TV glows in the corner, a newsreader in a dark suit at his desk.
+@Dad's late => Nanako lowers her eyes, her small face sad.
+^Another incident => Nanako looks down at the tabletop, lips pressed together.
+^After the incident with Ms. Yamano => On the TV, Yukiko faces the interviewer, still in her kimono.
+@Huh? No, um => On the TV, Yukiko drops her gaze, flustered.
+^This is boring => Nanako slumps, her eyes drifting from the screen.
+0:08.7 Nanako stands and walks off across the tatami while {player} rises.

@@ -1,8 +1,7 @@
-﻿using BF.File.Emulator.Interfaces;
+using BF.File.Emulator.Interfaces;
 using p4g64.accessibility.Components;
 using p4g64.accessibility.Components.Battle;
 using p4g64.accessibility.Components.Navigation;
-using p4g64.accessibility.Components.CommandMenu;
 using p4g64.accessibility.Configuration;
 using p4g64.accessibility.Native;
 using p4g64.accessibility.Native.Text;
@@ -49,15 +48,20 @@ public class Mod : ModBase // <= Do not Remove.
     private Components.Battle.TurnReader _turnReader;
     private Components.Battle.MultiTargetReader _multiTargetReader;
     private PartyStatus _partyStatus;
-    private EnemyStatus _enemyStatus;
     private Components.Battle.TacticsMemberReader _tacticsMember;   // tactics member cursor — rooted (poll thread)
     private DamageMonitor _damageMonitor;
+    private BattleFeed? _battleFeed;
+    private BattleStart? _battleStart;
+#if DEBUG
+    private ShuffleTest? _shuffleTest;
+#endif   // the battle's start line + new enemies (P5R's), 2026-12-26
+    private BattleParty? _battleParty;   // the battle rebuild: the party keys (P5R's), 2026-12-26   // the battle rebuild: what happened, from the game's own results (2026-12-26)
     private ProfileNav _profileNav;
     private PersonaNav _personaNav;
     private Components.CommandMenus.PlayerMenu _playerMenu;
-    private Components.CommandMenus.QuestMenu _questMenu;
-    private Components.CommandMenus.SocialLinkDetail _socialLinkDetail;
-    private Components.RoomActionMenu _roomActionMenu;
+    private Components.Camp.CampMenu _campMenu;   // the camp's main list (camp menu part 1, 12-29)
+    private Components.Camp.CampQuest _campQuest;   // the camp's Quest screen (camp menu part 3, 12-29; was QuestMenu's glyph hook)
+    private Components.Camp.CampSocialLink _campSocialLink;   // the camp's S.Link screen (camp menu part 2, 12-29; was SocialLinkDetail)
     private ShopMenu _shopMenu;
     private BookstoreMenu _bookstoreMenu;
     private TitleMenu _titleMenu;
@@ -67,15 +71,18 @@ public class Mod : ModBase // <= Do not Remove.
     private CalendarReader _calendarReader;
     private BookMenu _bookMenu;
     private SkillReplaceMenu _skillReplaceMenu;
-    private VelvetMenu _velvetMenu;
     private VelvetFusion _velvetFusion;
-    private Components.CompendiumInfoText _compInfoText;   // TEMP diag — rooted (hook delegate)
+    private Components.CompendiumInfoText _compInfoText;   // compendium info text — rooted (hook delegate)
     private Components.GameOverReader _gameOverReader;      // game-over monologue — rooted (hook delegate)
     private Components.WeatherNews _weatherNews;            // TV weekly-forecast panel (J/L browse)
     private Components.MiracleQuiz _miracleQuiz;            // Miracle Quiz questions/choices/cursor
     private Components.TelopReader _telopReader;            // fnt_telop caption scenes (quiz intro/banter)
 #if DEBUG
-    private Components.UiTextSpy _uiTextSpy;                // F9 battle recon — rooted (hook delegate)
+#if DEBUG
+    private Components.UiTextSpy _uiTextSpy;                // Ctrl+F9 battle recon — rooted (hook delegate); DEBUG only
+    private Components.TestCaller _testCaller;              // F9 Claude's test lines (battle_test.txt); DEBUG only, event_test
+    private Components.SceneTest _sceneTest;                // F7 Claude's scene player (event_test.txt); DEBUG only, event_test
+#endif
 #endif
     private Components.AlbumMenu? _albumMenu;               // ALBUM (sofa memories) reader — rooted (hook delegate)
     private DifficultyMenu _difficultyMenu;
@@ -90,7 +97,7 @@ public class Mod : ModBase // <= Do not Remove.
     private Components.BugCatchingCue? _bugCatching;
     private SubtitleReader _subtitleReader;
     private MovieDescription _movieDescription;
-    private Tutorial _tutorial;
+    private Components.Tutorials.HelpWindow _helpWindow;   // the tutorial pages in the game's help window (12-30)
     private NameEntryKeyboard _nameEntryKeyboard;
     private FieldTracker _fieldTracker;
     private LoadScreenTracker _loadScreenTracker;
@@ -99,19 +106,28 @@ public class Mod : ModBase // <= Do not Remove.
     private DaidaraCharSelect _daidaraCharSelect;
     private OverworldNav _overworldNav;
     private Components.Navigation.OverworldZones _overworldZones;   // world helper: map descriptions + walk zones (2026-09-02)
+    private Components.Describe.SceneDescriber _sceneDescriber;    // engine scenes (2026-12-16): scenes/ENNN_MMM.txt on the scene's clock
+    private Components.Describe.PlaceDescriber _placeDescriber;    // places (2026-12-15): what an area / a thing looks like today
+    private Components.Describe.DescribeKeys _describeKeys;        // Y / Shift+Y (2026-12-20): what is in front of you, the place
     private Components.CheckLabel _checkLabel;                      // "Check: Sofa" prompt-label reader — rooted (hook delegate)
-    private DungeonCursor? _dungeonCursor;
     private EnemyRadar? _enemyRadar;
     private AmbushCue? _ambushCue;
-    private Components.Navigation.CameraNorth? _cameraNorth;
+    private Components.Navigation.CameraLock? _cameraLock;
+    private Components.Navigation.StillHidden? _stillHidden;
+#if DEBUG
+    private Components.Navigation.StickProbe? _stickProbe;
+#endif
     private Components.Navigation.CameraCompass? _cameraCompass;
     private ExitBeacon? _exitBeacon;
     private ChestBeacon? _chestBeacon;
+    private ActionBeacon? _actionBeacon;
+    private WayBackBeacon? _wayBackBeacon;
     /// <summary>SettingsMenu access to the beacon toggles (2026-08-27).</summary>
-    internal static Components.Navigation.ProximityBeacon? ExitBeaconInst, ChestBeaconInst;
+    internal static Components.Navigation.ProximityBeacon? ExitBeaconInst, ChestBeaconInst, WayBackBeaconInst;
     private NavBeacon? _navBeacon;
     private WallBump? _wallBump;
     private WallHum? _wallHum;
+    private PeopleSounds? _peopleSounds;
     private DungeonNav? _dungeonNav;
     private PersonaReleaseMenu? _personaReleaseMenu;
     private ControllerInput? _controllerInput;
@@ -143,6 +159,8 @@ public class Mod : ModBase // <= Do not Remove.
         _modConfig = context.ModConfig;
 
         Initialise(_logger, _configuration, _modLoader);
+        // The pure files' words in the game's language (2026-12-29, Native/NativeWords).
+        Components.ModWords.PlugNative();
 
         // Catch managed exceptions that escape background threads (PollKeys, NavAssist,
         // DungeonStepNav, etc.) before the CLR terminates the process. AccessViolationException
@@ -164,8 +182,9 @@ public class Mod : ModBase // <= Do not Remove.
         // Persisted user settings (mod_settings.json in the mod folder) — restore the mode
         // toggles BEFORE the components construct so they start in last session's state.
         ModSettings.Load();
+        // keys by position, named by the player's keyboard (2026-12-29, P5R's Input/KeyLayout): the test switch, then the layout
+        Input.KeyLayout.Initialise();
         Components.Dialogue.ReaderEnabled = ModSettings.GetBool("dialogue_reader", Defaults.DialogueReader);
-        Components.SubtitleReader.ReaderEnabled = ModSettings.GetBool("subtitle_reader", Defaults.SubtitleReader);
         Components.MovieDescription.Enabled = ModSettings.GetBool("movie_descriptions", Defaults.MovieDescriptions);
         SoundSettings.Load();
         // 3D sound (2026-10-18, from P5R Access): the head first — every BeaconVoice and ToneCue voice built after this
@@ -175,10 +194,13 @@ public class Mod : ModBase // <= Do not Remove.
             && ModSettings.GetBool(Components.Navigation.DungeonAudio.Hrtf3DKey, Defaults.Hrtf3D);
         Components.Navigation.ToneCue.Init();
         {
-            int choice = ModSettings.GetInt("text_language", Defaults.TextLanguage);
-            string table = Native.Text.GameLanguage.ResolveTable(choice);
-            Log($"[Language] text table = {table} (setting {Native.Text.GameLanguage.ChoiceLabels[Math.Clamp(choice, 0, 5)]}; Steam language \"{Native.Text.GameLanguage.DetectedSteamLanguage}\")");
+            // ALWAYS AUTO (F1 rebuild, Haru 12-30: "I think we don't need this setting anymore"): the table follows the game's language in
+            // Steam; an old saved choice is only logged
+            int saved = ModSettings.GetInt("text_language", Defaults.TextLanguage);
+            string table = Native.Text.GameLanguage.ResolveTable(0);
+            Log($"[Language] text table = {table} (Auto; Steam language \"{Native.Text.GameLanguage.DetectedSteamLanguage}\"{(saved != 0 ? $"; an old saved choice {saved} ignored" : "")})");
             AtlusEncoding.Initiailse(Utils.ModDir, table);
+            if (table == "P4G_CHT.tsv") TcTableRepaired = RepairTcCompilerTable();   // lang: id
         }
         Dialog.Initialise();
         Party.Initialise();
@@ -191,15 +213,14 @@ public class Mod : ModBase // <= Do not Remove.
         // Speech through Prism (v2.2.1, replaced Tolk): prism.dll from the mod folder. A failure is logged and the
         // mod keeps running (silent) instead of stopping here like the Tolk check did.
         Components.Voice.PrismOutput.Open(modDir, ModSettings.GetBool("windows_voice", Defaults.WindowsVoice));
-        Speech.Say("Accessibility mod loaded", true);
+        // the startup line ("Airwave loaded.", Haru 12-30) is said at the start of the game, before the ATLUS logo: StartupLogos.SayLoaded
 
-        // Announce restored NON-default toggles — otherwise the silence looks like a bug.
-        if (Components.Dialogue.ReaderEnabled != Defaults.DialogueReader)
-            Speech.Say(Components.Dialogue.ReaderEnabled ? "Dialogue reader on." : "Dialogue reader off, voice mode.", false);
-        if (Components.SubtitleReader.ReaderEnabled != Defaults.SubtitleReader)
-            Speech.Say(Components.SubtitleReader.ReaderEnabled ? "Subtitle reader on." : "Subtitle reader off.", false);
-        if (Components.MovieDescription.Enabled != Defaults.MovieDescriptions)
-            Speech.Say(Components.MovieDescription.Enabled ? "Cutscene descriptions on." : "Cutscene descriptions off.", false);
+        // (no start-up line for a switch left off — the dialogue reader's or the cutscene descriptions': Haru 12-30, "it say dialog reading
+        //  off everytime, we don't want it"; the switch says its state when it is pressed)
+
+        // GameData (2026-12-10): the game files the mod reads, extracted from the player's own archives on a first start
+        // without them (background, below normal); nothing reads them until a stage of the game-files design switches a reader.
+        Components.GameDataSetup.StartIfMissing();
 
         _dialogue = new Dialogue(_hooks!);
         _titleBar = new TitleBar(_hooks!);
@@ -208,18 +229,28 @@ public class Mod : ModBase // <= Do not Remove.
         // camp menu master struct at *(0x140EC0A40) — see
         // memory/camp_menu_structure.md.
         _playerMenu = new Components.CommandMenus.PlayerMenu();
-        _questMenu = new Components.CommandMenus.QuestMenu(_hooks!);
-        _socialLinkDetail = new Components.CommandMenus.SocialLinkDetail(_hooks!);
-        _roomActionMenu = new Components.RoomActionMenu();
+        _campMenu = new Components.Camp.CampMenu();
+        _campQuest = new Components.Camp.CampQuest();
+        _campSocialLink = new Components.Camp.CampSocialLink();
+        // (the Quick Interact menu, Shift+F / LT+A, is RETIRED 2026-12-25 — Haru: "we used that before because auto walk and other
+        // stuff wasn't working properly")
         _battle = new Battle(_hooks!);
         _battleLog = new BattleLog(_hooks!);
         _turnReader = new Components.Battle.TurnReader();
         _multiTargetReader = new Components.Battle.MultiTargetReader();
         _partyStatus = new PartyStatus();
-        _enemyStatus = new EnemyStatus();
+        // U's enemy status is RETIRED (Haru 2026-12-25: "u enemy status" not needed; the battle rebuild brings the P5R target rows)
         // Tactics member-selection cursor (the row drawer's p6 argument — 2026-07-11)
         _tacticsMember = new Components.Battle.TacticsMemberReader();
         _damageMonitor = new DamageMonitor();
+        _battleFeed = new BattleFeed(_hooks!);
+        _battleStart = new BattleStart();
+#if DEBUG
+        _shuffleTest = new ShuffleTest(_hooks!);   // TEST: Ctrl+Shift+F9 = a Shuffle Time after every battle (2026-12-26)
+#endif
+        _battleParty = new BattleParty();
+        Components.MenuPanel.Start();   // the I J K L rows outside battle, one panel for every menu (2026-12-29)
+        Components.KeyHelp.Start();     // F2 / RT + L3 outside battle: the screen's keys (2026-12-29)
         _profileNav = new ProfileNav();
         _personaNav = new PersonaNav();
         _titleMenu = new TitleMenu(_hooks!);
@@ -233,7 +264,6 @@ public class Mod : ModBase // <= Do not Remove.
         // VelvetMenu (root-menu POLL reader) RETIRED 2026-06-16: VelvetFusion now hooks
         // the root-menu dispatcher FUN_14021E2A0 and reads it instantly (no ~100ms poll
         // lag). Construction disabled to stop the double/slow read. Kept for reference.
-        // _velvetMenu = new VelvetMenu(_hooks!);
         // Velvet Room — fusion SUB-screens (the cmb facility). Diagnostic-first
         // build: hooks the dispatcher FUN_140265060, proves the detour installs +
         // fires inside fusion (resolves the prior "hook wall"), maps each screen
@@ -252,6 +282,9 @@ public class Mod : ModBase // <= Do not Remove.
         // collision can't happen): 2026-07-11 color-capture upgrade for the
         // tactics-cursor / Q-quick-analyze hunts. Debug builds only.
         _uiTextSpy = new Components.UiTextSpy(_hooks!);
+        // Claude's test lines (F9, battle_test.txt — plan 2026-12-11-test-caller); off unless "event_test" in mod_settings.json
+        _testCaller = new Components.TestCaller();
+        _sceneTest = new Components.SceneTest();
 #endif
         // ALBUM menu reader (sofa → "Whose album will you read?" → maxed-SL memory at
         // a rank). Hooks FUN_14014f110; see AlbumMenu.cs for the struct map.
@@ -284,7 +317,7 @@ public class Mod : ModBase // <= Do not Remove.
         _bugCatching = new Components.BugCatchingCue();
         _subtitleReader = new SubtitleReader(_hooks!);
         _movieDescription = new MovieDescription();
-        _tutorial = new Tutorial();
+        _helpWindow = new Components.Tutorials.HelpWindow(_hooks);
         _nameEntryKeyboard = new NameEntryKeyboard(_hooks!);
         _fieldTracker = new FieldTracker(_hooks!);
         _loadScreenTracker = new LoadScreenTracker(_hooks!);
@@ -310,6 +343,9 @@ public class Mod : ModBase // <= Do not Remove.
         // zones for 2.5D maps (overworld_zones.json, hot-reloaded). Crossing a
         // zone speaks its name; Shift+/ (LT+RT+Back) describes the place.
         _overworldZones = new Components.Navigation.OverworldZones();
+        _placeDescriber = new Components.Describe.PlaceDescriber();
+        _describeKeys = new Components.Describe.DescribeKeys();
+        _sceneDescriber = new Components.Describe.SceneDescriber();
         // CHECK-label reader (same session): "Check" → "Check: Sofa" from the
         // game's own drawn prompt label (450C60 hook; see CheckLabel.cs).
         _checkLabel = new Components.CheckLabel(_hooks!);
@@ -317,7 +353,6 @@ public class Mod : ModBase // <= Do not Remove.
         // Grid cursor: H toggles a virtual cursor at the player; I/K/J/L move it
         // tile-by-tile, announcing wall / door / chest / shadow / floor and
         // stopping at walls. The unified blind-mapping tool.
-        _dungeonCursor = new DungeonCursor();
 
         // Dungeon audio layer (off by default; shares one DungeonAudio output):
         //   . (period) = Shadow radar — positional tones (volume=closeness,
@@ -326,14 +361,21 @@ public class Mod : ModBase // <= Do not Remove.
         //   , (comma)  = chest beacon toward the nearest chest.
         _enemyRadar = new EnemyRadar();
         _ambushCue = new AmbushCue(_hooks!);
-        _cameraNorth = new Components.Navigation.CameraNorth();
+        _cameraLock = new Components.Navigation.CameraLock(_hooks!);
+        _stillHidden = new Components.Navigation.StillHidden(_hooks!);   // Shadows can't see you while you stand still (2026-12-23)
+#if DEBUG
+        _stickProbe = new Components.Navigation.StickProbe();   // the dungeon stick walk's probes (Ctrl+F6, [FrontDiag]; debug only)
+#endif   // the camera locked north on 3D maps (2026-12-23; B is gone)
         _cameraCompass = new Components.Navigation.CameraCompass();   // turning the camera speaks its direction (v2.2.1)
         _exitBeacon = new ExitBeacon();
         _chestBeacon = new ChestBeacon();
-        ExitBeaconInst = _exitBeacon; ChestBeaconInst = _chestBeacon;
+        _actionBeacon = new ActionBeacon();   // the hole / the teleporters (12-28), on the chest beacon's switch
+        _wayBackBeacon = new WayBackBeacon();
+        ExitBeaconInst = _exitBeacon; ChestBeaconInst = _chestBeacon; WayBackBeaconInst = _wayBackBeacon;
         _navBeacon = new NavBeacon();   // P = 3D camera-relative beacon to the selected item / H-cursor
         _wallBump = new WallBump();     // SPIKE: thud when you hit a wall (trying-to-move-but-stuck)
         _wallHum = new WallHum();       // N: directional wall tones while walking (user-designed, 2026-07-15)
+        _peopleSounds = new PeopleSounds();   // the NPC sound: people take turns on dungeon floors and in the school (P5R's, 2026-12-25)
         // DoorBeacon (the ';' door-sound beacon) removed 2026-06-23 (user request).
 
         // Unified dungeon browser + auto-walk. -/= cycle category (Doors ·
@@ -355,7 +397,7 @@ public class Mod : ModBase // <= Do not Remove.
         _controllerInput = new ControllerInput(_hooks!);
         _historyKeys = new Components.HistoryKeys();   // Shift+P/[/]/M speech-history + dialogue toggle
         _settingsMenu = new Components.SettingsMenu(); // F1 / LT+RT+Start — the accessibility settings menu
-        _backlogReader = new Components.BacklogReader(_hooks!); // dialogue backlog (X) — TEMP diag capture
+        _backlogReader = new Components.BacklogReader(_hooks!); // dialogue backlog (X)
 
         // FlowScript bridge. Used by the navigation teleport (see NavigationAssist
         // "Teleport trigger"). Requires BOTH:
@@ -408,8 +450,43 @@ public class Mod : ModBase // <= Do not Remove.
     public override void ConfigurationUpdated(Config configuration)
     {
         _configuration = configuration;
+        Utils.SetConfig(configuration);   // review 1, M2: Debug Mode applies without a restart
         _logger.WriteLine($"[{_modConfig.ModId}] Config Updated: Applying");
     }
 
     #endregion
+
+    /// <summary>A Traditional Chinese compiler table was repaired at this start (StartupLogos says so after "Airwave loaded.").</summary>
+    internal static bool TcTableRepaired;
+
+    /// <summary>THE TRADITIONAL CHINESE COMPILER TABLE (12-30, `Native/CharsetTilde`): a Reloaded update of the BF / BMD emulators brings
+    /// back the broken tilde and every script merge with one fails (the Custom Sub Menu, the tutorial bubbles, the floor jumps). Repaired
+    /// here (the broken table kept beside it as P4G_CHT.tsv.broken, its BOM kept); the emulators read the table before us, so the fix
+    /// counts from the next start. True = a table was repaired.</summary>
+    private static bool RepairTcCompilerTable()
+    {
+        bool repaired = false;
+        string? mods = System.IO.Path.GetDirectoryName(Utils.ModDir.TrimEnd('\\', '/'));
+        if (mods == null) return false;
+        foreach (string emu in new[] { "reloaded.universal.fileemulationframework.bf", "reloaded.universal.fileemulationframework.bmd" })
+        {
+            string path = System.IO.Path.Combine(mods, emu, "Charsets", "P4G_CHT.tsv");
+            try
+            {
+                if (!System.IO.File.Exists(path)) continue;
+                byte[] raw = System.IO.File.ReadAllBytes(path);
+                bool bom = raw.Length >= 3 && raw[0] == 0xEF && raw[1] == 0xBB && raw[2] == 0xBF;
+                string text = System.Text.Encoding.UTF8.GetString(raw, bom ? 3 : 0, raw.Length - (bom ? 3 : 0));
+                Log($"[Language] {emu}'s P4G_CHT.tsv: {Native.CharsetTilde.Of(text)}");
+                if (Native.CharsetTilde.Repair(text) is not { } fixedText) continue;
+                System.IO.File.Copy(path, path + ".broken", overwrite: true);
+                byte[] body = System.Text.Encoding.UTF8.GetBytes(fixedText);
+                System.IO.File.WriteAllBytes(path, bom ? new byte[] { 0xEF, 0xBB, 0xBF }.Concat(body).ToArray() : body);
+                Log($"[Language] {emu}'s P4G_CHT.tsv REPAIRED (cell 315 = ～; the broken one kept as P4G_CHT.tsv.broken)");
+                repaired = true;
+            }
+            catch (Exception ex) { Log($"[Language] {emu}'s P4G_CHT.tsv could not be checked: {ex.GetType().Name}: {ex.Message}"); }
+        }
+        return repaired;
+    }
 }

@@ -1,0 +1,14 @@
+# E125_001 (0:42): inside the TV, April 14 after school; the three enter a bedroom with torn, paint-splattered posters and a cord over a chair.
+0:00.3 A small bedroom with a wooden floor, tall windows with green curtains, and a bed with a white quilt.
+0:03.4 Yellow light falls through the panes, over a shelf of books and a potted plant.
+^Hey, is it me or => {player} and Yosuke walk in toward the bed, in the yellow light.
+0:12.0 Chie comes up behind them, a question mark above her head.
+0:17.0 They find a wall of posters splashed with red paint.
+^It's a dead end => The wall is covered in torn posters and red and yellow paint splatters, with a brown door and shutters.
+0:21.6 Yosuke hurries off toward the far corner.
+0:26.6 Chie and {player} stand with their backs to Yosuke.
+0:30.0 A red rope tied in a noose hangs from the ceiling above a chair with a red cushion.
+^Check out these posters => Each poster shows a girl's face with a dark scribble over the eyes.
+^Dude... this chair and rope => Yosuke stands beside the chair, the noose hanging above it.
+0:33.6 Yosuke walks toward the door; Chie and {player} follow.
+^Now that you mention it => Yosuke stands at the open door, arms folded, as Chie and {player} stop near him.

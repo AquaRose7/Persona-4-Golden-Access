@@ -1,0 +1,16 @@
+# E242_001 (0:20): the Junes food court, 23 June after school; the group talks over the Midnight Channel.
+0:00.0 The Junes food court again: five sit at a round table.
+0:08.0 Gray scribble clouds swirl above Chie and Yukiko.
+0:13.0 The five sit in a silent ring, the panda's head at the edge.
+0:18.3 A shrinking circle closes around {player}, back turned, until it goes black.
+^So, about the Midnight Channel => Chie and Yosuke sit at the left, Yukiko at the back. {player} sits at the right with his back turned, Kanji slouched beside him. Yosuke glances sideways as he speaks.
+^The one that appears on TV is your other self => Yukiko lowers her eyes as she speaks.
+^I don't know about that => Yukiko closes her eyes and shakes her head slightly, a gray scribble cloud puffing near her.
+^Hey Kanji-kun => Chie turns toward Kanji, brows drawn.
+^Whaa...? Uhh => Kanji's eyes go wide, caught off guard.
+^O-Of course not => Kanji glances aside, flustered.
+^Murder, huh => Kanji glowers, one brow raised.
+^Yukiko: No. => Yukiko answers calmly, looking straight at him.
+^Uh, Yukiko... There's always => Chie turns to Yukiko with an uneasy half smile.
+^Wait... We get to do another stakeout => Chie's eyes go wide and her mouth falls open.
+^Hell yeah => Yosuke winks and grins.

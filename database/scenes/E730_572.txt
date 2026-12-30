@@ -1,0 +1,5 @@
+# E730_572 (0:10): the Junes electronics aisle, December 7 evening; {player} walks through it alone.
+0:01.0 {player} walks in from the right across the empty checkered floor.
+0:03.6 He passes the rows of flat-screen TVs, then stops, back turned.
+^There's nobody around => He stands still, looking along the aisle.
+0:08.0 Then he turns and walks away down the aisle.

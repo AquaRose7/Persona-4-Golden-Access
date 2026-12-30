@@ -1,0 +1,17 @@
+# E890_137 (0:14): {player}'s room, 24 December evening; Ayane spends a romantic Christmas Eve with {player}.
+0:00.1 {player}'s room; Ayane stands on the carpet.
+^You invited Ayane => {player} sits on the left of the low orange table, Ayane kneels opposite him, a cake between them.
+^The only way I've ever => Ayane looks ahead with round eyes, her rosy cheeks bright.
+^We always throw beans => Ayane's brows lift in an uncertain frown, her head tilted.
+^U-Umm, the cake => Ayane smiles with her eyes closed and her cheeks flushed.
+0:03.9 The screen fades to black.
+^I'm really into knitting => Ayane beams, eyes closed, cheeks red.
+^I tried knitting it at school => Small yellow sparkles twinkle beside Ayane as she smiles.
+^Of course => Ayane giggles, eyes closed, a bright smile on her face.
+0:09.0 The screen fades to black, then back in.
+^Oh, it's getting late => Ayane's brows lift and her lips part, cheeks pink.
+^U-Um => Ayane glances up shyly, her cheeks red.
+^Huh? You want me to stay => Ayane's eyes widen, her mouth open.
+^Sure, Senpai => Ayane smiles with her eyes closed, her face deep red.
+@Sure, Senpai => Ayane keeps her eyes closed, still smiling, blushing.
+^Christmas Eve continues => The screen is black.

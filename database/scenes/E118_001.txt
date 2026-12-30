@@ -1,0 +1,20 @@
+# E118_001 (0:28): the Dojima living room, April 13 evening; dinner, Dojima comes home, the news on TV.
+0:00.1 Night in the Dojima living room: {player} and Nanako sit at the low table over steaming dinner.
+@Another dinner alone => Nanako sits very still on her cushion, chopsticks in hand, eyes lowered.
+@He always says he will => Nanako's gaze drops further as she answers, shoulders sinking.
+0:05.2 Nanako springs up from her cushion and hurries toward the front door.
+^What a day => Dojima trudges in, shoulders slumped, rubbing the back of his neck.
+^Can you put the news => Dojima sinks onto a cushion at the table, legs crossed, and waves a hand toward the TV.
+0:12.5 Nanako kneels and reaches out a hand to switch on the TV.
+0:15.8 Nanako hurries back to her seat; Dojima leans back, watching.
+^Next, more details => On the small TV, a newsreader sits at a studio desk.
+^we now bring you an exclusive => The TV picture changes: a girl faces a reporter's microphone.
+^An interview with the kid => Dojima scowls at the screen, his brows drawn together.
+^If they lose more customers => Dojima's mouth twists in disgust and he glances aside.
+^Loads of prank calls => Dojima flicks a dismissive hand.
+@accident or a homicide => Dojima's eyes close and his head tips forward.
+^At Junes, every day => A blue JUNES logo fills the TV screen.
+^Hey Dad => Nanako beams, eyes shut, humming along as notes float up, then turns toward Dojima, eyes wide and hopeful.
+^...No? => Nanako waits, head tilted; Dojima sits motionless, chin down.
+^He seems to be asleep => A blue Z floats up over Dojima's drooping head.
+^Geez => Nanako's shoulders sag, and a gray scribble swirls above her head.

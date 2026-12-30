@@ -1,0 +1,9 @@
+# E310_002 (0:30): 5 October evening, {player}'s room; a phone call from Kanji. Rain/fog not seen from the room, left out.
+0:00.4 {player}'s dim room: {player} crosses the checkered carpet.
+0:02.2 {player} walks barefoot to the curtained window and stands before it.
+0:07.8 {player} turns away from the window and comes back into the room.
+0:10.5 {player} stands by the low table, one hand pressed to the forehead.
+^Your cell phone is ringing => Small black marks flash above {player}'s head.
+^Someone found a body => {player} holds the phone to one ear, standing still.
+^Dammit! Will someone tell me => Kanji's face is tight, mouth open, teeth bared.
+0:25.6 Yellow light glares in from the right; {player} crouches, bent over, until all goes white.

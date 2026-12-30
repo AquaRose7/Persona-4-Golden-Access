@@ -1,0 +1,13 @@
+# E149_001 (0:34): inside the TV, April 15 after school; Teddie shows the way out.
+0:00.3 In the yellow-hazed studio again, {player}, Yosuke and Teddie walk onto the pale circle at the middle of the checkered stage.
+^Hey, Teddie => Yosuke stands with his arms folded and one hand at his chin; {player} keeps a hand in his pocket.
+^Dammit => Yosuke lowers his head, shoulders tense.
+@Yosuke... => Teddie turns his round head toward Yosuke, his black eyes drooping.
+^Are you saying => Yosuke holds one hand out toward Teddie as he asks.
+^U-Um => Teddie raises one stubby arm, like a pupil asking a question.
+^To be honest => Teddie's eyes droop and he stares down at the floor.
+^Roger that => Teddie's eyes squeeze shut in a beaming grin.
+0:18.9 Teddie waddles across the stage toward the back and bends over, hands on the floor.
+0:22.2 A stack of three old TVs with bent antennae now stands there; {player} and Yosuke walk up.
+0:27.0 Teddie lowers his head and charges at them.
+@Whoa => The screen goes black.

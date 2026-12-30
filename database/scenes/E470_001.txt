@@ -1,0 +1,8 @@
+# E470_001 (0:03.8): Class 2-2, April 20 daytime; Mr. Hosoi's first lesson, and Yosuke is called on.
+0:00.3 Class 2-2 again: a chalk-covered blackboard with notices pinned above it, and rows of students in dark uniforms seen from behind.
+^All right, alllll => At the front stands the teacher: a thin man with spiky gray hair and round glasses, in an orange sweater vest over a checked shirt.
+^All right, alllll => He holds up a small doll of his own head, glasses and all, beside his real face, and bobs it as he speaks.
+^Hana-chan! => Mr. Hosoi looks out over the class, the doll still raised.
+^Hey! I read! => Yosuke glances back toward {player} with a strained, pleading face.
+^Your "initial impressions" => Yosuke grimaces, head tilted, his mouth pulled down at the corners.
+^Phew... You're a life saver => Yosuke winks at {player}, a relieved smile on his face.

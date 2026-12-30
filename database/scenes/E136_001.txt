@@ -1,0 +1,19 @@
+# E136_001 (0:32): a dim school corridor, April 15 daytime in rain; Yosuke tells Chie and {player} what he saw on the Midnight Channel.
+0:00.3 A dim school corridor: dark wooden floor, a staircase rising into shadow, tall paned windows.
+^She died the same way => Notice boards line the wall. {player} and Chie stand near the foot of the stairs.
+^She died the same way => Two schoolgirls in sailor uniforms stand close by: one with a short brown bob and a yellow neckerchief, one with longer brown hair, her back turned.
+0:07.5 The girls drift away along the corridor, leaving Chie and {player} alone at the stairs.
+0:11.0 Yosuke walks up from the left.
+^Hey... Did you guys check => Yosuke stops in front of Chie, his face serious.
+@Not you too => Chie turns toward him, brows knit, her mouth open in protest.
+^Just listen for a sec => Yosuke holds up a hand to calm her.
+^What's that supposed to mean => Chie's eyes widen and her face loses its color.
+@People who appear on that TV => Chie stares at him, her lips parted.
+^I can't say for sure => Yosuke gestures with an open hand, his eyes down.
+^You think we can rely on the police => Yosuke steps toward Chie, jabbing a hand out, his face tight.
+@need to know why Senpai => Yosuke lowers his hand, his head bowed, and Chie looks at him with soft eyes.
+^So it's not just me => Marks of alarm flash above {player}'s head as he answers.
+@I'll be waiting for you at Junes => Yosuke walks off to the left, leaving Chie with {player}.
+0:23.8 Chie turns, hands on her hips, and looks after him.
+^Y-You serious => A "!?" pops up above Chie's head.
+0:30.3 {player} breaks into a run toward the left, and the screen fades to black.

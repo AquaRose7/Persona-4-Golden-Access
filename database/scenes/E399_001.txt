@@ -1,0 +1,31 @@
+# E399_001 (0:59): the north shopping street, 5 December evening; Yosuke and Naoto step out into fog and snow.
+0:00.3 The north shopping street again, in thick yellow-gray fog.
+0:01.6 Snow drifts past a lit shop window; {player} stands there with Naoto.
+^It's snowing... No wonder => A dark rubbish bin stands at the kerb by the pair.
+0:04.5 Yosuke steps out of the lit doorway behind them, hugging his arms.
+^Brrrr, it's freezing => Yosuke shivers, rubbing his upper arms, and breath clouds in front of his face.
+^Maybe this'll help clear my head => Yosuke winks and taps a finger against his temple.
+^Hey, is it snowing => Yosuke lifts his chin, looking up, then folds his arms across his chest.
+@Too bad the fog => Snowflakes slip past the three of them and vanish into the haze.
+^What's the matter => Yosuke turns his head toward {player}, brows lifted.
+^It looks like our only option => Naoto stands with hands at the sides, calm, gaze on the road.
+^So... no matter what we do => Yosuke spreads one hand wide, shoulders sagging.
+^Though the truth will be forever lost => Naoto glances aside and gestures lightly with one hand.
+^Well, for us, it's more like => Yosuke tilts his head back, half smiling and tired.
+0:16.0 The three stand still in a row under the falling snow; {player} stays between them.
+0:20.5 The fog thickens and turns yellower, swallowing the window and the posters behind them.
+0:25.0 Snow whirls thicker, the three figures shrinking to faint shapes in the haze.
+^You spoke Adachi's name => Snow keeps falling on the three; Yosuke stands with a hand at his chin, {player} still between them.
+^What about him => Yosuke's head turns sharply toward {player}; he spreads one arm wide, brows high, mouth a little open.
+@What about him => Naoto turns toward {player}, face still and serious.
+@interesting approach => Naoto's gaze drops to the pavement, brows drawn together in thought.
+^small town, so everyone => Yosuke looks at Naoto, one hand held out, talking.
+^use his position => Naoto lifts one hand, then lowers it, eyes on the snowy road.
+^But we're talking about Adachi here => Yosuke swings one arm out to the side, an uneasy half smile on his face.
+^Are we really on the right track => Yosuke shuts his eyes and tilts his head, a crease between his brows.
+^regarding Detective Adachi => Naoto looks at Yosuke, then at {player}, voice and face grave.
+^Yeah? Hmm => A question mark pops up above Yosuke's head; he raises a hand to his chin.
+@Perhaps it's just my imagination => Naoto's head dips and the sentence breaks off.
+@Achoo => Naoto's shoulders jerk in a sneeze, head ducking.
+^Let's go back in => Yosuke hunches against the cold, one arm waving out to the side.
+@Let's go back in => Black fades in over the three standing in the falling snow.

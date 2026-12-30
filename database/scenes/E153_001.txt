@@ -1,0 +1,17 @@
+# E153_001 (0:32): April 15 midnight, {player}'s room at night, rain; the Midnight Channel on the old TV.
+0:01.0 A small room at night, lit only dimly: gray-and-black checkered carpet over green tatami, a low wooden table, a dark blue sofa.
+^raining tonight => Two bright blue cushions sit on the sofa, under a window hung with dark, patterned curtains.
+^raining tonight => An orange door with a small dark panel stands beside the window, a wall calendar next to it.
+^raining tonight => By the door, a black metal shelf holds a stereo, a stack of discs and a red cloth; white cables trail across the floor.
+^raining tonight => At the far wall an old TV with a DVD player on top stands on a black stand above a rack of colored discs.
+^raining tonight => Beside it, a long black chest with red trim carries rows of books, records, a small metal globe and two desk lamps.
+^raining tonight => {player} stands barefoot at the window, one hand raised to the curtain, in a pale long-sleeved top and black trousers with a white pattern down each leg.
+0:04.0 {player} lets the curtain go and turns away from the window.
+0:06.0 He walks barefoot across the carpet toward the old TV.
+0:10.5 {player} stops in front of the TV, arms at his sides, and stands watching its pale picture.
+0:15.5 The screen swells to a hazy green glow and he stays still, facing it.
+^A silhouette appeared => Close on the TV: green static rolls across the screen, and a dark, hazy, narrow figure stands in the middle.
+^What would happen => {player} stands beside the TV, one hand on his hip, studying the screen.
+0:20.5 He steps closer and reaches out, laying his palm flat against the glowing screen.
+0:22.8 An exclamation mark and question mark pop up above his head.
+0:26.5 The screen is dark again; {player} stands with a hand on his hip, looking at it.

@@ -1,0 +1,3 @@
+# E492_501 (0:03): {player}'s room, any day; he feels dizzy and decides to rest.
+0:00.3 {player}'s room. {player} stands by the orange door, his head bowed.
+^Did you catch a cold => {player} stands still, his head bowed.

@@ -1,0 +1,18 @@
+# E670_080 (0:33): the school shoe-locker hall; Ai asks if {player} loves her; Kou and Daisuke ask if they are dating; rank 8.
+^Yasogami High shoe lockers => The ground-floor shoe-locker hall. {player} stands at the black lockers, and Ai beside him.
+0:05.6 Ai steps away from the lockers across the stone floor and stops, her back half turned.
+^Do you love me? => Ai turns to {player}, her eyes wide and searching.
+^Mm... Okay => Ai smiles faintly, her shoulders loosening.
+^You need me, right => Ai tilts her head, a small yellow mark of tension beside it.
+^Alright... Let's go => Ai beams, tiny yellow sparkles floating above her head.
+^Social Link has reached level => A card with a blue-green figure turns in the air in a burst of yellow shards.
+0:15.2 By the wide stairs, boys come along the hall as Ai faces {player}.
+^on our way to one of those => Three boys stop near the stairs, one of them Kou.
+^Haha, not that you really care => Kou keeps one hand raised, grinning.
+^You guys dating or something => Daisuke points from Ai to {player}, his face puzzled.
+^I-It's not like that => Ai flaps her hands in front of her, cheeks red.
+^W-Well, uh, sorry to bother you two => Blue sweat drops fly from Kou's head as he waves a hand.
+0:25.0 The boys turn and head off down the hall.
+^Sorry... I was kinda embarrassed => Ai stands with her head lowered, her hands clasped.
+@I think I'll pass on the station today => Ai turns and walks off past the lockers; the screen fades to black.
+^Ai gets quiet => Ai falls silent, her eyes lowered and uneasy.

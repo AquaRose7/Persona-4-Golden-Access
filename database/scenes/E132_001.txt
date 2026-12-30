@@ -1,0 +1,10 @@
+# E132_001 (0:30): the Dojima living room, April 14 evening; a quiet dinner and the news.
+0:02.5 The dim living room: Dojima and Nanako sit at the low table, a cup of ramen before each.
+^Hey, welcome home => {player} walks in and stands facing the table.
+0:05.6 {player} sits on a purple cushion, shoulders slumped, a gray scribble swirling above his head.
+^To be honest => Dojima speaks with one open hand lifted, his face grave.
+^sigh => Dojima's brows pinch and a gray swirl floats above his head.
+^And now, more on the case => The view turns to a small TV in the corner showing the news, an announcer at a desk.
+^Not long ago => A portrait fills the screen: a woman with short dark hair and a pale blouse, a Japanese caption below.
+@Moving along => The portrait is gone; the three sit still, the news glowing on the TV.
+0:23.2 Nanako stands up from the table and trots away to the side.

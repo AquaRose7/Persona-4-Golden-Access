@@ -1,0 +1,6 @@
+# E474_001 (0:06): Class 2-2, May 9 morning; the first day of midterm exams.
+0:00.4 Class 2-2 in the morning: the desks stand in neat rows and the students bend silently over their test papers.
+^Midterms, day one => {player} sits in the middle of the room with his head bowed; Chie in green sits to his right, and Yosuke sits in front at the left.
+^Midterms, day one => Yukiko sits behind Chie with her long black hair down her back.
+^What is it called when muscles grow => Mr. Kondo stands at the blackboard, hands at his sides, watching the room.
+^You don't have a good feeling => A blue drop of sweat runs down beside {player}'s head.

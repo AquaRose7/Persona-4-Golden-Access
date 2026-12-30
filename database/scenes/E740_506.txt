@@ -1,0 +1,8 @@
+# E740_506 (0:08): the Velvet Room; Margaret asks that Marie be taken outside.
+0:00.4 The Velvet Room, glowing blue again.
+^Oh... You came => Marie sits on the left sofa by the bar, legs crossed, chin raised, looking over at {player}; Igor sits at the round table and Margaret on the right.
+^Excuse us. Marie, you must => Margaret lifts one hand.
+@restrain yourself => Marie frowns and glares across the room.
+@Encountering one who => Margaret closes her eyes as she speaks.
+^Marie: ...... => Marie glances aside, lips pressed together.
+^Whatever => Marie turns her face away.

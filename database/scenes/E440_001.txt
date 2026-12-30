@@ -1,0 +1,38 @@
+# E440_001 (2:15): a pale hazy void inside the TV, 21 March; {player} lies fallen, friends' voices reach him, and he rises with a new power.
+0:03.0 Pale blue haze and white mist fill the screen. {player} lies face down in it, small and far away, arms stretched forward.
+0:20.2 {player} lies motionless on his stomach, one arm stretched out, his dark uniform washed teal by the haze.
+0:48.0 The mist is still; {player} does not move.
+1:10.0 {player} still lies on his stomach in the pale haze.
+^Sensei... => Teddie, in his bear suit, stands in the mist above {player}.
+@I'm sure together => Soft blue light spreads over {player}'s uniform.
+1:41.0 {player} lies face down, glasses on, a pale blue glow spreading over his jacket.
+1:46.0 He pushes himself up on his hands, then onto his knees, the light turning bright white.
+1:51.8 {player} stands, glasses on, blue light all round him.
+1:58.0 Izanagi hovers where he stood: a white horned helmet, a long dark coat lined in red, a huge sword held out sideways.
+2:02.5 A flash of white light.
+@has transfigured => Izanagi-no-Okami glows white in light armor, a red cloak behind it, a long spear ringed in gold raised high.
+2:08.0 Light bursts out of Izanagi-no-Okami; {player} stands small below a ball of light.
+2:11.0 Everything turns white, then black.
+^Man, you're so cruel => Adachi stands in the mist above {player}, his arms hanging at his sides.
+^Senpai... Thanks => Rise stands in the mist above {player}, her hands clasped behind her back.
+^Can you hear me => Yukiko stands in the mist above {player}, her hands clasped behind her back.
+^Don't leave me => Chie stands in the mist above {player}, both hands on her hips.
+^If you stay down => Naoto stands in the mist above {player}, one hand on her hip.
+^You gotta be joking => Ai stands in the mist above {player}, her head bowed and her eyes closed.
+^Always insisting on doing => Yumi stands in the mist above {player}, her arms hanging at her sides.
+^Thank you for thinking of me => Ayane stands in the mist above {player}, her hands clasped in front of her.
+^Hey... Big bro => Nanako stands in the mist above {player}, her arms at her sides.
+^Don't go, partner => Yosuke stands in the mist above {player}, his arms crossed.
+^Isn't it too early to give up => Dojima stands in the mist above {player}, his jacket slung over one shoulder.
+^can't be there to support you => Sayoko stands in the mist above {player}, a folder held against her chest.
+^how much longer you gonna => Kanji stands in the mist above {player}, his arms hanging loose.
+^*yip* => The fox sits in the mist above {player}, a red bib round its neck, its ears upright.
+^Let us worry about you => Kou, his arms crossed, and Daisuke, one hand in his pocket, stand side by side in the mist above {player}.
+!1071 ^Are you gonna let it all end here => Kou, his arms crossed, and Daisuke, one hand in his pocket, stand side by side in the mist above {player}.
+^Please don't give up, Senpai => Naoki stands in the mist above {player}, his arms at his sides.
+^too early yet for you to sleep => Hisano stands in the mist above {player}, both hands resting on a cane.
+^What are you doing => Margaret stands in the mist above {player}, a thick book held at her side.
+^Thanks, Mister => Shu stands in the mist above {player}, his arms at his sides.
+^Eri: Mister => Eri stands in the mist above {player}, her hands held together at her chest.
+^Can you hear everyone's voices => Marie stands in the mist above {player}, her arms at her sides.
+?1023 !1071 !1072 0:54.5 Kou, his arms crossed, and Daisuke, one hand in his pocket, stand side by side in the mist above {player}.

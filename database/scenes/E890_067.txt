@@ -1,0 +1,25 @@
+# E890_067 (0:52): 21 August evening, the festival at Tatsuhime Shrine; Rise and {player}, the candy apple stall and the lottery.
+^Tatsuhime Shrine => A stone-paved path runs between festival stalls under peach-orange canvas awnings, hung with round red paper lanterns lettered in white.
+^Tatsuhime Shrine => Grills smoke behind tall white price boards, a few people stand at the counters, and the lantern glow turns the gray paving red-gold.
+^Tatsuhime Shrine => Rise and {player} stand side by side on the path, looking along the stalls.
+^It's just the two of us => Rise turns to {player} with a warm, slightly wistful smile.
+0:03.0 Rise and {player} turn from the stalls and walk away up the stone path into the dark.
+^First, we have to make a wish => In darkness, they stand before wide stone steps below a low, dark wooden hall.
+^bolder plans => Rise closes her eyes in a small, knowing smile.
+0:10.5 {player} claps his hands and bows his head before the hall.
+0:13.0 Back on the lantern-lit path, Rise and {player} walk past a stone lion-dog statue toward a glowing stall.
+^Hmm? Young lady => A stall with a red-striped front stands by the path, a banner of large Japanese characters across its top.
+^Hmm? Young lady => On its counter, a wooden rack holds rows of glossy red candy apples on sticks, beside a white box with a picture of an apple.
+^Hmm? Young lady => Behind it stands the stall keeper, a slim young man with short black hair in a white sleeveless shirt, peering at Rise.
+^Hmm? Young lady => Yellow exclamation marks flash over her head and {player}'s.
+^So people do think => Small yellow flowers drift above Rise's head.
+^Okonomiyaki, huh => At another stall, a grill smokes under red lanterns beside tall white price boards; {player} stands before it, Rise at his side.
+^I don't have very good memories => At a goldfish stall, a long shallow tank glows pale blue with orange fish; Rise crouches at its edge while {player} stands at the left.
+^All right, then, it's one draw => Under the shrine hall's wooden walkway, beside a big red lantern with white lettering, a lottery attendant waits with folded arms.
+^All right, then, it's one draw => He is a young man with short dark hair, in a white T-shirt with a red and blue print across the chest and pale blue jeans.
+0:32.8 The attendant walks off into the dark.
+0:36.2 He returns with a small wooden box.
+^what is this character => White burst marks flash beside Rise's head.
+^Wait... these clothes => Rise's laugh fades; she looks down with wide eyes and a frown.
+0:45.8 Rise and {player} stroll back past the goldfish tank, then stop on the path, facing each other.
+^thank you for coming => Rise smiles softly up at {player}.

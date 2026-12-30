@@ -1,0 +1,17 @@
+# E480_001 (0:41): the Dojima living room, 31 August daytime; a watermelon gathering that ends in the evening glow.
+0:00.4 The Dojima living room in daylight; a pink cushion by the low table, bright garden light at the window.
+^Oh, you finally => {player} walks in and stops by the low table; Nanako sits on the tatami, knees together.
+^I got a call from Dad => Small orange flowers float above Nanako.
+0:04.5 {player} takes out a phone and lifts it to his ear while Nanako waits.
+^Luckily, everyone was able => Everyone has come: Yosuke, Nanako, Rise and Chie sit in a row on the tatami; Yukiko, Kanji and Teddie stand at the sunlit window.
+^I wanna do it too => Small orange flowers float above the girls in the row.
+^cut out those commercial => A blue sweat drop slides beside Yosuke.
+^That's the essence of youth => Orange flowers float above Nanako.
+0:21.0 Nanako gets up and runs toward the entrance.
+^C'mon Nanako => Everyone sits along a sunlit wooden veranda at the back of the house, grass in front, an open paned door behind; each holds a red slice of watermelon.
+^C'mon Nanako => Kanji stands at the left eating his slice; Dojima sits among the others.
+^Of course we will => Yellow flowers float above Chie.
+^It's been a while since => Orange light from the low sun fills the living room; Dojima sits on a dark couch, {player} standing near him.
+0:34.7 Dojima sits slouched on the couch, {player} standing nearby.
+^you really made some great friends => Dojima lifts one hand as he speaks.
+0:38.0 Darkness closes in, leaving a small round patch of light.

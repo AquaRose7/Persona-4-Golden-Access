@@ -1,0 +1,25 @@
+# E700_010 (0:22): the drama club room after school; {player} meets the club and Yumi Ozawa; Social Link rank 1.
+^Yasogami High drama club => The drama club room.
+^Yasogami High drama club => Club members in the Yasogami uniform stand in a loose ring among the desks, scripts in their hands; {player} stands among them.
+^Let's move on to tongue twisters => A tall slim boy with short black hair and glasses stands in the middle of the ring, arms crossed over his chest.
+^shixth cheep => He shakes his head, tripping over the words.
+^The sixth sick sheik's => A girl with a short black bob, a small blue clip in her bangs and narrow brown eyes answers in a calm, clear voice.
+^Oh, a new guy => The boy turns toward {player}, uncrossing his arms.
+^I see, I see => He nods, smiling, and gestures toward the others with one hand.
+@club president, Nagai => Nagai opens a hand toward the black-bobbed girl beside him.
+^I'm Yumi Ozawa => The girl steps forward a little and looks at {player}.
+^Huh? Not in the slightest => Yumi turns back to the ring.
+^We don't have a stage => Nagai talks with one palm open, nodding.
+^We're not gonna throw you out => A girl with glasses and shoulder-length brown hair smiles at {player}, hands folded in front of her.
+^Mi-tan. I know => Nagai turns toward the girl with glasses with a wide grin.
+^Don't call me Mi-tan => Her cheeks flush and she flaps both hands at him, scowling.
+^kun! Forget about them => Yumi steps up to {player}, her face bright.
+0:11.9 {player} and Yumi face each other between the desks.
+^That's right, focus on your stomach => Yumi lays one hand flat on her stomach, showing where to breathe.
+^That was good => Yumi squeezes her eyes shut in a broad, delighted smile.
+0:15.0 Yumi looks around the room.
+^I'll see you next time => Yumi smiles at {player}.
+^I'm glad to see you can take orders => Yumi smiles with her eyes closed.
+@faint bond forming => The room washes out to pale white for a moment, then returns.
+^Oh, yeah. Have you ever gone to see a play => Yumi talks eagerly, her eyes bright, facing {player}.
+^Yumi passionately discussed => Black fills the screen.

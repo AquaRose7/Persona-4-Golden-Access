@@ -1,0 +1,8 @@
+# E675_080 (0:14): the school roof, after school; Ai tells {player} she bumped into a boy and nothing happened, and says she feels good; rank 8 (variant).
+^Yasogami High rooftop => The roof. {player} and Ai sit side by side on a low ledge before the tilted solar panels.
+^But... nothing happened => Ai sits upright, her hands resting in her lap, looking out ahead.
+^I'm better at long-distance running => Small white marks flick up above Ai's head.
+^That's why... right now, I feel pretty good => Small yellow flowers float up beside Ai's head.
+^Social Link has reached level => A card with a blue-green figure turns in the air in a burst of yellow shards.
+^Wow, it's already getting dark => Ai looks across at {player}, smiling.
+0:12.9 The screen fades to black.

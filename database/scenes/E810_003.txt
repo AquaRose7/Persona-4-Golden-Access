@@ -1,0 +1,4 @@
+# E810_003 (0:07): {player}'s room, any day; a text message from Margaret.
+0:00.3 {player} stands in his room.
+^You received a text message => {player} holds his phone in front of him and looks down at it.
+@I'll see you again someday => Black closes in a shrinking circle round {player}.

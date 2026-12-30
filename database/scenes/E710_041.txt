@@ -1,0 +1,12 @@
+# E710_041 (0:10): the Samegawa flood plain after school; Ayane practises her trombone with {player}; Social Link rank 4.
+^You practiced with Ayane => The Samegawa flood plain. {player} plays his trumpet on the grass beside Ayane with her trombone, purple music notes floating above them.
+^Hmmm... => Ayane frowns, her brows drawn together, the trombone raised.
+^sigh* I-I'm sorry => She lowers the trombone and lets it hang at her side.
+^Oh... I'm distracting you => {player} stands with his trumpet down; Ayane watches him anxiously.
+^I-I'm sorry! You came out here => Ayane's brows tilt up, her eyes wide.
+^I... I really appreciate this => Ayane's tension eases, her eyes fixed on {player}.
+^S-So, um... thank you for doing this => Ayane smiles shyly with her eyes shut, her cheeks glowing red.
+^I know I don't have much talent => Ayane's eyes open, soft and a little sad, her gaze direct.
+^I'd love to make music => Ayane closes her eyes in a gentle smile.
+^Kind of silly, I know => Her cheeks glow redder as she smiles, eyes closed.
+^You parted with Ayane => Black fills the screen.

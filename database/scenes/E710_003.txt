@@ -1,0 +1,6 @@
+# E710_003 (0:03): the faculty office after school; {player} asks Ms. Kashiwagi about joining a club.
+0:00.2 The faculty office.
+^You want to join a club => Ms. Kashiwagi stands bent forward among the crowded desks, her red lips curved in a smile, her head tilted toward {player}.
+^You feel a curious gaze => She keeps her eyes on {player} while he stands before her.
+^So... what do you want to know => Ms. Kashiwagi waits, her head tilted, for {player}'s question.
+^Hmhm... Anything else => Ms. Kashiwagi tilts her head again and waits.

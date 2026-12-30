@@ -1,0 +1,20 @@
+# E166_001 (0:44): a metalworks, April 17 daytime; Chie leads Yosuke and {player} in to buy weapons.
+0:00.2 A cramped, dim smithy shop, glowing orange from a forge; dark timber shelves hold katanas, helmets and armor.
+0:04.8 A bald man in a white headband and shirt stands at a cluttered workbench, arms folded.
+0:08.9 Yosuke, Chie and {player} walk in.
+^Wh-What kinda shop => Yosuke stares around at the racks of blades, jaw slack.
+^Doesn't that seem weird => Yosuke screws up his face and shrugs, one eye shut.
+^It's not that at all => Chie snaps back at him, a red anger mark flashing beside her head.
+0:14.9 Chie browses the racks of gear.
+^But it might be too heavy => Chie frowns and eyes the armor doubtfully.
+^You don't know shit => Chie rounds on Yosuke, fists clenched, glaring.
+^Psh, I'll be fine => Chie waves a hand, chin up, grinning with confidence.
+^Listen... I'm not kidding => Yosuke folds his arms, his face hard.
+0:22.5 Chie drops her gaze and stands quietly, arms at her sides, while Yosuke watches her.
+0:26.5 Chie turns and wanders off toward the shelves to choose something.
+^main asset => Yosuke turns to {player}, winks and holds out a handful of notes.
+0:33.0 {player} walks among the racks of weapons while Yosuke waits, arms crossed.
+^I got my stuff all picked out => Chie turns back to them, beaming, one hand held out.
+^Alright, let's split up => Yosuke gives a quick wink and a nod.
+^Then I'll see you guys => Chie waves cheerfully and heads for the door.
+0:41.0 A black circle closes in around Chie's boots as she walks out, and the screen goes dark.

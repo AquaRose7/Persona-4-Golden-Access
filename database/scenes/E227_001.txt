@@ -1,0 +1,19 @@
+# E227_001 (0:21): the Junes grocery department, June 16 after school; Chie and Yukiko pick ingredients for a curry.
+^Junes grocery department => A supermarket produce section under bright white light, a green sign reading vegetable hanging above long, glowing shelves.
+^Junes grocery department => The shelves are stacked with fruit and vegetables in neat rows: oranges, lemons, carrots, leeks, green cabbages, and pale mushrooms.
+^Junes grocery department => At the left, a wooden crate of ripe tomatoes and spring onions; at the right, a display of boxed foods in pink, orange and green.
+^Junes grocery department => The floor is a blue-and-white checkerboard, and a trolley with a teal basket stands in the aisle.
+^You came with the others => {player}, Chie and Yukiko stand in a row facing the produce wall, {player} gripping the red handle of the trolley.
+^What do you put in curry => Chie, in a white short-sleeved sailor blouse with a yellow neckerchief and a green skirt, stands with her hands on her hips.
+^Curry's fine => Chie shrugs her shoulders, smiling easily.
+^We were going back and forth => Yukiko glances at Chie with a gentle smile.
+^Hmm, I wonder what kind => Chie tilts her head, lips pursed.
+^Hey, Chie. You use potato => Yukiko turns her head toward Chie, a small frown on her face.
+^O-Of course you do => Chie freezes, eyes wide, and laughs nervously.
+^Chili peppers => Yukiko brightens and smiles warmly.
+^Oh well => Chie winks one eye and shrugs.
+0:12.3 A yellow exclamation mark flashes over Yukiko as she spots something on a shelf.
+^Whoa! Way to go => Chie grins, clearly impressed.
+^Oh yeah... We'll need some special => Another yellow exclamation mark flashes over Yukiko.
+^Hmm, I remember seeing => Chie frowns in thought.
+0:19.0 The girls walk off along the produce wall, {player} wheeling the trolley after them.

@@ -1,0 +1,23 @@
+# E430_001 (0:51): the south shopping street by the gas station, 20 March after school; the attendant speaks, then Chie, Yukiko and Yosuke come.
+0:00.3 The south shopping street is nearly black beside the gas station; orange banners stand on poles along the pavement.
+^So the last battle wasn't enough => {player} stands facing the gas station attendant a few steps away, the red cap shading the attendant's face.
+^Your friends were drawn => The attendant holds an arm out toward {player}, a thin smile under the cap's peak.
+0:10.2 Everything fades out to black, then to white.
+0:13.2 In harsh sunlight a white four-wheel-drive car stands on the gas station forecourt.
+^Does it surprise a city boy => {player} stands by the car's rear wheel, facing the attendant; a man with dark hair tied back walks off at the right.
+0:17.9 {player} and the attendant shake hands beside the car.
+0:22.0 Back on the dark street, {player} stoops forward, swaying.
+^Not only that, you now stand => Yellow-gray fog creeps over the street, pale against the dark shopfronts; {player} crouches on one knee.
+0:30.6 The fog thickens; {player} kneels as the attendant stands still.
+0:34.0 Above the road floats a pale figure in a white gown, dark hair loose.
+@I... am Izanami => Izanami fills the right side of the screen: a pale narrow face, red eyes, wavy black hair, a white robe crossed at the collar, a faint smile.
+0:43.0 The dark street again; {player} runs along the pavement.
+^Hey, are you all right => Chie, Yosuke and Yukiko gather around {player}; Chie lifts a hand toward her head, eyes wide.
+@So... it wasn't over after all => Yukiko closes her eyes and tilts her head down.
+^You're saying this so-called Izanami => Yosuke points at {player}, brow knit.
+^Right. We'll defeat her => Yukiko lifts her head, face set.
+0:48.2 The four stand together on the street as the screen fades to black.
+^You really are troublesome => {player} stands on the dark street facing the gas station attendant, who wears a red cap and stands a few steps away.
+^Oh, excuse me => The attendant lifts one hand toward {player}.
+^...Hm? => A yellow question mark pops up over the attendant's head.
+^How foolish => The attendant's raised hand points toward {player} again.

@@ -1,0 +1,6 @@
+# E610_032: the Yasogami front gate, Naoto's Social Link rank 3 (umbrella variant); each under an own umbrella.
+0:00.1 The Yasogami front gate; two clear umbrellas, school bags in hand.
+^Would you like to stop => Naoto looks over at {player}, serious and composed.
+^Naoto is taking the case seriously => Naoto nods once, jaw set.
+^Then, shall we be off => Naoto turns and starts toward the gate, umbrella tilted.
+0:04.3 The two walk away side by side under their umbrellas.

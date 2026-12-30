@@ -1,0 +1,6 @@
+# E226_507 (0:12): the flood plain road, June 9 early morning; Yosuke is sleepy before the license exam.
+0:00.3 The Samegawa flood plain road again, with its zigzag stone bank and green trees.
+0:02.3 A girl rolls past on a red bicycle.
+@Mornin => Yosuke slouches along beside {player}, head drooping, eyes half shut.
+^Well, if we're gonna => Yosuke turns to {player} and winks.
+0:10.0 {player} and Yosuke break into a run along the road.

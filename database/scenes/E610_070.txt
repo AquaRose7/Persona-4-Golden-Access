@@ -1,0 +1,13 @@
+# E610_070: the Samegawa flood plain, Naoto's Social Link rank 7; a third card, a riddle of subtraction.
+^Samegawa flood plain => The Samegawa flood plain. {player} and Naoto sit across the table of the rain shelter; a white card lies on it.
+^To tell you the truth => Naoto's gaze drops, her voice low.
+^I wanted to confirm => Naoto's brow tightens and her lips press thin.
+^Our secretary => Naoto's eyes narrow, uneasy.
+^On to business => Naoto draws a breath and straightens, brisk again.
+^The sentence as written => Naoto bends over the card, frowning at the writing.
+^Perhaps the "minus" => Naoto's eyes narrow in thought.
+^Yes, perhaps => Naoto nods slowly, eyes lowered.
+^Notice the unnatural comma => Naoto's eyes sharpen and she sits taller.
+^What remains is => Naoto's eyes sweep across the card, quick and bright.
+^Junes, table => Naoto's eyes go wide and bright.
+@That's it => Naoto's face is bright with triumph as the screen fades to black.

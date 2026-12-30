@@ -1,0 +1,11 @@
+# E204_001 (0:15): the shopping street (north), May 17 after school; Yukiko and {player} talk during the stakeout.
+0:01 The north shopping street again, beside a small wooden shrine gate behind a clipped hedge, a stone-paved path and a tall red pillar before it.
+^Sorry about the wait => Yukiko walks up to {player} with two cans in her hands.
+@This one's for you => She gives {player} a small white can and keeps a yellow one for herself.
+^Huh...? O-Okay => Yukiko's eyes go wide and her cheeks flush pink, flustered.
+@counting on you => Yukiko shuts her eyes, her cheeks still pink.
+^Everything seems fine => Yukiko looks off toward the shop, her face troubled.
+^It would be scary => Yukiko closes her eyes and shakes her head slowly.
+^I've never chatted => Yukiko lowers her eyes shyly, a pink flush spreading over her cheeks.
+@The same is true for me => Yukiko keeps her eyes down, cheeks glowing pink.
+^Oh, you're right => Yukiko looks up at {player} with a small, surprised smile.

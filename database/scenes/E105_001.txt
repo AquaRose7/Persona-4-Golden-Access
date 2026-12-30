@@ -1,0 +1,20 @@
+# E105_001 (0:51): a gas station in Inaba's shopping district, April 11 in the afternoon; Dojima stops for fuel, an attendant talks to {player}.
+0:01.0 Seen from high above: on a shopping street, a low gas station with a red band sign reading MOEL faces a wide gray forecourt.
+0:06.2 A green mini pickup is parked by the pumps; a cyclist rides past on the pavement.
+0:10.3 A white four-wheel-drive car pulls onto the forecourt.
+^Hi! Welcome to Moel => A slim attendant hurries toward the car, one hand raised: a red cap with a small badge, a red jacket with a white chest band, black trousers.
+@Hi! Welcome to Moel => He stops by the front of the car, his face in the shadow of the cap brim.
+0:16.6 Dojima gets out of the white car and stands by its open door, facing the attendant.
+0:19.8 Nanako trots off past the back of the car.
+0:23.8 {player} climbs out of the car.
+^No, we just went => Dojima stands at the car as the attendant faces him.
+0:27.0 Dojima walks off behind the car, and the attendant turns to {player}.
+^Are you in high school? => The attendant points a hand toward {player}.
+^Does it surprise => He raises a hand toward the street.
+@Speaking of which => Small flare marks jump above the attendant's cap.
+0:32.8 The attendant holds out a hand, and {player} shakes it.
+0:35.2 Lines flare above {player}'s head.
+0:38.2 The attendant turns and walks off along the side of the car.
+0:40.8 {player} leans an arm on the car's hood, head bowed.
+0:42.6 Nanako stands a few steps from him, looking up.
+^What's wrong? You okay => Dojima is back, one arm held out toward {player}.

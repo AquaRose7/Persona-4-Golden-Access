@@ -1,0 +1,8 @@
+# E885_504 (0:13): the Samegawa flood plain road, April 25 early morning; two girls talk, a third rushes by.
+0:00.5 On the Samegawa flood plain road, two schoolgirls walk ahead of {player} while a boy in a black uniform cycles past on a blue bicycle.
+0:03.5 {player} walks behind the two girls, a black bag in his hand.
+^The cultural clubs => One girl has short dark-green hair with straight bangs, a black sailor uniform with a yellow neckerchief, a gray plaid skirt, white knee socks and black shoes.
+^Which cultural club => Beside her walks a girl with a short auburn bob in the same uniform, black stockings, a black schoolbag in her hand.
+^Ouch => A blue drop of sweat pops up above the girl with the auburn bob.
+^Gotta get ready => A third girl in the same uniform dashes up from behind, brown hair flying, and runs across in front of them.
+0:10.8 A question mark floats above {player}'s head as the two girls walk on.

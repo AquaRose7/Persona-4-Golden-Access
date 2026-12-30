@@ -1,0 +1,18 @@
+# E209_001 (0:17): Class 2-2, May 18 after school; the friends talk over the Midnight Channel and swear to save Kanji.
+0:00.3 Class 2-2 again, golden light slanting through tall windows onto rows of desks.
+0:02.3 The three stand around {player}'s desk as a student hurries past.
+^Given the pattern => Yosuke lowers his head and shakes it, brows drawn together.
+^Hmm => Chie, hands on her hips, turns her eyes toward Yosuke.
+^How did the rumor go => Yukiko looks down with her eyes half closed, a finger at her chin as she thinks.
+^No one in their right mind => Yosuke spreads his hands wide, brows raised, as if asking the room.
+^It could cause a huge panic => A gray cloud of worry floats above Chie's head as she winces.
+^Yukiko had a show too => Another gray cloud hangs over Chie; she sighs and gives a small wink.
+^Um, this might be => Yukiko tilts her head, speaking shyly with her hands clasped in front of her.
+^Wait a sec => A yellow exclamation mark and a question mark pop up over Chie's head as she stares.
+^I wanna see everything => Yosuke winks, one hand raised, putting on a silly voice.
+^Urgh, ugh, ugh => Chie flails with both fists, her face scrunched up.
+^Guys! => Chie crouches low, fists clenched, and then leaps up to her toes.
+@Got it!? => Yosuke and Yukiko stand still, facing her, while {player} watches from his chair.
+^Heehee => Yukiko turns toward Chie and covers her mouth with her hand.
+^Ch-Chie => Yukiko leans in to Chie, eyes shut in a laugh, while Chie looks down at her shoes.
+@I know... => Chie hunches her shoulders, face red, as the screen fades to black.

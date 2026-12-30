@@ -1,0 +1,12 @@
+# E560_040 (0:27): the Dojima kitchen, then the living room, any day in the evening; Dojima's rank 4 scene, coffee and the evening news.
+0:00.4 The Dojima kitchen.
+0:01.0 {player} stands by the table; Dojima waits at the counter.
+?1690 0:01.1 The low table wears a thick dark-gray quilt: a kotatsu.
+^I was just thinking => Dojima turns toward {player}, smiling, one hand lifted.
+^Nanako, turn the TV off => Dojima's brow drops and his mouth tightens.
+^You watched TV together => Black fills the screen.
+^And now, our next story => The Dojima living room. Dojima sits back on the left, Nanako sits at the low table, and {player} sits on a purple cushion in front.
+0:20.6 Dojima stands and walks off to the left.
+0:22.8 Nanako sits very still.
+^You watched some more TV => Black fills the screen.
+^Huh...? => Dojima's eyebrows lift and his mouth opens in surprise.

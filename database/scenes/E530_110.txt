@@ -1,0 +1,4 @@
+# E530_110 (0:05): {player}'s room, any day; after the max of Rise's link, she visits his room.
+^Your room => {player}'s room. Rise stands near the orange door, smiling shyly.
+^It's still kinda embarrassing => Her cheeks flush red and she glances away.
+^So, I want to make you even happier => Rise looks up at {player}, her eyes warm.

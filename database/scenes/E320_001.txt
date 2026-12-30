@@ -1,0 +1,11 @@
+# E320_001 (0:30): the Dojima kitchen and living room, 20 October evening; Nanako hands {player} a letter with one sentence on it.
+0:01 In the dark kitchen of the Dojima house, {player} walks past the table and the fridge covered in notes.
+0:04.2 {player} crosses the parquet floor toward the tatami living room, then stops with one hand on his hip.
+0:08.2 Nanako steps in from the right and hurries across the kitchen floor toward {player}.
+0:11 Smiling, Nanako holds out an envelope, and {player} takes it.
+0:13.6 Nanako trots off to the right.
+0:16.8 {player} unfolds a white sheet and bends over it.
+0:19.8 The sheet carries one short line of print.
+0:23.8 Nanako walks off into the living room.
+0:25.6 She kneels at the low table before the glowing TV.
+^dont rescue anymore => {player} holds the white sheet and the envelope before him, head bowed.

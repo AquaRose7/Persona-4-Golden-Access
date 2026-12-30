@@ -1,0 +1,6 @@
+# E217_001 (0:03): the Dojima living room, June 4 evening; the weather forecast on the small TV.
+!22 0:00.3 In the dim living room, Nanako sits at the low table with {player}; both face the small TV.
+^And now the weather => The small TV in the corner glows pale blue-green, a bright picture on its screen.
+!22 @wet note => Nanako sits very still on her purple cushion, eyes on the screen, while {player} watches beside her.
+?22 0:00.3 In the dim living room, {player} sits at the low table, facing the small TV.
+?22 @wet note => {player} sits still at the table, his eyes on the screen.

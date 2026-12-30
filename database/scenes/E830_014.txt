@@ -1,0 +1,5 @@
+# E830_014 (0:04): the rooftop at lunch, any day; {player} and Yosuke eat the lunch {player} made.
+!2532 ^Yasogami High rooftop => The rooftop. {player} and Yosuke sit side by side on a low concrete ledge, an open lunch box between them.
+^Yosuke didn't seem to enjoy => Yosuke sits with his arms crossed over his chest.
+?2532 ^Yasogami High rooftop => The rooftop. {player} sits on a low concrete ledge, an open lunch box beside him.
+^favorite! => Yellow music notes float above Yosuke's head.

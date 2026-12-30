@@ -1,0 +1,8 @@
+# E845_500 (0:07): the shopping district, any day; a talk with Yosuke.
+0:00.4 A street corner at a liquor shop with a green awning, two vending machines beside its door.
+@You know, I think => Yosuke stands by the vending machines, tilting his head as he remembers.
+@I gotta admit => Yosuke shrugs, a rueful look on his face.
+@Did you know it wasn't until => Yosuke gestures with one hand as he talks.
+@If you think about it that way => Yosuke and {player} stand quietly side by side.
+^Crap, how long => Yosuke turns toward {player}, eyes wide.
+@Well, see ya => Yosuke waves and heads off down the street.

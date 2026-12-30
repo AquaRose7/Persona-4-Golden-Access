@@ -1,0 +1,23 @@
+# E580_100 (0:31): {player}'s room, any day; Kanji's rank 10 scene, he gives a gift, his Persona is reborn, and he teaches a puppet class.
+^Your room => {player}'s room. Kanji stands by the window; {player} stands beside the metal shelf.
+^Sorry for bargin' in => Kanji looks about the room, a little sheepish.
+^Rise stopped by our store => Kanji frowns as he recalls it.
+^Then she said that was creepy => Kanji scowls, his mouth tight.
+^I get it now => Kanji's face loosens, his eyes thoughtful.
+^I've just been throwin' in the towel => Kanji looks down at the floor, jaw tight.
+^Not just about my hobby => Kanji's brow furrows and he looks aside.
+^I didn't put in the slightest effort => Kanji's mouth twists into a wry smile.
+^Rule one => Kanji turns to {player}, grinning, a finger raised.
+^I want you to have this => Kanji turns to {player}, his manner solemn.
+0:13.6 The room is gone: Kanji stands alone in a night of stars, face lifted.
+0:16.8 A huge bone-painted figure rises before him, a golden lightning-bolt weapon raised.
+0:21.0 White light fills the screen.
+^Kanji's Persona has been reborn => A new figure towers in blue light, red-armored, with a tall flaming blade lifted overhead.
+^Take-Mikazuchi has transfigured => The figure holds its sword high as white light bursts round it.
+0:24.2 The room returns; Kanji and {player} stand before the low table.
+^This... For reals => Kanji looks at {player}, wide-eyed.
+^You're my hero => Kanji grins broadly at {player}.
+^So, as far as gettin' other people => Kanji raises a hand, grinning.
+^Don't worry, even you => Yellow stars burst over Kanji's head and a mark flares over {player}'s.
+^Believe me => Kanji beams, pleased with himself.
+0:30.4 Black closes in a shrinking circle round Kanji and {player}.

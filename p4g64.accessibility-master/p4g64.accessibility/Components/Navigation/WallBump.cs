@@ -63,10 +63,18 @@ internal sealed class WallBump
         // Back off during an area transition — reading live position/camera while the scene rebuilds
         // can hit freed memory and hard-crash (the transition-crash fix, 2026-07-02).
         if (FieldTracker.InAreaTransition) { Reset(); return; }
-        if (!InDungeon() || AutoWalk.AutoWalker.IsActive || DialogOrMenuActive()
+        if (!InField() || AutoWalk.AutoWalker.IsActive || OverworldNav.IsWalking || DialogOrMenuActive()
             || CommandMenus.PlayerMenu.IsMenuOpen) { Reset(); return; }
 
-        float px = FieldTracker.LivePlayerX, pz = FieldTracker.LivePlayerZ;
+        // Towns: the WORLD position (the 2.5D chain LivePlayerX/Z reads is LOCAL — its axes are not the camera's world frame
+        // the push direction is turned into); dungeons: LivePlayerX/Z as before.
+        float px, pz;
+        if (FieldTracker.CurrentMajor < 20)
+        {
+            var (wx, _, wz, wok) = FieldTracker.WorldPlayerPos();
+            px = wok ? wx : float.NaN; pz = wok ? wz : float.NaN;
+        }
+        else { px = FieldTracker.LivePlayerX; pz = FieldTracker.LivePlayerZ; }
         if (float.IsNaN(px) || float.IsNaN(pz)) { Reset(); return; }
         if (float.IsNaN(_lastX)) { _lastX = px; _lastZ = pz; return; }
 
@@ -133,10 +141,13 @@ internal sealed class WallBump
     // navigates with the movement keys anyway, so it can't be mistaken for pushing into a wall.
     private static bool DialogOrMenuActive() => Environment.TickCount64 - Dialogue.LastDialogTick < 200;
 
-    private static bool InDungeon()
+    // Dungeon floors (20-69; battles 220-299 excluded) and, since 2026-12-22, the towns (Haru: "we have already a bump sound we
+    // use in p4g in dungeon, we can use this outside dungeons as well"; plan 2026-12-22-town-scanner, Task 6).
+    private static bool InField()
     {
         int major = FieldTracker.CurrentMajor;
-        return major >= 20 && major < 220;   // dungeon floors 20-69; battles (220-299) excluded
+        if (major >= 20 && major < 220) return true;
+        return major >= 1 && major < 20 && FieldTracker.InFieldLive;
     }
 
     /// <summary>The thud — with 3D sound on, from the wall you pushed into (Haru 2026-10-18: "the bump sound on 3d we want
@@ -153,8 +164,11 @@ internal sealed class WallBump
             az = BeaconVoice.Azimuth(right, ahead);
         }
         ToneCue.PlayTonesAt(0.5f * SoundSettings.BumpVol, 0f, az, (440f, 55), (300f, 85));
+#if DEBUG
+        Log($"[WallBump] thud (major {FieldTracker.CurrentMajor}) push ({_hitDirX:F2},{_hitDirZ:F2}) az {az:F0}");
+#endif
     }
 
     [DllImport("user32.dll")] private static extern short GetAsyncKeyState(int vKey);
-    private static bool IsKeyDown(int vKey) => (GetAsyncKeyState(vKey) & 0x8000) != 0;
+    private static bool IsKeyDown(int vKey) => Input.Keys.Down(vKey);
 }

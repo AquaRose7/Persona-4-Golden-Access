@@ -1,0 +1,10 @@
+# E730_570 (0:14.9): the hospital corridor outside room 404, 3 December evening; Adachi brings news of Dojima.
+0:00.3 The hospital corridor again, dim and blue-gray; {player} stands alone by a tall gray-green door.
+^Oh, there you are => Adachi comes up the corridor and stops close beside {player}, his eyes wide.
+^forgot to tell you => Adachi's brow knits and he wags one hand in front of him, scolding.
+^wounds opened up => Adachi's face softens; his hand drops to his side.
+^He'll be all right => White burst marks flash over {player}'s head.
+@Uh, don't tell him => Adachi grins sheepishly and scratches at the air with a wave of his hand.
+^you're all alone at the house => Adachi's smile turns sly as he points a finger toward {player}.
+@You go home too => Adachi turns and strolls away up the corridor, one hand raised in a lazy wave.
+0:13.2 {player} stays by the door, watching him go, as the screen fades to black.

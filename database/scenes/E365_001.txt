@@ -1,0 +1,18 @@
+# E365_001 (0:28): the same street corner, 3 December early morning in thick fog; the friends put on their glasses and the fog clears.
+0:00.3 The street corner again, lost in thick green-gray fog.
+^Man, this fog just won't quit => A house front with pale glass sliding doors and clay pots of green plants stands behind the bulletin board, blue street sign and striped pole.
+^Man, this fog just won't quit => {player} and Yosuke stand by the doors, Yosuke with his orange bag at his hip and his arms folded.
+0:03.0 Chie, Yukiko, Rise, Naoto and Kanji walk in.
+^Whoa, where'd you guys come from => Chie stops short, wide-eyed.
+0:06.1 Yosuke spreads a hand toward the group.
+0:08.8 Rise slips close beside {player}, a pink heart floating over her head.
+^This girl never changes => Chie sighs, her face flat.
+0:12.2 Rise stays close at {player}'s side.
+^G-Guys, put on your glasses => Kanji holds up a hand, alarmed.
+0:15.0 Everyone pulls out glasses and puts them on.
+^When you put your glasses on => Through the glasses the street looks sharp and clear.
+^It's all clear => Everyone wears glasses now: Yukiko thin red frames, Yosuke gold, Chie yellow, Naoto blue.
+^Huh? Y-You guys think => Chie looks around, flustered, with a nervous laugh.
+0:23.4 A blue sweat drop slides down above the group.
+^today's the last day => Yosuke lifts a hand, brisk.
+^We haven't used that name => Yukiko tilts her head with a small smile.

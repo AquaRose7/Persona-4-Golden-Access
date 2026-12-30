@@ -1,0 +1,5 @@
+# E860_023 (0:04): the Yasogami High library, studying.
+^Yasogami High, Library => The school library. Long wooden reading tables stand in rows under tall windows with green curtains and a round clock above them. Tall wooden bookshelves, packed with books and marked with small signs, line the room.
+^Yasogami High, Library => Potted plants sit on the tables and a photocopier stands at the right. {player} sits at the nearest table, bent over an open notebook with a stack of books beside him.
+@...You were able to solve => {player} writes on, a pen in hand. Yasogami students browse the shelves behind him.
+^Your Knowledge has increased => Black closes in a shrinking circle round {player}.

@@ -1,0 +1,7 @@
+# E286_001 (0:22): the Yasogami Front Gate, 1 September early morning; Naoto turns up in a school uniform.
+0:00.3 Bright morning sun at the Yasogami Front Gate; {player} walks toward the stone wall, bag in hand.
+^Mornin' => Chie and Yukiko wait by the stone wall.
+^Yo, guys => Yosuke strolls up and winks.
+0:07.7 Naoto approaches across the yard in a white short-sleeved shirt buttoned to the collar and black trousers, blue cap still on.
+0:17.0 Naoto turns and walks away across the yard.
+0:18.8 Pale blue sweat drops bead over the four of them.

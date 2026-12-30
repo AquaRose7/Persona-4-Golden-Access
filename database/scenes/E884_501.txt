@@ -1,0 +1,3 @@
+# E884_501 (0:07): the hospital; {player} meets a young nurse, the New Year.
+0:01.2 A slim young woman with a black bob walks over to {player}, a folder to her chest.
+^Hm...? Aren't you => She wears a dark top and a pale skirt, her face round and pale.

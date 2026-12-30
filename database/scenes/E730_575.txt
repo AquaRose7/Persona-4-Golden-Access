@@ -1,0 +1,5 @@
+# E730_575 (0:04): 20 March evening; {player}'s room; {player} decides whether to go and see Adachi.
+0:00.3 In {player}'s room, he stands beside the low orange table.
+^Tomorrow is the day => {player} stands by the orange door, cardboard boxes stacked beside the black metal shelf and a black bag on the table.
+^Was it really => {player} looks down, hands at his sides.
+0:03.5 The screen fades to black.

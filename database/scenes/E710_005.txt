@@ -1,0 +1,6 @@
+# E710_005 (0:04): the music room after school; {player} watches the symphonic band rehearse.
+0:00.1 The music room. Students in the Yasogami uniform sit in rows with flutes, trumpets and violins.
+^Yasogami High music room => A student stands back-turned on a low red podium at the front, a baton raised.
+^You watched the symphonic band => Music sheets lie scattered on the table in front; the players keep their eyes on their stands.
+^Dah-Dah-Dah-Dahhh => A girl with a dark green bob and round rosy cheeks hums the tune, her brown eyes wide.
+@Dah-Dah-Dah-Dahhh => She stops, lips parted, and looks out, a little flustered.

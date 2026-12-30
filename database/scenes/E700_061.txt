@@ -1,0 +1,20 @@
+# E700_061 (0:20): Inaba Municipal Hospital, hallway; Yumi has just seen her father; Social Link rank 6 (second part).
+^Inaba Municipal Hospital hallway => Inaba Municipal Hospital, the hallway.
+^Yumi is standing at the door => Yumi stands beside a pale door, her back to the hallway, her head low.
+0:02.5 Yumi turns from the door and stands with her arms at her sides.
+0:04.4 {player} walks in and stops near her.
+^...I just came from Dad's => Yumi faces {player}, her brows drawn and her eyes shadowed.
+@I just came from Dad's => Yumi stands with her head bowed.
+^That's not funny => Yumi looks down at the floor, her mouth tight.
+^He looked at me, and he smiled => Yumi's eyes are lowered, her face tense with held-back feeling.
+^Do you want to watch TV => Yumi's hand rises to her mouth.
+^He's so stupid => Yumi stands with her fingers pressed against her lips.
+^Why me... Why me, why me => Yumi cries out, both hands clenched at her chest.
+^Excuse me, can you keep your voice down => A nurse in a white cap steps in beside them, facing Yumi.
+^Oh... I'm sorry => Yumi bows her head quickly toward the nurse.
+@I'm sorry... I just lost control => The nurse walks away.
+^I see... Then do you think => Yumi turns to {player}, her face drawn and her eyes red.
+^Or are people who have bad luck doomed => Yumi closes her eyes.
+^Oh... I have to go => Yumi's cheeks are flushed and her eyes shine.
+^...I'll see you at school => Yumi turns and walks away down the hallway.
+^You watched Yumi walk off sadly => Black fills the screen.

@@ -1,0 +1,7 @@
+# E640_001 (0:10): Class 2-2 after school, June 7; Mr. Morooka drafts {player} into the Student Health Association.
+0:00.2 After school in Class 2-2, Mr. Morooka stalks up to {player}'s desk.
+^Did you know this week is health week => A burst of white lines flashes over {player}'s head; Mr. Morooka leans in, teeth bared, eyes wide.
+^That's not fair => Chie's face falls and blue sweat drops fly from her head.
+^Quiet, you => Mr. Morooka straightens and jabs a finger across the room, scowling.
+^enough of a man => Mr. Morooka sneers down at {player}, one hand on his hip.
+0:05.0 Mr. Morooka strides away across the room, {player} sitting stiff, Chie watching him go.

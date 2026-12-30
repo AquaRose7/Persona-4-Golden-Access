@@ -1,0 +1,26 @@
+# E456_500 (0:42): the Samegawa riverbank, any day; Yosuke after his link is maxed, a talk, his Persona reborn again.
+^Samegawa riverbank => The Samegawa riverbank. {player} and Yosuke stand a few paces apart on the pebbles.
+^It's been a while since I last => Yosuke raises a hand, a burst of white marks over his head.
+^Back then, I was constantly irritated => A gray puff of cloud rises above Yosuke's head; his arms are folded.
+^When I'm doing things for other people => Yosuke winks and gives a small smile.
+^When Nanako-chan was kidnapped => Yosuke lifts a hand, then lets it fall.
+^But mainly, it was because => Yosuke glances at {player} and looks away.
+^I want the people I care about => Yosuke winks, a warm look on his face.
+0:19.5 Question and exclamation marks pop up over Yosuke's head.
+0:22.0 Yosuke stands alone in a night of stars, arms folded, white light streaming behind him.
+^Yosuke's heart, having developed => A tall blue figure rises: spiked blades round its waist, red flame for hair.
+0:28.6 White light fills the screen.
+^Yosuke's Persona has been reborn => The figure stands changed in the starry dark: a long coat over a long green skirt, a blazing ball of orange-red flame for a head, the ring of blades wide behind it.
+0:32.0 The glare fades; the riverbank returns.
+^There's a lot I'm grateful for => Yosuke winks as he speaks.
+^...Hehe. => White marks flash above {player}'s head.
+@...Hehe. => Small white marks flash above both of them.
+0:40.9 Black closes in a shrinking circle round {player} and Yosuke.
+^Haha, right => Yosuke tips his head back, eyes shut, wincing in a wry grin.
+^I had you jump in => Yosuke keeps his eyes shut, a sheepish look on his face.
+^Haha, do you mean that => Yosuke winks, head tilted, a teasing smile on his lips.
+^Well, whichever it is => Yosuke keeps his wink, smiling warmly.
+^That makes no sense => Yosuke's brows knit and his mouth opens; a !? mark pops up above his head.
+^And your punches hurt => A blue sweat drop slides beside Yosuke's head as he winces.
+^Huh? Well, um => Yosuke holds a hand out toward {player}.
+^Haha, now that you say it like that => Yosuke looks away with a rueful smile, a faint blush on his cheeks.

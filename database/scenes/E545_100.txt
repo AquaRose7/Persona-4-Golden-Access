@@ -1,0 +1,26 @@
+# E545_100 (0:40): the rain shelter on the Samegawa flood plain, any day; Yukiko's rank 10 scene, she decides to stay, her Persona is reborn, and she gives {player} a charm.
+^Samegawa flood plain => The rain shelter on the Samegawa flood plain. {player} and Yukiko sit side by side on the bench at the table, a red lunch box open on {player}'s lap.
+^Don't worry, it's good => Yukiko turns toward {player}, her face hopeful.
+^You decided to close your eyes => {player} lifts a bite of food to his mouth.
+^Is it good? Really => Yukiko leans toward {player}, one hand raised, her eyes wide.
+^Thank goodness... Er => Yukiko laughs shyly and looks away.
+^Half the cooking was done => Yukiko smiles, a little embarrassed.
+^I'm also thinking of continuing => Yukiko speaks easily, her face calm.
+^I'm glad I realized sooner => Her eyes drop and she nods slowly.
+^I wanted to become completely => Yukiko sits upright, her face grave.
+^That's why... I'm going to stay here => Yukiko turns her face to {player}, firm and warm.
+0:15.8 A yellow question mark hovers above Yukiko's head.
+0:17.4 Blue flames rise in a night of stars.
+0:19.0 A wheel of pink feathers fans round a woman in white.
+0:22.6 Blinding white light fills the air.
+^Yukiko's Persona has been reborn => A slender figure rises in glittering blue light at the heart of a vast fan of long pleated blades, a slim sword across her body.
+0:26.4 The glow fades and the shelter returns, {player} and Yukiko sitting side by side.
+^This is... my new power => Yukiko's eyes are wide, her lips parted in wonder.
+^The power you've shown to me => Her cheeks flush and she smiles softly.
+0:29.6 Yukiko rises from the bench and stands before {player}, who stays seated.
+^I want you to have this => Yukiko holds out a small charm to {player}.
+^It's a charm from that shrine => Yukiko stands before {player}, smiling at him.
+^Yukiko is smiling gently => Yukiko smiles, her head tilted.
+^I think of you as an irreplaceable => Yukiko looks at {player}, her face warm.
+^I've never known any boys => Yukiko smiles, her cheeks pink.
+0:38.2 The screen fades to black.

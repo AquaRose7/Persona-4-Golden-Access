@@ -1,0 +1,23 @@
+# E239_001 (0:24): a small tofu shop, 22 June evening; Dojima and Adachi question Rise.
+0:04.6 Rise looks away, her lips pressed together.
+0:11.4 Rise stands apart at the left, hands at her sides, eyes lowered.
+0:14.6 Dojima turns from her and steps forward, a hand rising to his mouth.
+0:19.6 Adachi, a white bag beside him, watches Dojima, brows knit.
+0:22.5 Dojima rounds on Adachi, jaw set.
+^Later that day => A small tofu shop's workroom in evening light: a pale tiled wall at the back, and a black board painted with a white circled character and drifting pink petals.
+^Later that day => Three pale carved masks hang on a beam above it. A dark wooden shelf holds steel bowls, and a round steel tub stands on the floor beside a low stool.
+^Later that day => At the left stand white freezer chests with a blue stripe and a hand-lettered blue sign; a straw broom leans against them.
+^Later that day => At the right, a glass-fronted fridge full of white bottles and a long counter of metal trays of golden fried tofu with yellow price tags.
+^Later that day => Rise stands at the left, facing Dojima and Adachi, who stand with their backs turned. Dojima's jacket hangs from his shoulders.
+^Thank you very much => Rise looks up at them with a polite, tired smile.
+^Seems like the crowds => Adachi stands straight, eyebrows raised, looking at Rise.
+^Uh, hang on a second => Dojima's brows lower as he turns his face toward her, eyes narrowed.
+@Not really => Rise holds Dojima's gaze, her lips pressed together.
+^Does it really matter => Rise's eyes slide to the side and her lips part.
+^...I just needed a rest => Her eyes drop and her face closes.
+^I'm planning on going to Yasogami High => Rise answers evenly, chin lifted.
+^I might be kidnapped => Rise tilts her head with a thin, flat smile.
+^Huh...? Someone told you already => Adachi's eyes go wide and his mouth falls open.
+^Wait... You think she's talking => Adachi stares at Dojima, brows pinched, uneasy.
+^Something smells here => A gray scribble cloud swirls above Dojima's head as his eyes narrow and his jaw tightens.
+^Sir...? => Adachi turns toward Dojima, an orange question mark above his head.

@@ -1,0 +1,7 @@
+# E206 — the game-world Shadow fight (encounter 518: the Shadow inside a giant hero of blocks). Written 2026-12-27 from the real fight
+# (slot 12, test line "battle 518"), a picture at each line; HP lines by tools/boss/boss_hp.py. Words as the looks (boss_looks em10F,
+# em106). The Shadow speaks from the start (his Character Setup sets his lines' flag); only the block hero can be targeted while he
+# stands; the HP lines show the block body close and add nothing new.
+start => A round tower of orange brick in an old video game's square style, arched windows high up, grey steel scaffolding and a barred iron gate; before the party stands Mitsuo the Hero, a giant hero built entirely of square blocks: a red helmet with a white crest, a tan face with two black eyes, a blue-and-white tunic, a blocky sword raised in his hand.
+^Come... I'll end your emptiness => Seen from below, the block hero towers over the party, tiny at his feet.
+^There's no need to be scared => Close: the view drifts across the hero's body of white and blue blocks.

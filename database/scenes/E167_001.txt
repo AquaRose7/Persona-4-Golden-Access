@@ -1,0 +1,7 @@
+# E167_001 (0:22): a shopping street, April 17 daytime (sunny); a glowing door appears for {player} alone.
+0:00.9 A sunny shopping street: gray stone walls, red tiled eaves, dark shopfronts, a pink-brick pavement.
+0:05.0 Yosuke and Chie walk off together; {player} turns the other way, alone.
+0:08.8 A flash, and a tall blue door glows against the wall, carved with scrolls and a butterfly.
+^others can't see the door => A boy in dark clothes and a girl in pale blue walk past without a glance.
+^So it finally begins => {player} stands very still, looking up at the blue door.
+0:18.0 The light from the door and from {player}'s pocket swells until the screen fills with white.

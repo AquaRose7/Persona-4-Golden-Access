@@ -1,0 +1,9 @@
+# E459_500 (0:27): Yasoinaba Station in bright sun; {player} returns and finds a street speech beside the station steps.
+0:00.3 Yasoinaba Station again, in bright sun under a blue sky: the wooden station and its wide steps.
+0:03.4 {player} waits at the gate in a pale blue short-sleeved shirt and gray plaid trousers, a black bag on his shoulder.
+0:09.0 A small crowd stands round a man on a red crate beside the vending machines.
+^Unfortunately, this world => The speaker is a lean man with dark hair slicked straight back, heavy brows and a stern, narrowed gaze.
+^Unfortunately, this world => He wears a light blue-gray shirt with the sleeves rolled and dark trousers, one arm stretched out as he speaks.
+^Hey, kid. Do you know => A woman in a pale blue blouse and a yellow apron, her brown hair in a small bun, steps up beside {player}.
+0:19.6 {player} turns from the crowd and walks away across the forecourt, bag in hand.
+0:24.7 Black closes in a shrinking circle round {player}.

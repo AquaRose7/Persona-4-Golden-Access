@@ -1,0 +1,4 @@
+# E860_586 (0:35): Shichiri Beach; {player} fishes from the rocks.
+^What kind of fish => Shichiri Beach. {player} stands on a rock at the water's edge, a fishing rod in his hands, the line out over the green water.
+0:03.4 A round icon marked Fish Bait shows at the top left.
+@big fish has taken => The screen fades to black.

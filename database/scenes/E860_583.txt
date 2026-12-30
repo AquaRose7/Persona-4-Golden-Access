@@ -1,0 +1,5 @@
+# E860_583 (0:11): Shichiri Beach; the fish-loving old man asks about the fishing trip.
+0:00.4 Shichiri Beach. {player} and Teddie stand below a sloping concrete wall with a railing, under a red banner with white lettering.
+^Ah, are you back => A stooped old man with thin white hair, in a green sweater and dark trousers, shuffles up to them.
+^you didn't catch anything => The fish-loving old man leans toward {player}.
+@make up for it => The old man shuffles off to the right. The screen fades to black.

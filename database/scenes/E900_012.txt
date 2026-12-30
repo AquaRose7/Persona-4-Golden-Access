@@ -1,0 +1,16 @@
+# E900_012 (0:13): the school roof; Naoto's Social Link, the last farewell.
+0:00.4 The roof. {player} and Naoto stand apart by the chain-link fence.
+^This town has become so peaceful => Naoto looks out toward the hills, calm.
+^Well... Not that I'm disappointed => Naoto turns toward {player}, gaze steady.
+^I feel somewhat... listless => Naoto's eyes drop and her brows draw faintly together.
+^Perhaps it's just your departure => Naoto's gaze lifts to {player}, quiet and a little sad.
+^I'm sorry. I'm making trouble => Naoto's eyes close.
+^I told myself many times => Naoto's eyes open and settle on {player}, earnest.
+^I'll remain here in Inaba => Naoto stands straight, gaze steady.
+^I want to treasure => Naoto's eyes close for a moment.
+^To be honest, the thought of it => Naoto's brows tilt up, a shy, lonely look.
+^Please don't forget your time here => Naoto's eyes open, soft and direct.
+^So this is our last chance => Naoto's expression stays serious, then eases.
+^No, of course it won't be => Naoto's eyes close and a small smile forms.
+^Don't worry about me => Naoto looks at {player} with a faint, steady smile.
+^And don't forget about me => Naoto's gaze stays on {player}, shy and direct.

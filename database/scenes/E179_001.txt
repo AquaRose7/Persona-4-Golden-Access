@@ -1,0 +1,28 @@
+# E179_001 (0:50): the castle's hall, April 17 evening; Yukiko faces her double and her Persona rises; the party leaves Teddie behind.
+^Ngh => Yukiko sits slumped on the checkered floor in her pink kimono, one hand braced beside her.
+^Yukiko, are you hurt => {player}, Yosuke, Chie and Teddie turn toward her, standing on the red carpet.
+^No... I'm not => Far off, Shadow Yukiko stands alone on the carpet in her pink gown, back turned, blue flame at her side.
+^We understand => Yosuke looks at Yukiko with soft eyes, speaking gently.
+^Yukiko... I'm sorry => Chie stands facing Yukiko, her head lowered.
+^I was always jealous => Chie raises a hand to her face and wipes her eyes.
+0:09.6 Yukiko rises and walks up the carpet toward her double.
+0:13.6 Yukiko stops before Shadow Yukiko, who stands wreathed in blue flame.
+0:18.0 The double bursts into light; a slender girl in red and pink rises, petal wings fanned like a wheel.
+0:22.5 The winged woman hangs above the steps in violet light, Yukiko facing her.
+0:24.6 The glow falls away as pink sparkles over the empty dais.
+^Chie: Yukiko! => Yukiko turns from the steps.
+^Are you okay => Chie, Yosuke, {player} and Teddie gather round Yukiko on the checkered floor, Chie reaching out a hand to her.
+^Hehe... Right on => Yosuke grins, his eyes shut.
+^So, who threw you => Teddie leans in close, his black eyes wide.
+^Huh...? Who are you => Yukiko stares at Teddie, her eyes wide and her brows raised.
+^I think... someone called => Yukiko lowers her eyes, shutting them as she tries to remember.
+^No new clues => Teddie's face droops, his eyes half-lidded.
+^Hrmm => Teddie narrows his eyes, a small gray puff of cloud floating above his head.
+^You little => A red anger mark flashes beside Yosuke's head as he glares at Teddie.
+0:37.0 Chie puts an arm around Yukiko, and the group walks away down the red carpet, leaving Teddie behind.
+^Huh? Wait => Teddie, seen from behind, turns his big blue-black head as they walk off.
+0:41.5 Teddie sits slumped on the carpet, facing away, as the others stand far off.
+^Well... yeah, but => Teddie's eyes droop and his mouth pouts.
+^R-Raaaawr => Teddie's eyes close and his cheeks flush, a pink heart floating up beside him.
+^My, it's getting crowded => Yellow flowers sparkle around Teddie as he puckers his lips.
+^Gah... You're giving => Yosuke flinches back with a grimace.

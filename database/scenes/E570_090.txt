@@ -1,0 +1,14 @@
+# E570_090 (0:23): the hospital hallway; a doctor worries about Sayoko.
+^Inaba Municipal Hospital, hallway => The hospital hallway again. {player} wipes a tall window.
+0:03.6 {player} walks on along the windows. Far down the hall stand a doctor and Sayoko.
+0:05.8 A yellow question mark pops over {player}'s head.
+^Oh, you there => The doctor in a long white coat waves {player} over, Sayoko standing stiffly beside him.
+^I'm fine => Sayoko keeps her face turned away from the doctor.
+^B-But your face is very pale => The doctor leans toward Sayoko, uneasy.
+^I have work to do => Sayoko lifts her chin and starts walking toward {player}.
+0:12.0 The doctor stays behind, watching. Sayoko walks up the hallway, clipboard hugged to her chest.
+^Don't tell me you're slacking => Sayoko stops before {player}, her eyes narrowed.
+^I know I'm getting nowhere => Sayoko's shoulders droop; she looks down.
+^seems genuinely tormented => {player} stands still, searching for words.
+@Goodbye, now => Sayoko walks past {player} up the hall.
+0:20.0 {player} turns and watches Sayoko walk off.

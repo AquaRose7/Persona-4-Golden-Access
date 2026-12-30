@@ -1,0 +1,43 @@
+# E448_531 (1:20): inside a cottage, 12 February; Yukiko and {player} shelter from the blizzard, then the friends arrive.
+^Excuse me! Is anyone there => The inside of a small wooden cottage, dark and cluttered; pale light from a window at the left slants in bars across the gray plank floor.
+^Excuse me! Is anyone there => In the middle of the floor lies a square sunken hearth in a wooden frame, a lace-patterned straw mat beside it.
+^Excuse me! Is anyone there => Red fuel cans stand at the left. At the right, cardboard boxes are stacked on a blue mat, a small straw doll sitting on one, beside a round green lid.
+^Excuse me! Is anyone there => An old television stands on thin legs against the back wall; an oil lamp hangs by the window and a shovel leans on the wall.
+0:03.0 The room is still; pale light lies in bars on the floor.
+0:06.0 {player} walks in, one hand on his hip, and stops by the lamp; Yukiko crosses to the boxes.
+^It's dark in here => Yukiko looks around the room, one hand held out at her side.
+^Hey, do you have your cell => Yukiko turns to {player} and asks, head tilted.
+0:21.5 Yukiko takes a few slow steps across the floorboards.
+^Do you think the others => Yukiko turns her back to {player} and hugs her arms close.
+^I'm sorry! Um => Her cheeks flush pink; she waves one hand quickly.
+^Sheesh, what am I saying => She lowers her eyes, her face still red.
+0:30.0 Yukiko wraps her arms around herself and looks about the floor.
+0:33.8 She walks toward the sunken hearth.
+^It's so warm => The screen fades back in: a fire burns in the hearth. {player} and Yukiko sit side by side beside it, knees drawn up.
+^It's so warm => Small orange flowers drift above them.
+^We might as well do => Yukiko's eyes close and her cheeks flush pink, a small smile on her face.
+^I wonder where we are => The firelight glows red on their faces as they sit shoulder to shoulder.
+^Did... Did that TV over there => Yukiko lifts her head toward the old television at the back.
+0:49.6 {player} gets up and walks toward the stack of boxes where the television stands.
+0:52.0 Yukiko scrambles up and hurries after him, out of sight.
+0:56.4 The hearth and the boxes stay in view, the firelight flickering.
+^Wh-Wh-What're you guys => Yosuke bursts in, one arm out, Teddie hurrying beside him.
+1:00.2 Chie, Rise, Kanji and Naoto crowd in behind them; Yukiko and {player} stand by the far wall, an orange question mark above each head.
+^They're still dressed => Rise looks them over, brows level.
+^Why would they take off => Kanji glares at them, brows drawn together.
+^D-Do I really have to spell => A blue sweat drop slides beside Naoto's head.
+^Did you all come to rescue => Yukiko stares at them, mouth open.
+^Yuki-chan... Were you waiting => Teddie's eyes go round and wide.
+^H-How shameless => Teddie's cheeks turn red and he purses his mouth.
+^Wait... Were you waiting outside => Yukiko lowers her brows, mouth tight.
+^No, we just got here => Chie's eyes are wide, her mouth open.
+^That's so mean => Yukiko narrows her eyes at them.
+^Our lives were at stake => Yukiko closes her eyes, frowning.
+^No, no, we really did => Chie winks, a sheepish smile on her face.
+^Whatever... What were the two => A small orange question mark appears beside Rise's head.
+^Oh, come on => A blue sweat drop slides beside Yosuke's head as he scowls.
+^I-It's true => Yukiko protests, eyes wide and brows high.
+1:11.5 The screen fades back in: the friends stand crowded close round the hearth in their ski wear.
+^Hey! We did nothing of the sort => Yukiko frowns, eyes narrowed.
+^And why would the TV turn itself on => At the back, the old television's screen shows a faint green glow.
+@wait a sec => Chie leads toward the old television, the others following; the screen fades to black.

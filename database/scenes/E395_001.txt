@@ -1,0 +1,7 @@
+# E395_001 (0:11): memories in the dark blue room, 4 December; Namatame decides to take girls into the TV.
+0:00.3 A girl in a pink flowered kimono stands in the dark blue room.
+^She'll be kidnapped next => Namatame stands by the window in his white shirt, back turned, frowning at the old TV.
+0:02.5 A pale outline shows on the TV.
+^What are you trying to tell me => Namatame stretches one arm toward the screen, his face hard.
+@I'll never convince her => The room dims until only his shape and the TV's glow remain.
+^Mayumi... Please lend me => Namatame bends forward, one hand raised to his face, the screen glowing beside him.

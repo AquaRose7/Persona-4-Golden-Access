@@ -1,0 +1,17 @@
+# E265_001 (0:33): a shrine, July 10 daytime (sunny); Rise joins the team and is given the glasses.
+^Tatsuhime Shrine => Warm sunlight slants through the leaves of tall trees onto a small, quiet shrine.
+^Tatsuhime Shrine => A red wooden torii gate stands at the left, a plaque with dark lettering hanging from its upper beam.
+^Tatsuhime Shrine => A wide stone-paved path runs up to three dark steps, guarded by a weathered stone lion-dog on the right and a small stone fox among round stepping stones at the left.
+^Tatsuhime Shrine => Beyond the steps is a low, dark wooden hall with a heavy tiled roof, a thick straw rope across its front hung with white zigzag paper streamers, and a red-railed offering box.
+0:00.6 {player}, Yosuke, Yukiko, Rise and Chie walk up the sunlit path toward the steps.
+0:03.8 Three white burst marks flash above their heads as they halt in a loose row, their backs turned.
+^Yeah, I remember => Chie plants her hands on her hips.
+^Dude... She's so cute => Orange flowers float above Yosuke's head.
+^Hm...? What's up => A question mark pops up beside Chie.
+@Oh yeah, we almost forgot => Yosuke crosses his arms; {player} stands with his hands on his hips, facing the steps.
+0:17.8 The friends stand in a row: Yosuke arms folded, {player} and Chie hands on hips.
+^You explained the effect => A white burst mark pops up over {player}'s head.
+^Yo. How's it going => Yellow exclamation marks pop up over the friends as Kanji walks in from the left, past the stone lion-dog.
+^sigh* Exams => A gray scribble cloud swirls over Yosuke's head.
+^Though if you count => Kanji scowls, arms folded over his black sleeveless top.
+^Uh... When did you get so chipper => A blue sweat drop slides down beside Kanji's head.

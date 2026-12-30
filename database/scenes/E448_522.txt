@@ -1,0 +1,11 @@
+# E448_522 (0:16): a mountain road, 12 February; Rise and {player} are lost in the snow.
+0:00.6 A mountain road in snow, dim and blue-gray, bare dark trees scattered across the slope.
+0:03.0 Rise and {player} trudge along it, skis on their shoulders, snow drifting.
+^Crap... I can barely see => Rise looks ahead, brows drawn together.
+^It's so coooold => Rise hunches her shoulders against the cold.
+^This isn't good => A gray scribble swirls above Rise's head; her eyes sag half shut.
+^Huh...? => Rise looks up, eyes wide, mouth open.
+^Is that... a house => Ahead stands a wooden cottage with a deep cap of snow beside a black rock face.
+^Is that... a house => Rise stares at it, eyes wide, mouth open.
+^Hey, let's go ask => Rise turns to {player} with a bright smile.
+0:12.0 They trudge toward it; a circle closes and the screen goes black.

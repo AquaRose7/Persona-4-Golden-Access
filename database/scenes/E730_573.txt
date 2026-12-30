@@ -1,0 +1,19 @@
+# E730_573 (0:53): 7 December evening; the dim bedroom-like place inside the TV; {player} faces Adachi alone.
+0:00.3 In the dim bedroom-like place inside the TV again, {player} walks toward a red-and-black swirl on the poster wall.
+^room is quiet => He stops before the swirl, hands at his sides; the bed and a small green fridge stand empty behind him.
+0:05.2 Yellow light from the tall window falls across the empty wooden floor.
+^entrance disappeared => {player} turns toward the tall window with its green curtains; the swirl is gone.
+0:12.3 From the left, Adachi's hand raises a small black revolver.
+^party pooper => Adachi stands close behind {player} by the open wooden door, one arm stretched to his shoulder, grinning loosely.
+@couldn't even bring => A white burst flashes over {player}'s head.
+0:17.0 {player} backs toward the window; an orange exclamation and question mark flash.
+^Your whole gang => Adachi walks in from the right, red tie swinging, the revolver held low at his hip.
+^Friendship, effort => Across the room, {player} stands in front of the window, watching Adachi.
+0:22.4 Adachi sits on the chair with the red cushion, the revolver loose in his hand.
+^don't have anything to say => Adachi stays slumped on the chair, brows drawn together, his free hand moving as he talks.
+0:27.4 Adachi stands and raises the revolver high over his head.
+0:30.9 A white flash fills the screen.
+0:34.2 The flash fades; {player} stands before the window, eyes steady behind his glasses, unmoving.
+0:38.3 Adachi, back turned, levels the revolver at {player}.
+0:45.0 Adachi is gone; {player} stands alone in the middle of the floor.
+0:49.0 {player} walks slowly across the woven rug toward the bed and stops, back turned.

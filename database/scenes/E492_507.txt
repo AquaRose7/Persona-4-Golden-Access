@@ -1,0 +1,7 @@
+# E492_507 (0:14): the Dojima living room, 9 January evening; {player} has recovered, Teddie sleeps on the floor.
+0:00.2 The Dojima living room, dim: {player} stands up beside the kotatsu.
+^Sensei... Don't worry => Teddie lies sprawled on the tatami at {player}'s feet, snoring, blue Z's drifting up from him.
+0:12.3 Teddie lies on his back by the kotatsu, arms flung out, still asleep.
+^Good evening => {player} raises one hand to the side of his face and listens, standing still beside the kotatsu.
+^Unfortunately, no => {player}'s hand stays at his face; Teddie lies unmoving on the tatami.
+@Now, if you would excuse me => {player} lowers his hand and stands with his arm bent at his side.

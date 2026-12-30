@@ -1,0 +1,14 @@
+# E650_060 (0:08): Hisano's Social Link, rank 6; Hisano and {player} sit on the Samegawa riverbank and she talks about the letters her husband wrote.
+0:00.1 The Samegawa riverbank, {player} by the water.
+0:00.9 They sit on the grass.
+^I was half expecting you => Hisano looks toward {player} with a wry, gentle expression.
+^Being noncommittal => She holds out an open hand and rocks it from side to side.
+^this kind of feeling isn't gender-specific => A burst of marks flashes above {player}'s head; Hisano gives him an amused nod.
+^I just remembered something => Hisano's eyes drift out toward the river.
+^So we exchanged letters => She rests a hand against her chest, her face soft.
+^wait by the mailbox => Her hands cup together as if holding a letter.
+^Do you know, I've forgotten => She laughs, shoulders shaking, and shakes her head.
+^When you find yourself somebody to love => Hisano turns to {player} and raises a finger.
+^But you know what => She lowers her eyes to the grass, her smile thin.
+^Well, I suppose I don't need them => Hisano folds her hands in her lap and bows her head.
+^You left Hisano => The screen fades to black.

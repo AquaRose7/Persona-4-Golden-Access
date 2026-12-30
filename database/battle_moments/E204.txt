@@ -1,0 +1,7 @@
+# E204 — the theater's Shadow fight (encounter 516). Written 2026-12-27 from the real fight (slot 12, test line "battle 516"), a
+# picture at each line; HP lines by tools/boss/boss_hp.py. Words as her look (boss_looks em104). The fight does not end in a defeat:
+# three of her turns after her Supreme Insight her last line ends the battle and the story goes on. Her 25 % line is never called.
+start => A round club stage in the dark: a dance floor of glowing pink, blue and orange squares ringed by rose-pink carpet patterned with hearts, a single golden pole rising from its middle, red velvet booths around it, and neon stripes running along the walls.
+^I am a shadow => Shadow Rise, a slender woman painted all over in swirling stripes of every color bends backward around the golden pole, one leg kicked high; her face is hidden by a cluster of white hexagonal panels, and long wavy red hair hangs from her head.
+^And now, the moment you've been waiting for => She hangs head-down on the pole, legs spread wide, her red hair spilling down beside the party below.
+^I'll give you extra-special => She reaches toward the party with long, clawed fingers, the white panels of her face turned to them.

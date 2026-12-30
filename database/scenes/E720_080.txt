@@ -1,0 +1,8 @@
+# E720_080 (0:07): the day care's play yard; rank 8; Yuuta defends a girl in the children's game and quits it.
+0:00.3 The day care's play yard.
+^You helped out at the day care => Children run about the yard; the supervisor stands on the deck in her yellow apron.
+^Stop it! Don't hit Misaki-chan => Yuuta throws an arm out in front of a girl in a pink top, facing another boy.
+^That's not Misaki => The boy points at the girl, his other fist raised.
+^...Then I quit playing => Yuuta shouts, both fists clenched at his sides.
+^It looks like Yuuta is protecting => The girl in the pink top stands close behind Yuuta.
+^Once again, the children tug => Children pull at {player}'s apron from every side.

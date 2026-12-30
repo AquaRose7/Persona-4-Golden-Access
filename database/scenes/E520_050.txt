@@ -1,0 +1,20 @@
+# E520_050 (0:34): the Dojima kitchen and living room, any day; Nanako's rank 5 scene, the pickled radish and Dojima's anger.
+0:00.2 The Dojima kitchen: a parquet floor, a wooden table with chairs, a silver fridge covered in notes, a sink and a stove. {player} sits at the table.
+0:03.0 Nanako hurries across the floor to a telephone on a shelf by the left wall.
+^Hello, Dojima residence => Nanako stands straight with the receiver at her ear.
+^Dad's coming home now => Nanako lowers the receiver, smiling with her eyes closed.
+0:08.5 Nanako skips to the silver fridge and opens its door.
+0:10.8 She peers inside, then stands up and turns.
+^We're out of pickled radish => Nanako looks back at {player}, her brows drawn together.
+^giggle => Nanako clasps her hands and smiles with her eyes closed.
+^I'm back => In the Dojima living room, Dojima stands by a pink cushion at the low table as {player} and Nanako come in.
+^Welcome home => Nanako walks across the tatami toward Dojima, smiling.
+^Where did you go => Dojima scowls down at Nanako, his brows lowered.
+^Oh, uhh => Nanako looks up at him, her mouth small and uneasy.
+^Nanako: ...... => Nanako stands with her head lowered, her hands at her sides.
+^Dad's stupid => Nanako scowls up at Dojima, her brows pulled down.
+^How dare you call => Dojima glares at her, his jaw set.
+^You explained to Dojima => {player} stands facing Dojima and talks to him.
+@Is that so => Dojima's frown eases and his eyes close for a moment.
+^Nanako: Really => Nanako's face lights up, her eyes closing in a broad smile.
+^Nanako: Mm => A small gray puff of cloud rises beside Nanako's head.

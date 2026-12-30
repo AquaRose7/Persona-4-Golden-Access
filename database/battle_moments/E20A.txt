@@ -1,0 +1,8 @@
+# E20A — the fog's master (encounter 522). Written 2026-12-27 from the real fight (slot 12, test line "battle 522"), a picture at each
+# line; HP lines by tools/boss/boss_hp.py. Words as its look (boss_looks em10A). Its Bewildering Fog makes every attack miss ("Attacks
+# won't connect!") until it lifts the fog again. A friend's lines that play only when they are in the party add nothing on screen.
+start => Under a wide dusk sky of blue and gold clouds, on a flat, dark plain, Ameno-sagiri, a gigantic sphere of dark metal latticed with glowing lines of every color, looms over the party, bristling with short black spikes.
+^To defy me is a senseless act => In its middle opens one enormous eye, a green iris around a glowing orange pupil, framed by spiked lids, staring down at the party pressed against its side.
+^Let everything vanish into the sweet fog => Close, the eye stares straight out; far below the sphere lies dark, ridged ground.
+^Then I have no choice => Seen from above, its eye half-closed and turned down, yellow fog drifting around it; far below lie the rooftops of a town.
+^I will bring about the deaths => Its eye opens wide and glares at the party through a haze of yellow fog.

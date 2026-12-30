@@ -1,0 +1,29 @@
+# E580_080 (0:36): a shopping street, any day after school; Kanji's rank 8 scene, police stop him over the boy, then his mother speaks up for him.
+0:00.2 A shopping street: a brick-red shop wall under a broad yellow awning, a pavement along its foot.
+^Chie-senpai says the steak bowl => Red curtains hang over a shop window papered with colorful posters of two painted figures, beside a poster of dishes.
+^Chie-senpai says the steak bowl => To the right, a green notice board stands on a post; a manhole cover sits in the road. Kanji and {player} stand facing each other.
+0:03.2 Two police officers in navy uniforms and peaked caps walk up from the right.
+^Huh? Yeah, well I wouldn't => Kanji turns on the officers, scowling.
+^Ah... You're the kid => One officer turns toward {player}.
+^So what if we hang out => Kanji glares at the officer, jaw forward.
+^Threatening? Child => Kanji's eyes go wide.
+^Er, that's => Kanji hesitates and glances aside.
+^Now wait a sec => Kanji leans toward the officers, mouth wide.
+0:09.7 A small boy with short brown hair, in a dark green jacket, walks up.
+^You know these boys, kid => One officer turns to the boy.
+^The hell are you telling => Kanji bristles at the officer.
+^You lost your money => The boy looks up at Kanji, wide-eyed.
+^That ain't => Kanji stares at the boy, stricken.
+^He made me a bunch of dolls => Yellow stars sparkle round the boy's head as he beams.
+^It's cool, Senpai => Kanji looks at {player}, jaw set.
+^Awright, listen up => Kanji rounds on the officers, shouting.
+@That button's falling off => Kanji lunges at an officer, reaching for his uniform.
+^Officer...? What are you doing => A small elderly woman with gray hair in a bun, in a green checked kimono, walks in from the left.
+^Kanji had nothing to do with them => The woman faces the officers, firm.
+^Mom... => Kanji stares at her, eyes wide.
+^Y-You old bag => Kanji gapes at her, mouth open.
+@W-We apologize => The two officers hurry off to the right.
+^M-Mom... You'd believe me => Kanji gapes at his mother.
+@I need to prepare dinner => Kanji's mother walks off to the right.
+^Mister... Are you crying => The boy looks up at Kanji.
+^N-N-No! I ain't crying => Kanji jerks his face away, scowling and sniffling.

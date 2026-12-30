@@ -1,0 +1,9 @@
+# E740_585 (0:19): the Junes food court, a Social Link outing; the friends gather round Marie and {player}.
+^Junes Food Court => {player} and Marie sit at a round white table.
+^I found you, Senpai => Rise walks up from the right and stops beside the table, smiling.
+^Hmm? Sensei's surrounded by babes => Teddie comes in from the right, a yellow sparkle at his head.
+0:09.5 Kanji stands behind the table, Rise near him.
+^Oh, I knew it. Hello => Yukiko walks up and stops beside Rise, Chie behind her.
+^Everyone seems to have gathered around => A green music note floats above the group; the friends stand in a ring round the table.
+0:18.0 The screen fades to black.
+?54 ^I was just saying to Chie => Naoto stands among the friends at the back, behind Marie.

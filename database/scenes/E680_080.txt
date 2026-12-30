@@ -1,0 +1,20 @@
+# E680_080 (0:10): the Nakajima home study; tutoring, Shu tells of a train dream and a fear; Social Link rank 8.
+^You tutored Shu => The Nakajima study. Shu writes at the desk; {player} stands beside his chair.
+^Is this going to show up on any tests => Shu looks up from his page, pencil raised.
+0:02.0 {player} and Shu sit across the low table.
+^I've got a big test coming up => Shu stares at the table, his brows pinched.
+^Oh, well. I'll be at the head => Shu looks tense, his gaze lowered.
+^...Hey => Shu lifts his eyes to {player}, his face tense.
+^I see... I guess those kinds of people => Small white lines flick out above {player}'s head.
+@I see... I guess those kinds of people => Shu gives a thin, crooked smile and looks away.
+^I've been having this dream lately => Shu lowers his head, his hands in his lap.
+^In my dream, I'm on a train => Shu keeps his eyes lowered.
+^Every time I have that dream => Shu's brows knit and his voice shakes.
+^Probably => Shu keeps his eyes on the table.
+^If I'm not at my best => Shu sits tense, his face drawn and pale.
+^Nothing. Nothing's bothering me => Shu forces his gaze up, then drops it.
+^I don't want to be hated => Shu keeps his eyes fixed on the table.
+^Please... come back again => Shu looks up at {player}, his mouth trembling in a small smile.
+^I feel like I'll be able to sleep => Shu smiles faintly and lifts his eyes to {player}.
+^if there ever was a guy like that => Small white lines flick out above {player}'s head.
+@nothing I could do => Shu gives a thin, crooked smile and looks away.

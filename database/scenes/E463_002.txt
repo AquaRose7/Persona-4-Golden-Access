@@ -1,0 +1,5 @@
+# E463_002 (0:08): the Yasogami Front Gate, 2 May early morning in rain; a classmate greets {player} (Yukiko or Chie by the game's choice: Yukiko's lines carry her descriptions).
+0:00.8 Rain falls on the Yasogami Front Gate; students under clear and black umbrellas cross the gray wet road beside the stone gatepost.
+^Good morning => Yukiko hurries up to {player} under a red umbrella, a black schoolbag in her hand, her long hair bouncing.
+@last past nightfall => Yukiko looks down and away, eyes closed, with a small wince.
+@so we can become stronger => {player} and Yukiko walk off side by side across the wet road.

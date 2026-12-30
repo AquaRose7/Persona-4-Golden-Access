@@ -1,0 +1,5 @@
+# E710_111 (0:06): {player}'s room after school; Ayane and {player} spend the evening together; Social Link, a variant after the max.
+^Your room => {player}'s room. {player} stands by the window with Ayane a few steps off.
+^Umm, so... Should we => Ayane smiles with her eyes shut, her cheeks glowing red.
+^H-Hey, don't look at me like that => Ayane keeps smiling, eyes shut, her face flushed.
+^You passed the time with Ayane => The screen fades to black.

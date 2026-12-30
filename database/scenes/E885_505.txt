@@ -1,0 +1,12 @@
+# E885_505 (0:11): the road to school, April 26 early morning; {player} overhears two students talk about Yukiko and the coming rain.
+0:00.4 The Samegawa flood plain road again; a boy on a blue bicycle rides past, students in black walking ahead.
+0:01.6 Two boys in black high-school uniforms walk close together, deep in talk, with {player} a few steps behind.
+^You overhear students talking => One boy has short black hair and a red rucksack on his back; the other has straight brown hair and carries a black briefcase.
+^They found Yukiko-senpai => The boy with the red rucksack turns his face toward his friend, mouth open, one hand lifted as he walks.
+^does that mean she wasn't => The brown-haired boy looks back at him, eyebrows raised, the briefcase swinging at his knee.
+^How should I know => The boy with the rucksack shrugs, palms turned out, and glances away.
+^might have been the next target => The brown-haired boy leans toward him, frowning, and lowers his head as he speaks.
+^But those two are totally different => The rucksack boy waves a hand and shakes his head, then looks over his shoulder at {player}.
+0:07.0 A third student, light hair swept back, hurries past between them and {player}.
+^guess what => The rucksack boy grins and raises a finger.
+^Uhh, really => The brown-haired boy gapes at him, and the two walk on, {player} trailing behind.

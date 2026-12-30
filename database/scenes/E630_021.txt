@@ -1,0 +1,8 @@
+# E630_021: Chinese Diner Aiya, Daisuke's Social Link rank 2 (part); the three talk about practice.
+0:00.2 Chinese Diner Aiya. {player}, Kou and Daisuke sit in a row at the counter.
+^Hey, I saw that first-year => Kou, in the Yasogami uniform, turns his head toward Daisuke along the counter, grinning.
+^...I didn't notice => Daisuke looks away with a shrug, unbothered.
+^Really? What a waste => Kou's grin droops into disappointment.
+^Enough of that crap => Daisuke turns to {player}, a hand at his chest, earnest.
+^Exactly. Then it's decided => Daisuke grins, pleased, and nods firmly.
+^What? Since when do I have anything => Kou's eyes go wide and his mouth drops open.

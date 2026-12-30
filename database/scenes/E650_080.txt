@@ -1,0 +1,18 @@
+# E650_080 (0:16): Hisano's Social Link, rank 8; {player} gives Hisano the letters she once wrote; she reads two of them on the Samegawa riverbank.
+0:00.1 The Samegawa riverbank, {player} by the water.
+^Those are the letters I sent => {player} holds out a small bundle of papers; Hisano stands stooped before him, leaning on her cane.
+^So, he'd been keeping my letters => She looks at the bundle, a hand drifting up to her cheek.
+^Haha... We thought alike => Hisano smiles and shakes her head slowly.
+^But first, can you let me read them => She reaches out her hands, and he places the papers in them.
+0:04.3 They sit on the grass, Hisano holding the papers.
+^Hisano began reading a letter => Hisano holds a page close to her face, her head bent over it.
+^Each day grows brighter => She lowers the page slowly to her lap.
+^I wrote this decades ago => Hisano gives a small, wondering shake of her head.
+^Hisano began reading the next letter => She takes up another page and reads, her lips moving.
+^I loved him this much => She lowers the page and stares into her lap.
+^I was a fool => Her shoulders shake; she bends her head low.
+^Now, he's gone => Hisano pulls the papers against her chest.
+^You're right... But can I do it => She lifts her face to {player}, her eyes wet.
+^Hisano smiles through her tears => She gives {player} a trembling smile.
+^Thank you... => Hisano wipes a hand across her cheek and looks at {player} with soft, hopeful eyes.
+^You left Hisano => The screen goes black.

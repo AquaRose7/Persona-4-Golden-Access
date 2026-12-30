@@ -1,0 +1,26 @@
+# E580_041 (0:21): the Samegawa riverbank, any day after school; a variant of Kanji's rank 4 scene, Kanji searches the river for the boy's doll.
+0:00.3 Shallow river water runs over a cobbled bed, with short wooden stumps and tall reeds on the far side.
+0:02.6 A stone stairway climbs the grassy bank behind the cobbled shore.
+^Samegawa riverbank => Kanji wades through the shallows; {player} and a small boy with short brown hair, in a dark green jacket, watch from the cobbles.
+^Kanji is looking in the river => Kanji bends over the water, searching.
+^I-I'll help => The boy looks after Kanji, hands at his sides.
+^You shut up => Kanji snaps back over his shoulder, mouth wide.
+^Senpai, make sure => Kanji glares at {player}.
+^Whoa, this is cold => Kanji's face screws up.
+^Despite his efforts => Black fills the screen.
+^I-I'm sorry => Kanji now stands on the shore with the boy and {player}.
+^Uh, yeah, well => Kanji holds a hand out toward the boy.
+^Yo, hold up => Kanji turns sharply back to the boy.
+^What kind of rabbit => Kanji leans toward the boy, brow furrowed.
+^Just tell me => Kanji steps forward, glaring.
+0:11.4 The boy flinches, a small mark flaring over his head.
+^Alright, I got it => Kanji straightens, his glare easing.
+^It might not be the same => Kanji's face softens at last.
+^M-Mister => The boy looks up at Kanji.
+^Who you callin' mister => Kanji whirls on him, mouth wide, leaning in.
+^Geez... I'm still => Kanji draws himself up, indignant.
+^Oh... Anyways, sorry => Kanji turns sheepish, glancing at {player}.
+^Looks like it got washed away => Kanji's mouth twists, bitter.
+^It was like I understood => Kanji looks down, brow knit.
+^Was I going too easy => Kanji's eyes go to {player}, unsure.
+^Guh, I feel like sneezing => Kanji scrunches his face, nose twitching.

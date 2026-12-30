@@ -69,6 +69,9 @@ internal unsafe class ConfigMenu : IDisposable
         new[] { 62, 63, 65, 66, 67, 68, 69, 70, 72, 73, 74, 75, 76, 77, 78, 79, 81, 82, 83, 84, 86, 87, 88, 89, 90 },
     };
 
+    /// <summary>A tab's rows (the game's own label indexes; the English list where it has none).</summary>
+    private static int RowCount(int tab) => TabItemIdx[tab].Length > 0 ? TabItemIdx[tab].Length : TabItems[tab].Length;
+
     /// <summary>Row label as the game draws it (localized), else the English fallback.</summary>
     private static string RowLabel(int tab, int row)
     {
@@ -76,7 +79,7 @@ internal unsafe class ConfigMenu : IDisposable
         var items = TabItems[tab];
         string? live = row < idx.Length ? Native.Text.GameText.ConfigLabel(idx[row]) : null;
         if (live != null) return live;
-        return row < items.Length ? items[row] : $"Item {row + 1}";
+        return row < items.Length ? items[row] : ModWords.Fill("num.item", "Item {n}", ("n", row + 1));
     }
 
     private static string ConfirmLabel => Native.Text.GameText.ConfigLabel(0) ?? "Confirm";
@@ -84,6 +87,10 @@ internal unsafe class ConfigMenu : IDisposable
 
     private static readonly string[] TabNames =
         { "Audio", "Game", "Graphics", "Display", "Keyboard", "Controller" };
+
+    /// <summary>A tab's name as the game draws it (2026-12-29): the game's own table (init_free.bin init/cmpTable.bin) names the tabs in
+    /// French, German, Italian and Spanish; the Japanese, Korean and Chinese games keep them in English, as drawn. Their words: screen_words.txt.</summary>
+    private static string TabName(int tab) => ScreenWords.Get($"config.tab.{tab}", TabNames[tab]);
 
     private IAsmHook? _cursorHook;
     private IAsmHook? _tabHook;
@@ -142,12 +149,12 @@ internal unsafe class ConfigMenu : IDisposable
                 "push rax",
                 "push rbx",
                 "movzx eax, di",
-                $"mov rbx, 0x{b+0:X16}",
+                $"mov rbx, 0x{b+0:X16}",   // lang: id
                 "mov dword [rbx], eax",
-                $"mov rbx, 0x{b+4:X16}",
+                $"mov rbx, 0x{b+4:X16}",   // lang: id
                 "mov dword [rbx], 1",
                 // DEBUG: capture r14 (the menu working-struct base) for value-offset hunting
-                $"mov rbx, 0x{b+24:X16}",
+                $"mov rbx, 0x{b+24:X16}",   // lang: id
                 "mov [rbx], r14",
                 "pop rbx",
                 "pop rax"
@@ -171,14 +178,14 @@ internal unsafe class ConfigMenu : IDisposable
                 "jl skip_non_audio",
                 // Capture esi (item cursor for this non-Audio tab)
                 "mov eax, esi",
-                $"mov rbx, 0x{b+8:X16}",
+                $"mov rbx, 0x{b+8:X16}",   // lang: id
                 "mov dword [rbx], eax",
                 // Capture edi (tab slot: 2=Game, 3=Graphics…)
                 "mov eax, edi",
-                $"mov rbx, 0x{b+12:X16}",
+                $"mov rbx, 0x{b+12:X16}",   // lang: id
                 "mov dword [rbx], eax",
                 // Set non-audio flag
-                $"mov rbx, 0x{b+16:X16}",
+                $"mov rbx, 0x{b+16:X16}",   // lang: id
                 "mov dword [rbx], 1",
                 "skip_non_audio:",
                 "pop rbx",
@@ -196,9 +203,91 @@ internal unsafe class ConfigMenu : IDisposable
         while (_running)
         {
             Thread.Sleep(50);
-            try   { CheckCursor(); }
+            try   { CheckOpening(); CheckCursor(); }
             catch (Exception ex) { Log($"[ConfigMenu] Poll error: {ex.Message}"); }
         }
+    }
+
+    // ── THE OPENING (camp menu part 6, 2026-12-29) ── the hooks fire only on input, so Config opened SILENT. Its task cmpConfigMain (work =
+    // the struct the cursor hook captures as r14: +0x30 the cursor, +0x34 the scroll, +0x38 the tab — live 12-29) appears the moment it
+    // opens: 250 ms later (the menu has drawn its values for ConfigValueText) the tab and the row with its value are said, the keys once
+    // per camp opening (KeyHelp "camp.config": the bar as drawn, X Default, Space OK, C Back). Only with the camp open: the title's Config
+    // stays as it was.
+    private static readonly byte[] ConfigTask = System.Text.Encoding.ASCII.GetBytes("cmpConfigMain");
+    private const int CursorOff = 0x30;
+    /// <summary>The camp's Config screen is up (KeyHelp.Screen → "camp.config").</summary>
+    internal static volatile bool Showing;
+    private long _taskSince;
+    private bool _openingSaid, _keysSaid;
+
+    private void CheckOpening()
+    {
+        if (!CommandMenus.PlayerMenu.IsMenuOpen) { Close(); _keysSaid = false; return; }
+        nint work = GameTasks.Work(ConfigTask);
+        if (work == 0) { Close(); return; }
+        Showing = true;
+        long now = Environment.TickCount64;
+        if (_taskSince == 0) { _taskSince = now; return; }
+        if (_openingSaid || now - _taskSince < 250 || !GameHasFocus()) return;
+        _openingSaid = true;
+        int tab = 0, cur = 0, scroll = 0;
+        if (!TryReadRaw(work + TabOff, &tab, 4) || !TryReadRaw(work + CursorOff, &cur, 4) || !TryReadRaw(work + ScrollOff, &scroll, 4)) return;
+        int row = cur + scroll;
+        if (tab < 0 || tab >= TabNames.Length || cur < 0 || cur > 15 || scroll < 0 || scroll > 31) return;
+        string label = RowLabel(tab, row);
+        bool suppressed = tab == 5 && label != ButtonDisplayLabel;     // the Controller tab: no keyboard values (see CheckCursor)
+        string? value = suppressed ? null : ConfigValueText.Lookup(label);
+        _currentTab = tab; _lastItem = row; _lastValue = value;
+        CurrentRowLabel = suppressed ? null : label;
+        string line = value != null ? $"{TabName(tab)}, {label}, {value}" : $"{TabName(tab)}, {label}";
+        if (Help(tab, row) is { } help) line = CommandMenus.PlayerMenu.Sentences(line, help);
+        line = ModWords.WithPlace(line, row + 1, RowCount(tab));   // the row's place at the end (12-30)
+        OfferRows(tab, row, label, value);
+        if (!_keysSaid) { _keysSaid = true; line = KeyHelp.WithKeys(line, "camp.config", rows: true); }
+        Log($"[ConfigMenu] opened: {line}");
+        Speech.Say(line, true);
+    }
+
+    private void Close()
+    {
+        if (Showing) MenuPanel.Clear(RowsOwner);
+        Showing = false; _taskSince = 0; _openingSaid = false; _rowLabel = null;
+    }
+
+    // ── ITS ROWS AND HELP LINE (camp menu leftovers, 12-29): the help line the screen draws for the row (cmpTable.bin cmpConfigHelp.ctd by
+    // the row's label index — the same rows as cmpConfigItem.ctd) is said after the row; I J K L: the row with its value, the help line.
+    // Only in the camp's Config (Showing); a value changed in place updates the row.
+    private static readonly object RowsOwner = new();
+    private static volatile string? _rowLabel;
+    private static int _rowTab, _rowIdx;
+    private static string? _rowHelp;
+
+    private static string? Help(int tab, int row)
+        => Showing && row >= 0 && row < TabItemIdx[tab].Length ? Camp.CampData.Text(Camp.CampData.Tables()?.ConfigHelp(TabItemIdx[tab][row])) : null;
+
+    private static void OfferRows(int tab, int row, string label, string? value)
+    {
+        if (!Showing) return;
+        if (label != _rowLabel || tab != _rowTab || row != _rowIdx) _rowHelp = Help(tab, row);
+        _rowTab = tab; _rowIdx = row; _rowLabel = label;
+        string head = value != null ? $"{label}, {value}" : label;
+        var rows = new List<Native.RowCursor.Row> { new(head, value != null ? new[] { label, value } : new[] { label }) };
+        if (_rowHelp != null) rows.Add(new(_rowHelp, new[] { _rowHelp }));
+        MenuPanel.Set(RowsOwner, $"camp.config|{tab}|{row}", ModWords.RowsWithPlace(rows, row + 1, RowCount(tab))!);   // its place, first row (12-30)
+    }
+
+    /// <summary>Q / E: the new tab's row from the screen's own struct (the cursor hook does not fire on a tab switch — review 12-29 #4).</summary>
+    private void OfferTabRows()
+    {
+        if (!Showing) return;
+        nint work = GameTasks.Work(ConfigTask);
+        int tab = 0, cur = 0, scroll = 0;
+        if (work == 0 || !TryReadRaw(work + TabOff, &tab, 4) || !TryReadRaw(work + CursorOff, &cur, 4) || !TryReadRaw(work + ScrollOff, &scroll, 4)) return;
+        if (tab != _currentTab || cur < 0 || cur > 15 || scroll < 0 || scroll > 31) return;
+        int row = cur + scroll;
+        string label = RowLabel(tab, row);
+        bool suppressed = tab == 5 && label != ButtonDisplayLabel;
+        OfferRows(tab, row, label, suppressed ? null : ConfigValueText.Lookup(label));
     }
 
     private void CheckCursor()
@@ -305,7 +394,10 @@ internal unsafe class ConfigMenu : IDisposable
             if (rowChanged || tabChanged)
             {
                 var label = valueStr != null ? $"{itemName}, {valueStr}" : itemName;
-                announce = tabChanged ? $"{TabNames[_currentTab]}, {label}" : label;
+                announce = tabChanged ? $"{TabName(_currentTab)}, {label}" : label;
+                if (Help(_currentTab, row) is { } help) announce = CommandMenus.PlayerMenu.Sentences(announce, help);
+                announce = ModWords.WithPlace(announce, row + 1, RowCount(_currentTab));   // the row's place at the end (12-30)
+                OfferRows(_currentTab, row, itemName, valueStr);
             }
             else
             {
@@ -323,7 +415,8 @@ internal unsafe class ConfigMenu : IDisposable
             // The close cascade briefly flutters tab names; interrupt=true collapses it
             // audibly and the struct-tab read corrects everything on reopen.
             Log($"[ConfigMenu] Tab → {TabNames[_currentTab]}");
-            Speech.Say(TabNames[_currentTab], true);
+            Speech.Say(TabName(_currentTab), true);
+            OfferTabRows();
         }
     }
 
@@ -334,10 +427,11 @@ internal unsafe class ConfigMenu : IDisposable
     // art, and the label also appears on other screens.
     internal static void OnValueDrawn(string label, string value)
     {
-        if (label == "Confirm" || label == ConfirmLabel) return;
+        if (label == "Confirm" || label == ConfirmLabel) return;   // lang: English
         if (label != CurrentRowLabel) return;
         if (value == _lastValue) return;
         _lastValue = value;
+        if (label == _rowLabel) OfferRows(_rowTab, _rowIdx, label, value);
         if (!GameHasFocus()) return;
         Log($"[ConfigMenu] value → {label} = '{value}'");
         Speech.Say(value, true);

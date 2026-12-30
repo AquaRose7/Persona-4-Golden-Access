@@ -1,0 +1,17 @@
+# E550_040 (0:26): the Junes Food Court, any day; Yosuke's rank 4 scene, Junes staff pull at him, he speaks of what he can do.
+^Junes food court => The Junes Food Court. {player} sits at a round table; Yosuke stands beside it, arms crossed.
+^Hanging out with you here => Yosuke gestures with one open hand, winking.
+0:03.0 Two girls come up to Yosuke from the left, one with her hand on her hip.
+^Hello there, Senpai => One girl has brown hair pinned up, a yellow V-neck top, a teal skirt and brown boots.
+^You better say something => The other has dark brown hair, a red-and-white patterned dress and black thigh-high stockings.
+^Er, but => Yosuke tilts his head, brow furrowed.
+^We'll think about it => A red anger mark flares above the girl in the red dress.
+0:09.0 A woman in a pale apron and dark skirt walks up from the left, brown hair tied back.
+^Hear me out => She holds one hand out toward Yosuke, speaking fast.
+^Let's talk over there => Yosuke gives {player} a pained smile and steps away with the woman.
+^Phew, I'm beat => Yosuke drops into a chair at the table, slumped, a gray cloud over his head.
+^Everyone's just trying => Yosuke's brow creases, his eyes lowered.
+^I dunno why => Yosuke glances away, then back at {player}.
+^But well => Yosuke smiles sheepishly and winks.
+^Man, I'm getting kinda hungry => Yosuke grins and winks.
+^Huh? Dude, it's nothing but trouble => Yosuke winks and smiles sheepishly.

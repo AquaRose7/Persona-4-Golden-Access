@@ -1,0 +1,30 @@
+# E173_001 (0:48): the castle's hall, April 17 evening; Chie faces her double and a Persona rises.
+^Ngh => The castle's hall again, with its blood-red leopard-spotted carpet and checkered floor. Chie kneels on the carpet, bent and breathing hard.
+^Ngh => Behind her stand {player}, Yosuke and Teddie, staring down at her. The chained Shadow above is gone.
+^Are you okay => Yosuke steps toward her, eyes wide and his mouth open in alarm.
+@What happened => Across the carpet, the other Chie stands wreathed in blue flame, fists on her hips, her yellow eyes fixed on Chie.
+^Got nothing => Chie climbs to her feet and glares at her double, her hands tight at her sides.
+^Stop it => Yosuke puts a hand on Chie's shoulder and speaks gently, turning her toward him.
+@I went through the same thing => Yosuke looks at the floor and rubs the back of his head.
+0:06.0 Chie walks slowly toward her double, who burns in blue flame, and stops an arm's length away.
+^kinda get it => Chie looks up at her double with a small, pained smile.
+0:14.0 A tall figure in yellow rises over Chie, a long spiked mask on her head, a flame-bladed pole in hand.
+0:18.5 The figure dissolves into sparkles and the blue flame vanishes. Chie stands alone.
+^Chie has faced => Chie's body glows pale blue for a moment, her head bowed and her shoulders slack.
+0:24.0 Chie turns back to the others. Teddie shuffles to her side, and Yosuke and {player} walk over, close around her.
+^Like we didn't know => Yosuke grins and shakes his head, one hand lifted.
+^H-Hey => Chie sways and her knees give way. Yosuke reaches out a hand as she sinks down.
+@Just a little tired => Chie kneels on the carpet, her head hanging, one hand pressed to the floor.
+@You can use the same power => Chie lifts her face, startled, her eyes wide.
+^need to let Chie rest => Yosuke looks down at Chie, his eyebrows knitted in concern.
+^Don't overdo it => Teddie's big round face fills the screen, his black eyes drooping and his mouth in a pout.
+^It's not that we don't think you can => Yosuke spreads his hands, speaking patiently. Teddie waddles closer and pats Chie's head.
+^Why...? I don't get it => Chie frowns up at Yosuke, her lips parted in confusion.
+^Then you tell me => Yosuke leans forward, his face hard and his brow furrowed.
+^Th-That's => Chie opens her mouth and cannot finish, her fists clenched.
+0:38.0 Chie rises, and she stands with her head low. Yosuke, Teddie and {player} gather in front of her.
+@Alright => Chie, standing, drops her shoulders and lets out a long breath, her eyes closed.
+^sorry about before => Looking over Chie's shoulder, Yosuke and {player} stand together on the red carpet.
+0:43.0 Teddie stands in the foreground, turned away, facing Chie as Yosuke and {player} wait.
+^We're definitely gonna save => Yosuke smiles at Chie with a wink, thumb raised.
+@Right! => Chie nods firmly, her fist raised, and the screen fades to black.

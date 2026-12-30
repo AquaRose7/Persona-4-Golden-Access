@@ -33,10 +33,19 @@ internal sealed unsafe class SkillInfoSelect
     private void Draw(nint rcx, int row, float p3, float p4, byte alpha, int isSelected)
     {
         _hook.OriginalFunction(rcx, row, p3, p4, alpha, isSelected);
+        try { DrawBody(rcx, row, alpha, isSelected); }
+        catch (Exception ex) { Battle.HookError("SkillInfoSelect", ex); }   // review 2, C2
+    }
+
+    private void DrawBody(nint rcx, int row, byte alpha, int isSelected)
+    {
         if (isSelected == 0 || row < 0 || row > 8) return;
 
         if (Battle.CurrentCommand == 1)   // Command.Tactics
         {
+            // I J K L (the battle rebuild): the highlighted option's row
+            int r = row;
+            BattleRows.Post($"tactic|{r}", () => new[] { OptionText(r) });
             HandleTactics(row);
             return;
         }
@@ -61,8 +70,8 @@ internal sealed unsafe class SkillInfoSelect
         string desc = null;
         try { desc = Skill.GetDescription(skillId); } catch { }
         string msg = string.IsNullOrEmpty(desc) ? name : $"{name}. {desc}";
-        Log($"[SkillInfo] row {row} skill {skillId} -> {msg}");
         Speech.Say(msg, true);
+        Log($"[SkillInfo] row {row} skill {skillId} -> {msg}");
     }
 
     private void HandleTactics(int row)
@@ -80,11 +89,32 @@ internal sealed unsafe class SkillInfoSelect
         bool entering = _lastTacticRow < 0;
         _lastTacticRow = row;
 
-        string text = row >= 0 && row < Battle.TacticNames.Length
-            ? Battle.TacticNames[row] : $"option {row + 1}";
+        string text = OptionText(row);
         if (entering) text = $"{TacticsHeader()}. {text}";
-        Log($"[Tactics] options row {row} -> \"{text}\"");
         Speech.Say(text, true);
+        Log($"[Tactics] options row {row} -> \"{text}\"");
+    }
+
+    /// <summary>The five options as the list holds them (Haru 12-26, G: "Full Assault, 2 of 5", the member's own one marked "current";
+    /// the All-members list has the same five, live 12-26).</summary>
+    private const int OptionCount = 5;
+    private static string OptionText(int row)
+    {
+        string name = row >= 0 && row < Battle.TacticCount ? Battle.TacticName(row) : ModWords.Fill("bm.tac.option", "option {n}", ("n", row + 1));
+        string current = row == EditedTactic() ? ", " + ModWords.Get("bm.tac.current", "current") : "";
+        return $"{name}{current}, {ModWords.Of(row + 1, OptionCount)}";
+    }
+
+    /// <summary>The current tactic of the member being edited (party record +0x10), −1 for All members / unknown.</summary>
+    private static int EditedTactic()
+    {
+        nint info = Battle.ActiveBtlInfo;
+        if (!IsReadable(info + 0xD18, 2) || *(ushort*)(info + 0xD18) == 0 || !IsReadable(info + 0xD10, 8)) return -1;
+        nint unit = *(nint*)(info + 0xD10);
+        int slot = IsReadable(unit + 0xA4, 2) ? *(ushort*)(unit + 0xA4) : 0;
+        if (slot < 1) return -1;
+        nint rec = unchecked((nint)0x1451BD9E4L) + (slot - 1) * 0x84;
+        return IsReadable(rec + 0x10, 1) ? *(byte*)(rec + 0x10) : -1;
     }
 
     /// <summary>Whose tactics the options screen is editing + their current
@@ -103,17 +133,15 @@ internal sealed unsafe class SkillInfoSelect
                 nint rec = unchecked((nint)0x1451BD9E4L) + (slot - 1) * 0x84;
                 string t = Battle.MemberTacticName(rec);
                 if (t != null && !string.IsNullOrEmpty(n))
-                    return $"{n}, now {t}";
+                    return ModWords.Fill("bm.tac.now", "{name}, now {tactic}", ("name", n), ("tactic", t));
             }
             if (!string.IsNullOrEmpty(n)) return n;
         }
-        return "All Members";   // the game's own label for the party-wide row
+        return ModWords.Get("bm.tac.all_header", "All Members");   // the game's own label for the party-wide row
     }
 
     private delegate void DrawDelegate(nint rcx, int row, float p3, float p4, byte alpha, int isSelected);
 
-    [DllImport("kernel32.dll")]
-    private static extern nint VirtualQuery(nint lpAddress, byte* lpBuffer, nint dwLength);
 
     private static bool IsReadable(nint addr, int size)
         => Utils.ProbeReadable(addr, size);   // RPM probe (2026-08-31) — was a VirtualQuery copy; see Utils.ProbeReadable

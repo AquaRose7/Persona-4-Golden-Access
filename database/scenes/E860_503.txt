@@ -1,0 +1,6 @@
+# E860_503 (0:05): the plot beside the Dojima house; {player} plants seedlings alone.
+!2574 ^The soil seems => The plot beside the Dojima house. {player} crouches at the dark soil.
+!2574 ^You planted => {player} presses a seedling into the earth.
+@You planted => The screen fades to black.
+?2574 ^The soil seems => The plot beside the Dojima house. {player} stands upright before the dark soil, hands at his sides.
+?2574 ^You planted => {player} stays standing beside the dark soil.

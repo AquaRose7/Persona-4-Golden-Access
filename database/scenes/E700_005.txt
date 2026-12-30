@@ -1,0 +1,6 @@
+# E700_005 (0:04): the drama club room after school; {player} watches the club practise; Social Link start.
+^Yasogami High drama club => The drama club room: a classroom with a herringbone wooden floor, school desks and chairs scattered over it, and tall windows of white paper panes along the right wall.
+^Yasogami High drama club => Along the back wall stand shelves of props and posters, a mannequin in a red dress, a wooden stepladder and a cardboard box.
+^Yasogami High drama club => Several club members in the Yasogami uniform stand in a loose ring, scripts in their hands, reading aloud. {player} stands at the right edge.
+^Alright everyone => A girl with straight black hair and a calm face steps forward and lifts one arm to lead them.
+^The lips, the teeth => The members mouth the words together, heads raised.

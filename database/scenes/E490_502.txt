@@ -1,0 +1,5 @@
+# E490_502 (0:10): {player}'s room, 31 December daytime; a text message from Yosuke.
+0:00.6 {player}'s room again, daylight at the window; he stands by the orange door, phone in hand.
+0:02.0 Yellow marks flash over his head as he looks down at the phone.
+^Let's get everyone => He reads the message, head bowed over the phone, very still.
+@I'll contact the others => He lowers the phone and looks up.

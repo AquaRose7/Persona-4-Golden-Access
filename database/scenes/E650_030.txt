@@ -1,0 +1,18 @@
+# E650_030 (0:12): Hisano's Social Link, rank 3; Hisano and {player} sit on the Samegawa riverbank while she tells how she met her husband.
+0:00.1 The Samegawa riverbank, {player} by the water.
+^You frightened me there => Hisano and {player} sit side by side on the grass below the stone stairway.
+@I thought you were my husband => Hisano looks at {player} with a wistful smile, then out toward the river.
+^Watching the river here => She gazes ahead, her hands resting in her lap.
+@wrinkled old lady => She smiles softly, her eyes lowered.
+^I met my husband here => Hisano lifts her head, a faraway look in her eyes.
+^When I was small => She holds a hand out low, as if measuring a child's height.
+^He had clear, pale skin => Her smile grows tender, her eyes half closed.
+^I gathered all the courage => Hisano presses her hands together against her chest.
+^I thought he was just flirting => She laughs lightly, shoulders shaking.
+^He did fieldwork => She turns to {player}, her face bright with the memory.
+^I was happy back then => Her smile fades and her gaze drops.
+@journey without a destination => She looks at {player} with a gentle, patient smile.
+^Right now... All I want => Hisano bows her head; her hands tighten on each other.
+^You're so kind => She raises her eyes to {player}, moved.
+^I must be going now => Hisano rests a hand on the ground and gets slowly to her feet.
+^You left Hisano => The screen fades to black.

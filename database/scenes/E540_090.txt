@@ -1,0 +1,24 @@
+# E540_090 (0:25): Tatsuhime Shrine, any day; Yukiko's rank 9 scene, she makes a wish, decides to stay in town, and asks why {player} is always with her.
+0:00.4 Tatsuhime Shrine, at the foot of its dark wooden hall.
+^Yukiko brought you here => Yukiko and {player} stand side by side before the stone steps of the hall.
+^Are you going to wish for something too => Yukiko turns to {player}, one hand held out toward him with a hopeful smile.
+^I'm wishing for everyone's health => Yukiko turns back toward the hall and speaks to it, her face calm.
+^I'm wishing to become a woman worthy of you => Her cheeks flush pink and she smiles shyly toward {player}.
+^Finally, I wish for everyone => Small white marks flick above Yukiko's head as she lifts her eyes.
+^Let's begin our prayer => Yukiko turns to face the hall again.
+0:07.3 {player} and Yukiko stand side by side and bow their heads in prayer.
+0:11.0 The screen fades to black and back. The two still stand before the hall.
+^I've decided not to leave Inaba => Yukiko faces {player}, her expression steady.
+^I never really objected => She looks down, then lifts her head again as she goes on.
+^But no longer => Yukiko speaks firmly, her chin lifted.
+^Um... Thank you => She smiles at {player} with warmth in her face.
+^Yukiko is smiling gently => Yukiko stands straight, calm and gentle.
+^U-Umm, I wanted to ask you => Yukiko lowers her gaze, her cheeks flushing red.
+^Why are you always with me => Her eyes rise to {player}'s face, wide and unsure.
+^I-Is it okay => Yukiko stands with her face bright red, waiting.
+^Worried about something => Yukiko keeps one hand held out toward {player}, her head tilted, her eyes gentle.
+^M-Me...? => Yukiko stands with her hands behind her back, her cheeks flushed pink and her lips parted.
+@I have an errand to run => Black closes in a shrinking circle round the shrine steps.
+^Y... You like => Three white spark lines flash above {player}'s head; Yukiko's lips part, her cheeks bright red.
+^Uh, ummm => Yukiko lowers her eyes with a shy smile, her cheeks glowing.
+^Stay here with me => Yukiko tilts her head toward {player}, flushed, a soft smile on her lips.

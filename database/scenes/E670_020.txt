@@ -1,0 +1,14 @@
+# E670_020 (0:20): inside Croco Fur at Okina Station; Ai shops; a saleswoman greets her.
+0:00.3 Inside Croco Fur, a small crowded clothes shop with pink-washed brick walls under a glittering chandelier.
+^Okina Station, Croco Fur => Along the back wall runs a glowing orange tiled counter, beside it a bright pink curtain.
+^Okina Station, Croco Fur => Teal shelves hold shoes, hats and handbags; a high ledge above shows a row of purple handbags.
+^Okina Station, Croco Fur => Dark carved tables stand heaped with folded clothes on a red checkered carpet, with a blue metal shoe rack and a purple glass-fronted cabinet.
+^Okina Station, Croco Fur => Pale mannequins wear a blue knit top and a white dress; small photos dot the brick.
+^Today I feel like getting something => Ai walks between the tables, one hand on her hip, while {player} waits by the shoe rack.
+^Hmmm, doesn't look like they've gotten => A gray puff of smoke floats above Ai's head.
+0:06.0 Ai drifts toward the glass cabinet at the back while {player} waits by the blue shoe rack.
+^Hey, I'm thirsty => Ai stands at the glass cabinet, a hand raised to its door.
+^Oh, Ai-chan => A saleswoman with brown hair pinned up, in a yellow-orange top, looks up from behind the orange counter.
+^Are you looking for anything in particular => The saleswoman leans on the counter, smiling, her hands out toward the handbags.
+0:15.7 Ai steps back toward {player}, lips tight.
+^Ooh, is that your boyfriend => The saleswoman leans forward over the counter, grinning at {player}.

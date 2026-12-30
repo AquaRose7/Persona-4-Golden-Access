@@ -1,0 +1,4 @@
+# E883_511 (0:05): a crossing in a village; {player} rides the scooter.
+0:00.6 {player} rides the scooter up to a road junction.
+0:02.0 He rides on past a pole striped orange and black. The crossing is empty.
+0:04.3 The screen fades to black.

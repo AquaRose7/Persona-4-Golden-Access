@@ -1,0 +1,1 @@
+# E426_001: a black screen with narration only; nothing is drawn (only the loading picture at the very start).

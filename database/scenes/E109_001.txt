@@ -1,0 +1,6 @@
+# E109_001 (0:15): the intersection in front of the school, April 12 early morning, in the rain; a cyclist crashes.
+0:00.3 Rain falls at the intersection by the school; a girl crosses under a red umbrella.
+0:04.5 A boy rides in from the right on a yellow bicycle: spiky light-brown hair, black school uniform, clear umbrella in one hand.
+0:08.4 He wobbles, the bicycle tips and he crashes onto the road.
+@Ngh => The boy lies sprawled beside his yellow bicycle, his umbrella overturned on the road.
+0:12.4 {player} turns away and walks off under his umbrella.

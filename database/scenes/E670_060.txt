@@ -1,0 +1,9 @@
+# E670_060 (0:11): the school roof; Ai hears what kind of girl he likes and sends {player} to ask more; rank 6 part.
+^Yasogami High rooftop => The roof. {player} sits on a low pipe beside the tilted solar panels, and Ai stands at the fence.
+^S-So, did you ask him => Ai wrings her hands, small teal sweat drops flying from her head.
+^..."Nice" => A yellow exclamation mark pops up above Ai's head; she stares at {player}.
+^B-But, every guy wants => A gray puff of gloom drifts over Ai as she paces, flustered.
+^Forget this => Ai plants her hands on her hips and glares.
+^What are you waiting for => Ai raises one arm and points off to the side.
+^You decided to check downstairs => {player} stays seated while Ai stands with her hands at her chest.
+0:09.8 The screen fades to black.

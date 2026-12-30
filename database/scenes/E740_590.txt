@@ -1,0 +1,23 @@
+# E740_590 (0:31): {player}'s room, Marie's last Social Link scene; she gives him the old comb.
+^You brought Marie to your room => {player}'s room. Marie stands by the metal shelf, looking at what is on it, {player} by the door.
+^Hehhh => Marie turns slowly on the spot, taking in the room.
+^Marie is looking around your room => Marie glances over her shoulder at {player}.
+^I'm trying to memorize what your room is like => Marie looks around the room again, a small smile on her lips.
+^I'm not bored => Marie stays by the shelf, her head turned toward the things on it.
+^Okay... => Marie shuts her eyes, smiling.
+^It really does make me happy => Marie opens her eyes and looks at {player}.
+0:12.8 {player} walks slowly across the room while Marie watches him.
+^Look... => Marie turns to face {player}, her eyes lowered.
+^I took it out on you => Marie bows her head a little.
+^But... I'm okay now => Marie lifts her face, her eyes bright.
+^Well, yeah. I can't do it without you => Marie laughs, her eyes closed.
+^Marie smiles devilishly => A sly grin spreads across Marie's face.
+^Oh yeah... Here => Marie holds out her hand to {player}.
+0:21.0 {player} reaches out to take what Marie holds out.
+^Finding my memories, making new ones => Marie keeps her hand raised, looking up at {player}.
+^People see what they want to see => Marie stands facing {player}, her gaze steady.
+^No matter how thick the fog is => Marie's expression turns earnest.
+^I'm cheering for you => Marie smiles, her head tilted a little.
+0:26.5 {player} and Marie stand a little apart, facing each other.
+^So... What do we do => Marie tilts her head, her gaze fixed on {player}.
+0:30.1 The screen fades to black.

@@ -1,0 +1,26 @@
+# E331_001 (0:41): 30 October, daytime; the culture festival's first pageant, contestants in costume on a hall stage.
+^So it begins => A stage in a school hall, dressed for a pageant: tall curtains in stripes of pink, cream and red hang behind a wooden floor with a red carpet along its front edge.
+^So it begins => Red paper roses are pinned to the curtains, orange flowers fill vases on red-draped tables at both sides, and dark red curtains frame the stage.
+^So it begins => Tall banners with gold lettering hang at either side, a garland of paper rings runs along the stage front, and warm orange spotlights glow over everything.
+^So it begins => The host stands alone at the center, microphone in hand, in a brown suit with a red bow at the collar, glasses and a big round pink wig.
+0:04.3 Kanji strides on from the right in a white halter dress and wavy blond wig.
+^'Sup => Red lipstick, a heavy scowl, cheeks flushed.
+^Gyaaaaaah => Kanji stands rigid, arms stiff at his sides, glaring out over the unseen audience.
+@My eyes => Kanji's cheeks burn red as he scowls at the floor.
+0:11.0 Yosuke walks on in a white blouse, big red bow and short red pleated skirt.
+^H-Hi => Black knee socks, hair tied up with a strawberry clip; he hugs both arms across his chest and grins stiffly.
+^Hell no => A red anger mark flashes beside Yosuke's head as his brows knit.
+^What's with this => Kanji glares out at the crowd, jaw clenched, cheeks still red.
+^What did you think this was about => Blue sweat drops run down beside Yosuke's face.
+0:16.6 {player} walks on in a black sailor uniform and long pleated skirt, hair braided.
+^N-No more => A long thin wooden pole rests on {player}'s shoulder.
+@Did you sign yourself up => White burst marks flash above {player}'s head.
+0:21.5 Teddie skips in from the left in a pale blue dress, white apron and long blond wig with a blue headband.
+0:26.5 He twirls in a burst of sparkles and squeezes between Kanji and Yosuke.
+^Gimme your hearts => Teddie puts both hands on his hips, tilts his head and smiles broadly.
+0:30.8 Sparkles swirl around the four contestants as the stage goes dark.
+^And the winner of this year => The lights return: the host and the four contestants stand in a row facing the audience, Teddie at the right end.
+^Woohoo => Teddie bounces on his toes, then throws both arms into the air.
+^Hmhmhm => Teddie twirls on the spot with delight, his skirt flaring.
+@direction this is going => The stage goes dark.
+^now's not the time to reveal => Yosuke leans back, eyes half shut, mouth open in alarm.

@@ -1,0 +1,16 @@
+# E443_500 (0:23): the Dojima living room, 1 January early morning, snow; New Year's food at the kotatsu.
+0:00.1 The Dojima living room again, bright with snow-light.
+^The leading group => Thick snow lies on the garden beyond the tall windows. Dojima sits on the floor behind a wide newspaper; Nanako kneels at the kotatsu, a bowl of oranges before her.
+0:01.8 {player} walks in and stops by the kotatsu, back turned.
+^Ah, there you are => Dojima lowers the newspaper onto the floor and looks up.
+0:08.7 The kotatsu is laid with New Year's food.
+^All right, are we ready => Dark lacquered boxes, small bowls and a green bottle cover the table.
+^All right, are we ready => Dojima, Nanako and {player} kneel round it on pink and purple cushions, the small TV glowing green behind.
+@it is odd for me to say that => Small white marks flick beside Nanako's head.
+^Nanako, what do you want to eat => Dojima reaches a hand toward the dishes.
+0:20.6 Black closes in a shrinking circle round the table.
+^still be a bit of a pain => Dojima smiles across at {player}, one hand turning over above the table.
+^why'd you have to go and say => Nanako looks at {player}, her face quiet and solemn; Dojima winces, brows drawn together.
+^don't make that face => Dojima's brows slant upward as he turns toward Nanako with a strained smile.
+^your appetite comes first => Dojima laughs, eyes crinkled, one hand held out over the table.
+0:15.7 Small white marks flash over {player}'s head.

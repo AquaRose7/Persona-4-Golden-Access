@@ -1,0 +1,26 @@
+# E560_090 (0:30): the Dojima kitchen and living room, any day in the evening; Dojima's rank 9 scene, a surprise family meal and a night talk about fear.
+0:00.3 The Dojima kitchen.
+0:00.6 Dojima and {player} stand by the kitchen table.
+^Sorry, but can you go call Nanako => Dojima smiles at {player}.
+0:05.4 {player} turns and walks away to the left.
+^You told me to go over there => Nanako stands beside {player}, looking up at Dojima, with Dojima's back to them.
+^A cake!? Wow => Nanako's mouth falls open and her eyes shine.
+^Uhh, well... Today is a special day => Dojima gives a stiff, awkward smile.
+^That's right => Dojima grins.
+^What about before => Nanako tilts her head, puzzled.
+^Uh, well... => Dojima flinches and his smile turns sheepish.
+^I don't really get it => Nanako smiles with her eyes shut.
+^Alright, let's eat => Dojima smiles broadly, small orange sparks floating beside him.
+@Yeah! => Nanako beams, her cheeks pink.
+^Nanako used up all her energy => The Dojima living room; Dojima sits at the low table, {player} stands beside it.
+^Uhh, well... Heh => Dojima lifts one hand and laughs awkwardly.
+^Really...? => Dojima's shoulders ease and he gives a small, relieved smile.
+^I felt like I needed => Dojima's eyes turn to the table, his face serious.
+^She's looking more and more like Chisato => Dojima's brow tightens and his eyes harden.
+^If I was living by myself => Dojima looks at {player}, his voice quiet.
+^I think I was... scared => Dojima's gaze drops, a sad smile on his lips.
+^I've been scared this whole time => Dojima's brow knits, his face troubled.
+^Yeah... Yeah, it was => Dojima bows his head, his smile strained.
+^Running, regretting => Dojima lifts his eyes, his jaw set, his look hard and sure.
+^That's the strength you've shown me => Dojima gives {player} a small, grateful smile.
+0:29.4 Black closes in over the room.

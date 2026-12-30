@@ -1,0 +1,2 @@
+# E710_080 (0:03): the music room after school; a band rehearsal; Social Link rank 8.
+^Yasogami High music room => The music room. The band plays in rows behind their stands, the band captain conducting from the red podium, {player} among the players with a trumpet.

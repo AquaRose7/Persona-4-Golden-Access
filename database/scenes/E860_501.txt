@@ -1,0 +1,4 @@
+# E860_501 (0:05): the plot beside the Dojima house; Dojima and Nanako help plant seedlings.
+^Planting seedlings => The plot beside the Dojima house. {player} crouches at the dark soil.
+^It's been a while => Dojima smiles down at the plot.
+@hope tons of veggies => The screen fades to black.

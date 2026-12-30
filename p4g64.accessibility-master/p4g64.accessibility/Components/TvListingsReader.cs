@@ -1,5 +1,6 @@
 using System.Text;
 using Reloaded.Hooks.Definitions;
+using p4g64.accessibility.Native;
 using static p4g64.accessibility.Utils;
 
 namespace p4g64.accessibility.Components;
@@ -72,116 +73,36 @@ internal sealed unsafe class TvListingsReader
     private bool _musicActive;
     private int _lastSong = -1;
 
-    // anime episode carousel: work+0x04 u16 state (12 idle / 13 moving),
-    // work+0x10 u16 cursor. Episode names from catalog "anime_episodes".
+    // THE PLAYERS FROM THE GAME'S OWN DATA (12-30, Haru: "can we read the game's data to make all readers/cursors faster"): the episode
+    // list and the art gallery read their task's own fields and the LOADED message tables (Native/TvPlayers, GameText.TvTitle) and speak
+    // the moment the game moves — no more waiting for the text to be drawn (the episodes waited ~0.7 s; the art gallery guessed the picture
+    // from drawn captions and was silent on every slideshow advance and browse move, live 12-30). database/plans/2026-12-30-tv-players.md.
+    private static readonly object AnimeOwner = new(), ArtOwner = new();   // their I J K L rows (MenuPanel)
     private bool _animeActive;
-    private int _lastEpisode = -1;
-    // Episode text by cursor row, kept while the list is open: the first read waits out the carousel
-    // slide (~0.7 s), a revisit speaks at once (Haru 2026-10-15: "TV Listings feels heavy").
-    private readonly Dictionary<int, string> _episodeText = new();
-    private int _animeRetries;
+    private int _lastEpisode = int.MinValue;
+    private int _waitCursor = int.MinValue;
+    private long _waitSince;
+    private int _animeSeen = int.MinValue, _artSeen = int.MinValue;
+    private long _artRetryAt, _animeRetryAt;   // a message table not found: copied again at most every 300 ms
+    private nint _animeMsg;
+    private byte[]? _animeImg;
+    private uint[]? _order;
+    private bool _artActive;
+    private int _lastPicture = int.MinValue;
+    private nint _artMsg;
+    private byte[]? _artImg;
 
     private readonly Dictionary<int, string> _channelNames = new();
     private readonly Dictionary<int, string> _titles = new();
     private readonly Dictionary<int, string> _descriptions = new();
     private readonly Dictionary<int, List<string>> _musicPlaylists = new();
-    private readonly List<string> _animeEpisodes = new();
-    private readonly List<string> _animeEpisodeDescs = new();
-
-    // ── Subscreen TEXT CAPTURE ──────────────────────────────────────────
-    // Unlike the guide (baked textures), the channel PLAYERS render their
-    // rows through the shared UI-text fn FUN_140450C60. The lists hide
-    // LOCKED entries, so any static cursor→name mapping mis-indexes and
-    // leaks spoilers (user-reported 2026-07-07). Instead we capture what
-    // the game itself draws for one frame after each cursor move and speak
-    // the game's own strings.
-    private static readonly nint SetUiTextVA = unchecked((nint)0x140450C60L);
-    private delegate nint SetTextDelegate(nint p1, byte p2, byte p3, uint p4, byte p5, nint p6);
-    private IHook<SetTextDelegate>? _textHook;
-    private long _captureFrom, _captureUntil;      // TickCount64 window
-    private readonly object _capLock = new();
-    private readonly List<(string s, byte p2, byte p3, uint p4, bool glyph, long t)> _captured = new();
 
     internal TvListingsReader(IReloadedHooks hooks)
     {
         LoadCatalog();
-        _textHook = hooks.CreateHook<SetTextDelegate>(OnText, SetUiTextVA).Activate();
         var t = new Thread(Poll) { IsBackground = true, Name = "TvListingsReader" };
         t.Start();
         Log($"[TvList] ready (catalog: {_channelNames.Count} channels, {_descriptions.Count} descriptions)");
-    }
-
-    private nint _glyphObj = -1;
-    private byte _glyphP2;
-    private readonly StringBuilder _glyphLine = new();
-
-    private nint OnText(nint p1, byte p2, byte p3, uint p4, byte p5, nint p6)
-    {
-        nint ret = _textHook!.OriginalFunction(p1, p2, p3, p4, p5, p6);
-        long t0 = PerfDiag.Begin();
-        try
-        {
-            // The art gallery has its own capture machine (interleave-safe, repaint-aware).
-            if (_artActive) { ArtCapture(p1, p2, p6); return ret; }
-            long now = Environment.TickCount64;
-            if (now < _captureFrom || now >= _captureUntil) return ret;
-            if (p6 == 0)
-            {
-                string s = ReadCStrSafe(p1, 96).Trim();
-                if (s.Length < 2) return ret;        // skip single glyphs/buttons
-                AddCaptured(s, p2, p3, p4, glyph: false);
-            }
-            else
-            {
-                // glyph-stream draw (one call per character, keyed by the
-                // line object in p6) — the description panels render this way.
-                lock (_capLock)
-                {
-                    _lastCapActivity = Environment.TickCount64;
-                    if (p6 != _glyphObj) { FlushGlyphLine(); _glyphObj = p6; _glyphP2 = p2; }
-                    string g = ReadCStrSafe(p1, 8);
-                    _glyphLine.Append(g.Length > 0 ? g : " ");
-                    if (_glyphLine.Length > 200) FlushGlyphLine();
-                }
-            }
-        }
-        catch { /* never throw from a hook */ }
-        finally { PerfDiag.End(PerfDiag.B.TvCap, t0); }
-        return ret;
-    }
-
-    private void FlushGlyphLine()
-    {
-        if (_glyphLine.Length == 0) return;
-        string s = _glyphLine.ToString().Trim();
-        _glyphLine.Clear();
-        if (s.Length >= 5) AddCaptured(s, _glyphP2, 0xFF, 0, glyph: true);
-    }
-
-    private void AddCaptured(string s, byte p2, byte p3, uint p4, bool glyph)
-    {
-        lock (_capLock)
-        {
-            _lastCapActivity = Environment.TickCount64;
-            foreach (var c in _captured)
-                if (c.s == s) return;                // dedupe across frames
-            _captured.Add((s, p2, p3, p4, glyph, Environment.TickCount64));
-        }
-    }
-
-    // Last moment ANY capture activity happened — including single GLYPHS still
-    // streaming into the pending line (the art settle-detector must not flush a
-    // half-painted caption: "Initial" once split as "Initi"+"al", user 2026-07-31).
-    private long _lastCapActivity;
-
-    /// <summary>Capture draws inside [now+delay, now+delay+len) — the delay
-    /// skips the scroll/slide animation so only the SETTLED frame is read.</summary>
-    private void StartCapture(int delayMs, int lenMs)
-    {
-        lock (_capLock) { _captured.Clear(); _glyphLine.Clear(); _glyphObj = -1; }
-        long now = Environment.TickCount64;
-        _captureFrom = now + delayMs;
-        _captureUntil = now + delayMs + lenMs;
     }
 
     private void Poll()
@@ -234,7 +155,7 @@ internal sealed unsafe class TvListingsReader
         {
             _active = true;
             _lastId = -1; _lastCh = -1;
-            Speech.Say("TV Listings. Left and right for channels, up and down for programs.", true);
+            Speech.Say(ModWords.Get("tv.help", "TV Listings. Left and right for channels, up and down for programs."), true);
             // let the opening announcement land before the first card readout
             _settleUntil = Environment.TickCount64 + 900;
             return;
@@ -258,29 +179,31 @@ internal sealed unsafe class TvListingsReader
     {
         string prefix = withChannel ? ChannelName(ch) + ". " : "";
         if (id >= 100)
-            return prefix + "Channel information card.";
+            return prefix + ModWords.Get("tv.infocard", "Channel information card.");
 
         byte st = UnlockState(id);
         if (st == 0)
-            return prefix + "Coming soon.";
+            return prefix + ModWords.Get("tv.comingsoon", "Coming soon.");
 
         string title = _titles.TryGetValue(id, out var t) ? t : ReadTitleFromExe(id);
-        if (string.IsNullOrEmpty(title)) title = $"Program {id}";
+        if (string.IsNullOrEmpty(title)) title = ModWords.Fill("tv.program", "Program {n}", ("n", id));
+        // The guide's words as each language's own sheets draw them (title/channelMain.arc tv_listings02spr.spr, transcribed 2026-12-29
+        // into screen_words.txt); the English sheet's words (the catalog) are the fallback — a title no sheet draws stays as it is.
+        title = ScreenWords.Get($"tv.prog.{id}.title", title);
 
         var sb = new StringBuilder(prefix);
         sb.Append(title).Append('.');
-        if (st == 2) sb.Append(" New.");
-        if (st == 3) sb.Append(" Watching this program closes the game session.");
+        if (st == 2) sb.Append(' ').Append(ModWords.Get("tv.new", "New."));
+        if (st == 3) sb.Append(' ').Append(ModWords.Get("tv.closes", "Watching this program closes the game session."));
         if (_descriptions.TryGetValue(id, out var d) && d.Length > 0)
-            sb.Append(' ').Append(d);
+            sb.Append(' ').Append(ScreenWords.Get($"tv.prog.{id}.desc", d));
         return sb.ToString();
     }
 
     /// <summary>
-    /// The MUSIC_CHANNEL player (song list inside a Music King program).
-    /// The list HIDES locked songs, so names come from the game's own text
-    /// draws (capture), never from a static playlist. Returns true while
-    /// the player is open (guide announcements pause).
+    /// The MUSIC_CHANNEL player (song list inside a Music King program). The list HIDES locked songs: the cursor indexes the work's own
+    /// unlocked-track array, whose values index the episode's playlist (the catalog's names — song titles are English in every language).
+    /// Returns true while the player is open (guide announcements pause).
     /// </summary>
     private bool TickMusic()
     {
@@ -302,7 +225,7 @@ internal sealed unsafe class TvListingsReader
         {
             _musicActive = true;
             _lastSong = -1;
-            Speech.Say("Song list.", true);
+            Speech.Say(ModWords.Get("tv.songlist", "Song list."), true);
             _settleUntil = Environment.TickCount64 + 700;
             return true;
         }
@@ -340,350 +263,144 @@ internal sealed unsafe class TvListingsReader
                 prev = v;
             }
         }
-        string name = $"Track {cursor + 1}";
+        string name = ModWords.Fill("tv.track", "Track {n}", ("n", cursor + 1));
         if (reference != null && cursor >= 0 && cursor < arr.Count && arr[cursor] < reference.Count)
             name = reference[arr[cursor]];
-        string text = arr.Count > 0 ? $"{name}. {cursor + 1} of {arr.Count}." : name + ".";
+        string text = arr.Count > 0 ? ModWords.Fill("tv.trackof", "{name}. {i} of {n}.", ("name", name), ("i", cursor + 1), ("n", arr.Count)) : name + ".";
         Log($"[TvList] m prog={_lastId} cursor={cursor} arrLen={arr.Count} say: {text}");
         return text;
     }
 
-    /// <summary>The ANIME_CHANNEL episode carousel (Daily Personamations).
-    /// Same capture approach — only the selected episode's title/description
-    /// are drawn, so we speak exactly what a sighted player sees.</summary>
+    /// <summary>The ANIME_CHANNEL episode list (Daily Personamations): the episode at the cursor = the exe's order table at the list's
+    /// position, its title from the language's title table, its description from the loaded animCh messages — said at once.</summary>
     private bool TickAnime()
     {
         nint task = FindTaskByName(AnimeTaskName);
         if (task == 0)
         {
-            if (_animeActive) { _animeActive = false; _lastEpisode = -1; _episodeText.Clear(); }
+            if (_animeActive) { _animeActive = false; _lastEpisode = int.MinValue; _waitCursor = int.MinValue; _animeImg = null; _animeMsg = 0; _animeSeen = int.MinValue; MenuPanel.Clear(AnimeOwner); }
             return false;
         }
-        if (!IsReadable(task + 0x48, 8)) return false;
-        nint work = *(nint*)(task + 0x48);
-        if (work == 0 || !IsReadable(work, 0x20)) return false;
-
-        int astate = *(ushort*)(work + 0x04);
-        int cursor = *(ushort*)(work + 0x10);
-        if (astate > 0x20 || cursor > 63) return true;
-
+        nint work;
+        if (!TryReadRaw(task + 0x48, &work, 8) || work == 0) return true;
+        const int len = TvPlayers.AnimeList + TvPlayers.ListLen * 2;
+        byte* b = stackalloc byte[len];
+        if (!TryReadRaw(work, b, len)) return true;
+        int state = *(ushort*)(b + TvPlayers.AnimeState), cursor = *(ushort*)(b + TvPlayers.AnimeCursor);
         if (!_animeActive)
         {
             _animeActive = true;
-            _lastEpisode = cursor;
-            Speech.Say("Episode list.", true);
-            StartCapture(400, 200);
-            _pendingKind = 'a';
-            _animeRetries = 0;
-            _announceAt = Environment.TickCount64 + 680;
-            return true;
+            _lastEpisode = int.MinValue;
+            Speech.Say(ModWords.Get("tv.episodes", "Episode list."), true);
         }
-        if (cursor != _lastEpisode)
-        {
-            _lastEpisode = cursor;
-            if (_episodeText.TryGetValue(cursor, out var known))
-            {
-                _pendingKind = (char)0;
-                Speech.Say(known, true);
-                return true;
-            }
-            StartCapture(400, 200);   // wait out the carousel slide + panel repaint
-            _pendingKind = 'a';
-            _animeRetries = 0;
-            _announceAt = Environment.TickCount64 + 680;
-        }
-        FlushPending(astate, cursor);
+        if (state == TvPlayers.AnimePlaying || state > 0x20 || cursor == _lastEpisode) return true;   // an episode playing / closing
+        // a value seen on two polls in a row (round-2 review #5: a work struct still zeroed on the opening frame would read episode 43)
+        if (cursor != _animeSeen) { _animeSeen = cursor; return true; }
+        var order = Order();
+        if (order == null) return true;
+        var list = new ReadOnlySpan<ushort>(b + TvPlayers.AnimeList, TvPlayers.ListLen);
+        int id = TvPlayers.EpisodeId(order, list, cursor);
+        if (id < 0) return true;
+        string title = Native.Text.GameText.TvTitle(id) ?? "";
+        if (cursor != _waitCursor) { _waitCursor = cursor; _waitSince = Environment.TickCount64; }
+        string[]? descLines = MessageLines(work + TvPlayers.AnimeMessages, ref _animeMsg, ref _animeImg, ref _animeRetryAt, $"CH_ANIME_DETAIL{id:D3}");   // lang: id
+        // the text table loads just AFTER the list opens (live 12-30: the first episode was said without its description): wait for it,
+        // up to a second, then say what there is
+        if (descLines == null && Environment.TickCount64 - _waitSince < 1000) return true;
+        string desc = string.Join(" ", descLines ?? Array.Empty<string>());
+        if (title.Length == 0 && desc.Length == 0) return true;   // not loaded yet: the next poll tries again
+        bool first = _lastEpisode == int.MinValue;
+        _lastEpisode = cursor;
+        int count = TvPlayers.EpisodeCount(list, order.Length);
+        string body = title.Length == 0 ? desc : desc.Length == 0 ? title : $"{Stop(title)} {desc}";
+        string line = ModWords.WithPlace(body, cursor + 1, count);
+        var parts = new[] { title, desc }.Where(t => t.Length > 0).ToArray();
+        MenuPanel.Set(AnimeOwner, $"tv.episode|{cursor}", ModWords.RowsWithPlace(new List<RowCursor.Row> { new(line, parts) }, cursor + 1, count)!);
+        Log($"[TvList] episode cursor={cursor} id={id} say: {line}");
+        Speech.Say(line, !first);   // the first one after "Episode list."
         return true;
     }
 
-    // ── The Soejima ART GALLERY ("Giants of P", task ART_CHANNEL) — 2026-07-31 ──
-    // Its own work struct is ALL ZEROS and the guide work doesn't move with the
-    // picture (both live-probed), so there is no readable cursor. But the CAPTION
-    // ("Chie Satonaka / Initial design draft") is DRAWN TEXT — so the reader
-    // triggers a capture window on the browse keys (Up/Down = "Pic") and speaks
-    // the caption the game itself draws after the carousel settles. Ghost-key
-    // guard on entry (the confirm press that opened the gallery is still down).
-    private static readonly byte[] ArtTaskName = Encoding.ASCII.GetBytes("ART_CHANNEL");
-    private volatile bool _artActive;   // read by the RENDER hook, written by the poll thread
-    private bool _artUpWas, _artDownWas;
-    private const int VK_UP = 0x26, VK_DOWN = 0x28;
+    /// <summary>The exe's episode order (u32[32] at 0x140911600), read once.</summary>
+    private uint[]? Order()
+    {
+        if (_order != null) return _order;
+        var o = new uint[TvPlayers.AnimeOrderLen];
+        fixed (uint* p = o)
+            if (!TryReadRaw(unchecked((nint)TvPlayers.AnimeOrderVA), p, o.Length * 4)) return null;
+        return _order = o;
+    }
 
+    // ── The Soejima ART GALLERY ("Giants of P", task ART_CHANNEL) — rebuilt 12-30 on its own fields ──
+    private static readonly byte[] ArtTaskName = Encoding.ASCII.GetBytes("ART_CHANNEL");
+
+    /// <summary>The art gallery: the picture = the part's list at the index, its caption the loaded artCh message — said on every change,
+    /// the slideshow's own advances too (live 12-30: the full-screen view moves by itself every few seconds).</summary>
     private bool TickArt()
     {
         nint task = FindTaskByName(ArtTaskName);
         if (task == 0)
         {
-            if (_artActive) _artActive = false;
+            if (_artActive) { _artActive = false; _lastPicture = int.MinValue; _artImg = null; _artMsg = 0; _artSeen = int.MinValue; MenuPanel.Clear(ArtOwner); }
             return false;
         }
+        nint work;
+        if (!TryReadRaw(task + 0x48, &work, 8) || work == 0) return true;
+        const int from = TvPlayers.ArtPart, len = TvPlayers.ArtLists + 3 * TvPlayers.ArtListStride - TvPlayers.ArtPart;
+        byte* b = stackalloc byte[len];
+        if (!TryReadRaw(work + from, b, len)) return true;
+        int part = *(ushort*)(b + TvPlayers.ArtPart - from), index = *(ushort*)(b + TvPlayers.ArtIndex - from);
         if (!_artActive)
         {
             _artActive = true;
-            _artEntryRead = false;
-            _artUpWas = IsKeyDown(VK_UP);
-            _artDownWas = IsKeyDown(VK_DOWN);
-            Speech.Say("Art gallery. Up and down to browse the pictures.", true);
-            BeginArtCapture();
-            return true;
+            _lastPicture = int.MinValue;
+            Speech.Say(ModWords.Get("tv.art", "Art gallery. Up and down to browse the pictures."), true);
         }
-        bool up = IsKeyDown(VK_UP), down = IsKeyDown(VK_DOWN);
-        bool upEdge = up && !_artUpWas, downEdge = down && !_artDownWas;
-        _artUpWas = up; _artDownWas = down;
-        // Presses during the OPENING ANIMATION are ignored by the game — ignore them
-        // too (user 2026-07-31: an early press started a bogus round that misread,
-        // then re-read). Browsing arms once the entry read has landed.
-        if ((upEdge || downEdge) && _artEntryRead) BeginArtCapture();
-        // (Dead reckoning / learned position maps are DEAD ENDS here: key REPEAT
-        // auto-scrolls several pictures per key EDGE, so any self-tracked position
-        // drifts — correction-trail-proven 2026-07-31. The vote IS the announcer.)
-        ArtFlush();
+        if (part > 2) return true;
+        var list = new ReadOnlySpan<ushort>(b + TvPlayers.ArtLists - from + part * TvPlayers.ArtListStride, TvPlayers.ListLen);
+        int n = TvPlayers.ArtPicture(list, index);
+        if (n < 0 || n == _lastPicture) return true;
+        if (n != _artSeen) { _artSeen = n; return true; }   // the same picture on two polls in a row (round-2 review #5)
+        string[]? lines = MessageLines(work + TvPlayers.ArtMessages, ref _artMsg, ref _artImg, ref _artRetryAt, $"CH_ART_DETAIL{n + 1:D3}");   // lang: id
+        if (lines == null || lines.Length == 0) return true;   // not loaded yet: the next poll tries again
+        bool first = _lastPicture == int.MinValue;
+        _lastPicture = n;
+        int count = TvPlayers.ArtCount(list);
+        string line = ModWords.WithPlace(TvPlayers.Caption(lines), index + 1, count);
+        var parts = new[] { lines[0].Trim(), string.Join(" ", lines.Skip(1)).Trim() }.Where(t => t.Length > 0).ToArray();
+        MenuPanel.Set(ArtOwner, $"tv.art|{n}", ModWords.RowsWithPlace(new List<RowCursor.Row> { new(line, parts) }, index + 1, count)!);
+        Log($"[TvList] art part={part} index={index} picture={n} say: {line}");
+        Speech.Say(line, !first);   // the first one after "Art gallery."
         return true;
     }
 
-    private bool _artEntryRead;
-
-    // Stability model (v2 — the fixed window was BOTH slow and lossy, user 2026-07-31):
-    // the capture net stays open for seconds (a late caption can't be missed) and the
-    // announce fires as soon as the paint SETTLES (~230ms without a new string) — as
-    // fast as the game, never slower than it. The slide redraws the OLD caption first,
-    // so only the LAST paint burst (per-entry timestamps, >280ms gaps split bursts)
-    // is spoken.
-    // ── The art capture machine (v4, 2026-07-31) — built for THIS renderer's truths:
-    // the caption REPAINTS EVERY FRAME (settle-detection on silence never fires), its
-    // glyph lines INTERLEAVE character-by-character across row objects (flushing on
-    // object switch shreds words — "Protagonist's|initial"), and the OLD caption keeps
-    // redrawing during the slide (content-based exclusion, not time windows).
-    //  - per line-OBJECT accumulator; an append after a >100ms gap = a NEW repaint pass
-    //    → the previous pass's text is stashed as that line's COMPLETE text.
-    //  - composed caption = complete lines in first-seen order + recent full strings,
-    //    minus legend labels, minus the PREVIOUS caption's lines.
-    //  - spoken when the composition is nonempty and identical on two consecutive polls.
-    // The caption's TWO lines each repaint WHOLE every frame, alternating objects
-    // (ArtDiag-proven: ~900 chars/s of repeats, 0-16ms gaps — no timing can split
-    // passes). So: flush ON THE OBJECT SWITCH (always yields a complete line),
-    // DEDUPE the 60/s repeats, and speak once no NEW distinct line has appeared
-    // for a beat. The one impurity — a partial line caught mid-frame at the
-    // keypress clear — is dropped at compose time (it's a suffix of a full line).
-    private readonly List<string> _artSeen = new();               // distinct lines, draw order
-    private readonly HashSet<string> _artSeenSet = new(StringComparer.Ordinal);
-    private readonly HashSet<string> _artPrevPieces = new(StringComparer.Ordinal);
-    private readonly StringBuilder _artCurSb = new();
-    private nint _artCurObj = -1;
-    private long _artLastNew;
-    private bool _artSpoken;
-    private long _artKeyTick;
-
-    private void BeginArtCapture()
+    /// <summary>A loaded message's screen lines (every group's), the table copied once per load; null while the table is not there yet
+    /// (no pointer, no copy, or the message not in it / empty — a copy taken too early is dropped and taken again, at most every 300 ms:
+    /// round-2 review #4, a stale empty copy kept the art gallery silent, and a copy every poll cost up to a table per 50 ms).</summary>
+    private static string[]? MessageLines(nint ptrAt, ref nint seen, ref byte[]? img, ref long retryAt, string name)
     {
-        lock (_capLock)
+        nint bmd;
+        if (!TryReadRaw(ptrAt, &bmd, 8) || bmd == 0) return null;
+        if (bmd != seen || img == null)
         {
-            // FINALIZE the round being abandoned (fast browsing, 2026-07-31): if its
-            // caption was identified but never spoken, adopt it as "where we were" —
-            // otherwise that caption redraws into the NEW round and speaks one picture
-            // LATE ("read Yosuke while standing on the Protagonist").
-            if (!_artSpoken && _artSeen.Count > 0)
-            {
-                var (rec, score, _) = ArtVote(_artSeen.ToArray(), _artPrevRecord);
-                if (rec >= 0 && score >= 1) _artPrevRecord = rec;
-            }
-            _artSeen.Clear();
-            _artSeenSet.Clear();
-            _artCurSb.Clear();
-            _artCurObj = -1;
+            if (bmd == seen && Environment.TickCount64 < retryAt) return null;
+            img = Native.Text.BmdImage.Copy(bmd); seen = bmd;
         }
-        _artSpoken = false;
-        _artKeyTick = _artLastNew = Environment.TickCount64;
+        if (img == null) { retryAt = Environment.TickCount64 + 300; return null; }
+        var lines = Native.Text.BmdImage.MessageGroupLines(img, name)?.SelectMany(g => g.Lines).Where(l => l.Trim().Length > 0).ToArray();
+        if (lines == null || lines.Length == 0) { img = null; retryAt = Environment.TickCount64 + 300; return null; }
+        return lines;
     }
 
-    /// <summary>The table vote: (bestRecord, score, latestDrawPos); prevRecord excluded.</summary>
-    private (int rec, int score, int pos) ArtVote(string[] seen, int exclude)
+    /// <summary>A stop at the end only where the text has none.</summary>
+    private static string Stop(string s)
     {
-        int Pos(string s)
-        {
-            for (int i = seen.Length - 1; i >= 0; i--)
-                if (seen[i] == s || seen[i].EndsWith(s) || s.EndsWith(seen[i])) return i;
-            return -1;
-        }
-        int best = -1, bestScore = 0, bestPos = -1;
-        for (int r = 0; r < _artCaps.Count; r++)
-        {
-            if (r == exclude) continue;
-            int p1 = Pos(_artCaps[r].l1), p2 = _artCaps[r].l2.Length > 0 ? Pos(_artCaps[r].l2) : -1;
-            int score = (p1 >= 0 ? 1 : 0) + (p2 >= 0 ? 1 : 0);
-            int latest = Math.Max(p1, p2);
-            if (score > bestScore || (score == bestScore && score > 0 && latest > bestPos))
-            { best = r; bestScore = score; bestPos = latest; }
-        }
-        return (best, bestScore, bestPos);
-    }
-
-    /// <summary>OnText routing while the gallery is open (instead of AddCaptured).</summary>
-    private void ArtCapture(nint strPtr, byte p2, nint p6)
-    {
-        if (p6 == 0) return;                       // fulls here = the legend labels only
-        string g = ReadCStrSafe(strPtr, 8);
-        lock (_capLock)
-        {
-            if (p6 != _artCurObj)
-            {
-                if (_artCurSb.Length > 0)
-                {
-                    string s = _artCurSb.ToString().Trim();
-                    _artCurSb.Clear();
-                    if (s.Length >= 2 && _artSeenSet.Add(s))
-                    {
-                        _artSeen.Add(s);
-                        _artLastNew = Environment.TickCount64;
-                    }
-                }
-                _artCurObj = p6;
-            }
-            _artCurSb.Append(g.Length > 0 ? g : " ");
-        }
-    }
-
-    // The offline caption TABLE (artCh.arc CH_ART_DETAILNNN records → catalog
-    // "art_captions", strip order): captured fragments only need to IDENTIFY the
-    // record — the announcement is the table's FULL caption + position. Immune to
-    // shared lines, partial captures, and the old caption's redraws.
-    private readonly List<(string l1, string l2, string full)> _artCaps = new();
-    private int _artPrevRecord = -1;
-
-    private void ArtFlush()
-    {
-        long now = Environment.TickCount64;
-        string[] seen;
-        long lastNew;
-        lock (_capLock) { seen = _artSeen.ToArray(); lastNew = _artLastNew; }
-
-        if (_artSpoken) return;
-
-        if (seen.Length == 0)
-        {
-            if (now - _artKeyTick > 1500) { _artSpoken = true; _artEntryRead = true; Speech.Say("No new caption.", true); }
-            return;
-        }
-
-        var (best, bestScore, _) = ArtVote(seen, _artPrevRecord);
-
-        // A FULL two-line match (with the old picture excluded) can only be the
-        // destination — speak IMMEDIATELY, no settle wait (browsing-pace latency fix).
-        // Weaker matches wait out the settle window for more lines to arrive.
-        if (bestScore < 2 && now - lastNew < 220) return;
-
-        if (best < 0)
-        {
-            // No table match (unknown line / no table loaded): raw fallback.
-            var raw = new List<string>();
-            foreach (var s in seen) if (!IsButtonLabel(s)) raw.Add(s);
-            if (raw.Count == 0)
-            {
-                if (now - _artKeyTick > 1500) { _artSpoken = true; _artEntryRead = true; Speech.Say("No new caption.", true); }
-                return;
-            }
-            _artSpoken = true; _artEntryRead = true;
-            string composedRaw = string.Join(", ", raw);
-            Log($"[TvList] art say (raw): {composedRaw}");
-            Speech.Say(composedRaw + ".", true);
-            return;
-        }
-
-        _artSpoken = true; _artEntryRead = true;
-        _artPrevRecord = best;
-        string composed = $"{_artCaps[best].full}. {best + 1} of {_artCaps.Count}";
-        Log($"[TvList] art say: {composed}");
-        Speech.Say(composed + ".", true);
-    }
-
-    private static bool IsKeyDown(int vKey) => (GetAsyncKeyState(vKey) & 0x8000) != 0;
-
-    [System.Runtime.InteropServices.DllImport("user32.dll")]
-    private static extern short GetAsyncKeyState(int vKey);
-
-    private char _pendingKind;
-    private long _announceAt;
-
-    /// <summary>Speak the captured frame once the capture window closed.</summary>
-    private void FlushPending(int state, int cursor)
-    {
-        if (_pendingKind == 0 || Environment.TickCount64 < _announceAt) return;
-        char kind = _pendingKind;
-        _pendingKind = (char)0;
-        lock (_capLock) FlushGlyphLine();
-
-        (string s, byte p2, byte p3, uint p4, bool glyph, long t)[] cap;
-        lock (_capLock) cap = _captured.ToArray();
-        if (cap.Length == 0)
-        {
-            // The list's first frame draws only after the opening slide: an empty capture right after
-            // "Episode list." left the first episode unread — capture again (2026-10-15).
-            if (kind == 'a' && _animeRetries++ < 3)
-            {
-                StartCapture(250, 300);
-                _pendingKind = 'a';
-                _announceAt = Environment.TickCount64 + 600;
-            }
-            return;
-        }
-
-#if DEBUG
-        foreach (var c in cap)
-            Log($"[TvCap] {kind}{(c.glyph ? 'g' : ' ')} p2={c.p2} p4={c.p4:X8} \"{c.s}\"");
-#endif
-
-        string text;
-        if (kind == 'a')
-        {
-            // anime: the slide anim draws OLD then NEW title (both p2==1) —
-            // the LAST title-style full string is the current selection.
-            // Background preview dialogue draws with other p2 values; the
-            // description panel arrives as glyph lines.
-            string? title = null;
-            foreach (var c in cap)
-                if (!c.glyph && c.p2 == 1) title = c.s;
-            // The description is ONE paragraph wrapped over several glyph lines: join them with
-            // spaces (a stop after every line read "An invitation to the. mysterious Velvet Room.").
-            var desc = new StringBuilder();
-            foreach (var c in cap)
-            {
-                if (!c.glyph || IsButtonLabel(c.s)) continue;
-                desc.Append(desc.Length > 0 ? " " : "").Append(c.s.Trim());
-            }
-            string d = desc.ToString().Trim();
-            if (d.Length > 0 && !EndsSentence(d)) d += ".";
-            string t = (title ?? "").Trim();
-            if (t.Length > 0 && d.Length > 0 && !EndsSentence(t)) t += ".";
-            text = (t + " " + d).Trim();
-            if (text.Length > 0 && cursor == _lastEpisode) _episodeText[cursor] = text;
-        }
-        else
-        {
-            return; // music = direct array read; the art gallery has its own ArtFlush
-        }
-        if (text.Length == 0) return;
-        Log($"[TvList] {kind} state={state} cursor={cursor} say: {text}");
-        Speech.Say(text, true);
-    }
-
-    private static bool EndsSentence(string s)
-    {
-        char last = s[s.Length - 1];
-        return last == '.' || last == '!' || last == '?' || last == '。' || last == '！' || last == '？';
-    }
-
-    private static bool IsButtonLabel(string s)
-    {
-        switch (s)
-        {
-            case "Zoom": case "Back": case "Music": case "Movie":
-            case "Back to movie": case "OK": case "Pic":
-                return true;
-        }
-        return false;
+        string t = s.TrimEnd();
+        return t.Length > 0 && ".!?…。！？".IndexOf(t[^1]) >= 0 ? t : t + ".";
     }
 
     private string ChannelName(int ch)
-        => _channelNames.TryGetValue(ch, out var n) ? n : $"Channel {ch}";
+        => _channelNames.TryGetValue(ch, out var n) ? n : ModWords.Fill("tv.channel", "Channel {n}", ("n", ch));
 
     private static byte UnlockState(int id)
     {
@@ -730,7 +447,7 @@ internal sealed unsafe class TvListingsReader
     {
         for (int i = 0; i < name.Length; i++)
             if (*(byte*)(node + i) != name[i]) return false;
-        return *(byte*)(node + name.Length) == 0;
+        return IsNameEnd(*(byte*)(node + name.Length));   // any non-printable ends a name (review 6, R6-7)
     }
 
     private void LoadCatalog()
@@ -761,44 +478,9 @@ internal sealed unsafe class TvListingsReader
                         list.Add(s.GetString() ?? "");
                     _musicPlaylists[int.Parse(p.Name)] = list;
                 }
-            if (root.TryGetProperty("art_captions", out var arts))
-                foreach (var a in arts.EnumerateArray())
-                {
-                    string full = a.GetString() ?? "";
-                    int comma = full.IndexOf(", ", StringComparison.Ordinal);
-                    _artCaps.Add(comma > 0
-                        ? (full.Substring(0, comma), full.Substring(comma + 2), full)
-                        : (full, "", full));
-                }
-            if (root.TryGetProperty("anime_episodes", out var eps))
-                foreach (var e in eps.EnumerateArray())
-                {
-                    if (e.ValueKind == System.Text.Json.JsonValueKind.Array)
-                    {
-                        string?[] pair = { null, null };
-                        int i = 0;
-                        foreach (var x in e.EnumerateArray()) { if (i < 2) pair[i] = x.GetString(); i++; }
-                        _animeEpisodes.Add(pair[0] ?? "");
-                        _animeEpisodeDescs.Add(pair[1] ?? "");
-                    }
-                    else
-                    {
-                        _animeEpisodes.Add(e.GetString() ?? "");
-                        _animeEpisodeDescs.Add("");
-                    }
-                }
         }
         catch (Exception ex) { Log($"[TvList] catalog load failed: {ex.Message}"); }
     }
-
-    // The glyph decoder returns the game's IDEOGRAPHIC space (U+3000) between words since v2.1.0: the art
-    // vote compared "Yosuke<U+3000>Hanamura" against the caption table and never matched (every read fell
-    // back to the raw text and stuck on one caption, found 2026-10-15) — normalize at the capture.
-    /// <summary>ASCII c-string read with full page validation (hook-safe).</summary>
-    private static string ReadCStrSafe(nint p, int maxLen) => ReadCStringRpm(p, maxLen).Replace('　', ' ');  // RPM since 2026-07-27 (menu-heaviness fix: VirtualQuery stalls under allocator contention)
-
-    [System.Runtime.InteropServices.DllImport("kernel32.dll")]
-    private static extern nint VirtualQuery(nint lpAddress, byte* lpBuffer, nint dwLength);
 
     private static bool IsReadable(nint addr, int size)
         => Utils.ProbeReadable(addr, size);   // RPM probe (2026-08-31) — was a VirtualQuery copy; see Utils.ProbeReadable

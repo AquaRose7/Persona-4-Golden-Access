@@ -1,0 +1,22 @@
+# E540_050 (0:19): the Junes food court, any day; Yukiko's rank 5 scene, she plans to study for a job license, and men from a TV show cross her path.
+0:00.5 The Junes food court.
+^Junes food court => {player} and Yukiko sit across a round table under the striped awning.
+^Ummm, notebooks => Yukiko counts the things off, her gaze lifted, one hand raised a little above the table.
+^Then the furniture department => She goes on without a pause, looking pleased with her plan.
+^I'm thinking of studying seriously => Yukiko speaks with her head up, her eyes bright and certain.
+^I've started working at night => She glances down at the table for a moment, then back at {player}.
+0:03.7 Three men walk up; one wears an orange top and a knit cap.
+^Huh? Well => The men stop beside the table. Yukiko turns her head toward them, her face going still.
+^I see you haven't gone home yet => Yukiko stares up at the men, her mouth set in a flat line.
+^I beg to differ => Yukiko's brows draw together and she keeps her eyes on them.
+^Hahaha => Small yellow flowers sprinkle above the men.
+0:09.0 The men have gone. Yukiko is left looking after them.
+^Oh... I'm sorry => Yukiko turns back to {player} and lowers her eyes.
+^It's a "news of the weird" show => Her eyes lift again and she speaks earnestly, her brows drawn together.
+^I mean... If it gets a bad reputation => Yukiko shuts her eyes and speaks slowly, her head tilted down.
+^...I'd feel better about leaving => Her face is heavy and her eyes stay closed.
+^I'm leaving under my own power => Yukiko lifts her head and looks straight at {player}, steadier now.
+^And of course, I want to help everyone => A small smile touches her lips as she tilts her head.
+^You can sense Yukiko's iron will => Yukiko sits upright, her hands in her lap.
+^W-Well, let's go shopping => Small orange flowers flutter by her head as she smiles shyly.
+^You helped Yukiko with her shopping => Black fills the screen.

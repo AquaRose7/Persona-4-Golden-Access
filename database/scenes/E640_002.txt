@@ -1,0 +1,26 @@
+# E640_002 (0:30): the school infirmary, June 7 after school; {player} minds the room for the Student Health Association.
+0:00.3 A shabby school infirmary; {player} stands by the doors with three students.
+^was it? The transfer student => A small, shabby room with worn gray-green plaster walls and a dark parquet floor.
+^was it? The transfer student => On the left stand a glass-fronted medicine cabinet with an orange cartoon poster, then a sink with a gas ring and a red kettle.
+^was it? The transfer student => Beyond it are a gray fridge with a microwave on top, shelves of binders, a green drawer unit, a cork board of notices and a wall calendar with a sea photograph.
+^was it? The transfer student => On the right, a round table under a lace cloth holds a mug, a pot plant, a flask and a cup of instant noodles, beside a tall window and an upright weighing scale.
+^was it? The transfer student => At the back are tall gray double doors with frosted panes and a green curtain; a black examination couch with a newspaper on it stands in front.
+^was it? The transfer student => Three students in dark uniforms face {player}: a boy with short black hair, a girl with a short black bob, and a girl with long light-brown hair in a side ponytail, glasses and a yellow neckerchief.
+^was it? The transfer student => The girls wear gray plaid skirts and black knee socks.
+^Hello, I'm Kitao => A man in a gray suit stands in front of the gray doors: short black hair, round glasses, white shirt and yellow tie, one hand held out.
+^Could you deliver a message => The man spreads both hands, shoulders raised, waiting.
+0:10.2 The man leaves; the students return to the room.
+^Thanks for your help => The two girls and the boy line up before {player}; the girl with the bob clasps her hands at her chest.
+^Alright, let's discuss => The girl with the ponytail turns to the boy and the other girl.
+^since Konishi isn't here => The boy glances at the two girls.
+^He can't help it, after what happened => The girls lower their eyes and their voices drop.
+^Hey guys => Another boy in a black uniform steps in at the doors: slim, with sandy-brown hair swept up and back, and a long, thin face with heavy-lidded eyes.
+^I'm sorry I'm late => A yellow exclamation mark pops up over each girl; the newcomer stands hunched, eyes lowered, hands hanging at his sides.
+^I don't want to be the only one => The newcomer keeps his eyes on the floor, his mouth tight.
+^W-Well, goodbye => The two girls and the boy hurry toward the doors.
+0:22.2 The students hurry out; the screen fades to black and returns.
+^I'm Konishi => Alone with {player}, the newcomer stands by the sink, head bowed, arms stiff at his sides.
+@I'm her brother => Saki Konishi's brother looks off to one side, brows drawn together.
+^I hate him => Saki Konishi's brother turns his face away, his mouth set flat.
+^Can I go home now => Saki Konishi's brother shifts his weight, his eyes fixed on the floor.
+

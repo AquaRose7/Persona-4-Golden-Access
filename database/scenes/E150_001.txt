@@ -1,0 +1,9 @@
+# E150_001 (0:17): the Junes electronics aisle, April 15 after school; Chie scolds the two who come back out of the TV.
+0:00.4 In the Junes electronics aisle, Chie kneels before a big TV glowing with yellow rings.
+0:03.9 Yosuke sprawls on the floor; {player} stoops beside him.
+^Ah...! => Chie scrambles up, a golden rope in one hand, and spins to face them.
+0:05.5 Chie marches up to Yosuke, fists clenched.
+^The nerve => A red anger mark flashes at her head as she glares down at Yosuke, who is crouched on the floor.
+0:08.7 Chie storms out of view. Yosuke sits on the floor, hunched, with {player} standing over him.
+^I think that mighta => Yosuke gets to his feet, brushing himself off, and gestures with one hand.
+@see you in the morning => Yosuke waves, grinning, and the screen fades to black.

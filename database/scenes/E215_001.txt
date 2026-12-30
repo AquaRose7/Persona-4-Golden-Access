@@ -1,0 +1,6 @@
+# E215_001 (0:14): the Junes electronics aisle, May 18 after school; Kanji is rescued.
+0:00.2 Kanji sits slumped on the checkered floor of the Junes aisle, the others around him.
+^Whoa... Ngh => A blue sweat drop flies from Kanji's head as he sags.
+0:04.8 Kanji pushes himself up and rises unsteadily, one arm out for balance.
+^I'll take this guy home => Yosuke jerks a thumb toward Kanji, grinning.
+^If anyone asks => Yosuke gives a wink and a lopsided grin.

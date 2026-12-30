@@ -1,0 +1,7 @@
+# E162_001 (0:13): April 16 midnight, {player}'s room at night; Yosuke phones.
+0:01.0 {player}'s room at night, dim. He stands before the old TV, its screen now dark and blurred.
+0:04.5 He turns a little and reaches for his pocket.
+0:06.5 {player} lifts a phone to his ear and stands listening.
+^H-Hey, did you see => Yosuke's face fills the corner of the screen, eyes wide, mouth open, flustered.
+^Um, um => Yosuke's brow is knotted and his gaze darts aside.
+0:09.6 {player} lowers the phone and stands quietly in the dim room.

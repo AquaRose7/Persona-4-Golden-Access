@@ -1,0 +1,11 @@
+# E570_031 (0:32): the empty hospital room; Sayoko talks with {player} while he works.
+^Inaba Municipal Hospital, empty hospital room => The empty hospital room again. {player} stands by a bed with a cloth in his hand, Sayoko at the right with her clipboard.
+^Sayoko found you => {player} turns toward Sayoko, who watches him with her clipboard in her arms.
+^starving student => A gray puff of sweat hangs over {player}'s head.
+^Then you can't let your girlfriend => Sayoko eyes {player} with a sly smile.
+0:13.9 Sayoko steps up close in front of {player}.
+@Oho, you're so cute => The two stand face to face, then the screen goes black; only Sayoko's smiling portrait stays.
+^I have to go now => Sayoko stands at the foot of a bed, clipboard in both hands, {player} beside it.
+@Keep up the good work => Sayoko walks off and leaves {player} by the bed.
+^are you sure => Sayoko tilts her head and smirks at {player}, her clipboard at her chest.
+^I keep telling you => Sayoko leans toward {player} with a teasing smile.

@@ -1,0 +1,31 @@
+# E448_530 (1:20): the cottage, 12 February; the end of Chie's path, the friends burst in.
+^Excuse me => Inside a small wooden cottage, dim and cold: bare dark planks underfoot, walls of weathered boards, and slanting bars of pale light from slatted windows.
+^Excuse me => In the middle of the floor a square hearth is sunk into the boards, framed in wood, with a woven mat lying at its edge.
+^Excuse me => At the back, an oil lamp with a glass chimney hangs on the wall above two leaning shovels, one gray and one red.
+^Excuse me => Cardboard boxes are stacked on a blue tarp against the back wall; a small worn doll sits on a dark chest, and a gray lidded bucket stands beside it.
+^Excuse me => An old television with a rounded dark-green screen stands on a stand at the back, and red fuel cans crowd the left-hand corner.
+0:04.5 {player} steps in from the right, shoulders hunched, and stops near the boxes.
+0:07.0 Chie follows, bright against the gloom, and halts beside him.
+^Kinda careless => Chie looks around the shadowy room, her mouth tight.
+^Umm, hey => Chie turns to {player} and fidgets with her hands.
+^You do have your cell phone => {player} takes out a phone and lowers his eyes to its screen.
+0:21.5 {player} lowers the phone; Chie's shoulders sag.
+^Take off our clothes => An orange !? mark pops up over Chie's head as she flings her arms out.
+^You know what, never mind => Chie waves both hands in front of her, flustered.
+0:31.0 Chie bends over, peering down at the floor and the framed square in the boards.
+^Ahhhhh => {player} and Chie sit by the fire in the hearth; orange flowers float up beside Chie as she hugs her knees.
+^Instead of having the fire => Chie shifts closer to {player}, her cheeks pink.
+0:40.5 Flames crackle in the hearth, throwing orange light across the planks.
+^That wasn't lightning => {player} looks up sharply, white burst marks beside his head.
+0:49.5 {player} heads for the back of the room; Chie dashes after, and both slip out of view.
+^Huh...? H-Hey => Nobody is in sight: only the stacked boxes, the doll and the hearth fire.
+^What're you guys doing => Yosuke bursts in from the left, his red jacket flaring.
+^Stoooo => Teddie bounds in beside Yosuke, arms thrown up.
+1:02.5 The friends ring the fire, backs turned; question marks float over Chie and {player}.
+^spell it out => A blue sweat drop slides down beside Naoto's head.
+^H-How shameless => Teddie's cheeks flush pink.
+^Nah... I mean => Yosuke looks aside, brow furrowed.
+^Whatever... What were the two => Rise eyes Chie, unimpressed.
+1:12.0 From above, the friends stand in a ring round the hearth.
+^You still don't get it => Chie jabs a finger toward the others.
+1:18.5 Chie turns away and marches off, Yosuke's hand stretched out after her.

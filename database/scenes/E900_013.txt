@@ -1,0 +1,17 @@
+# E900_013 (0:12): the school roof; Ai's Social Link, the last farewell.
+0:00.4 The roof. {player} and Ai stand apart by the chain-link fence, before the tilted solar panels.
+^I really need to thank you => Ai turns her face toward {player}, her hands at her sides.
+^I... I felt terrible after you rejected => Ai holds out an arm toward {player}, her brows drawn together.
+^I've been thinking about the future => Ai looks out over the hills, thoughtful.
+@D-Does that sound like a weird goal => A small burst of lines flicks above {player}'s head.
+^I'm... I'm glad I met you => Ai smiles, her eyes bright.
+^Maybe I'd be totally into that Midnight => Ai shakes her head and laughs.
+^Ai has a beaming smile => Ai stands with a wide, beaming smile on her face.
+^End of conversation => A hand rises to Ai's hair, her cheeks pink.
+^Why don't you go say goodbye => Ai lowers her hand and faces {player}, her expression soft.
+^No, I'm not gonna say goodbye => Ai thrusts an arm out toward {player}, a bright smile on her face.
+0:10.9 The screen fades to black.
+^I probably don't have the right to say => Ai holds out an arm toward {player}, her brows drawn together.
+^I'm sorry I didn't know how to treat => Ai's brows tilt up, her mouth set.
+^Alright, enough of this soap opera => Ai thrusts an arm out toward {player}, grinning.
+^We should do something over spring break => Ai smiles brightly, her eyes lively.

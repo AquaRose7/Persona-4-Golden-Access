@@ -1,0 +1,10 @@
+# E266_001 (0:21): the Dojima living room, July 10 evening; Nanako watches the news with {player}.
+0:00.2 The Dojima living room at evening, dim.
+^Good evening, this is Niteline => On the small TV in the corner, a newsreader in a dark suit sits before a blue backdrop.
+^Good evening, this is Niteline => Nanako and {player} sit at the low table, two steaming cups between them.
+^King Moron's picture => A small photo of a man in a dark suit and tie appears beside the newsreader.
+^What's wrong => Nanako turns her face toward {player}.
+@seems scared => White burst marks flash above {player} as he sits still.
+^I'm all right => Nanako smiles with her eyes shut.
+0:12.4 {player} lifts his hands above the table, fingers curled together, as Nanako watches.
+^to your left hand => A yellow exclamation mark and question mark pop up over Nanako's head.

@@ -1,0 +1,7 @@
+# E670_110 (0:05): {player}'s room; Ai visits and talks about how far his house is; after the max.
+^Your room => {player}'s room. Ai stands on the checkered carpet before the low table, and {player} by the window.
+^It'd be way more convenient to come over => Ai tilts her head at {player}, her hands on her hips.
+^Why don't you move => Ai leans toward {player}, her brows raised.
+^Wh-What...? Hey, don't get me wrong => Ai waves her hands, flushing red.
+^So, um... Whaddaya wanna do => Ai looks aside, cheeks pink.
+@Whaddaya wanna do => Black closes in a shrinking circle round the room.

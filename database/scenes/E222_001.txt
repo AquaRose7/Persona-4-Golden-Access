@@ -1,0 +1,61 @@
+# E222_001 (0:45): the Junes food court, June 6 after school; the team talks the case over while Kanji eats.
+0:00.5 The Junes food court again, in warm evening light, its round white tables on reddish tiles.
+^Man, you eat a lot => A yellow rail hung with children's drawings of a cow and a giraffe edges the terrace; a green rabbit board stands beyond it.
+^Man, you eat a lot => At the round table, Yosuke sits with arms crossed, Chie beside him, Yukiko on the right; {player} sits with his back turned.
+^Man, you eat a lot => Kanji, across the table, hunches over a plate of steak, cheeks bulging, fork in hand.
+^Huh? Shurr => Kanji talks with his mouth full, shovelling in more.
+^Close your mouth => Yosuke jabs a finger at him, scowling.
+^So, uh... Wait => Kanji frowns, brows knit, chewing slowly.
+^No, they weren't being beaten => Yosuke throws up his hands in exasperation.
+^Don't worry, he'll understand => Chie waves a hand, smiling.
+^Yeah... It's scary => Yukiko lowers her eyes, her face grave.
+^That show's been pretty crazy => At the next table, two students in black uniforms chat, one gesturing as he talks.
+^Who the hell d'you think => Kanji's head snaps up. He shoves back his chair and stands, glaring toward the students.
+0:09.9 Kanji strides across the tiles toward the two students, shoulders hunched.
+0:11.7 The two students freeze, stiff, as Kanji looms over them, then they flee.
+^Feh... Boring => Kanji turns away with a snort and walks back to the table.
+@Feh... Boring => Kanji drops back into his chair and picks up his fork.
+^I can't stand it => Chie frowns, her fists tight on the table.
+^They're like onlookers => Yosuke leans back, eyes shut, and lets out a long sigh.
+^This case disproved => Yukiko sits upright, hands in her lap, speaking evenly.
+^What was the other thing => Chie tilts her head, a bead of thought on her brow.
+0:17.5 The group sits quiet round the table, waiting on {player}.
+^Well, both Yukiko and Kanji-kun => Chie leans forward, one hand raised.
+^You guys sayin' you don't have any clues => Kanji grins, jabs his fork in the air, then pulls a crumpled sheet from his jacket.
+^Okay, when I made my comeback => Kanji waves the sheet around, the grin cocky.
+^Uh, and you took it anyway => A blue sweat drop slides down beside Chie's head.
+^What're these dates => Yosuke leans in, squinting at the page.
+^Oh, they found the first body => Chie looks up, thinking.
+^I know I can't forget => Yosuke's jaw tightens and he looks away from the page.
+^I see... Yeah => Yosuke glances aside, lips parted, thinking it over.
+^Oh yeah... That's right => Yosuke tilts his head, eyes lowered.
+^Then this part => Yukiko speaks with a puzzled look, her head tilted.
+^Oh, she was on => Chie brightens, eyes wide.
+^Hey, wait a sec => Yosuke snaps his head toward Yukiko, eyes wide.
+^I went shopping that day => Yukiko nods slowly, hands clasped.
+^Kanji! What about the television special => Yosuke turns sharply toward Kanji, mouth open.
+^Uhhh, I don't remember => Kanji rubs his neck, eyes rolling upward, face blank.
+^It's true, then => Yosuke slumps, staring at the table.
+^So, you think the killer's => Chie turns wide eyes on the others.
+0:31.3 Nobody speaks; Yukiko stares at her lap.
+^Now that I think about it... When the killer failed => Yosuke taps the table, talking fast and holding up a finger.
+^That's right... The killer could've => Chie nods, her face tense.
+^I think there's a definite connection => Yosuke sweeps a hand through the air as he speaks.
+^But if so... What's the motive => Yosuke grips his hair with both hands.
+^Why can't I be smarter => Yosuke squeezes his eyes shut, shoulders slumped.
+^Dude, why beat yourself up => Kanji sets his fork down and looks straight at Yosuke, a rough smile on his face.
+^You rescued me, too => Yukiko smiles gently at Yosuke.
+^That's true, but => Yosuke rubs his forehead, unconvinced.
+^I know! We were so close => Chie nods hard, fist clenched.
+^Huh? You knew before it happened => Kanji's eyes widen, and he sits up, mouth open.
+0:38.9 Kanji slouches in his chair, scowling.
+^Well, if we know this much => Chie grins, fist raised.
+^Don't forget, it's always possible => Yukiko speaks softly, raising a hand to her chin.
+^Or so we hope => Yosuke shrugs, eyes shut, a small smile on his face.
+^That reminds me => Chie pats the table, eyebrows raised.
+^Seriously? School, huh => Kanji droops, leaning his cheek on his fist.
+^Yo, mind if I order another grilled steak => Kanji brightens, lifting his plate and pointing to it with his fork.
+^Well, let's get going => Chie smiles and half rises from her chair.
+^Huh? What's up => Kanji looks around the table, puzzled, fork frozen.
+^None of it => Yukiko sits straight and folds her hands, her smile polite and firm.
+@Whaaat => The light dies away to black.

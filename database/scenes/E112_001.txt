@@ -1,0 +1,16 @@
+# E112_001 (0:30): the Yasogami Front Gate, April 12 after school; a boy asks Yukiko out, then Yosuke teases her.
+0:00.2 The Front Gate again, dry under a cloudy sky; students in black walk among the gateposts.
+^You're Yuki, right => A boy in a dark blazer, white shirt and green tie stands by the gatepost facing Yukiko: parted black hair, a pale thin face, a small mole beside one eye.
+@You're Yuki, right => {player} and Chie stand beside Yukiko; Yukiko turns toward the boy, startled, a question mark over her head.
+^What's up with him => Two boys with black bags stand off to the left, watching.
+^Um, s-so => The boy shifts on his feet and holds out both open hands toward Yukiko.
+@Fine! => The boy storms off past the gatepost.
+^Yo, Yukiko-san => Yosuke wheels a yellow bicycle up behind the three, headphones round his neck, a sly grin on his face.
+^Whoa, you serious => Yosuke winks at her with a broad grin and flicks a hand.
+^That'll teach me => His grin sags and he looks away, a bead of sweat at his temple.
+^U-Um, I'm sorry => Yukiko bows her head, hands clasped at her bag.
+0:20.2 Yosuke wheels his bicycle off along the road.
+^C'mon, let's go => Students near the gate glance over at them.
+0:23.0 Chie strides off along the road, away from the gate.
+0:25.6 Yukiko hurries after her with small, quick steps, and {player} walks after.
+0:28.0 The two cross the gray road as the screen fades to black.

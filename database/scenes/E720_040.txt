@@ -1,0 +1,16 @@
+# E720_040 (0:21): the day care's play yard; rank 4; Eri speaks of fate and of wanting to go back to the city.
+0:00.3 The day care's play yard.
+^Who wants to play ninja => Children run and stand about {player} in the yard; a boy in a dark blue top, Yuuta, raises one arm.
+^I don't wanna play ninja => A girl in a pink top frowns and tugs at her sleeve.
+^Once again, the children tug => Children pull at {player}'s apron from every side.
+0:07.0 Eri has come to the yard; Yuuta stands beside {player}.
+^Where do you want to eat dinner => Eri smiles, her eyes closed.
+0:10.8 Yuuta runs off across the yard.
+^I even left in the middle of a show => A gray swirl floats above Eri's head.
+^So, my maternal instinct => Her eyelids droop as she speaks.
+^Amazing, isn't it => Yellow sparkles drift above Eri; her eyes close in a beaming smile.
+^Plus, there's Yuu-kun => White burst marks flash above {player}'s head; Eri's eyelids droop.
+^...I really tell you => White burst marks flash above {player}'s head.
+^...Thank you, Mister => Eri smiles with her eyes closed.
+^Oh my, look at the time => Eri's eyes widen and her lips part.
+^The two left abruptly => Black fills the screen.

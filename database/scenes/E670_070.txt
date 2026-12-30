@@ -1,0 +1,23 @@
+# E670_070 (0:28): Croco Fur; Ai makes {player} pick clothes, calls him her boyfriend to the saleswoman and buys everything; rank 7.
+^Okina Station, Croco-Fur => Croco Fur, inside. {player} stands by the heart-shaped rug, and Ai beside him.
+0:04.0 Ai sits down on a purple stool by the dark table, hands on her knees.
+^Hey, why don't you pick out some clothes => Ai looks up at {player} with a bright, expectant smile.
+@Yeah... I look best in cute outfits => Ai nods and smiles, pleased.
+0:09.3 {player} stands alone on the rug, glancing around the shop.
+^Ooh, Ai-chan. Long time no see => The saleswoman walks in from the right and stops in front of {player}, hands on her hips.
+^Oh, you brought your boyfriend along => She tilts her head and grins, one hand lifted.
+^Yeah, that's right, my boyfriend => Ai stays on her stool and grins up at {player}.
+^Ooh, I'm so jealous => The saleswoman clasps her hands together, beaming.
+^Well, I've got some stylish new stuff => Small yellow sparkles pop above the saleswoman's head.
+^I'll take it. All of them => Ai waves her hand airily, her chin lifted.
+0:14.9 Now Ai and {player} stand by the blue shoe rack.
+^Shall I have them carried out for you => The saleswoman leans on the counter and smiles.
+^No, it's fine. My boyfriend will take care of them => Ai lifts her chin, pleased with herself.
+0:18.4 The saleswoman steps away; Ai and {player} wait by the rack.
+^Do you think I'm pretty => Ai turns to {player}, her eyes wide, a little anxious.
+^Th-That's right. I-It's only natural => Small yellow flowers float up beside Ai's head.
+^I had fun today => Ai turns her face toward {player}, her smile stiff.
+^Social Link has reached level => A card with a blue-green figure turns in the air in a burst of yellow shards.
+^Let's go home => Ai looks aside, her cheeks flushed.
+0:24.8 Ai and {player} walk off together, away from the counter.
+0:26.6 The screen fades to black.

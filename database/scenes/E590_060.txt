@@ -1,0 +1,30 @@
+# E590_060: Souzai Daigaku (known, E530_020), Chie's Social Link rank 6; a police officer warns about bullies.
+^Souzai Daigaku => Souzai Daigaku's counter.
+^You finished today's training => {player} and Chie stand side by side at the counter.
+^Have you had the steak => Chie turns to {player}, grinning, one hand raised as if holding a skewer.
+^might not even be cow meat => Chie's grin drops and she stares at the counter, eyes wide.
+^Just kidding => Chie laughs, then pulls a queasy face and rubs her stomach.
+0:01.4 A police officer in a navy uniform walks in from the right.
+^The police are here => Chie freezes with her back stiff and her eyes darting sideways.
+^Excuse me => The officer stops beside Chie and turns to face her.
+^I haven't eaten any => Chie waves both hands in front of her, flustered.
+^group of teenagers bullying => The officer stands with his hands at his sides, speaking sternly.
+^...Bullying => Chie blinks, her mouth open in surprise.
+^Extortion, if you will => The officer looks from Chie to {player} as he speaks.
+^no one in particular => Chie shakes her head quickly.
+^you two be careful => The officer nods and turns away.
+0:08.0 The officer walks off to the right and out of sight; Chie watches him go, shoulders sinking.
+^glad it wasn't the meat => Chie lets out a relieved breath and presses a hand to her chest.
+^But still, bullying => Chie's brows draw together and she clenches a fist.
+^What cowards => Chie shakes her fist in front of her, glaring.
+^It's so cruel => Chie's face is scrunched in anger and a red anger mark flashes at her temple.
+^grab 'em and make them apologize => Chie thrusts a fist forward, eyes fierce, and looks straight at {player}.
+^I knew you'd say that => Chie beams, her fists lifting in delight.
+^Mowing down villains => Chie lifts her eyes to the sky, dreamy and proud, hands clasped.
+^Ooh, yeah => Yellow sparkles burst around Chie's head as she grins and bounces on her toes.
+^kun, leave it to me => Chie thumps her chest with one fist and gives {player} a confident nod.
+0:14.5 Chie's grin shrinks; she shifts her weight and looks down at her shoes.
+^Though I'd feel better => Chie glances at {player} sidelong, a hint of pink in her cheeks.
+^kinda happy => Chie scratches her cheek and looks away, flushing.
+^Alright, first => Chie pumps a fist and swings toward the counter, smiling.
+^Don't think. Feel => Chie taps her chin, tilting her head as she thinks it over.

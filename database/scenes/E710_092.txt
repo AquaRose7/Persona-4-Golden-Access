@@ -1,0 +1,7 @@
+# E710_092 (0:10): the Samegawa flood plain road after school; {player} and Ayane walk under one umbrella; Social Link rank 9, a variant.
+^The two of you walked to the flood plain => The Samegawa flood plain road. {player} and Ayane walk side by side under one pale umbrella.
+0:02.0 They keep step close together along the road, the umbrella held above them.
+0:05.0 {player} and Ayane stop on the road, standing very close under the umbrella.
+^Oh, Senpai, your shoulders are all wet => Ayane looks up at {player}, smiling with her eyes shut, her cheeks glowing red.
+^Thank you => Ayane keeps smiling with her eyes closed, her cheeks bright red.
+^You stopped by a few places with Ayane => Black fills the screen.

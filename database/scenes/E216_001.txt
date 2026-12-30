@@ -1,0 +1,6 @@
+# E216_001 (0:13): the Dojima living room, May 18 evening; dinner.
+0:00.3 Dojima and Nanako cross the dim living room to the low table.
+0:03.6 The three eat, chopsticks moving among the bowls and dishes, Nanako bent over her rice.
+^Some people have seen you => Dojima looks across the table, chopsticks raised, his face serious.
+^sigh => Dojima frowns and looks away.
+^Are you fighting again => Nanako looks up from her bowl, her small face worried.

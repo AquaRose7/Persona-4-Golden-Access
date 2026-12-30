@@ -1,0 +1,6 @@
+# E885_501 (0:07.7): the Samegawa flood plain road, April 20 early morning; Yosuke catches up with {player}.
+0:00.5 The Samegawa flood plain road again, with its gray diamond-patterned wall; a girl in a dark jacket and plaid skirt pedals a red bicycle past.
+0:01.3 Students in black uniforms walk the path; a small old woman in black with pale lavender hair stoops by the wall over a gray cat.
+^Yo, => Yosuke, an orange bag on his back, catches up and walks beside {player}.
+^Hey, I wanted to ask you => Yosuke turns toward {player} as he talks, one eyebrow raised, still walking.
+@Yukiko-san has it way worse => They walk on side by side as the screen fades, while a black-haired student hurries past behind them.

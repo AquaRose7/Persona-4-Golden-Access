@@ -1,0 +1,12 @@
+# E164_001 (0:19): the Food Court, April 17 daytime in sunshine; Yosuke shows off two blades and a policeman steps in.
+0:00.2 The Food Court in bright sun: white tables and chairs on reddish tiles under blue awnings; {player} sits at one.
+^I found some stuff => Yosuke now wears a white jacket with a fur-trimmed collar over an orange top, and a school bag.
+^Take a look at these => He pulls out a long, thin sword and a short, broad blade, grinning.
+^Ahh, you've got discerning taste => Yosuke winks, the long blade pointing up past his shoulder.
+^Kinda like this => He strikes mock fighting poses, a blade in each fist, arms wide, then crouching low.
+0:05.8 Yosuke hops and slashes the air between the tables as {player} watches.
+0:08.6 A policeman in a navy cap strides up.
+^Huh...? Ohhh crap => Yosuke freezes, eyes wide, a blue sweat drop flying from his temple.
+^Put the weapons down now => The policeman plants his feet and points a stiff finger.
+^B-But... This isn't => Yosuke flinches back, a yellow alarm mark flashing over his head.
+0:15.3 Two policemen close in and grab Yosuke's arm.

@@ -1,0 +1,7 @@
+# E455_504 (0:07): the Velvet Room; Marie is back at her old place, and Margaret hands her role back.
+0:00.8 The Velvet Room, glowing blue again.
+^Marie has returned => Igor sits at the round table; Marie stands at the left by the bar; Margaret sits at the right.
+^Geez... => A small gray puff floats beside Marie.
+^I have returned the role => Margaret lifts a hand, fingers curled.
+0:05.6 The screen fades to black.
+^Um... I'm glad that you came => Marie looks aside with a soft, bashful face.

@@ -1,0 +1,5 @@
+# E865_542 (0:08): a hot spring; an outing, then a talk about the future.
+0:00.3 An open-air hot spring: milky white water among big brown rocks, a wooden lattice fence and a stone lantern behind.
+^You came here with => {player} soaks in the water up to his shoulders.
+^Oh yeah! This is awesome => Kanji soaks in the water beside {player}, his shoulders bare above the surface.
+^The future? I hope I can make it => Small flick marks jump beside Kanji's head.

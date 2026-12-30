@@ -1,0 +1,16 @@
+# E301_001 (0:16): Class 2-2, September 15 after school, rain; the friends talk over the Midnight Channel and Kanji storms out.
+0:00.2 Class 2-2 after school, in gray rainy light from the tall windows.
+^So... About the Midnight Channel => Chie, Yukiko and Rise stand together at the back; Yosuke and {player} sit at desks in front, and Kanji stands apart at the left.
+^I wonder who that was => Yukiko lowers her eyes, her face troubled.
+^Yeah... => Yosuke glances away, uneasy.
+^Huh...? What's up => Kanji looks round at them, blank-faced.
+^That's--! I ain't hung up on it => A red anger mark flashes over Kanji's head; he scowls and clenches his fists.
+^Tch... I got stuff to do => Kanji turns away with a scowl.
+0:07.0 Kanji stalks out past the desks, leaving the others.
+^Stop bringing that up => Chie frowns at Yosuke, scolding him.
+^Ooh, what? What? => Rise leans in, eyes bright with curiosity.
+^Is it me, or does the town => Yukiko speaks with a worried look.
+^It's like... they're all afraid => Yukiko's eyes close and her head dips.
+^Oh... Sorry => Yukiko looks up with a small, apologetic start.
+^It's gonna rain again tonight => Yosuke turns his head toward the windows.
+0:14.3 The screen closes to black in a shrinking circle on the quiet classroom.

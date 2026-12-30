@@ -25,7 +25,9 @@ namespace p4g64.accessibility.Components;
 /// </summary>
 internal unsafe class InternetDialog : IDisposable
 {
-    private static readonly string[] Options = { "Yes", "No" };
+    /// <summary>The button under the cursor as the game draws it in its language (pictures: screen_words dialog.yes / dialog.no —
+    /// they were English in every language before 12-29).</summary>
+    private static string Option(int cursor) => ModWords.WithPlace(cursor == 0 ? ScreenWords.Get("dialog.yes", "Yes") : ScreenWords.Get("dialog.no", "No"), cursor + 1, 2);   // its place at the end (12-30)
 
     private IHook<RenderDelegate>? _hook;
     private int _lastCursor = -1;
@@ -33,6 +35,9 @@ internal unsafe class InternetDialog : IDisposable
     private readonly Dictionary<int, long> _keySeen = new();     // message index → last render tick
     private readonly HashSet<int> _announced = new();            // boxes already handled this popup run
     private long _lastRenderTick;
+    private static long _lastRenderStatic;
+    /// <summary>When a Yes/No box last drew (TickCount64): TitleMenu keeps quiet under one and re-reads its row after.</summary>
+    internal static long LastRenderTick => Volatile.Read(ref _lastRenderStatic);
 
     private bool _running = true;
     private readonly Thread _pollThread;
@@ -66,6 +71,7 @@ internal unsafe class InternetDialog : IDisposable
         _hook!.OriginalFunction(param1, param2, param3, pDialog);
 
         _lastRenderTick = Environment.TickCount64;
+        Volatile.Write(ref _lastRenderStatic, _lastRenderTick);
 
         if (pDialog == null) return;
 
@@ -89,7 +95,7 @@ internal unsafe class InternetDialog : IDisposable
             _announced.Clear();
             _announced.Add(msgKey);
             var msg = ReadMessage((nint)pDialog);
-            Speech.Say(string.IsNullOrEmpty(msg) ? Options[cursor] : $"{msg}. {Options[cursor]}", true);
+            Speech.Say(string.IsNullOrEmpty(msg) ? Option(cursor) : $"{msg}. {Option(cursor)}", true);
             return;
         }
 
@@ -105,14 +111,14 @@ internal unsafe class InternetDialog : IDisposable
             if (msg.Length == 0 || (msg.IndexOf('?') < 0 && msg.IndexOf('？') < 0)) return;
             _curKey = msgKey;
             _lastCursor = cursor;
-            Speech.Say($"{msg}. {Options[cursor]}", true);
+            Speech.Say($"{msg}. {Option(cursor)}", true);
             return;
         }
 
         if (cursor == _lastCursor) return;
         _lastCursor = cursor;
 
-        Speech.Say(Options[cursor], interrupt: true);
+        Speech.Say(Option(cursor), interrupt: true);
     }
 
     // The dialog's message is selected by an index at pDialog+0x0C into the

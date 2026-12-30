@@ -1,0 +1,24 @@
+# E560_050 (0:40): the Dojima living room, then the kitchen, any day in the evening; Dojima's rank 5 scene, a search for an old article, Nanako falls ill, Dojima comes home in a black mood.
+0:00.4 The Dojima living room.
+^It seems Dojima is looking => Dojima sits at the table, bent over a mess of papers; {player} stands at its other side.
+^Those damn kids => Dojima scowls and pushes the papers about.
+^I wasn't talking about you => Dojima glances up at {player}, apologetic.
+^No... Well, yeah => Dojima's eyes slide away from {player}.
+^There's a certain case => Dojima's face hardens as he stares down at the table.
+^But I can't give up => His jaw sets and his eyes burn.
+0:12.0 A yellow exclamation mark pops up over Dojima's head as Nanako walks in from the right.
+^Dad...? => Nanako stands near the table, her head bowed and her eyes shut.
+^My stomach hurts => Nanako's face scrunches in pain.
+^I'll call the doc => Dojima is on his feet, alarmed.
+^Who's calling at this time => Dojima whips round, scowling.
+^Is it from Ichihara-san => Dojima has a phone pressed to his ear, his eyes wide.
+^Gotta go => Dojima hurries, his face tense.
+0:24.2 Dojima rushes out of the room.
+^You gave Nanako the medicine => Black fills the screen.
+^sigh => The Dojima kitchen.
+0:29.8 {player} waits by the table.
+^Dojima has come home => Dojima stands across the table from {player}, his head low.
+^Just shut up => Dojima snaps, his face twisted in anger.
+^...Sorry => Dojima's face falls and his eyes lower.
+^How's Nanako => Dojima's frown eases into worry.
+^You said goodnight => Black fills the screen.

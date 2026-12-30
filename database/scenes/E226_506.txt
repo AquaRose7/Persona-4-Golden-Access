@@ -1,0 +1,51 @@
+# E226_506 (0:30): Class 2-2, July 25 after school; the friends plan a beach trip and getting licenses.
+0:00.3 Class 2-2 after school: Yosuke stands by {player}'s desk, Chie and Yukiko sit at their desks.
+^we're finally free => Yosuke throws an arm up, eyes shut, grinning in relief.
+0:03.0 At the back by the window, Kanji and Rise stand side by side, talking.
+^motorcycle's back => Yosuke winks and points a thumb at himself.
+0:06.0 Rise and Kanji walk over from the back of the room to the group.
+^Lucky you => Rise leans in, bright-eyed.
+^Your scooter's fixed => Kanji's eyes go wide.
+^Did something happen => Chie turns in her seat to look at Yosuke, eyebrows raised.
+^strikin' out => Kanji smirks and jerks his chin at Yosuke.
+^Yosuke's after Hanako => Chie gapes at Yosuke, mouth open.
+^back you up => Yukiko sits forward, earnest.
+^I wasn't talking about => Yosuke flings an arm out, flustered.
+^haven't been to the beach => Yukiko's gaze drifts upward, her face soft.
+^bright sun => Orange flowers drift up over Chie as she gazes dreamily into space.
+^all you can think about => A blue sweat drop slides down beside Yosuke's head as he shuts his eyes.
+^get our licenses too => Rise brightens and leans forward, eager.
+^too young => Kanji frowns, arms crossed.
+^my birthday was => Rise grins sheepishly at Kanji.
+^that's cheating => Kanji glares, jaw jutting.
+^sitting behind Senpai => A pink heart floats up beside Rise as she beams at {player}.
+^Yeah, yeah => Yosuke sighs, shaking his head, eyelids low.
+^scooter at the inn => Yukiko lifts a finger brightly.
+^We got one as a gift => Rise nods eagerly, pigtails bobbing.
+^call my manager => Rise grimaces, lips pursed.
+^A scooter, huh => An orange question mark pops up over Chie's head.
+0:14.2 Chie tilts her head, thinking.
+^This might really happen => Yellow flowers burst above Yosuke as he grins and winks.
+^What about Teddie => Kanji frowns and raises a hand.
+^pass as luggage => Yosuke tips his head, thoughtful and smug.
+^stretchin' it => Kanji squints at him, unimpressed.
+^strap on some wheels => Yosuke grins, wagging a finger.
+^snrk => Yukiko ducks her head, shoulders shaking.
+^What's so funny => Blue sweat drops pop up as Chie frowns in confusion.
+^on wheels => Yukiko laughs, eyes squeezed shut.
+0:18.0 Yukiko laughs on while Chie and Kanji stare at her.
+^made up my mind => Rise pumps a fist.
+^The beach, huh => Orange flowers float up as Rise gazes upward, smiling.
+^Oh my gosh => Yosuke's eyes go round.
+^Risette herself => He stares at Rise, awestruck.
+^not talk about her => Chie glares at him.
+^who are you looking forward => Rise leans toward {player}, smiling sweetly.
+^Thanks! Don't worry => Rise blushes pink, flowers drifting up beside her.
+^looks like we're set => Yosuke turns to Yukiko and Chie, one hand raised.
+^let's do this => White burst marks flash beside Chie as she pumps a fist.
+^Rise: Yeah! => Rise throws one arm in the air.
+^O-Oh, yeah => Yukiko starts, then raises a hand a beat late.
+0:28.8 The classroom fades to black.
+^M-Me!? => An orange exclamation-and-question mark pops up over Chie's head; her eyes are wide.
+^Y-You really shouldn't => Yukiko's cheeks flush pink and she looks flustered.
+^Hold it right there => Yosuke thrusts a hand out toward Kanji.

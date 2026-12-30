@@ -1,0 +1,17 @@
+# E680_060 (0:10): the Nakajima home study; English tutoring, Shu talks of the school fair and his mother; Social Link rank 6.
+^You tutored Shu => The Nakajima study. Shu writes at the desk; {player} stands beside his chair.
+^I need to make this sentence => Shu holds his pencil over a page and mutters, eyes fixed on it.
+0:02.0 {player} and Shu sit across the low table.
+^People who grow up speaking => Shu looks up at {player} and tilts his head.
+^That's funny => Shu shrugs, his hands open.
+^There's going to be a fair => Shu rests an arm on the table and sighs.
+@A major one => Shu's mouth sets in a flat line.
+@They're all stupid => Shu stares at the table, arms folded.
+@You used to think that before => Shu tilts his head, curious, his eyes on {player}.
+^School's like that all day => Shu's face crumples and his gaze drops.
+^But I'm => His voice trails off; he lowers his eyes, his shoulders sinking.
+^You only come here because => Shu glances at {player}, then away.
+@Yeah, I thought as much => Shu looks down, his face sad.
+^Up until now, all I ever did => Shu looks up and speaks softly, his eyes on {player}.
+^The Tutored Student Social Link => Shu stays seated, looking at {player}.
+^there's something I still don't really understand => Shu pulls his notebook closer and holds {player}'s gaze.

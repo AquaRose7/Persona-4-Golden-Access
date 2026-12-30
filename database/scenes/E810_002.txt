@@ -1,0 +1,5 @@
+# E810_002 (0:05): {player}'s room, any day; Kou calls and invites him to hang out, he says yes.
+0:00.3 {player} stands in his room.
+^Um, hey, this is Kou => {player} holds a phone to his ear and listens, standing by the shelf.
+^Sweet! Don't forget, okay => Kou's face on the screen: a wide, easy grin.
+@You made plans to go out => Black closes in a shrinking circle round {player}.

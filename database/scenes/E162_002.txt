@@ -1,0 +1,5 @@
+# E162_002 (0:11): April 16 midnight, {player}'s room at night, rain.
+0:01.0 {player}'s room at night: he stands barefoot at the curtained window beside the orange door, one hand at the curtain.
+0:04.0 {player} turns from the window and walks across the carpet.
+0:06.5 Behind him now, he crosses toward the old TV.
+0:08.6 He stops before the dark TV, looking at it.

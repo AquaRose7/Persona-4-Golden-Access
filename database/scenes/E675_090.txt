@@ -1,0 +1,14 @@
+# E675_090 (0:30): the school shoe-locker hall, after school; a senior threatens Ai, {player} steps in and Ai is hit; rank 9 (variant).
+^Yasogami High shoe lockers => The ground-floor shoe-locker hall.
+0:00.8 Ai walks along the black lockers; at the foot of the stairs stands a senior with short reddish-brown hair.
+^Someone else has approached Ai => He wears the Yasogami uniform buttoned to the neck. A yellow exclamation mark flashes over his head as {player} walks in from beyond the stairs.
+^Hey, Ai-chan => The senior stands with a smirk, facing Ai. {player} stops a few steps behind him.
+^What, you gonna play hard to get now => White marks flick beside the senior's head.
+^What, are you trying to be her knight => {player} stands in front of Ai, facing the senior.
+^Ahh! => Ai darts in front of {player}, between him and the senior.
+^Y-You got what you deserve => Ai stands with her head turned aside, right in front of the senior.
+0:18.0 The senior walks off past the stairs.
+^Oh well => Yellow flowers float up above Ai's head as she smiles.
+^Social Link has reached level => A card with a blue-green figure turns in the air in a burst of yellow shards.
+^Let's go somewhere close by => Ai looks up at {player}, smiling shyly.
+0:29.4 The screen fades to black.

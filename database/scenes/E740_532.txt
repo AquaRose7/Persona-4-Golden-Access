@@ -1,0 +1,17 @@
+# E740_532 (0:29): the school roof, a Social Link outing; Yosuke tells Marie about youth.
+0:02.0 Yosuke stands at the left, Marie in the middle and {player} at the right, a little apart.
+^where we hang out => Yosuke spreads one arm wide, white marks flashing above his head.
+^How does someone spend => A question mark pops up above Marie's head.
+^An e-example => Yosuke waves a hand, flustered.
+^kinda awkward => A blue sweat drop slides from Yosuke's head as he shuts his eyes.
+^Do Green and Red => Marie tilts her head, looking at Yosuke.
+^Why do you need to spend youth => A question mark floats above Marie's head.
+^it's fun => A small gray puff rises above Yosuke's head.
+^Arrrrrgh => Yosuke screws his eyes shut and waves a hand in front of him.
+^What? Let what go => A question mark pops up above Marie's head as she tilts her head.
+^end this here => Blue sweat drops fall from Yosuke's head.
+@get going => Yosuke hurries off to the left, out of sight; Marie and {player} stay where they are, Marie with her arms folded.
+0:25.0 Marie, arms still folded, walks off to the left; {player} follows.
+0:27.8 Black closes in a shrinking circle round {player}.
+^What good is that going to do => A green music note floats above {player}'s head; Marie frowns, her mouth set.
+^there's... no truth => White marks flash above {player}'s head; Marie's face stays calm and still.

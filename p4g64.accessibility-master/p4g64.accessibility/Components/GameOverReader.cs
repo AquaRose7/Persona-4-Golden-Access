@@ -31,6 +31,7 @@ internal sealed unsafe class GameOverReader
     private long _lastGlyphTick;
     private readonly System.Text.StringBuilder _line = new();
     private readonly System.Collections.Generic.HashSet<string> _spoken = new();
+    private readonly object _gate = new();   // _spoken / _line / _lineObj: hook thread + poll thread (review 6, R6-2)
 
     internal GameOverReader(IReloadedHooks hooks)
     {
@@ -51,13 +52,13 @@ internal sealed unsafe class GameOverReader
                 _active = alive;
                 if (alive && !_wasActive)
                 {
-                    _spoken.Clear(); _line.Clear(); _lineObj = -1;
+                    lock (_gate) { _spoken.Clear(); _line.Clear(); _lineObj = -1; }
                     Log("[GameOver] evtGameOver task alive — reading the monologue");
-                    Speech.Say("Game over.", true);
+                    Speech.Say(ModWords.Get("gameover", "Game over."), true);
                 }
                 else if (!alive && _wasActive)
                 {
-                    FlushLine();
+                    lock (_gate) FlushLine();
                     Log("[GameOver] task gone");
                 }
                 _wasActive = alive;
@@ -74,13 +75,16 @@ internal sealed unsafe class GameOverReader
         {
             if (!_active || p6 == 0) return ret;
             long now = Environment.TickCount64;
-            // a stale line (scroll paused / last line) flushes on the heartbeat
-            if (_line.Length > 0 && now - _lastGlyphTick > 300 && p6 == _lineObj) FlushLine();
-            if (p6 != _lineObj) { FlushLine(); _lineObj = p6; }
             string g = ReadCStr(p1, 16);
-            _line.Append(g.Length > 0 ? g : " ");
-            _lastGlyphTick = now;
-            if (_line.Length > 200) FlushLine();
+            lock (_gate)
+            {
+                // a stale line (scroll paused / last line) flushes on the heartbeat
+                if (_line.Length > 0 && now - _lastGlyphTick > 300 && p6 == _lineObj) FlushLine();
+                if (p6 != _lineObj) { FlushLine(); _lineObj = p6; }
+                _line.Append(g.Length > 0 ? g : " ");
+                _lastGlyphTick = now;
+                if (_line.Length > 200) FlushLine();
+            }
         }
         catch { /* never let a hook throw */ }
         finally { PerfDiag.End(PerfDiag.B.GameOverCap, t0); }
@@ -93,8 +97,8 @@ internal sealed unsafe class GameOverReader
         string s = _line.ToString().Trim();
         _line.Clear();
         if (s.Length < 2 || !_spoken.Add(s)) return;   // per-frame re-renders dedupe here
+        Speech.Say(s, interrupt: false);               // queue the poem in order; speak first, log after
         Log($"[GameOver] line: {s}");
-        Speech.Say(s, interrupt: false);               // queue the poem in order
     }
 
     // ── evtGameOver in the named-task registry ──────────────────────────────
@@ -118,7 +122,7 @@ internal sealed unsafe class GameOverReader
                 bool match = true;
                 for (int k = 0; k < TaskName.Length; k++)
                     if (*(byte*)(n + k) != TaskName[k]) { match = false; break; }
-                if (match && *(byte*)(n + TaskName.Length) == 0) return true;
+                if (match && IsNameEnd(*(byte*)(n + TaskName.Length))) return true;   // review 6, R6-7
                 n = *(nint*)(n + 0x50);
             }
         }

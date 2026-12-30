@@ -1,0 +1,43 @@
+# E139_001 (1:05): inside the TV, April 15 after school; Yosuke and {player} meet the round bear again and he gives his name.
+0:01.5 Yellow haze fills the TV studio again. Yosuke kneels on the floor, hunched over.
+0:03.8 {player} stands calmly beside him.
+^Is this => Yosuke is back on his feet, arms folded, glancing around at the haze.
+0:07.0 Far off in the haze, a small round shape waddles toward them.
+0:09.6 The round bear stops, a startled mark above it.
+^This is the second time => The bear scowls, its brows drawn down.
+^What're you talking about => Yosuke flings up a hand, frowning at the bear.
+^H-Hey... What do you think => Yosuke turns toward {player}, one hand held out.
+^Let's assume => Yosuke gestures toward the bear with an open hand, frowning.
+^Yeah, whatever => Yosuke waves a hand at the bear.
+^Whaaaaat => Question and exclamation marks flash above Yosuke and {player}; the bear has turned its back to them.
+^See! So it is you guys => The bear stomps a small circle in front of them.
+^A dead body? Whenever => A question mark pops above the bear's head.
+^I've told you and told you => Yosuke leans toward the bear, his arm swinging out.
+^What...? Man => Yosuke flaps a hand, a blue drop of sweat beside his head.
+^Uh... I'm asking => Yosuke holds out one hand, palm up.
+^I don't get it => A question mark pops above the bear's head.
+0:26.9 Yosuke grabs the bear around its middle.
+0:28.9 He wrenches its head off.
+0:33.0 The red body stands hollow; its white head lies on the floor.
+0:36.2 It picks the head up and puts it back on.
+^I just live here => The bear's eyes droop half shut.
+^Y-You little => Yosuke bends forward, blue sweat drops flying from his head.
+^This can't keep going on => A gray cloud puffs up beside the bear.
+^Waaah => The bear's head sinks, its eyes drooping.
+^Geez, this thing's => Yosuke shuts his eyes and grimaces, a gray cloud over his head.
+@Hey, what should we do => Yosuke gestures toward {player}.
+^Th-Thank you => The bear's eyes curl into happy arcs as it bobs, small marks flashing by its head.
+^Damn bear => Yosuke waves a hand at the bear, a gray cloud above his head.
+^groan => A blue drop slides down beside Yosuke's head.
+^You mean Saki-senpai => A question mark and an exclamation mark flash above Yosuke.
+0:47.8 Teddie bustles up to Yosuke and puts something small in his hand.
+0:50.0 Yosuke holds up the glasses, puzzled.
+^As you put on the glasses => The yellow fog is gone: a red-and-blue checkered stage floor spreads under dark steel scaffolds, with Yosuke and {player} standing startled, marks above their heads.
+^The difference is like night and day => Thin-rimmed glasses now sit on Yosuke's face as he stares around.
+^What happened to relying => Yosuke throws a hand toward Teddie, glaring.
+^N-Noooo => {player} reaches out to Teddie, who wobbles and topples over.
+^N-Noooo => Teddie lies sprawled on his back; blue sweat drops hang by both boys' heads.
+^Ugh, this is so lame => A gray cloud floats above Yosuke's head.
+^Anyways, at least now => Yosuke swings an arm out and turns away.
+^Waaaait => {player} strides away across the checkered floor, Yosuke following.
+1:02.9 Black closes in until only a small circle shows Teddie.

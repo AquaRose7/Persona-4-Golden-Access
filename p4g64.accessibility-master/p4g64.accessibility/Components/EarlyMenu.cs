@@ -74,7 +74,7 @@ internal unsafe class EarlyMenu : IDisposable
         if (obj == _lastObj && row == _lastRow) return;
         _lastObj = obj; _lastRow = row;
         Log($"[EarlyMenu] System row={row} id={id} -> {SystemName(id)}");
-        Speech.Say(SystemName(id), true);
+        Speech.Say(ModWords.WithPlace(SystemName(id), row + 1, count), true);   // its place (12-30)
     }
 
     // Same id→label table the camp System menu uses (PlayerMenu.SystemOptionName).
@@ -87,7 +87,7 @@ internal unsafe class EarlyMenu : IDisposable
         5 => "Load Data",
         6 => "Return to Title",
         7 => "End Game",
-        _ => $"Option {id}"
+        _ => ModWords.Fill("num.option", "Option {n}", ("n", id))
     };
 
     [DllImport("kernel32.dll")]

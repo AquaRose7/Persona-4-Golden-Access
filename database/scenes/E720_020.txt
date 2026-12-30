@@ -1,0 +1,14 @@
+# E720_020 (0:20): the day care's play yard; rank 2; Eri speaks of Yuuta, then other mothers arrive.
+0:00.3 The day care's play yard.
+^Mister, let's arm-wrestle => The boy in the dark blue top, Yuuta, stands facing {player}, who wears his apron.
+^Once again, the children tug => Children run about {player} and pull at his apron.
+0:06.2 Eri walks in from the left across the grass.
+^Oh, it's you => Eri stops before Yuuta and {player}; {player} has a hand on his hip.
+0:09.6 Yuuta has gone from the yard. Eri stands at its edge, facing the shelter.
+^When you become a father => White burst marks flash above {player}'s head.
+^Like those fathers in TV dramas => Eri's eyes lower and her mouth turns down.
+^It's so tiring => She breathes out with her eyes half closed.
+^I didn't like coming here => Her eyes close in a faint smile.
+^Ah... Are you Yuuta-kun's mother => Two women with brown hair stand at the left, one in a pale green top and one in pink, exclamation marks flashing above their heads.
+^Yes, of course => Eri faces the two women, a hand raised near her cheek.
+^You finished your job => Black fills the screen.

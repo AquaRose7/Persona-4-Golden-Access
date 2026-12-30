@@ -1,0 +1,41 @@
+# E317_501 (0:45): the school music room, October 8 after school; the friends pick instruments for a band.
+0:00.2 A school music room, long and cluttered, with tall windows on the right hung with green curtains edged in yellow.
+^So, what're we going to do => Rows of wooden chairs and black music stands fill the back, under green plaster walls pinned with notices and four framed portraits of composers.
+^So, what're we going to do => A dark cello leans against the back wall. The floor is a dark red and brown checkered carpet, scuffed and worn.
+^So, what're we going to do => Instruments crowd the middle: a silver drum kit, two orange conga drums, cymbals, a red keyboard and a tall gong in a wooden frame.
+^So, what're we going to do => On a table, guitars and a trumpet lie among sheets of music. In front, Teddie's round dark blue back fills the corner.
+^So, what're we going to do => Chie, Yosuke, Yukiko, Rise, Kanji, Naoto and {player} stand about among the instruments.
+^...What is that => Kanji glares at the gong, brows low.
+^I thought Chie might want => Yukiko smiles, head tilted.
+^Um, I don't think that's going => A blue sweat drop slides down beside Chie's head.
+0:04.2 Teddie waddles toward Yosuke, round arms out.
+0:08.0 A question mark floats over Yosuke, who now holds two small round shakers, one in each hand.
+^All right... Persona => Yosuke jabs one shaker high above his head.
+0:11.5 Yosuke lowers the shakers, shoulders drooping.
+0:14.5 Yukiko lifts a flat, round instrument beside her face and waves it like a fan.
+^Ahaha! Look, look => Yukiko laughs with her eyes shut, head tilted to one side.
+^I think she's convinced => Chie watches her with a flat, tired look.
+^Come on, we need stuff => Yosuke waves a hand at the pile of instruments, one brow raised.
+^Hey, I'll play the guitar => Yosuke winks and points at himself.
+^Wait... Do you already know => An orange question mark pops up over Yosuke's head.
+^Well then, since you two => Rise smiles brightly, her eyes on Kanji.
+^Hey, hey! Why don't I get => An exclamation mark and a question mark burst over Kanji's head as he snarls.
+^I think you'd be good => Yosuke grins and winks.
+^Heh heh... Then I will take over => Teddie puffs out his chest, eyes narrowed in a cocky scowl.
+0:21.9 Teddie waddles off toward the congas, red back turned.
+^Uh... So that leaves => Chie's face droops, unsure.
+^S-Singing => Yukiko's eyes go wide and her mouth falls open.
+^N-No can do => Chie winks nervously as blue sweat drops appear above her.
+0:24.6 Everyone shuffles about the room, picking up instruments and swapping places.
+0:29.5 The friends stand ready as a band, music stands before them.
+^Ooh! Doesn't this at least look => Yosuke stands at the left with a yellow electric guitar, {player} at the right with a black bass.
+^Ooh! Doesn't this at least look => Kanji sits at the silver drums, Naoto stands at the red keyboard, Chie holds a trumpet, Yukiko a saxophone.
+^Ooh! Doesn't this at least look => Yosuke winks, a hand on his guitar.
+^Yeah, I don't think it looks bad => Rise smiles, nodding, clearly pleased.
+0:35.5 Chie raises her trumpet and Yukiko her saxophone to their lips.
+^...It's not doing anything => Yukiko lowers her gaze, a small frown on her brow.
+^Is this thing broken => A question mark floats over Chie, who frowns at her trumpet.
+^That's how it is for everyone => Rise smiles at them, warm and encouraging.
+^What's with all the tadpoles => A question mark floats beside Teddie as he tilts his big head.
+^Oh yeah, I don't know how to read => Chie grins, rubbing the back of her head.
+^I guess I'm gonna have to transfer => Yosuke slumps, eyes turned away.

@@ -1,0 +1,16 @@
+# E720_030 (0:22): the day care's play yard; rank 3; Eri tells how she came to marry.
+0:00.3 The day care's play yard.
+^Huh? Yuu-kun, you don't know => Children stand in a loose crowd around {player}; Yuuta, in the dark blue top, is among them.
+^I dare you to say that again => A red anger mark pops above Yuuta's head.
+^Yuu-kun's gonna get us => The children scatter, running off in all directions.
+^Once again, the children tug => Children pull at {player}'s apron as they dart around him.
+^Yuu-kun, let's go home => Eri stands at the left of the deck; Yuuta stands beside {player}.
+^Akio, we're going home => A man in dark clothes stands at the left edge of the yard.
+0:10.0 The man has left the yard. Eri, {player} and Yuuta remain by the shelter.
+0:14.6 Yuuta runs off, leaving Eri and {player} alone on the deck.
+^I guess he wants to see his father => Eri's eyelids droop and her gaze lowers.
+^I'm just a stranger => She smiles wryly, her eyes closed.
+^He's so inconsiderate => She sighs, her eyes half closed.
+^Huh...? O-Of course I do => White burst marks flash above {player}'s head; Eri's mouth falls open.
+^Oh! Don't tell my husband => She smiles with her eyes closed.
+^You finished your job => Black fills the screen.

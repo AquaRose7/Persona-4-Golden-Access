@@ -1,0 +1,15 @@
+# E186_001 (0:36): inside the TV, the studio entrance, 30 April after school; Yukiko's first visit, and Teddie's glasses.
+0:00.5 The TV studio again, in yellow haze: {player}, Yosuke, Chie and Yukiko stand in a row on the checkered stage.
+^This really is inside the TV => Yukiko stares around at the steel scaffolds and the haze, her lips parted.
+^Are you feeling better => Teddie turns his round white face to Yukiko, his black eyes wide, stubby arms at his sides.
+0:08.5 Teddie waddles off across the pale gold circle on the floor, turning his round dark blue back to them.
+^so these are what everyone's wearing => Yukiko now wears a pair of thin-framed glasses; Yosuke and Chie wear theirs too.
+^Wh-Why are you being so mean => Teddie's face scrunches into a scowl, his black eyes narrowed.
+^You dropped something => Yukiko looks down at the floor beside Teddie's feet.
+^Y-Yukiko => Yukiko now wears round glasses with spiral lenses, a fat pink nose and a black mustache attached.
+^Ohhh no you don't => Blue sweat drops fly up around {player} and Chie.
+^Here, Chie => Yukiko has her own thin glasses back on.
+0:27.5 Yukiko reaches up and settles the funny glasses on Chie's face, while {player} and Yosuke stand watching.
+^How'd it come to this => Chie, now in the spiral glasses with the pink nose and black mustache, scowls out at the others.
+^ahahahahahaha => Yukiko bends forward, eyes squeezed shut, shaking with laughter.
+^Nice work, huh => Teddie's black eyes narrow into a sulky frown.

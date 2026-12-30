@@ -1,0 +1,18 @@
+# E675_100 (0:23): the school roof, after school; Ai confesses her feelings, gives {player} a compact; rank 10, the Moon link complete (variant).
+^Yasogami High rooftop => The roof. Ai and {player} stand by the chain-link fence, a tilted solar panel beside them.
+0:01.8 Ai lets go of {player}'s arm and turns to face him.
+^I need to tell you something => Ai stands with her head low, her cheeks pink.
+^What's a guy like you doing => Teal sweat drops fly from Ai's head.
+0:04.9 Ai paces a few steps away along the fence, then turns back.
+^It's only natural that I'd fall in love => Ai cries out, her cheeks bright red.
+^Really...!? => Ai lifts one hand to her mouth, her eyes wide.
+^Remember when I asked you => Small yellow and orange stars pop above Ai's head.
+@Here... Take this => Ai holds a small round object out to {player} and puts it in his hand.
+^I've carried that thing around => Ai stands before {player} and speaks with her head tilted, smiling.
+^From now on, people like you will be my mirror => Ai raises her face to {player}, her eyes shining.
+^Social Link has reached its maximum => A card with a blue-green figure turns in the air in a burst of yellow shards.
+^Hm... Well... => Ai turns to {player}, her cheeks pink.
+@I can... more, right => Ai stands close beside {player}, smiling up at him.
+0:21.9 Black closes in a shrinking circle round the two of them.
+^Yeah, I know => Ai looks at {player} with a tired, resigned face.
+^I knew this was coming => Ai turns her back to {player} and faces the fence, her head lowered.

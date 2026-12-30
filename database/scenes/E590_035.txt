@@ -1,0 +1,15 @@
+# E590_035: the Samegawa riverbank, a variant of Chie's rank 3; a grasshopper sends Chie flailing.
+^Samegawa River => The Samegawa riverbank, the grassy slope with the bench under the tree.
+^Today's the day => Chie plants her fists on her hips and looks up, full of energy.
+^what should we start => Chie turns to {player} with a thoughtful frown, then freezes mid-sentence.
+^A grasshopper => Chie jerks away and stumbles backward, arms flapping.
+^Aaaaaah => Chie spins in a circle, clawing at her own back.
+^Get it off => Chie hunches with her hands pinned behind her neck, eyes squeezed shut.
+@You took the grasshopper => {player} sets the insect on the grass, then turns back to Chie.
+^D-Did you get it => Chie peeks over her shoulder, then slowly straightens.
+^Phewwww => Chie lets her shoulders drop and presses a hand to her chest.
+^Back in the day => Chie smiles faintly and looks off to one side.
+^Kinda funny, huh => Chie puts a hand to her cheek and laughs awkwardly at {player}.
+^Wh-What're you saying => Chie stands rigid facing {player}, her arms stiff at her sides.
+^I'm gonna get over => Chie clenches a fist, jaw set, then rubs her arms and shivers.
+^Give me your best shot => Chie jumps into a fighting stance and punches the air.

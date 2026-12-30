@@ -1,0 +1,13 @@
+# E192_001 (0:12): a narrow lane, May 6 early morning; Yosuke walks his squeaking bicycle beside {player}.
+0:00.3 A narrow lane runs between old houses with dark weathered-wood walls and low blue-gray tiled roofs, patches of grass and potted plants along their fronts.
+0:01.5 At the corner stands a metal notice board with colorful posters, a striped yellow-and-black pole beside it, and a rusty gate-like wall on the right.
+0:02.6 Gray drain grates cross the dark asphalt. A student on a red bicycle with a basket rolls past, and another walks away to the left.
+0:04.0 {player} stands by the notice board, bag at his side, watching. From the right, Yosuke rolls in on his yellow bicycle.
+^Yo! => Yosuke brakes beside {player}, one foot down, his orange bag at his hip.
+^Dammit, I just fixed => He crouches by the front wheel and gives it a frustrated look.
+^Huh? Yeah => {player} stands patient while Yosuke straightens up and glances sideways.
+^I'm sorry about the other day => Yosuke rubs the back of his neck and looks away, sheepish.
+^Yeah. Let's give it all we got => Yosuke grins and nods firmly.
+^Y'know, Chie and Yukiko => He tips his head, eyes drifting upward as he thinks.
+^school's such a chore => Yosuke slumps over the handlebars with a long sigh.
+@motorcycle license => Yosuke starts to wheel the bicycle forward as the screen fades to black.

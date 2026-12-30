@@ -1,0 +1,14 @@
+# E102_001 (0:23): the Velvet Room again, April 10, right after the name entry; Igor reads cards.
+^Hm... I see => Igor, back behind the round table, leans toward {player}, chin on his folded hands, grin wide.
+0:02.6 Igor spreads his hands over the table; a pale light glows above it as he lays out cards.
+@Do you believe => Igor raises one hand, fingers curled, while the woman in blue sits still beside him.
+0:08.4 Hunched over the table, Igor sets cards down one at a time, eyes wide.
+@The card indicating => Several small, pale cards now lie in a row on the table.
+0:11.4 Igor bends closer and turns another card over, studying it.
+0:13.9 The woman in blue sits with her head bowed, eyes closed.
+^Ah! I have neglected => Close on Igor, his grin stretching wider.
+@This is Margaret => Beside Igor, Margaret sits upright, hands on her book.
+^My name is Margaret => Close on Margaret: golden eyes, red lips, a blue headband, a high black collar over a blue coat with gold-ringed buttons.
+@My name is Margaret => Margaret lifts one hand, fingers gently curled.
+^We shall attend => Igor and Margaret sit side by side on the far sofa, Igor still grinning.
+@Until then => The cabin dims, and the screen fades to black.

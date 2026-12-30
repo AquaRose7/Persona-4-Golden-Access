@@ -1,0 +1,4 @@
+# E257_001 (0:10): {player}'s room, July 10 early morning; Chie phones.
+0:00.4 Daylight fills {player}'s room; the window beside the orange door now shows green rice fields.
+^D-D-Did you hear => {player} puts the phone to his ear.
+@Chie hung up => He lowers the phone and stands still.

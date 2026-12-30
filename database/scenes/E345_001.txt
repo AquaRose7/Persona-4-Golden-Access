@@ -1,0 +1,1 @@
+# E345_001: a black screen with narration and one voice; nothing is drawn (only the loading picture at the very start).

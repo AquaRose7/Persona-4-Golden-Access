@@ -1,0 +1,21 @@
+# E890_133 (0:16): {player}'s room, 24 December evening; Rise spends a romantic Christmas Eve with {player}.
+0:00.1 {player}'s room; Rise stands on the carpet.
+^You invited Rise => {player} sits on the left of the low orange table, Rise kneels opposite him, a cake between them.
+^Ahhh... => Rise's mouth falls open and she winces.
+^My throat is killing me => Rise frowns, her eyes sliding aside.
+^But that has nothing to do => Rise grins and gives a wink.
+^It's Christmas, and I'm with you => Rise smiles broadly, her eyes bright.
+^You bought a cake => Rise beams, her eyes closed with delight.
+^I got a present for you => Rise winks, still smiling.
+0:04.7 The screen fades to black.
+^That's one of a kind => Rise smiles proudly, chin lifted.
+^In fact, I designed and made => Rise looks up, her smile soft.
+^The shape's a little weird => Rise's cheeks flush pink and she smiles shyly.
+0:10.6 The screen fades to black, then back in.
+^Senpai, can I stay here tonight => Rise's cheeks glow pink, her eyes half lowered.
+^When you go back to your home town => Rise's smile fades, her gaze drifting down.
+^We won't be able to see => Rise's mouth turns down.
+^Maybe we'll never have => Rise's face goes still and sad.
+^That's why I want tonight => Rise smiles bashfully, cheeks pink.
+^So, please => Rise tilts her head, smiling hopefully.
+0:14.9 The screen fades to black.

@@ -1,0 +1,6 @@
+# E460_002 (0:08): the flood plain road, May 7 early morning, rain; two girls talk about midterms on the way to school.
+0:00.4 Rain falls on the flood plain road, a tall gray stone bank patterned in diamonds behind it.
+0:01.4 Students in black walk under umbrellas; two girls side by side, one under red.
+^All this rain => One girl carries a white shoulder bag under a clear umbrella; the other, under red, holds a dark brown case.
+^Oh, don't worry about it => The girl in red turns her head to the other, calm.
+@Talented people really are => The two keep walking along the wet road as the screen fades to black.

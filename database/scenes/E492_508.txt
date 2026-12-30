@@ -1,0 +1,4 @@
+# E492_508 (0:03): {player}'s room, 10 January early morning; Teddie sends {player} off to school.
+0:00.8 {player}'s room again: white light of snow fills the window beside the orange door. Teddie stands next to {player}.
+^Sensei, I think you're okay now => Teddie flings one arm up with a bright grin.
+^Take care => Teddie waves cheerfully, beaming.

@@ -1,0 +1,21 @@
+# E451_500 (0:56): 12 February, inside the TV; Margaret brings the friends to a snowy, hazy place and leaves a TV behind.
+0:00.4 Snow covers the ground under a pale, hazy light. Huge bear-shaped statues of rust-red and dark stone crowd around, snow on their backs.
+0:01.3 Tall thin bamboo-like poles, orange and green, rise between the statues. Far back, a wide flight of stone steps climbs into the haze.
+^Excuse me => Yosuke, Naoto, Yukiko, Kanji, Rise, Chie, {player} and Teddie stand bunched at the left in their ski clothes, facing Margaret, who stands with her back half turned to them.
+@Please forgive => Margaret turns toward them, one hand lifted at her chest, calm.
+@Whoa... She's beautiful => Yosuke gapes, eyes wide, a yellow mark over the group.
+@I am a helper => Her eyes close for a moment, her hand lifted gently.
+@Can we trust her => Chie glances sideways at the others, hands pressed in her pockets.
+@I promised to take you => Her hand rises again as she speaks.
+@closed realm => The woman sweeps a hand over the statues and the snow.
+@Everyone is worried => Margaret stands with her back to them as they look at {player}.
+@Emmy-chan has amnesia => Teddie's big round face looms, mouth sagging, eyes half closed.
+@Don't tell me => Rise's hand flies to her chest, her face stricken.
+@Please, treasure => Margaret stands with her back to the group, looking away across the snow.
+@H-Hey! Wait => Margaret is gone. A small old TV on thin legs glows dim green in the snow.
+0:43.4 The others rush over and crowd round it, Kanji in front.
+0:48.6 They stand in a tight huddle by the glowing TV, heads together, Teddie's round head above them.
+0:54.0 The view shrinks to a small circle on the huddled friends and the TV, then goes black.
+^Sweetheart!? => Orange exclamation and question marks flare over the friends' heads.
+^What type of friend => Blue drops of sweat bead above the friends' heads as they stare at {player}.
+^What are you talking about => Yosuke snaps, brows drawn together, his mouth wide open.

@@ -1,0 +1,31 @@
+# E285_502 (1:47): a beach, 23 August daytime; the friends in swimwear, Kanji's trouble, Teddie's grab.
+0:00.4 A sandy beach under a bright blue sky with white clouds, backed by a weathered stone sea wall of square sunken panels.
+0:02.6 Wide concrete steps climb the wall at both ends; above it, a railing, red banners with white Japanese lettering and a vending machine.
+^You know => Spiky gray concrete wave-breakers lie on the sand, with an old boat, driftwood and scraps of litter.
+^You know => {player}, Yosuke and Teddie stand on the sand in swim trunks. Teddie, bare-chested, wears blue-and-white striped shorts and an orange-and-white float ring at his waist.
+^We're at the ocean => Yosuke raises one hand, wide-eyed, while {player} stands with his arms folded.
+0:07.2 Yosuke crosses his arms and stares ahead, tense.
+0:11.1 Chie, Yukiko and Rise walk up. Rise wears an orange flowered bikini, her pigtails bouncing.
+^Dude, that's just insane => Yosuke stares at Rise, eyes wide.
+^were you checking me out => Rise tilts her head and smiles at Yosuke, teasing.
+^Like that'd ever happen => A gray puff of sweat appears beside Chie's head.
+0:22.0 Kanji strolls up from the right in plain black swim briefs, bare-chested, arms stiff at his sides.
+0:25.0 Blue sweat drops spray above the girls' heads.
+^What's what => Kanji scowls, shoulders squared.
+@Why would that happen => A red anger mark pops up beside Rise's head.
+^I'm surprised they can get => Chie stands with her hands on her hips.
+0:33.4 Teddie races down to the waves in his ring and leaps in; Chie and Yukiko run after him through the foam.
+0:40.8 Out in the dark green water, Teddie floats in his ring while Rise sits in a pink one.
+0:43.6 Chie swims close to Rise; a white burst mark flashes beside Rise.
+0:46.4 Foam churns where someone has dived, and Teddie flails his arms in his ring.
+0:53.2 Yosuke and {player} walk along the foot of the wall, arms crossed.
+^Whoaaaaaaa => Yellow exclamation marks pop above Yosuke and {player}.
+1:04.0 Far down the shore, Kanji marches up the sand dragging Teddie by the arm.
+@Look down => Kanji hunches forward with both hands low in front of him; Teddie, doubled over, clutches at his legs.
+^wardrobe malfunction was mine => Blue sweat drops fly from Yosuke and {player}.
+1:22.8 Yosuke has gone; {player} stands alone watching Kanji and Teddie crouch on the sand.
+^Wait, that's seaweed => Yosuke is back, holding out a dark green tangle of seaweed.
+1:29.6 Kanji stands arms crossed, seaweed across his hips; Teddie lies face-down. Chie walks up, hands on hips.
+1:37.0 The girls walk away down the beach. Yosuke, {player} and Kanji stay put, Kanji's arms crossed over the seaweed.
+^Then your standards => Yosuke shuts his eyes and tilts his head; a small blue sweat drop pops beside it.
+^That's totally different => Yosuke shuts his eyes, his face scrunched.

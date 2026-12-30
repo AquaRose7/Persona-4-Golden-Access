@@ -1,0 +1,11 @@
+# E344_002 (0:33): a room in the police station, 5 November evening; {player} alone at midnight; the Midnight Channel; black.
+^Meanwhile, at a room => The police station room again, dim and silent, a black remote lying on the pale table.
+^Meanwhile, at a room => {player} sits alone at the table, with the dark door at the left and the old TV at the right.
+0:04.2 {player} sits still in the chair and does not move.
+0:09.2 {player} stands and walks slowly round the table toward the old TV on the chest of drawers.
+0:14.2 The TV flickers on, its screen glowing pale green, as {player} stands close in front of it.
+^Someone appeared => In the green glow, a small dark figure stands blurred in the static.
+@Nanako is on the Midnight Channel => {player} stands very close to the screen, his back to the room, quite still.
+^Your uncle Dojima => {player} turns from the TV and faces the table.
+0:22.0 The room goes dark.
+^Poor thing => No one is in sight; the screen stays black.

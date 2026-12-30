@@ -1,0 +1,6 @@
+# E404_001 (0:08): the Junes electronics aisle, 6 December after school; the friends compare notes on the search for Teddie.
+0:00.4 The Junes electronics aisle again: flat-screen TVs, sale posters, checkered floor. {player} and his friends stand in a loose row.
+^How did it go => Naoto faces the others at the right end of the row, back straight, blue cap level.
+^No, and no one's seen him => Yosuke, at the left end, turns toward the group with a gray scribble cloud of gloom beside his head.
+^Ooh, that annoying => Rise, at the right end, opens her mouth wide, her brows drawn together in annoyance.
+@pursue Adachi => The screen fades to black.

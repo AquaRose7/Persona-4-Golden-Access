@@ -1,0 +1,16 @@
+# E740_522 (0:32): Okina Station front, a Social Link outing; Marie asks what friends are.
+^Chie and Yukiko finished their shopping => Okina Station front: the four stand together by the hedged planter, Chie and Yukiko facing {player} and Marie.
+^Why were they only out of stuff => A small gray cloud puffs above Chie's head.
+^Why don't we all go together => White marks flash above Chie's head as she turns to the others.
+^Huh...? Me, too => A question mark pops up above Marie, who closes her eyes.
+^Er, why? Because we're friends => White marks flash above Chie's head.
+^Wait... didn't you have fun => Blue sweat drops spray from Chie's head.
+^What does it mean to become friends => A question mark floats above Marie's head.
+^There are things you can't do => White marks flash above Yukiko's head.
+^I almost forgot => A green music note floats above Chie.
+^It's a kung fu movie => A blue drop falls beside Yukiko's head as her eyes close.
+^Enough talk => Chie winks, white marks flashing above her head.
+0:16.0 Chie hurries off to the right with Yukiko behind her; {player} and Marie stay where they stand.
+^I don't get it. ...It's not like => Marie frowns, her arms folded across her front.
+0:27.0 Marie turns and walks off to the right; {player} follows.
+0:30.9 The screen fades to black.

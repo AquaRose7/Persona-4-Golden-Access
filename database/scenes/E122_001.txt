@@ -1,0 +1,11 @@
+# E122_001 (0:26): Class 2-2, April 14 after school, rain; Yosuke and Chie compare what they saw on the TV.
+^What's up with the body => Class 2-2 after school: rain-gray light in the tall windows, most desks empty.
+^What's up with the body => {player} sits reading; Yukiko sits head bowed at her desk; two girls in sailor uniforms chat at the back.
+0:02.2 Yosuke crosses the room to {player}'s desk, one hand lifted.
+@yesterday on TV => Yosuke rubs the back of his head and laughs, eyes sliding away.
+^did you hear the rumor => Chie strolls up to the desk and joins them.
+@Things are really out of hand => Yukiko picks up her bag and leaves the room, shoulders low.
+^Hey... I think that's the same person => Yosuke stands with his arms folded, brows raised; Chie leans toward him, one hand on her hip.
+@fallen asleep in front of your TV => Yosuke winks, a teasing grin on his face.
+^Hwa-taaaa => Chie strikes a kung-fu pose, one leg lifted and one arm thrust out.
+@big enough for you to fit into => Yosuke grins, spreading his hands wide to show how big.

@@ -1,0 +1,11 @@
+# E890_501 (0:06): the Dojima living room, 29 January evening; Dojima and {player} help Nanako with arithmetic.
+0:00.2 The Dojima living room again, dark at night.
+^You decide to help => {player} sits at the side of the kotatsu, Dojima at its far side, and Nanako bends over a sheet of paper at the right.
+^Subtraction, huh => Dojima turns toward the paper, a hand out above the table.
+^That's amazing, Dad => Orange and yellow flowers bloom beside Nanako, whose eyes are wide.
+^Well, yeah => Dojima smiles with a lopsided grin.
+^Oh... Well, it's still neat => Nanako smiles with her eyes shut.
+^Um, the next one is => Nanako looks up, brows lifted, white marks flicking beside her head.
+^Let me see... ten minus => Dojima narrows his eyes at the paper.
+^O-Oh, sorry => Dojima's face tightens and a gray puff drifts above his head.
+^You feel closer => Yellow musical notes float above the kotatsu.

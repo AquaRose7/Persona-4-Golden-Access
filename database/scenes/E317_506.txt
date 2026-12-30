@@ -1,0 +1,29 @@
+# E317_506 (0:33): the Junes Food Court stage, October 10 daytime; the crowd wants an encore, and the band tries to get out of it.
+^Encore => Seen from the crowd, the Junes stage is a low platform with a pink-and-white checkered floor, ringed by steel scaffolding hung with white spotlights.
+^Encore => Behind the band stands a pink diamond-patterned wall with red JUNES lettering, flanked by black panels of glossy colorful icons, silver stars and bunches of balloons.
+^Encore => Black speaker boxes sit at the stage's edge. From the left: Yosuke with a yellow guitar, Chie with a trumpet, Kanji at a white drum kit, Rise at a microphone stand.
+^Encore => Then Yukiko with a saxophone, {player} with a black bass, and Naoto at a red keyboard.
+^Encore => At the front left stands Teddie in the bear costume.
+^Th-They're askin => Kanji's eyes widen as he glances at the crowd.
+^Oh yeah => Rise's eyes drop and her face falls.
+^We only know one song => Chie winks hard, flustered.
+^There are only two things => Naoto speaks evenly, eyes cool and steady.
+^M-Maybe we can have Rise => Yosuke looks eagerly toward Rise.
+0:03.8 Below the stage the crowd stands waving, among them a boy in a white cap and a man in a green jacket.
+^I saw that guy before => Yosuke squints out over the crowd, brow knit.
+0:08.9 Teddie stomps to the stage's edge, glowing yellow, scowling.
+^Hey, Teddie => Yukiko turns toward Teddie, her mouth open.
+^Hah! => A row of yellow exclamation marks pops over the band.
+^Croooowd => Teddie launches off the stage's front edge, his red body tumbling headfirst toward the crowd.
+0:14.0 Teddie's red body sails upside down over the crowd's raised hands.
+^Stupid Teddie => Rise grimaces; a gray scribble cloud hangs beside her head.
+^why don't we all dive => Yosuke's eyes go wide, his mouth set in a nervous grin.
+^Stage dive => Yukiko's face lights up, eyes wide.
+^Don't sound so excited => Chie winks hard and scowls.
+0:19.0 Blue sweat drops pop out above the band's heads; nobody moves.
+^Then, what're we gonna do => Yosuke's brow furrows, his eyes darting.
+^If you want to do it that much => Chie glares sideways, lips pursed.
+^I'll show you what => Kanji's brows drop and his jaw sets.
+0:24.2 Kanji, Yosuke and {player} run to the stage's front edge and leap off together.
+0:27.0 The crowd has stepped back; the three land on the bare reddish-brown floor.
+^They just... dodged => Yosuke lies face-down beside his yellow guitar, {player} sits holding his bass, and Kanji sprawls near them with his boots in the air.

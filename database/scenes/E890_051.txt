@@ -1,0 +1,4 @@
+# E890_051 (0:06): {player}'s room, 21 August; the Summer Festival day.
+0:00.4 {player}'s room again, the low table before him.
+0:02.0 {player} stands by the low table, then shifts a step.
+0:04.8 Black closes in a shrinking circle round {player}.

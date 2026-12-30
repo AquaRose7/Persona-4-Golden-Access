@@ -1,0 +1,4 @@
+# E860_032 (0:07): the Dojima kitchen, cooking.
+0:00.3 The Dojima kitchen. {player} works at the counter by the sink.
+0:03.6 Blue sweat drops fly from {player}'s head.
+0:05.6 Black closes in a shrinking circle round {player}.

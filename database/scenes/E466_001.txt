@@ -1,0 +1,11 @@
+# E466_001 (0:11): {player}'s room, April 19 early morning; a phone call.
+0:00.4 {player}'s room: a small, dim room with a green tatami floor and a gray-and-black checkered carpet in the middle.
+0:01.8 A low orange wooden table stands on the carpet, and a dark blue sofa with two blue cushions sits against the wall under a window with gray curtains.
+0:03.2 An orange door with a small dark panel is at the back. {player} stands by it as a phone rings, small marks flashing above him.
+^Hello => Beside the door hangs a wall calendar, and against the right wall stands a black metal shelf stacked with records, books and a small stereo.
+^Hello => {player} lifts a phone to his ear, one hand on his hip, head slightly bowed.
+@There is one important point => {player} stands listening, phone pressed to his ear.
+^Going to save your friends => Margaret raises one hand as she speaks, her expression calm.
+?17 ^The bonds created through => Margaret raises one hand as she speaks, her expression calm.
+^Please remember that => {player} lowers his head a little, still holding the phone.
+0:07.4 {player} lowers the phone and stands alone in the room, shoulders slack, looking at the floor.

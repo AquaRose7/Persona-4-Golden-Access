@@ -1,0 +1,17 @@
+# E316_001 (0:36): a hospital corridor, October 7 after school (cloudy); the friends wait for Naoto and Teddie, then Teddie reads out the physical results.
+^Everyone underwent => A hospital corridor stretches away: pale speckled floor, white ceiling panels with strip lights, and a green exit sign hanging far down the hall.
+^Everyone underwent => At the right is a nurses' counter with a dark brown mosaic front and a wooden rail along its top, and behind it a round wall clock, a planner chart, a green shelf of binders and a potted plant.
+^Everyone underwent => At the left, a wall of tall windows with black benches beneath, and a white notice of clinic hours; farther along a dark brown door and a floor plan marked 4F above a wooden handrail.
+^Everyone underwent => Chie, Yukiko and {player} stand with their backs turned, looking down the hall.
+^That was just an ordinary => The friends stand in a loose ring on the pale floor: Yosuke with arms folded, Kanji beside him, then {player}, Yukiko, Chie and Rise.
+0:02.0 Naoto in a cap and Teddie walk up, backs turned, and stop.
+^bear-y sorry => Teddie sweeps one hand out toward the others while Naoto stands by, hands on hips.
+^She just said => A blue drop of sweat shows above Chie's head.
+0:09.1 Teddie spreads both arms wide before the group.
+0:12.6 Chie rushes at Teddie, who holds white papers high.
+0:15.0 Yellow exclamation marks burst over everyone.
+^Is this... for real => Rise's eyes go wide as she stares down at the sheet in her hand.
+0:26.3 Naoto hurries off with the papers.
+0:28.6 Chie stands by the door, hands on hips.
+0:30.4 {player} and Teddie stand alone by black benches.
+@After all that => White burst marks flick above {player}'s head.

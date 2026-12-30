@@ -1,0 +1,8 @@
+# E165_002 (0:11): a bright lobby, April 17 daytime; Chie finds {player} and Yosuke and they decide to go on.
+0:00.4 Yosuke and {player} cross a bright lobby with teal benches, a green-topped counter and a tall plant.
+^Sheesh => Chie marches in from the left, one arm thrust out, scolding them.
+^Huh? You know already => Chie leans forward, eyes wide, her anger turning to alarm.
+^What!? They think => Chie stiffens, fists tight, her face flushed.
+^Dude, don't snap => Yosuke throws up a hand, wincing, and leans away from her.
+^Weapons...? I know => Chie perks up, a sudden gleam in her eyes.
+0:09.2 Chie spins around and strides off ahead; Yosuke and {player} hurry after her as the screen fades to black.

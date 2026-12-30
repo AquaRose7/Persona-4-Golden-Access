@@ -1,0 +1,22 @@
+# E444_503 (0:59): Tatsuhime Shrine, 1 January daytime in snow; New Year's visit with Rise (one of three alternatives).
+0:00.8 Snow blankets Tatsuhime Shrine under a pale gray sky; bare trees and snow-dusted pines stand around a red wooden torii capped in white.
+^Tatsuhime Shrine => A stone-paved path, patched with snow, leads to a few dark wooden steps and a low shrine hall whose tiled roof is heaped with snow.
+^Tatsuhime Shrine => Across the hall's front hangs the straw rope with white zigzag streamers, now with small orange ornaments in rows beside it.
+^Tatsuhime Shrine => Stone fox statues and a stone lion-dog sit in the snow, and flat round stepping stones lie across the courtyard.
+^It appears => {player} waits alone on the path, his hands in his pockets, looking off to one side.
+^Senpaaaaai => Rise runs in from the left in a deep purple-blue kimono patterned with darker flowers, a pink-red sash tied in a bow at her back.
+^Senpaaaaai => Her red-brown hair is swept up in a high ponytail with blue flowers and a beaded chain pinned in it.
+0:06.3 Rise stops in front of {player} and stands facing him.
+0:12.9 They turn and walk off toward a stone lion-dog.
+^I was actually really nervous => They stop beside the lion-dog statue under bare trees, Rise facing {player}.
+@All I was thinking => Rise's cheeks flush pink.
+0:16.4 {player} and Rise cross to the hall steps.
+^What are you going to wish => The two stand together at the foot of the steps.
+0:26.3 They stand side by side before the hall, facing it.
+0:31.8 They walk back across the courtyard over the round stepping stones.
+0:34.6 They stop at a small snow-capped shrine between two stone foxes.
+0:43.6 Rise walks away from the box past a stone fox, and {player} follows.
+^I wish this shrine => Back on the path below the steps, Rise stands a few paces from {player}.
+0:56.0 {player} and Rise turn and walk off past the stone lion-dog; black closes in.
+^I decided not to go => White sparks burst above Rise's head.
+^God's acting weird => White spikes flare above Rise's head.

@@ -1,0 +1,16 @@
+# E710_101 (0:14): {player}'s room after school; Ayane gives a handmade ticket and asks to stay close; Social Link rank 10, a variant.
+^Your room => {player}'s room. {player} and Ayane stand a few steps apart.
+^I'm sorry for inviting myself over => A small burst of lines flashes by Ayane's head; her brows tilt up.
+^But I wanted to give you something => Ayane looks at {player}, her eyes wide and a little anxious.
+^H-Here it is => Ayane smiles shyly with her eyes shut, her cheeks glowing red, and holds something out.
+^D-Don't laugh, okay => Ayane keeps her eyes shut, a wobbly smile on her face.
+^That... That's proof of my determination => Ayane's eyes open wide, her brows drawn together with resolve.
+^To really make it happen, though => Ayane keeps her eyes wide and her mouth earnest.
+^And that's why => Ayane smiles with her eyes shut, her cheeks burning red.
+^Someday, I want you to be at my first concert => Ayane's smile stays, her eyes still closed.
+^So until that day comes => Ayane stands with her smile fixed, her cheeks glowing.
+^Ayane is just gazing at you => Ayane looks straight at {player} without moving.
+^It's... actually, my, uh, birthday => Ayane's eyes drop, her face flushed.
+^There's something... I want => Ayane's brows tilt up, her gaze shifting aside.
+^C-Can I come over there => Ayane's eyes close in a small, shy smile, her cheeks burning.
+^You passed a long while with Ayane => Black closes in a shrinking circle round {player} and Ayane.

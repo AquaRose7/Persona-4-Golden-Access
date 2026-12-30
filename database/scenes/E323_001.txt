@@ -1,0 +1,11 @@
+# E323_001 (0:20): Class 2-2, 22 October morning homeroom; the class votes on its Culture Festival idea.
+^It's time for homeroom => Class 2-2 again, in gray morning light, seen from the back rows. A boy and a girl in dark uniforms stand at the lectern before the blackboard.
+^It's time for homeroom => Yosuke sits a row ahead of {player}. Chie and Yukiko sit a few desks to the right.
+^You guys don't care => A gray puff of gloom rises above the boy at the lectern as he sighs.
+^Heeey, who put in => Yosuke winks over his shoulder as he teases.
+0:04.9 Heads bow over the vote sheets, pencils moving along the rows.
+0:08.3 The sheets are passed forward along the rows.
+^H-Huh? Seriously => A blue sweat drop slips beside the male class rep's head.
+^...... => Big blue sweat drops fall above Yosuke, {player} and Chie.
+^Can we really pull => A gray cloud swirls above the male class rep.
+^Oh my gosh => A gray scribble cloud swirls above Chie.

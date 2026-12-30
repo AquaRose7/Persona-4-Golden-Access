@@ -1,0 +1,35 @@
+# E730_576 (1:53): 20 March evening; the interrogation room at the police station; {player} visits Adachi on his last day.
+0:00.3 The gray police station room again. {player} waits alone at the right of the pale table, facing the gray door at the left.
+^Sorry, were you waiting => Adachi walks in through the door at the left and stops near it, looking at {player}.
+^Man, things have been so busy => Adachi stands by the desk at the left, head tilted, tired eyes on {player}.
+^Well, anyway => {player} stands at the right of the pale table, arms at his sides, facing Adachi.
+1:42.5 Adachi turns and walks away along the desk, toward the gray door.
+1:46.0 Adachi goes out through the gray door.
+1:47.6 {player} stands alone beside the pale table.
+@fog outside is thick => The screen fades to black.
+^Something tells me the killer => Adachi's smile thins; he studies {player} with narrowed, searching eyes.
+^you call yourself a detective => Adachi's eyes widen and his brows jump up, mouth open in sharp disbelief at {player}.
+0:31.2 Adachi's smile fades. He turns away from {player} and walks toward the gray door at the back.
+0:35.2 Adachi goes out through the gray door. {player} is left alone beside the pale table.
+0:37.0 The screen is black.
+0:39.7 The room lights up again.
+^Do you remember this => Adachi and {player} face each other across the pale table; a small plain white sheet of paper lies on it.
+^real killer wouldn't want => Adachi's face turns sly; his eyes narrow and his mouth curls up as he looks at {player}.
+^It's a lighter => A yellow exclamation mark flashes over {player}'s head. A small green lighter lies on the white sheet.
+^is staring at you => Adachi stands rigid, wide eyes fixed on {player}, waiting.
+^You can't bring yourself => {player} stands still, hands at his sides; the sheet stays on the table.
+^*sigh* => Adachi's shoulders sag and his tired eyes slide away from {player}.
+^Haha, just kidding => Adachi's tense stare breaks into a wide grin.
+^I'm gonna send this => Adachi turns from the table and walks toward the desk at the left.
+^Was Adachi serious => Adachi has gone. {player} stands alone beside the pale table; the white sheet still lies on it.
+1:00.2 A yellow mark flashes over Adachi; {player} bends over the table.
+1:02.0 {player} lifts the white sheet and holds it up.
+1:07.5 The screen lights: Adachi and {player} stand apart, the pale table bare.
+^You actually did it => Adachi stands with a hand pressed to his forehead, eyes wide, mouth open.
+^Aahhahahaha => Adachi doubles over, laughing with his mouth wide open, hand still at his head.
+^this little incident is covered => Adachi's laugh settles into a thin, satisfied smile. {player} stands motionless.
+1:13.5 The pale table is bare. Adachi stands at the left, {player} at the right beside the chest of drawers.
+^If you get calls from this number => Adachi holds a mobile phone to his ear, smiling.
+^You want to find the truth => Adachi stands with his hands at his sides. {player} holds a mobile phone in his raised hand.
+^Goodbye, partner => Adachi turns away, smiling, and walks toward the gray door at the left.
+^There's no turning back now => Adachi has gone. {player} stands alone beside the bare pale table.

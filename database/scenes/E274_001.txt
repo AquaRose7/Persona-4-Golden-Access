@@ -1,0 +1,19 @@
+# E274_001 (0:22): 27 July, daytime; the Junes Food Court; the team discusses the boy on the Midnight Channel.
+^Okay, Rise and Teddie => The Junes Food Court again; the friends gather at a round white table, drinks before them.
+^Okay, Rise and Teddie => {player} stands at the table with his back turned; Yosuke, Chie, Kanji and Yukiko sit around it.
+^Now, about what happened => Yosuke leans in, his face serious.
+^Yeah. Shit he said => Kanji scowls, a red anger mark flaring beside his head.
+^But when I noticed how clear => Yukiko speaks gravely, her dark eyes lowered.
+^It's just a hunch => Chie gives a small, thoughtful nod.
+^Uhhhh... So? => Kanji frowns, his brow furrowed and his head cocked.
+^Alright, let's say there's => Yosuke tilts his head and explains, eyes lowered, in a patient tone.
+^Ohhhh... So that's why => Kanji's eyes widen and his brows lift.
+^Geez, you can piss => A red anger mark flares above Yosuke's seated figure as he grimaces.
+^But I wonder what that boy => Yukiko closes her eyes briefly, a worried crease on her face.
+^Y-You don't think => Chie's eyes widen and her lips part.
+^No, I don't think that's it => Yosuke answers with a level, thoughtful frown.
+0:12.8 Rise walks up between the white tables from the back, her auburn pigtails swinging.
+^Not good. There's not enough => Rise, now standing beside the table, looks troubled.
+^I see... Wait, where's Teddie => Yosuke looks around the group, brows raised.
+^So it's all on us => Kanji looks around the table, his jaw set.
+^Well then, let's get digging => Chie smiles broadly, her eyes bright.

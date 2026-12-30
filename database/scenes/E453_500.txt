@@ -1,0 +1,36 @@
+# E453_500 (0:50): the Dojima house, after school; Teddie greets {player} at the door, Nanako comes home, a sushi dinner.
+0:01.0 The Dojima entrance hall. Teddie stands facing {player}, hands spread wide.
+^WEL! COME! HO! => Teddie flings both arms open, small orange flowers floating over his head.
+^Now now now => Teddie leans toward {player}, one hand held out, puckering his lips.
+^Gyaaaaaaah => Teddie reels back from {player}, waving both hands.
+^glomp => Teddie raises a finger, his head tilted, eyes wide.
+@Teddie's eyes are serious => A blue sweat drop slides down beside {player}'s head.
+^All right, Sensei => Teddie punches a fist in the air; orange flowers burst over his head.
+^bear hug => Teddie and {player} stand pressed together in a hug.
+^What the hell are you two => At the back, Dojima stands in a doorway, a blue sweat drop beside his head.
+0:18.0 Teddie and {player} still hold their hug, as Dojima stares.
+0:24.0 {player} turns toward the doorway, Teddie still beside him.
+^Big bro! => Nanako steps in beside Dojima, her eyes squeezed shut in a smile.
+^Nana-chan! You're all better => Orange flowers burst over Teddie's head.
+^Easy there => Dojima holds a hand out toward Nanako.
+^Nuh-uh => Nanako shakes her head, eyes wide.
+^I owe you a lot => Dojima raises a hand and scratches the back of his head.
+@I call the hirame => Nanako beams, eyes closed.
+^Okay, well => Teddie half turns toward the door.
+^Sensei... So I can stay => Teddie turns back, his face hopeful.
+^Friends can stay here => Nanako smiles, eyes closed.
+^Right, Dad => Nanako looks up at Dojima.
+^Don't worry about it => Dojima flicks a hand; white burst marks flash beside him.
+^Pops => Teddie clasps his hands, orange flowers floating above him.
+0:36.0 The screen fades to black. The Dojima living room returns.
+^Wow! It's shinier => {player}, Dojima, Nanako and Teddie kneel round the low table, a round platter of sushi between them.
+^Wow! It's shinier => Orange flowers float over Nanako, who beams.
+0:40.5 They bend over the platter and eat.
+^Shoot, I forgot => Dojima grimaces down at the platter.
+@Maybe we should => Teddie crams in a bite, orange flowers floating over his head.
+0:48.7 The screen fades to black.
+^Th-That's mean => Teddie's shoulders sag and his head droops, his face crestfallen.
+^I'm sure Nana-chan wouldn't => Teddie stands slumped, looking down.
+^Nana-chan...~ Ohhhh => Teddie throws one arm high above his head, a purple sparkle flashing above his hand.
+^Come home well => Teddie turns away, his hands drawn in against his chest.
+^Hey, I'm ba => Dojima steps into the doorway at the back.

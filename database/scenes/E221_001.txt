@@ -1,0 +1,39 @@
+# E221_001 (0:38): the school rooftop, June 6 after school; Kanji answers the team's questions and joins them.
+0:00.8 The rooftop again, in warm golden light, with the solar panels and the chain-link fence behind a low concrete ledge.
+0:02.0 Kanji stands stiffly facing {player}, fists clenched at his sides. Yosuke, Chie and Yukiko wait nearby.
+^Snrk => Chie grins on the ledge, one hand over her mouth.
+^Well, um => Kanji looks away, face reddening, and rubs the back of his neck.
+0:06.6 Kanji bows his head a little, shifting his weight, eyes on the ground.
+^some things we'd like => Yukiko stands with her hands folded in front of her, watching Kanji calmly.
+^First off => Chie leans forward on the ledge, her brows drawn together.
+^I really don't know much => Kanji scratches his head and glances sideways, uneasy. Yosuke sits on the ledge, arms crossed, listening.
+^I dunno where my head => A blush spreads over Kanji's cheeks as he mumbles, eyes lowered.
+@To a guy => Chie crosses her arms and raises one eyebrow at him.
+0:13.2 Kanji hunches and scuffs a shoe on the concrete.
+^Girls are so loud => Kanji's face turns red; he scowls and looks away, fidgeting.
+^Well, I can understand => Yosuke nods slowly, a wry half-smile on his face.
+0:16.0 Kanji lifts his head and straightens up, meeting {player}'s eyes, his scowl gone.
+^our family's run a textile => Kanji lets his hands drop open and speaks quietly, looking at the ground, then out over the fence.
+^Shit, what's with me today => Kanji grimaces, rubs his neck and gives a shaky laugh.
+^Nah, I doubt it => Kanji answers with a doubtful frown, brows low.
+^Haha... I've never talked => Kanji smiles faintly, his shoulders loosening.
+^Wow, I'm surprised => Chie looks up at him with wide, warm eyes.
+^D-Don't call me => Kanji turns red to his ears and glares at the floor.
+^Hahaha, no need => Yosuke winks, grinning, and waves a hand at him.
+0:22.4 Chie smiles, Yukiko smiles quietly, and Kanji ducks his head, embarrassed.
+^Hey, is there anything => Yosuke leans forward on the ledge, serious now.
+^Uh, well, it was just a feeling => Kanji frowns, rubbing his chin and staring into the distance.
+^To your house => Yosuke sits up sharply, eyes wide.
+^A dark entrance => Yukiko lowers her eyes, her face thoughtful.
+0:27.8 Yukiko lifts her gaze to Kanji, her lips pressed together.
+^Oh, no reason => Yukiko gives a small, polite smile and shakes her head.
+^Well, my mom had called => Kanji shrugs, one hand raised, with a lopsided grimace.
+0:29.8 Kanji shakes his head slowly. Chie and Yosuke trade a quick glance.
+^Mmm, well, something like that => Chie shrugs and gives an awkward smile.
+^If there's some bastard => Kanji clenches a fist, jaw set, eyes hard.
+^Seriously? Awesome => Yosuke winks and grins, eyes bright.
+^Whaddaya say, Leader => Yosuke turns to {player} with a wink.
+^I'll do my best => Kanji snaps straight, raising a fist, and bows stiffly.
+^Well, if we're gonna => Yosuke winks, grinning, a thumb toward Kanji.
+^We're still calling it that => Chie sags, one hand pressed to her forehead.
+^Wh-What's that => Kanji looks from face to face, thrown, as Yosuke starts to walk off.

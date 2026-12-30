@@ -1,0 +1,29 @@
+# E287_001 (0:55): a ground-floor school corridor and shoe-locker hall, 1 September after school; the friends talk of Naoto, two girls pester Naoto, Kanji scares them off.
+0:00.5 Gold late-afternoon light pours through tall paned windows into a school hall with a worn plank floor.
+0:03.0 By a double glass door, a gray stone-tiled mat; on the right, tall dark wooden cubbies hold shoes and papers.
+^school's as dull => A long wooden corridor runs back from it, notices pinned on its right wall, brown sliding doors opposite.
+^school's as dull => Chie, Yukiko, {player} and Yosuke stand in a loose circle by the lockers, all in white summer uniform shirts; a gray scribble cloud puffs above them.
+^everything went back => Chie turns to Yosuke, brisk and encouraging, and Yosuke shrugs.
+^we ask Naoto-kun => Yukiko looks round the circle with a hopeful little smile.
+^hello, senpai => Rise joins them from the right, pigtails swinging, with a bright smile.
+0:14.6 Yosuke talks on, one hand waving; the others listen, Rise nodding along.
+^alright, let's see => Yosuke winks and grins.
+^celebrity coming => Chie smiles, plainly intrigued.
+0:18.4 The group files out of the locker hall.
+0:19.6 In the corridor, Naoto stands by the windows, cap on, two girls crowding in.
+@speak of the devil => Both wear white sailor blouses and plaid skirts: one has long black hair and a white bag, the other a short auburn bob.
+^that won't be necessary => Naoto answers with a cool, level look, hands at the sides.
+^what did you say => A red anger mark flares above the long-haired girl.
+^geez => Yosuke winces, shaking his head slowly.
+0:30.5 Yosuke strolls toward Naoto, the others trailing behind.
+^h-hey guys => Kanji strides in from the left, tall and blond; two yellow exclamation marks pop up.
+0:35.0 Kanji glowers down at the girls, who edge back.
+0:38.5 The two girls hurry off down the corridor and out of sight.
+0:41.0 Kanji stands with his back turned, watching them go.
+0:43.2 Chie, Yukiko and Rise walk up and line up facing Naoto.
+^so we meet again => Naoto stands straight and composed before the friends.
+^hey, naoto-kun. if => Chie smiles warmly, head tilted.
+^come with... => A small question mark floats up beside the cap.
+^things to mull over? => Rise tilts her head, curious.
+^"grampa"...? => Kanji's eyes widen, brows lifted.
+0:53.0 Chie gives a small, resigned smile as the screen fades to black.

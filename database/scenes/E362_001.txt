@@ -1,0 +1,16 @@
+# E362_001 (0:15): Nanako's hospital bed, 21 November after school; the friends visit, Dojima is wheeled in beside her, and she falls asleep.
+^Nanako? Everyone's here => The hospital room again, olive green and cream, its blinds closed, with a drip stand of orange bags and yellow-drawered cabinets along the wall.
+^Nanako? Everyone's here => Nanako lies in the bed under a white sheet, small and still, her brown pigtails spread on the pillow.
+^Nanako? Everyone's here => {player}, Chie, Yukiko and Rise stand along the far side of the bed; Yosuke, Naoto, Kanji and Teddie crowd in on the right.
+^Nanako? Everyone's here => Dojima sits in a blue wheelchair beside the bed, in a plain white shirt, his back turned. Adachi stands on the left by a monitor.
+^Mm... => Nanako's head turns toward them, her eyes heavy.
+^Dojima-san! => A nurse in a small white cap, a navy jacket and a white skirt hurries in toward the wheelchair.
+0:02.8 The nurse stops before the wheelchair, her back to the friends.
+^Ngh... S-Sorry => Dojima winces, eyes cast aside.
+^Um... Are your injuries => Yukiko looks at Dojima, her face worried.
+^I'll wheel him back => Adachi turns toward the nurse, apologetic.
+^What're you apologizing for => Dojima twists in the chair toward Adachi, frowning.
+0:07.4 The nurse walks out of view. The friends turn back to Nanako.
+^Big... bro... => Nanako looks toward {player}, her eyes heavy and tired.
+^Nanako closed her eyes => Nanako lies quiet, her eyes shut and her face relaxed.
+@fallen asleep => Dojima sits in the wheelchair, looking down at Nanako in silence.

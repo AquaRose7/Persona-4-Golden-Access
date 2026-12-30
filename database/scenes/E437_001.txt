@@ -1,0 +1,39 @@
+# E437_001 (0:54): Yasoinaba Station, 21 March, {player} leaves Inaba; his friends and family see him off.
+0:00.6 Yasoinaba Station again: the wooden station and its steps. {player}'s friends and family stand close together on the gray forecourt.
+^Yo... Well, this is it => Yosuke winks and gives a crooked smile.
+^N-No more Senpai => Rise cries with her eyes shut and her mouth wide open, blue tears flying.
+^Hey, quit crying => Kanji scowls, brows low.
+^Big bro => Nanako looks up at {player}, eyes wide.
+@I don't want you to go away => Nanako closes her eyes, her face crumpling.
+0:05.6 Nanako stands by {player}, head lowered. Dojima waits behind.
+@Didn't you promise => Dojima's mouth curves in a small, warm smile.
+^Sensei... I've finally => Teddie steps forward, chin lifted, a hand on his white jacket.
+^How cruel => A yellow exclamation and question mark pop up over Teddie's head.
+^C'mon, my honeys => Gold sparkles flash around Teddie, who smiles with narrowed eyes.
+^Um... I can't quite decide => Naoto looks down, then raises her eyes toward {player}.
+@Kidding, of course => Naoto's eyes close in a gentle expression.
+^Hey, you got any plans => Yosuke grins and winks.
+^I'll make reservations => Yukiko smiles, head tilted.
+^Ooh, I can get my revenge => Teddie's eyes light up and he clenches a fist.
+^D-Don't bring that up => Kanji starts, then glares at Teddie.
+0:31.5 Everyone stands in a loose circle round {player}.
+@She's not here => A small mark pops up over {player}'s head.
+^Oh yeah, I haven't seen her => Kanji frowns, his eyes searching the station steps.
+^Nanako: ...... => Nanako stands silent, looking up at {player}.
+^Why do you have to say => Blue sweat drops fly among the group.
+^It's almost time => Dojima looks at {player} with a serious face.
+^We can eat ramen again => By two blue vending machines under a red-and-white striped awning, Daisuke, Kou, Ai, Naoki and Yumi stand with {player} at the foot of the steps.
+^We can eat ramen again => Daisuke grins, a plaster on his cheek, one hand held to his chest.
+^Me and Daisuke'll definitely => Kou smiles a little, one arm folded across his chest.
+^If anything happens => Ai smiles brightly, her head tilted.
+^Please take care => Naoki looks straight ahead, serious and calm.
+^As soon as I can look out => Yumi shuts her eyes in a gentle smile.
+^It's going to be lonely => Beside the vending machines at the foot of the steps, Ayane stands in front of {player}, who holds the black bag.
+^we'll meet again soon => Ayane shuts her eyes in a wide smile, her cheeks pink.
+0:52.5 The screen fades to black on the group standing at the station steps.
+^Who're you talking about => Chie blinks, lips parted, puzzled.
+^You mean Marie-chan => Yukiko answers with a small, calm smile.
+^Wait... What's that supposed to mean => Rise stares, eyes wide and mouth open.
+^Oh, so Emmy-chan => Teddie smiles broadly, his blue eyes bright.
+^I thought something bad had happened => Blue sweat drops run down above Chie's head.
+^Hey! Stop ignoring me => Teddie's eyes and mouth open wide in protest.

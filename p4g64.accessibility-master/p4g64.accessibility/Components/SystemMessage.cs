@@ -93,8 +93,6 @@ internal unsafe class SystemMessage : IDisposable
     // glyph pairs decoded) — the old loop dropped every high byte, i.e. all non-English text.
     private static string DecodeMessage(nint p) => Native.Text.GameText.DecodeMsg(p, 512);
 
-    [DllImport("kernel32.dll", EntryPoint = "VirtualQuery")]
-    private static extern nint VQ(nint a, byte* b, nint l);
     private static bool IsReadable(nint a)
         => Utils.ProbeReadable(a, 8);   // RPM probe (2026-08-31) — was a VirtualQuery copy; see Utils.ProbeReadable
 

@@ -1,0 +1,12 @@
+# E850_009 (0:10): Souzai Daigaku, a Sunday outing with Naoki; Ayane comes by.
+^Shopping District, Souzai Daigaku => Souzai Daigaku. {player} sits at the folding table, Naoki across from him.
+@Sorry I'm in this depressing outfit => Naoki looks down at himself with a rueful frown.
+^Well... => Naoki lowers his eyes, shoulders sagging.
+@only one I feel that I can talk to => A small smile crosses Naoki's face.
+^Hm? Senpai? => Ayane walks up to the table from the right and tilts her head, surprised.
+@I didn't realize you knew him either => Naoki turns to look at her.
+@both in symphonic band => Ayane smiles, eyes closed.
+^That's probably not a good idea => Blue sweat drops fly off Naoki's head.
+@We have something in common => Ayane giggles, eyes closed.
+@Heh. => Naoki smiles, looking at her.
+^The three of you have an enjoyable => The screen fades to black.

@@ -1,0 +1,17 @@
+# E171_001 (0:17): inside the TV, before a castle's gate, April 17 after school; the three react and Chie runs ahead.
+0:00.8 Under a flat, blood-red sky, four small figures stand on a red plain between rows of dark rearing horse statues.
+0:02.4 A huge castle rises ahead: orange brick, battlements, a white stepped gable, glowing arched windows.
+0:04.2 Chie, Yosuke and {player} run across a cobbled square toward the castle's arched gate, a red-and-black spiral swirling behind its bars.
+^What the...? A castle => Teddie, round and red-and-white, stands beside {player}; Chie, in front, plants her hands on her hips, gazing up.
+^Y'think this is the place => Above the gate hangs a small carved crest between two stone turrets; yellow-green shrubs and leaping bronze horses line the square.
+^You're positive that no one's behind a camera => Yosuke raises a hand to his chin and frowns at Teddie.
+^Program...? I don't know => A yellow question mark pops up over Teddie's head, and he tips his body to one side.
+^I dunno... Can you guys explain => Chie folds her arms and looks down at the cobbles, brows knitted.
+^"Score"? "Stud"...? => A question mark floats over Teddie as he tilts his round body.
+^I wonder... Is this kinda => Yosuke lowers his gaze, one hand lifted to his chin.
+^So... Yukiko is producing => Chie shakes her head, wide-eyed and flustered.
+^Hey... Do you feel => Chie turns toward Teddie, serious now, her fist half clenched.
+@Yukiko's presence from inside => Teddie nods his big white head firmly.
+^Yukiko's here... I'm going on ahead => Chie turns and sprints off toward the gate, her skirt flying.
+@Don't go alone => Yosuke reaches out after her, then breaks into a run with {player} close behind.
+0:14.2 Teddie bobs on his own, a small blue tuft on his head, then waddles after them as the screen fades to black.

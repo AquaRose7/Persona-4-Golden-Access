@@ -1,0 +1,8 @@
+# E890_041 (0:11): the Junes Food Court, 15 August daytime; Yosuke and Chie work the summer job.
+0:00.5 The Junes Food Court again, in summer: round tables, blue scalloped awnings over the stalls, a tall red yakisoba banner. Chie stands at a table, hand on her hip.
+0:02.6 Yosuke and {player} cross the red-brown tiles in cream Junes aprons with red trim worn over their summer clothes; customers sit at the tables.
+^sigh => Yosuke stands in his cream apron, shoulders sagging, brows lowered, a weary look on his face.
+^Welcome! We've got shaved ice => Chie smiles and calls out toward the tables.
+@Ugh, it's so hot today => Chie winks and fans herself with one hand.
+^Teddie is keeping up => Teddie's round head and red body show in the stall window behind the counter.
+^Oh yeah, good news => Chie beams, her eyes bright.

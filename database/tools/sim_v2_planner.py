@@ -1,5 +1,5 @@
 """Offline emulation of the v2 auto-walk PLANNER (GridWalk + StairsPlan.TryPlanTo)
-over all 24 scripted floors in dungeon_floor_maps.json.
+over all 24 scripted floors (their layouts from the game's own .MAP files).
 
 Faithfully mirrors the C# logic (GridWalk.cs / StairsPlan.cs, 2026-07-18 build):
   - two-rule connectivity: edge bit open OR same room blob
@@ -37,7 +37,18 @@ sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 COLS = 16  # MinimapTracker.COLS (24 rows x 16 cols)
 CELL = 1200.0
 
-data = json.load(open(r"C:\Program Files (x86)\Steam\steamapps\common\Persona 4 Golden\Persona 4 golden\database\dungeon_floor_maps.json", encoding="utf-8"))
+def _floor_maps(root=r"D:\P4G_GameData\GameData\BASE\field\map"):
+    """The 24 scripted floors' layout records [row, col, piece, open sides, w, h, turn] from the game's own .MAP files (12-30: the
+    extracted sheet dungeon_floor_maps.json retired; the mod's Native/FloorLayout.Cells reads the same)."""
+    import glob, os
+    out = {}
+    for p in glob.glob(os.path.join(root, "*.MAP.p4ga")):
+        b = os.path.basename(p).lower(); key = f"{int(b[1:4])}_{int(b[5:8])}"
+        g = open(p, "rb").read()[4:4 + 24 * 16 * 16]
+        out[key] = [[r, c, g[o + 4], g[o + 0xA], g[o + 6], g[o + 7], g[o + 5]]
+                    for r in range(24) for c in range(16) for o in [(r * 16 + c) * 16] if g[o] == 1]
+    return out
+data = _floor_maps()
 
 def side_bit(dr, dc):
     return 0x04 if dr > 0 else 0x01 if dr < 0 else 0x08 if dc > 0 else 0x02 if dc < 0 else 0

@@ -1,0 +1,21 @@
+# E201_001 (0:41): a textile shop, May 16 after school; the friends meet a shopkeeper, and a slender youth in a blue cap leaves.
+0:01 A cosy old Japanese textile shop: a raised floor of green tatami in front, dark wooden beams overhead, warm amber light.
+^Hello => Rolls of patterned cloth in blue, red, orange and green hang on tall wooden racks, with folded fabrics piled on two tables draped in pale blue cloth.
+^Hello => At the back, a paned sliding door beside shelves and a dark chest of drawers; on top, a white lucky cat, small dolls, an old wall clock and a poster of a woman in a red kimono.
+^Hello => A small elderly woman stands on the tatami, hands folded: gray hair in a bun, a kind lined face, a green checked kimono with a purple sash.
+^Hello => Chie stands hands on hips, Yosuke leans on the left table, Yukiko stands in red beside {player}; a slim figure in a dark blue peaked cap and coat faces the old woman.
+^Well then => Close on the slim figure: a navy peaked cap over short blue hair, cool gray-blue eyes, a navy coat with a blue ribbon tie at a white collar.
+@I'm sorry that I couldn't => The slender youth gives a small nod, eyes lowered, as the old woman looks up.
+0:07 The slender youth turns and walks away past the group toward the front of the shop; Chie plants her hands on her hips, and Yosuke folds his arms, watching the youth go.
+^What's up with him => Yosuke frowns, his head tilted, still looking after the youth.
+^Yuki-chan, you're as lovely => The old woman beams at Yukiko, her hands clasped before her.
+0:17 Yukiko turns toward the old woman, shifting her weight and fidgeting; Yosuke wanders to the right-hand table and looks down at the cloths.
+^Hey, this scarf => A question mark pops up above Chie's head as she turns toward Yosuke at the table.
+^Oh! It was that place => Yosuke stands with his arms folded, a flash of red cloth at his chest, as Chie leans in, wide-eyed.
+^Are you acquaintances => The old woman sits down on the tatami, hands in her lap, peering up at them.
+^Oh man => Chie puts a hand to her cheek and her eyes go round.
+^Hello! Delivery => The old woman turns her head toward the entrance.
+0:33 The old woman gets to her feet and walks off across the tatami toward the back; the four stand in a row, watching.
+^It really is connected => Yosuke's brow knots and his eyes drop.
+^Dammit => Yosuke grits his teeth, jaw tight.
+^let's talk outside => Yosuke throws both hands out and turns toward the way out.

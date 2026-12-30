@@ -1,0 +1,6 @@
+# E463_001 (0:08): the Yasogami front gate, April 25 early morning; Chie greets {player}.
+0:00.5 At the Yasogami front gate, students in black uniforms stand by the stone gatepost. Two girls with white shoulder bags walk toward the school.
+0:03.0 Chie hurries across the forecourt toward {player}, her jacket flapping.
+^Hey, have you been checking => Chie stops close in front of {player}, looking up at him and speaking quickly.
+^Will there be any fog => Chie winks, bright and playful.
+^Let's save her => Chie looks straight at {player}, her face earnest.

@@ -1,0 +1,3 @@
+# E620_090: the gym, Kou's Social Link rank 9; basketball practice.
+0:00.2 The gym; a ball bounces by itself.
+^You attended basketball practice => Two players in black-and-gold jerseys race down the court, one dribbling.

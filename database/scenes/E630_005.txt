@@ -1,0 +1,6 @@
+# E630_005: the Yasogami High field, before the soccer link; {player} watches the soccer team practise.
+0:00.2 The school field. Players in orange and green bibs run about, kicking balls.
+^Yasogami High field => Packed pale-brown earth stretches out under white painted lines, with a wide curved arc near a soccer goal hung with white netting.
+^Yasogami High field => Orange traffic cones stand in a row beside the goal; behind it rise a tall green chain-link fence, thick-crowned trees and a tall plain school building.
+^Yasogami High field => Each player wears a bib over a black-and-yellow striped jersey, with pale shorts and striped socks; one shoots a ball at the goal.
+^Nice kick => A player in an orange bib calls out, one hand pressed to his chest.

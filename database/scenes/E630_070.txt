@@ -1,0 +1,12 @@
+# E630_070: the school field, Daisuke's Social Link rank 7; Daisuke brushes {player} off; Kou invites {player} for mapo rice.
+0:00.2 The school field. Players in orange and green bibs stand near the goal; the P.E. teacher watches.
+0:02.4 The players spread out and pass balls.
+^I have to do the class record => Daisuke faces {player}, one hand on his chest.
+^Ah... Perfect timing => Small white burst marks flash above Daisuke's head.
+0:05.0 Daisuke turns and walks off across the field toward the goal.
+^Hm? What's up with the cold shoulder => Kou stands beside {player}, arms crossed, watching Daisuke go.
+^Oh well, I guess that makes it easier => Kou shrugs, his mouth quirked.
+^Tell you what => Kou points a thumb at his own chest, grinning.
+^Great! Heck, I'll get you a large => Kou beams, his whole face delighted.
+0:09.2 The screen fades to black.
+^You sure...? => Small white burst marks flash above Daisuke's head.

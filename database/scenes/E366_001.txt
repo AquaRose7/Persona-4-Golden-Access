@@ -1,0 +1,14 @@
+# E366_001 (0:15): the Junes Food Court, December 3 after school; the friends talk over a newspaper about Namatame and the fog, then set off to buy a kotatsu.
+0:00.2 The Junes Food Court again, in dull, dim light, almost empty: round white tables, empty chairs, a green sign with a rabbit.
+^Hey, here's a story => Eight friends sit round one table with a newspaper spread open in its middle.
+^Hey, here's a story => Chie is at the front left, Kanji sits back turned in front, {player} and Teddie on the right, Rise and Yukiko across, Yosuke and Naoto at the left.
+^Huh... Is this fog really dangerous => A yellow railing hung with cow drawings runs along the front, and a stuffed panda's head pokes in at the corner.
+^There's another item of note => Naoto looks down at the page, face grave.
+^So it's finally over => Yosuke lets his eyes fall shut for a moment, then looks up at the others.
+^But... the stuff he was saying => Rise speaks with her eyes lowered, a worried frown on her face.
+^Hell's up with that => Kanji glares, mouth wide open, snarling.
+^Saki-senpai => Yosuke turns his face aside, frowning, his eyes pained.
+0:08.2 The group sits silent round the table, the newspaper still open.
+^You told the others => White marks flick up beside {player}'s head as he speaks.
+^Oh, then why don't we => Chie's face lights up, eyes wide.
+^Dude, why didn't you tell me => Yosuke winks with a wide, cheerful grin.

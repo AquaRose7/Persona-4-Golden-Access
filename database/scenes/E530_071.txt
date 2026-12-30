@@ -1,0 +1,22 @@
+# E530_071 (0:29): the Samegawa flood plain road, any day; a variant of Rise's rank 7 scene, Nanako tells her she likes her as she is.
+^Samegawa flood plain => The Samegawa flood plain road. Rise and {player} stand a few steps apart, Rise with her head lowered.
+^Senpai, are you... happy => Rise turns and looks up at {player}, her eyes unsure.
+^Oh, big bro and Rise-chan => Nanako comes walking up the road toward them.
+^Oh, Nanako-chan => Nanako stops in front of Rise.
+^Do you know who Kanami => Rise turns to Nanako with a hesitant look.
+^Nope => Nanako beams up at Rise, her eyes closed in a smile.
+^Oh, er... ummmm => Rise stands stiffly, her eyes darting to one side.
+^Thanks, Nanako-chan => Rise smiles down at Nanako.
+^Yay => Nanako bounces happily on the spot.
+^the show's about to start => Nanako starts, her eyes wide.
+0:16.0 Nanako waves and runs off down the road. Rise watches her go.
+^You're just Rise-chan => Rise stands looking after her.
+^I just want to become => Rise turns to {player}, her face earnest.
+^I... got a little upset => Rise lowers her head.
+^I'm sorry for being so selfish => Rise looks at the ground, then up at {player}.
+^Stay with me => Rise looks up at {player}, pleading.
+^Y-Yeah, of course not => Small sharp marks flash above {player}'s head; Rise stands facing him, her hands at her sides.
+^S-Stop, Senpai => {player} walks up to Rise and stops close, facing her.
+^...Though maybe I'm in the mood => Rise's cheeks flush pink and she smiles shyly.
+^H-Hey! That's mean => Rise turns toward {player}, her brows drawn together and her mouth open in protest.
+^giggle => Small yellow flowers bloom in the air above Rise's head as she giggles, her eyes narrowed in a smile.

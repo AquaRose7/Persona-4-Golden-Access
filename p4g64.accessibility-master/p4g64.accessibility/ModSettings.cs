@@ -43,6 +43,14 @@ internal static class ModSettings
         Save();
     }
 
+    internal static string GetString(string key, string def)
+    {
+        lock (_lock)
+            if (_values.TryGetValue(key, out var v) && v.ValueKind == JsonValueKind.String)
+                return v.GetString() ?? def;
+        return def;
+    }
+
     internal static int GetInt(string key, int def)
     {
         lock (_lock)
@@ -67,7 +75,7 @@ internal static class ModSettings
             if (string.IsNullOrEmpty(Utils.ModDir)) return;
             Dictionary<string, JsonElement> snap;
             lock (_lock) snap = new(_values);
-            System.IO.File.WriteAllText(FilePath, JsonSerializer.Serialize(snap, new JsonSerializerOptions { WriteIndented = true }));
+            Utils.WriteAllTextAtomic(FilePath, JsonSerializer.Serialize(snap, new JsonSerializerOptions { WriteIndented = true }));   // crash-safe (review 1, M5)
         }
         catch (Exception e)
         {

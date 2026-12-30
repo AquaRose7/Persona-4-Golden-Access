@@ -1,0 +1,11 @@
+# E240_001 (0:21): the Dojima living room, 22 June evening; dinner, Dojima asks {player} about Rise.
+0:00.0 The dim Dojima living room, at dinner.
+^We sure have a lot of tofu => Dinner is laid out on the low table: rice bowls, small dishes of tofu and a pink teapot.
+^We sure have a lot of tofu => {player} sits at the left, Dojima behind the table, Nanako kneeling on a purple cushion at the right.
+0:03.4 Dojima and {player} eat, chopsticks raised, while a small gray cloud puffs above the table.
+^You visited Rise Kujikawa => Dojima turns his head toward {player}, brows drawn together.
+0:08.2 Dojima eats on in silence; {player} keeps eating, eyes down.
+^You guys met Rise-chan => Orange flowers burst around Nanako's head and her eyes go wide.
+0:14.0 Blue sweat drops spray beside Dojima's head.
+^Are you... fighting again => Nanako looks up at Dojima, brows lifted, unsure.
+0:17.4 Nanako kneels still on her cushion, hands in her lap, while Dojima and {player} eat.

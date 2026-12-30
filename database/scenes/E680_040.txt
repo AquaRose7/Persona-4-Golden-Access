@@ -1,0 +1,14 @@
+# E680_040 (0:09): the Nakajima home study; English tutoring, Shu talks about school and the transfer student; Social Link rank 4.
+^You tutored Shu => The Nakajima study. Shu writes at the desk; {player} stands beside his chair.
+^Oh, I see. The word => Shu runs his pencil along a line of the page.
+0:01.9 {player} and Shu sit across the low table.
+^To tell you the truth => Shu sits with his head low, his brow creased.
+^But the teacher doesn't comprehend => Shu's mouth tightens and he shakes his head slightly.
+@Well, at least THAT'S easy to understand => Shu nods slowly, his eyes on the table.
+^About the transfer student => Shu looks at the table, his lips pressed together.
+^And yet, he acts all big => His hands curl on his knees.
+^That place => Shu glances up at {player}, scowling.
+@I know that much => Shu looks away, jaw set, frowning.
+^Yasogami High looks fun => Shu looks at {player} for a moment, then lowers his eyes.
+^The Tutored Student Social Link has reached => A card with a blue-green figure turns in the air in a burst of yellow shards.
+^Oh, time's up => Shu rises a little and looks across at {player}.

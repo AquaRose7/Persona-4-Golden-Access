@@ -1,0 +1,14 @@
+# E740_531 (0:27): the school's second floor hall, a Social Link outing; Yosuke shows Marie round.
+^2nd floor hall => Yosuke walks along the hall with {player} and Marie close behind him.
+0:02.0 Yellow sparkles flick above Yosuke as he gestures ahead.
+^here's our classroom => White marks flash above Yosuke's head as he points toward the classroom windows.
+0:05.5 Marie steps forward along the hall and tilts her head back, looking around.
+^Huh? It is => Yosuke turns toward Marie, surprised.
+^Me? => A question mark pops up above Marie's head.
+^One room => An exclamation mark and a question mark pop up above Yosuke's head.
+^I don't know => A question mark floats above Marie's head.
+0:13.5 Marie walks off ahead along the hall, away from the two boys.
+0:18.0 Marie keeps walking, farther down the hall, while Yosuke and {player} stand where they are.
+^She's as strange => Blue sweat drops fly from Yosuke's head.
+0:24.5 Yosuke and {player} set off down the hall after Marie.
+0:25.9 The screen fades to black.

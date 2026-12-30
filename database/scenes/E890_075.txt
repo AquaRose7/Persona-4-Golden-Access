@@ -1,0 +1,10 @@
+# E890_075 (0:11): the Dojima living room, August 29 evening; {player} helps Nanako with her picture diary.
+^look over Nanako => The Dojima living room, dim at evening: {player} kneels at the low table, Nanako across from him with a sheet of paper.
+^last thing I have => Nanako smiles up, pencil in hand, then bends over her page.
+^Nanako: Umm => Nanako's eyes drop to the paper as she tries a first line, her head tilted.
+0:03.2 Nanako writes slowly across the low table from {player}, a purple cushion on the floor.
+^Um, let's see => Nanako frowns a little over her diary, eyes lowered.
+^Um, big bro => She looks up at {player} with wide, questioning eyes.
+^Was it => A gray scribble cloud swirls over her head as she thinks.
+^They were so nice => Her eyes close and she smiles warmly as she writes.
+^Don't look => Nanako flushes and looks up with wide eyes.

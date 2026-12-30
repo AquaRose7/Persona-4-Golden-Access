@@ -1,0 +1,9 @@
+# E458_522 (0:42): 14 February after school; Rise gives {player} a chocolate on the beach, then they sit together on the steps.
+0:00.5 A sandy beach in low golden light, backed by a weathered stone sea wall of square sunken panels.
+0:02.8 Wide concrete steps climb the wall; above it, a railing, red banners with white lettering and a vending machine.
+0:04.2 Foam-edged waves slide up the sand. Spiky concrete wave-breakers line the wall, and an old boat rests beside the steps.
+^No one can bother us => {player} and Rise stand on the sand. Rise wears her cream coat with the pink scarf, black stockings and boots, and holds a small red box.
+^The package Rise hands you => Rise holds the red box out, and {player} takes it in both hands.
+^The only thing I can hear => Evening light slants over the wide stone steps, where {player} and Rise now sit side by side.
+0:32.0 Seen from behind, the two sit on the steps and look out over the sand toward the water.
+0:39.0 They sit still, small against the sea, as the screen fades to black.

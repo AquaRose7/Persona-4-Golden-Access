@@ -1,0 +1,30 @@
+# E650_070 (0:32): Hisano's Social Link, rank 7; {player} brings Hisano her husband's letters; she goes to fetch matches, then tells her story.
+0:00.1 The Samegawa riverbank, {player} by the water.
+^The letters from my husband => {player} holds out a small bundle of papers to Hisano, who bends toward them, startled.
+^it must have been when he came => She looks from the papers up to {player}, her eyes wide.
+^Thank you, => Hisano clasps her hands before her chest and bows her head to him, deeply moved.
+^But I'm going to burn them => Her smile falls; she straightens on her cane, her face set.
+0:05.6 Hisano turns and walks away slowly, bent over her cane, and out of sight. {player} is left standing alone, the papers in his hand.
+^She's going to burn them => {player} stands alone in the grass, looking down at the papers he holds.
+^The wooden well frame => {player} stands with his head bowed over a postcard held in both hands.
+^I want to see you so much => He keeps reading, his head tilted down toward the card.
+0:13.8 Hisano comes back and stops before {player}, stooped on her cane; he lowers the card.
+^Isn't that just so sad => Hisano looks down at the ground, her face heavy.
+^he never imagined that => She raises her eyes to {player}, a thin, unreadable smile on her lips.
+0:17.3 The screen goes black.
+0:18.5 They sit on the grass.
+^He was a kind, honest => Hisano sits with her legs folded beside {player}, who sits cross-legged; she stares at the ground.
+^He would always apologize => She presses her lips together and shakes her head slightly.
+^The man who had been so kind => Hisano's hands clench in her lap.
+^But he forgot => She keeps her eyes low, her shoulders drawn in.
+^stranger in his body => Hisano draws a shaky breath, her gaze fixed on nothing.
+^But I couldn't => Her hands open slowly and fall flat on her knees.
+^That was three years ago => Hisano lifts her face toward the river, her expression flat and tired.
+^I was a total stranger => She lowers her chin to her chest.
+^I was relieved => {player} sits still, listening, his eyes on her.
+^I am Death itself => Hisano turns her head to {player}, her face calm and empty.
+@I am Death itself => Her eyes close and a sad smile settles on her lips.
+^Please, throw the letters away => Hisano bows her head and holds her hands apart, as if pushing something away.
+^I'm sorry => She keeps her head bowed, her shoulders small.
+^You weren't able to give => The screen goes black.
+^You saw a quote written on a postcard => A yellow exclamation mark flashes above {player}'s head as he stands waiting in the grass.

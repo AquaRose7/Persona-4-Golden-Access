@@ -1,0 +1,35 @@
+# E291_001 (0:36): the school trip, September 8 daytime; the Yasogami students are welcomed in front of another school.
+^in front of the entrance => A wide school courtyard in bright sun, paved with reddish-brown and sandy bricks laid in patterns.
+^in front of the entrance => Broad stone steps climb to a long pale building with tall glass doors between thick, round, rose-colored pillars.
+^in front of the entrance => Clipped hedges in brick planters and tall leafy trees edge the courtyard, and the shadows lie short and sharp.
+^in front of the entrance => {player}, Yosuke, Chie, Yukiko and Kanji stand among other students in a loose group, backs turned, facing the steps ahead.
+^Whoa, what's up => A stout old man with swept-back white hair and round glasses stands before the steps, arms crossed over a yellow waistcoat.
+^Whoa, what's up => He wears a dark suit and a red tie. At his right, Ms. Kashiwagi waits with her arms crossed.
+^Whoa, what's up => On the old man's left stands a slim schoolgirl, a clipboard tucked at her side, hands folded patiently.
+^Whoa, what's up => She has long, straight brown hair parted in the middle, narrow glasses and soft brown eyes.
+^Whoa, what's up => She wears a black blazer with a red bow ribbon at the collar, a black skirt and black knee socks.
+^yawn => Chie stands with a hand on her hip, her face weary.
+^Thank you, Principal => The girl in the black blazer steps forward and presses one hand flat to her chest.
+^Holy crap => Yosuke stares at her, mouth open, eyes wide.
+^Yeah, you're right => A pink heart floats up beside Kanji's head; he scowls, his cheeks flushed.
+^bewitching => Yosuke blushes, his gaze drifting dreamily off to the side.
+^Stop overreacting => Chie turns a frown on the two boys.
+@Stop overreacting => Chihiro stands tall before the steps, hand still at her chest, smiling gently as she speaks to the whole group.
+^Alright, everyone get into => Ms. Kashiwagi calls out, her arms still crossed.
+0:08.9 A yellow exclamation mark pops up over Chihiro's head; the students stir.
+^Oh no => Chihiro's brows lift and her face crumples with worry.
+0:11.2 A gray scribble cloud over her head, Chihiro hurries across the bricks toward the five friends.
+0:15.6 Behind the friends, she faces them in slanting sunbeams under trees.
+^This is today's schedule => She holds out a sheet of paper to the group.
+^Sorry to be so disorganized => Her smile turns sheepish.
+^chuckle => Her face softens into a small, relieved smile.
+^I should call her later => Chihiro smiles warmly, her hand at her chest.
+^Oh, I'm sorry => She ducks her chin, flustered.
+0:22.0 Chihiro nods to them and walks off across the courtyard, hair swaying, clipboard against her chest.
+^Did I just hear => Yosuke spreads one hand and grimaces at the others.
+^Kabawhat => Chie looks blank, her lips parted.
+^You don't know => Kanji leans in with a smug smirk, one eyebrow raised.
+^when's our free period => Yosuke looks hopefully at Chie.
+@You gotta be kidding => A blue sweat drop slides down beside Yosuke's head.
+^Come on, guys => Yukiko smiles warmly at the others.
+0:34.5 The courtyard fades to black.

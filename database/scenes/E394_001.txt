@@ -1,0 +1,8 @@
+# E394_001 (0:07): Namatame's hospital room, 4 December; he goes on telling the friends about Mayumi.
+^The next day => The friends stand round Namatame's bed again, seen from behind.
+@The next day => Yosuke looks aside, his mouth set.
+^I knew she was gonna => Namatame lowers his gaze, his face drawn.
+^You really did love => Chie looks at him with a soft, sorrowful face.
+^I think I can kinda relate => Rise lowers her eyes, her head tilted.
+^Soon after Saki-san => Namatame looks up at the group.
+0:04.4 The friends stand in silence round the bed, all eyes on him.

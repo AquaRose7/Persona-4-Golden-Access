@@ -1,0 +1,1 @@
+# E880_508: only the portraits of Yosuke and Kanji over a placeholder room, some lines in Japanese; the scene's own picture is not shown.

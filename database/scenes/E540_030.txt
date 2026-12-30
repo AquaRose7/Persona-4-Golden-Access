@@ -1,0 +1,10 @@
+# E540_030 (0:14): the Junes grocery department, any day; Yukiko's rank 3 scene, she wants to practise cooking and asks {player} to taste-test.
+0:00.4 The Junes grocery department.
+^Why are there so many => Yukiko stands at a shopping trolley with a teal basket, facing the shelves of food; {player} stands beside her.
+^Even eggs come => She looks along the rows of packs, her head tilting as she studies them.
+^I was thinking that maybe you could => Yukiko turns to {player}, her eyes hopeful.
+^W-Will you => She leans a little toward {player} and waits, her gaze fixed on him.
+^When I obtained the power => Yukiko stands tall and looks straight ahead, her face set.
+^Now then, um => Yukiko glances left and right along the aisle.
+^Where do they sell lobsters => A yellow question mark floats above Yukiko's head as she scans the shelves.
+^You helped Yukiko => Black fills the screen.

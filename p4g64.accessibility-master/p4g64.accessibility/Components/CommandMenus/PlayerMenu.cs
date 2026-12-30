@@ -29,7 +29,7 @@ namespace p4g64.accessibility.Components.CommandMenus;
 /// announcement. Party HP/SP come from the persistent member array at
 /// 0x1451BD9E4 (stride 0x84 — battle_structs_wip).
 /// </summary>
-internal sealed unsafe class PlayerMenu
+internal sealed unsafe partial class PlayerMenu
 {
     // ── Statics (ASLR disabled — constant across runs) ───────────────────
     private const long PCampPtrAddr = 0x140EC0A40;     // → camp object
@@ -45,26 +45,35 @@ internal sealed unsafe class PlayerMenu
     private const int OffStripCount = 0x58;
     private const int OffSubObjs = 0x9E70;     // + k*8
 
-    private static readonly string[] SubMenuNames =
-        { "Skill Menu", "Item Menu", "Equipment Menu", "Persona Menu",
-          "Status Menu", "Social Link Menu", "Quest Menu", "System Menu" };
+    // The main list's names are the camp art's (Components/Camp/CampMenu, screen_words camp.name.<id>; camp menu part 1, 12-29).
 
     // Character id → name (standard P4 ids; id 1 = protagonist custom name).
     private static readonly string[] CharNames =
         { "?", "You", "Yosuke", "Chie", "Yukiko", "Rise", "Kanji", "Naoto", "Teddie" };
 
-    private static readonly string[] EquipSlotNames = { "Weapon", "Armor", "Accessory", "Clothes" };
+    /// <summary>The equipment slot as the screen draws it (camp art sprites 433 / 434 / 435 / 431).</summary>
+    private static string SlotName(int slot) => slot switch
+    {
+        0 => ScreenWords.Get("camp.slot.weapon", "Weapon"),
+        1 => ScreenWords.Get("camp.slot.armor", "Armor"),
+        2 => ScreenWords.Get("camp.slot.accessory", "Accessory"),
+        3 => ScreenWords.Get("camp.slot.clothes", "Clothes"),
+        _ => ModWords.Fill("camp.eq.slot", "slot {n}", ("n", slot + 1)),
+    };
 
     /// <summary>True while the camp menu (or a submenu) is open — the reliable pCamp+0x0C mask signal.
-    /// Dungeon nav components (DungeonCursor / DungeonNav / NavBeacon) gate on it so their keys don't
+    /// Dungeon nav components (DungeonNav / NavBeacon) gate on it so their keys don't
     /// fire behind the menu.</summary>
     internal static volatile bool IsMenuOpen;
+    /// <summary>The camp's MAIN LIST has the focus now (read by <see cref="Camp.CampMenu"/>).</summary>
+    internal static volatile bool FocusIsStrip;
+    /// <summary>The camp screen with the focus: -1 the main list, 0-7 a command's screen, -2 none (read by the camp readers, part 2).</summary>
+    internal static volatile int Focus = -2;
 
     // ── Trackers ──────────────────────────────────────────────────────────
     private int _lastMask = -1;
-    private int _openPolls;      // consecutive polls the mask has been non-zero (blip debounce)
+    private readonly CampOpenGate _gate = new();   // open / held / closed (Native/CampOpenGate)
     private int _lastFocus = -2;        // -1 strip, 0..7 submenu, -2 closed
-    private int _lastStripId = -1;
     private string _lastSpoken = "";
 
     private int _itemRow = -1, _itemTab = -1, _itemTarget = -1, _itemPersonaTarget = -1, _itemPendingRow = -1;
@@ -76,15 +85,13 @@ internal sealed unsafe class PlayerMenu
     private int _skillRow = -1, _skillMember = -1, _skillTarget = -1;
     private bool _skillPaneList;
     private int _equipChar = -1, _equipSlot = -1, _equipListRow = -1;
+    // the I J K L rows of the item the equipment screen points at (2026-12-20, as P5R): name · numbers · effect · help · look
+    private bool _eqInList;
     private bool _equipInit;
-    private int _personaSel = -1;
-    private int _pRow, _pItem = -1;          // persona detail nav (I/K rows, J/L items)
-    private bool _piW, _pkW, _pjW, _plW;
-    private int _statusSel = -1;
-    private int _stRow, _stItem = -1;        // status detail nav (I/K rows, J/L items)
-    private bool _stiW, _stkW, _stjW, _stlW;
     private int _systemRow = -1;
-    private int _slinkRow = -1;
+    private const int SystemScreen = 7;
+    private bool _systemAgain;                  // a System screen closed: say its row again (camp menu part 6)
+    private long _heldSince, _openSince;
 
     internal PlayerMenu()
     {
@@ -109,20 +116,20 @@ internal sealed unsafe class PlayerMenu
 
     private void Tick()
     {
-        // The in-game Change Difficulty screen lives OUTSIDE the camp menu and
-        // OVERLAYS it. When it's open, stop reading the camp menu — otherwise
-        // the System submenu behind it keeps re-announcing "Change Difficulty".
-        if (ReadChangeDifficulty()) return;
+        // The Change Difficulty screen (task mode_custom) OVERLAYS the camp: while it is up, Camp/CampDifficulty reads it and the camp stays
+        // quiet (camp menu part 6, 12-29).
+        long now = Environment.TickCount64;
+        if (Camp.CampDifficulty.Tick()) { _systemAgain = true; _openSince = 0; return; }
 
         // The "replace a skill" overlay (skill card → full slots) sits on top of the camp
         // menu; while it's up, SkillReplaceMenu speaks the skills, so the camp Item poll must
         // stay silent (else its stale member-target leaks a "name. HP. SP." through).
-        if (SkillReplaceMenu.RecentlyActive) return;
+        // (the Persona screen reads on: its Reorder Skills IS that overlay's drawer — PlayerMenu only names the screen there, camp part 5)
+        if (SkillReplaceMenu.RecentlyActive && Focus is not (3 or 4)) return;
 
         nint pCamp = ReadPtr((nint)PCampPtrAddr);
         int mask = 0;
-        if (pCamp != 0 && IsReadable(pCamp, 0x60))
-            mask = *(int*)(pCamp + OffOpenMask);
+        if (pCamp != 0 && !TryReadRaw(pCamp + OffOpenMask, &mask, 4)) mask = 0;   // one RPM copy (review 1, C3)
 
         // The reliable "camp menu is open" signal. The pointer alone is garbage-non-zero on dungeon
         // floors, and that garbage can even yield a non-zero mask — so require a SANE submenu mask
@@ -132,35 +139,32 @@ internal sealed unsafe class PlayerMenu
         // menu … the wall sounds in dungeons continue"): while CONFIG is up the mask reads 0 (258 of 259 samples, live)
         // although the camp menu is still open behind it; task "cmpMain" (its work = pCamp) exists exactly while the
         // camp menu is open, Config and every System screen included, and is gone the moment it closes.
-        IsMenuOpen = (mask != 0 && (mask & ~0x1FF) == 0) || CampTaskRunning();
-
-        if (pCamp == 0 || mask == 0)
+        // THE OPEN / CLOSE RULE (camp menu part 1, 2026-12-29; Native/CampOpenGate): a sane mask = read NOW (the old 250 ms wait —
+        // Haru: the S.Link menu "loads a little before reading" — is gone); no sane mask while the camp's task runs = HELD: the Config
+        // overlay's 0 ↔ 0x100 blips (2026-07-10: they re-announced "Config, Config, …") and a System screen keep every reader's memory and
+        // say nothing; no sane mask and no task = closed: forget. A dungeon floor's garbage mask (high bits) is never read (review 1, I2).
+        var state = _gate.Step(pCamp == 0 ? 0 : mask, CampTaskRunning());
+        IsMenuOpen = state != CampOpenGate.State.Closed;
+        if (state != CampOpenGate.State.Open) { FocusIsStrip = false; if (state == CampOpenGate.State.Closed) Focus = -2; }
+        if (state == CampOpenGate.State.Closed)
         {
-            _openPolls = 0;
             if (_lastFocus != -2) { ResetAll(); _lastFocus = -2; _lastMask = 0; }
             return;
         }
-
-        // DEBOUNCE (2026-07-10): while the in-game CONFIG overlay is up, the camp
-        // mask BLIPS 0 ↔ 0x100 (System) several times a second — each blip passed
-        // the open check and re-announced the highlighted System row ("Config,
-        // Config, …" spam). Require the mask to be STABLY non-zero (~250ms) before
-        // reading; the blips never last that long, a real menu open barely notices.
-        if (_openPolls < 5) { _openPolls++; return; }
-
-        // G = money readout while the CAMP MENU is open (2026-07-18, user request:
-        // the real camp menu shows your funds on screen — parity for blind players).
-        // Deliberately scoped: this fires ONLY here (menu stably open); shops/velvet
-        // have their own G handlers; battles/walking stay silent.
-        bool gNow = NavKey(0x47);
-        // Defer to the Velvet Room's own G (money + protagonist level) when it's up —
-        // the velvet UI also sets the camp mask, so both handlers would otherwise fire.
-        if (gNow && !_gWas && Environment.TickCount64 - VelvetFusion.LastVelvetTick > 400)
+        // a System screen (Config, Load / Delete Data, a question) holds the camp; back on the System list its row is said again, once the
+        // camp has stayed open 300 ms after a hold of 400 ms — Config's mask blips (one poll open) never qualify (camp menu part 6, 12-29)
+        if (state == CampOpenGate.State.Held)
         {
-            uint yen = IsReadable(WalletAddr, 4) ? ReadWalletU32() : 0;
-            Speech.Say($"You have {yen} yen.", true);
+            if (_heldSince == 0) _heldSince = now;
+            _openSince = 0;
+            if (now - _heldSince >= 400) WithdrawRows();      // a System screen is up: its rows go, the row comes back with them (review #3)
+            return;
         }
-        _gWas = gNow;
+        if (_heldSince != 0 && now - _heldSince >= 400) _systemAgain = true;
+        _heldSince = 0;
+        // the save list (Load / Delete Data) lies over the System screen with the camp's mask unchanged: the same rule (leftovers 12-29)
+        if (LoadScreenTracker.PanelOpen) { _systemAgain = true; _openSince = 0; WithdrawRows(); return; }
+        if (_openSince == 0) _openSince = now;
 
         if (mask != _lastMask)
         {
@@ -176,26 +180,18 @@ internal sealed unsafe class PlayerMenu
         if (focus != _lastFocus)
         {
             ResetCursors();
+            LeavePanes();
             _lastFocus = focus;
         }
 
-        if (focus == -1) ReadStrip(pCamp);
-        else ReadSubMenu(pCamp, focus);
+        FocusIsStrip = focus == -1;                   // the main list is CampMenu's (camp menu part 1, 12-29)
+        Focus = focus;
+        if (_systemAgain && focus != SystemScreen) _systemAgain = false;
+        if (_systemAgain && _openSince != 0 && now - _openSince >= 300) { _systemAgain = false; _systemRow = -1; }
+        if (focus != -1) ReadSubMenu(pCamp, focus);
     }
 
     // ── Main strip ────────────────────────────────────────────────────────
-    private void ReadStrip(nint pCamp)
-    {
-        int row = *(int*)(pCamp + OffStripRow);
-        int count = *(int*)(pCamp + OffStripCount);
-        if (row < 0 || row > 7 || count <= 0 || count > 8) return;
-        if (row >= count) return;
-        int id = *(int*)(pCamp + OffStripIds + row * 4);
-        if (id < 0 || id > 7) return;
-        if (id == _lastStripId) return;
-        _lastStripId = id;
-        Speak(SubMenuNames[id]);
-    }
 
     // ── Submenus ──────────────────────────────────────────────────────────
     private void ReadSubMenu(nint pCamp, int k)
@@ -210,8 +206,8 @@ internal sealed unsafe class PlayerMenu
             case 2: ReadEquip(obj); break;
             case 3: ReadPersona(obj); break;
             case 4: ReadStatus(obj); break;
-            case 5: ReadSocialLink(obj); break;
-            case 6: ReadQuest(obj); break;
+            case 5: break;                            // S.Link: Camp/CampSocialLink (camp menu part 2, 12-29)
+            case 6: break;                            // Quest: Camp/CampQuest (camp menu part 3, 12-29)
             case 7: ReadSystem(obj); break;
         }
     }
@@ -242,13 +238,15 @@ internal sealed unsafe class PlayerMenu
             if (cnt < 1 || cnt > 8) cnt = 8;
             int m = *(short*)(obj + 0x2A);
             if (m < 0 || m >= cnt) return; // transient/out of range
-            if (m == _skillTarget) return;
+            if (m == _skillTarget) { RefreshTargetRow(obj, m, "camp.skill.target"); return; }   // lang: id
             _skillTarget = m;
             Log($"[PlayerMenu][Skill] target index {m}/{cnt}");
-            Speak(MemberLineByCursor(obj, m));
+            var (targetLine, targetRows) = MemberRow(obj, m);
+            _targetLine = targetLine;
+            SayPane("camp.skill.target", ScreenWords.Get("camp.p.skill_whom", "Use it on whom?"), targetLine, targetRows, m.ToString());
             return;
         }
-        if (_skillTarget != -1) _skillTarget = -1;
+        if (_skillTarget != -1) { _skillTarget = -1; _skillRow = -1; }   // back from "Use it on whom?": the skill again, with its rows (review 12-29 #1)
 
         if (listFocused != _skillPaneList)
         {
@@ -262,12 +260,18 @@ internal sealed unsafe class PlayerMenu
         {
             if (member == _skillMember) return;
             _skillMember = member;
-            Speak(MemberLineByCursor(obj, member));
+            var (memberLine, memberRows) = MemberRow(obj, member);
+            SayPane("camp.skill.member", ScreenWords.Get("camp.p.skill_whose", "Use whose skill?"), memberLine, memberRows, member.ToString());
             Log($"[PlayerMenu][Skill] member={member}");
             return;
         }
 
-        if (row == _skillRow || row < 0 || row >= total || total <= 0 || total > 64) return;
+        // the info box (F, "Show Info"): the list's pane word +0x1C is 4, 10 with the box shown (live 12-29)
+        bool info = *(ushort*)(obj + 0x1C) == 10;
+        bool infoToggled = info != _skillInfo;
+        _skillInfo = info;
+        if ((row == _skillRow && !infoToggled) || row < 0 || row >= total || total <= 0 || total > 64) return;
+        bool rowChanged = row != _skillRow;
         _skillRow = row;
 
         nint rec = obj + 0x40 + row * 0xC;
@@ -277,14 +281,21 @@ internal sealed unsafe class PlayerMenu
         if (skillId == 0 || skillId > 0x3000) { Log($"[PlayerMenu][Skill] row={row} odd id={skillId}"); return; }
 
         string skill = Skill.GetName(skillId);
-        if (string.IsNullOrEmpty(skill)) skill = $"Skill {skillId}";
+        if (string.IsNullOrEmpty(skill)) skill = ModWords.Fill("num.skill", "Skill {n}", ("n", skillId));
         // The game displays the bare number for HP costs — match the screen.
         string cost = hpCost > 0 ? $"{hpCost} HP" : $"{spCost} SP";
-        string msg = $"{skill}, {cost}";
         string desc = Skill.GetDescription(skillId);
-        if (!string.IsNullOrEmpty(desc)) msg += ". " + desc;
+        var rows = ModWords.RowsWithPlace(InfoRows(new[] { skill, cost }, desc, info), row + 1, total)!;
+        if (!rowChanged)                                             // the box opened or closed on the same skill
+        {
+            MenuPanel.Set(this, $"camp.skill.list|{skillId}", rows);
+            if (info && !string.IsNullOrEmpty(desc)) Speak(desc);
+            return;
+        }
+        string msg = info && !string.IsNullOrEmpty(desc) ? $"{skill}, {cost}. {desc}" : $"{skill}, {cost}";
+        msg = ModWords.WithPlace(msg, row + 1, total);   // its place at the end (Haru 12-30: every menu "1 of x")
         Log($"[PlayerMenu][Skill] row={row} id={skillId} hp={hpCost} sp={spCost}");
-        Speak(msg);
+        SayPane("camp.skill.list", ScreenWords.Get("camp.p.skill_which", "Use which skill?"), msg, rows, skillId.ToString());
     }
 
     // Item: the inventory is ONE unified scrolling list of {u16 itemId, u16 count}
@@ -347,10 +358,12 @@ internal sealed unsafe class PlayerMenu
             if (tgtCount < 1 || tgtCount > 8) tgtCount = 8;
             int member = *(short*)(obj + 0x28);
             if (member < 0 || member >= tgtCount) return; // transient/out of range
-            if (member == _itemTarget) return;
+            if (member == _itemTarget) { RefreshTargetRow(obj, member, "camp.item.target"); return; }   // lang: id
             _itemTarget = member;
             Log($"[PlayerMenu][Item] target index {member}/{tgtCount}");
-            Speak(MemberLineByCursor(obj, member));
+            var (itemTargetLine, itemTargetRows) = MemberRow(obj, member);
+            _targetLine = itemTargetLine;
+            SayPane("camp.item.target", ScreenWords.Get("camp.p.item_whom", "Use it on whom?"), itemTargetLine, itemTargetRows, member.ToString());
             return;
         }
 
@@ -364,6 +377,23 @@ internal sealed unsafe class PlayerMenu
         // No fixed row cap: a full inventory runs past 128 rows (175 live, 2026-10-02 — everything
         // below row 128 was silent, incl. the wrap from the top to the last item). The list's own
         // end (id 0) bounds it; 1024 is only a sanity limit for a garbage cursor.
+        // the info box (F): the list's pane word +0x1C is 3, 9 with the box shown (live 12-29) — opening it says the help
+        bool itemInfo = *(ushort*)(obj + 0x1C) == 9;
+        if (itemInfo != _itemInfo)
+        {
+            _itemInfo = itemInfo;
+            if (row == _itemRow && row >= 0 && IsReadable(obj + 0x3E + row * 4, 4))
+            {
+                ushort tid = *(ushort*)(obj + 0x3E + row * 4), tcount = *(ushort*)(obj + 0x3E + row * 4 + 2);
+                if (tid != 0)
+                {
+                    string tdesc = DescribeItem(tid);
+                    MenuPanel.Set(this, $"camp.item.list|{tab}|{tid}", ModWords.RowsWithPlace(ItemRows(tid, tcount, tdesc, itemInfo), row + 1, ItemListCount(obj))!);
+                    if (itemInfo && !string.IsNullOrEmpty(tdesc)) Speak(tdesc);
+                }
+                return;
+            }
+        }
         if (row == _itemRow || row < 0 || row > 1024) { _itemPendingRow = -1; return; }
         // Settle: the scroll slides through other rows on a wrap/jump (rows 117 and 97 were read
         // while wrapping to row 174) — speak only a row seen on two polls in a row.
@@ -378,11 +408,13 @@ internal sealed unsafe class PlayerMenu
         _itemRow = row;
 
         string name = Item.GetName(id);
-        if (string.IsNullOrEmpty(name)) name = $"Item {id}";
+        if (string.IsNullOrEmpty(name)) name = ModWords.Fill("num.item", "Item {n}", ("n", id));
         string msg = count > 1 ? $"{name}, {count}" : name;
         string desc = DescribeItem(id);
-        if (!string.IsNullOrEmpty(desc)) msg += ". " + desc;
-        Speak(msg);
+        if (_itemInfo && !string.IsNullOrEmpty(desc)) msg += ". " + desc;
+        int items = ItemListCount(obj);
+        msg = ModWords.WithPlace(msg, row + 1, items);
+        SayPane("camp.item.list", ScreenWords.Get("camp.p.item_which", "Use which item?"), msg, ModWords.RowsWithPlace(ItemRows(id, count, desc, _itemInfo), row + 1, items), $"{tab}|{id}");
 
     }
 
@@ -409,9 +441,10 @@ internal sealed unsafe class PlayerMenu
         if (!IsReadable(entry, 0x30)) return;
         int pid = *(short*)(entry + 2);
         int level = *(byte*)(entry + 4);
-        string nm = (pid >= 1 && pid <= 512) ? GetName(pid) : $"Persona {cursor + 1}";
+        string nm = (pid >= 1 && pid <= 512) ? GetName(pid) : ModWords.Fill("num.persona", "Persona {n}", ("n", cursor + 1));
         Log($"[PlayerMenu][Item] persona target cursor={cursor} slot={slot} id={pid} lv={level}");
-        Speak($"{nm}, level {level}, {cursor + 1} of {count}");
+        SayPane("camp.item.persona", ScreenWords.Get("camp.p.item_persona", "Use on which Persona?"),
+                $"{nm}, {ModWords.Fill("bm.level", "level {n}", ("n", level))}, {ModWords.Of(cursor + 1, count)}", null, "");
     }
 
     // Equip: character cursor +0x28 (ids u16[] at +0x38, count +0x4C),
@@ -419,233 +452,136 @@ internal sealed unsafe class PlayerMenu
     // list rows {u16 itemId @+0x4E, u16 @+0x50} stride 4, row = +0x2C++0x2E.
     // Currently equipped = *(u16*)(*(0x1411A5948) - 0x38 + (charId*0x42 +
     // slot)*2).
+    // The pane (+0x1C u16, live 2026-12-29): 2 "Change whose equipment?" (the member, his slots), 4 "Change which equipment?" (the
+    // slots), 7 "Equip which item?" (the candidates); other values are the moves between them (skipped). Each pane says its prompt,
+    // its line and — once per opening — its keys; entering the candidate list says its highlighted row (it was silent before).
+    private int _equipMode = -1;
+
     private void ReadEquip(nint obj)
     {
         if (!IsReadable(obj, 0x100)) return;
+        int mode = *(ushort*)(obj + 0x1C);
+        if (mode is not (2 or 4 or 7 or 9)) return;                 // 9 = the list with the info box shown (F)
         int chr = *(short*)(obj + 0x28);
         int slot = *(short*)(obj + 0x2A);
         int listRow = *(short*)(obj + 0x2C) + *(short*)(obj + 0x2E);
         int charId = chr >= 0 && chr < 10 ? *(ushort*)(obj + 0x38 + chr * 2) : -1;
+        bool list = mode is 7 or 9, info = mode == 9;
+        _eqInList = list;
+        EquipPanel(obj, charId, slot, listRow);
 
-        if (!_equipInit)
+        if (list && _equipInit && _equipMode is 7 or 9 && mode != _equipMode && listRow == _equipListRow)
         {
-            // On open: announce the character AND the starting slot+item+stats
-            // (cursor lands on Weapons) in ONE utterance — two Speak calls
-            // would interrupt each other.
-            _equipInit = true;
-            _equipChar = chr;
-            _equipSlot = slot;
-            _equipListRow = listRow;
-            Log($"[PlayerMenu][Equip] open charCursor={chr} charId={charId} slot={slot}");
-            Speak($"{CharIdName(charId, chr)}. {EquipSlotPart(charId, slot)}");
+            _equipMode = mode;                                         // the box opened or closed on the same item: its help when it opens
+            EquipInfoToggled(obj, listRow, charId, slot, info);
             return;
         }
+        bool modeChanged = (list ? 7 : mode) != (_equipMode is 9 ? 7 : _equipMode) || !_equipInit;
+        bool chrChanged = chr != _equipChar, slotChanged = slot != _equipSlot, rowChanged = listRow != _equipListRow;
+        _equipInit = true;
+        _equipMode = mode; _equipChar = chr; _equipSlot = slot; _equipListRow = listRow;
 
-        // Char/slot changes are slot-select navigation. Sync _equipListRow to
-        // the current value so the candidate block below does NOT fire a stale
-        // announce (the "Plain Ring after switching to Haru" bug). On a char
-        // switch, re-read the current slot for the NEW character (gear differs
-        // per character — that's the whole point of switching).
-        if (chr != _equipChar)
+        if (list)
         {
-            _equipChar = chr;
-            _equipListRow = listRow;
-            Log($"[PlayerMenu][Equip] charCursor={chr} charId={charId} slot={slot}");
-            Speak($"{CharIdName(charId, chr)}. {EquipSlotPart(charId, slot)}");
+            // Q / E (Switch Char) inside the list: whose list it is now, then the item (review 12-29 #2)
+            if (modeChanged || rowChanged || chrChanged)
+                SayEquipCandidate(obj, listRow, charId, slot, info, chrChanged && !modeChanged ? CharIdName(charId, chr) : null);
             return;
         }
-        if (slot != _equipSlot)
-        {
-            _equipSlot = slot;
-            _equipListRow = listRow;
-            Log($"[PlayerMenu][Equip] slot={slot}");
-            Speak(EquipSlotPart(charId, slot));
-            return;
-        }
-        if (listRow != _equipListRow)
-        {
-            _equipListRow = listRow;
-            if (listRow < 0 || listRow > 128) return;
-            nint entry = obj + 0x4E + listRow * 4;
-            if (!IsReadable(entry, 4)) return;
-            ushort id = *(ushort*)entry;
-            ushort extra = *(ushort*)(entry + 2);
-            Log($"[PlayerMenu][Equip] listRow={listRow} id={id} extra={extra}");
-            if (id == 0) { Speak("Nothing"); return; }
-            string name = Item.GetName(id);
-            if (string.IsNullOrEmpty(name)) name = $"Item {id}";
-            string msg = extra > 1 ? $"{name}, {extra}" : name;
-            msg += EquipStatText(id, charId, slot);
-            string eff = EquipAddEffect(id);
-            if (!string.IsNullOrEmpty(eff)) msg += $". Effect {eff}";
-            string desc = DescribeItem(id);
-            if (!string.IsNullOrEmpty(desc)) msg += ". " + desc;
-            Speak(msg);
-        }
+        if (!(modeChanged || chrChanged || slotChanged)) return;
+        Log($"[PlayerMenu][Equip] mode={mode} charCursor={chr} charId={charId} slot={slot}");
+        if (mode == 4 && !chrChanged)
+            SayPane("camp.equip.slot", ScreenWords.Get("camp.p.equip_which", "Change which equipment?"), ModWords.WithPlace(EquipSlotPart(charId, slot), slot + 1, 4),
+                    ModWords.RowsWithPlace(EquipItemRows(charId, slot), slot + 1, 4), $"{charId}|{slot}");
+        else
+            SayEquipMember(ModWords.WithPlace($"{CharIdName(charId, chr)}. {EquipSlotPart(charId, slot)}", chr + 1, EquipMemberCount(obj)), charId, slot, chr + 1, EquipMemberCount(obj));
     }
 
-    // ── In-game Change Difficulty (System menu) ───────────────────────────
-    // Separate screen (NOT camp). Found via live snapshot 2026-06-13: a GENERAL
-    // "active UI object" static pointer at 0x15E41A720 points to obj+0x1C; the
-    // screen object base is *(0x15E41A720) − 0x1C. Settings cursor at base+0x00
-    // (0..6), settings count at base+0x06 (= 6 for this screen — the validity
-    // signature, since the global also points at other UI when this is closed).
-    // Setting names are a FIXED list. Values/tabs are a follow-up.
-    private const long ActiveUiPtrAddr = 0x15E41A720;
-    private static readonly string[] DiffSettings =
-        { "Damage taken", "Damage given", "EXP won", "Money won",
-          "Retries in dungeons", "Retries in battles", "OK" };
-    // Top tab row at base+0x04 (live-verified: Current=0, Very Easy=1).
-    private static readonly string[] DiffTabs =
-        { "Current", "Very Easy", "Easy", "Normal", "Hard", "Very Hard" };
-    // Per-setting submenu option labels (game docs). Order Great/Normal/Small
-    // etc. is a best guess — user verifies vs the on-screen order.
-    private static readonly string[][] DiffOptions =
+    private void EquipInfoToggled(nint obj, int listRow, int charId, int slot, bool info)
     {
-        new[] { "Great", "Normal", "Small" },   // 0 Damage taken
-        new[] { "Great", "Normal", "Small" },   // 1 Damage given
-        new[] { "More", "Normal", "Less" },     // 2 EXP won
-        new[] { "More", "Normal", "Less" },     // 3 Money won
-        new[] { "Use", "Don't use" },           // 4 Retries in dungeons
-        new[] { "Use", "Don't use" },           // 5 Retries in battles
-        new string[0],                          // 6 OK (no submenu)
-    };
-    private int _diffRow = -1, _diffTab = -1, _diffOpt = -1, _diffMode = -1;
-    private bool _diffActiveWas;
-
-    // Returns true while the Change Difficulty screen is open (so Tick skips
-    // the camp menu underneath it).
-    private bool ReadChangeDifficulty()
-    {
-        nint p = ReadPtr((nint)ActiveUiPtrAddr);
-        nint baseObj = p == 0 ? 0 : p - 0x1C;
-        bool active = baseObj != 0 && IsReadable(baseObj, 0x10)
-                      && *(short*)(baseObj + 0x06) == 6           // settings count signature
-                      && *(short*)(baseObj + 0x00) is >= 0 and <= 6;
-        if (!active)
-        {
-            if (_diffActiveWas) { _diffActiveWas = false; _diffRow = -1; }
-            return false;
-        }
-        int row = *(short*)(baseObj + 0x00);
-        int tab = *(short*)(baseObj + 0x04);
-        int opt = *(short*)(baseObj + 0x02);
-        int mode = *(short*)(baseObj + 0x14C);   // 2 = settings list, 1 = option submenu open
-        if (!_diffActiveWas) { _diffActiveWas = true; _diffRow = -1; _diffTab = tab; _diffOpt = -1; _diffMode = mode; Log("[PlayerMenu][Difficulty] screen open"); }
-
-        if (mode == 1)
-        {
-            // Option submenu open: announce the highlighted choice (re-announce
-            // on first open and on every move).
-            var opts = row >= 0 && row < DiffOptions.Length ? DiffOptions[row] : System.Array.Empty<string>();
-            if (mode != _diffMode || opt != _diffOpt)
-            {
-                _diffMode = mode; _diffOpt = opt;
-                string label = opt >= 0 && opt < opts.Length ? opts[opt] : $"Option {opt + 1}";
-                Log($"[PlayerMenu][Difficulty] submenu setting={row} opt={opt} {label}");
-                Speak(label);
-            }
-            return true;
-        }
-
-        // Settings list. A submenu just closed → re-announce the setting.
-        if (_diffMode == 1) { _diffMode = mode; _diffRow = -1; _diffOpt = -1; }
-        _diffMode = mode;
-        if (tab != _diffTab)
-        {
-            _diffTab = tab;
-            string tn = tab >= 0 && tab < DiffTabs.Length ? DiffTabs[tab] : $"Tab {tab}";
-            Log($"[PlayerMenu][Difficulty] tab={tab} {tn}");
-            Speak(tn);
-            return true;
-        }
-        if (row != _diffRow)
-        {
-            _diffRow = row;
-            string name = row >= 0 && row < DiffSettings.Length ? DiffSettings[row] : $"Row {row}";
-            Log($"[PlayerMenu][Difficulty] row={row} {name}");
-            Speak(name);
-        }
-        return true;
+        if (listRow < 0 || listRow > 128 || !IsReadable(obj + 0x4E + listRow * 4, 2)) return;
+        ushort id = *(ushort*)(obj + 0x4E + listRow * 4);
+        if (id == 0) return;
+        MenuPanel.Set(this, $"camp.equip.list|{id}", ModWords.RowsWithPlace(PartRows(EquipRows(id, charId, slot, info).ToArray()), listRow + 1, EquipCandidateCount(obj))!);
+        string desc = DescribeItem(id);
+        if (info && !string.IsNullOrEmpty(desc)) Speak(desc);
     }
 
-    // Persona menu. Selected stock slot at +0x56 → MC stock PersonaInfo
-    // (&PartyInfo->ProtagPersonas)[sel]. The list up/down auto-announces
-    // name+level; I/K/J/L explore the full detail panel (mirrors the
-    // in-battle PersonaNav), reusing the Battle.cs persona helpers:
-    //   Row 0 name/arcana/level · 1 Elements · 2 Stats · 3 Skills · 4 Experience
-    //   I/K = row up/down (whole row), J/L = step items (skills read
-    //   name + description).
-    private void ReadPersona(nint obj)
+    private void SayEquipCandidate(nint obj, int listRow, int charId, int slot, bool info, string? who = null)
     {
-        int sel = *(short*)(obj + 0x56);
-        var party = PartyInfoSafe;
-        if (party == null || sel < 0 || sel > 11) return;
-        nint entry = (nint)(&party->ProtagPersonas) + (nint)sel * 0x30;
-        if (!IsReadable(entry, 0x30)) return;
-        int pid = *(short*)(entry + 2);
+        if (listRow < 0 || listRow > 128) return;
+        nint entry = obj + 0x4E + listRow * 4;
+        if (!IsReadable(entry, 4)) return;
+        ushort id = *(ushort*)entry;
+        ushort extra = *(ushort*)(entry + 2);
+        Log($"[PlayerMenu][Equip] listRow={listRow} id={id} extra={extra}");
+        string prompt = ScreenWords.Get("camp.p.equip_item", "Equip which item?");
+        int candidates = EquipCandidateCount(obj);
+        if (id == 0) { SayPane("camp.equip.list", prompt, Who(ModWords.WithPlace(ModWords.Get("camp.eq.nothing", "Nothing"), listRow + 1, candidates)), null, $"{charId}|0"); return; }
+        string name = Item.GetName(id);
+        if (string.IsNullOrEmpty(name)) name = ModWords.Fill("camp.eq.item", "item {n}", ("n", id));
+        string msg = extra > 1 ? $"{name}, {extra}" : name;
+        msg += EquipStatText(id, charId, slot);
+        string eff = EquipAddEffect(id);
+        if (!string.IsNullOrEmpty(eff)) msg += ". " + ModWords.Fill("camp.eq.effect", "effect {e}", ("e", eff));
+        string desc = DescribeItem(id);
+        if (info && !string.IsNullOrEmpty(desc)) msg += ". " + desc;
+        msg = ModWords.WithPlace(msg, listRow + 1, candidates);
+        SayPane("camp.equip.list", prompt, Who(msg), ModWords.RowsWithPlace(PartRows(EquipRows(id, charId, slot, info).ToArray()), listRow + 1, candidates), $"{charId}|{id}");
 
-        if (sel != _personaSel)
-        {
-            _personaSel = sel;
-            _pRow = 0; _pItem = -1;
-            if (pid >= 1 && pid <= 512)
-            {
-                Log($"[PlayerMenu][Persona] sel={sel} id={pid}");
-                Speak($"{GetName(pid)} level {*(byte*)(entry + 4)}");
-            }
-        }
-
-        if (pid < 1 || pid > 512) return;
-
-        // Detail nav (I/K rows, J/L items) is available throughout the persona
-        // submenu — the camp status panel exposes no reliable open-flag, so we
-        // simply let the user read the selected persona's detail on demand. It
-        // is naturally scoped: ReadPersona only runs while the persona submenu
-        // (k=3) is focused, so the keys never act in other menus or the field.
-        bool i = NavKey(0x49), k = NavKey(0x4B), j = NavKey(0x4A), l = NavKey(0x4C);
-        if (i && !_piW) { _pRow = Math.Max(0, _pRow - 1); _pItem = -1; PersonaAnnounceRow(entry, pid); }
-        if (k && !_pkW) { _pRow = Math.Min(4, _pRow + 1); _pItem = -1; PersonaAnnounceRow(entry, pid); }
-        if (j && !_pjW) PersonaStep(entry, pid, -1);
-        if (l && !_plW) PersonaStep(entry, pid, +1);
-        _piW = i; _pkW = k; _pjW = j; _plW = l;
+        string Who(string line) => who == null ? line : Sentences(who, line);
     }
 
-    private void PersonaAnnounceRow(nint entry, int pid)
+    private static List<RowCursor.Row>? EquipItemRows(int charId, int slot)
     {
-        var (label, items) = PersonaDetailRow(entry, pid, _pRow);
-        string body = items.Length > 0 ? string.Join(", ", items) : "nothing";
-        Speak(label != null ? $"{label}. {body}" : body);
-        Log($"[PlayerMenu][Persona] row {_pRow}: {body}");
+        int id = EquippedItemId(charId, slot);
+        return id > 0 ? PartRows(EquipRows(id, charId, slot, help: false).ToArray()) : null;
     }
 
-    private void PersonaStep(nint entry, int pid, int dir)
+    /// <summary>The member / slot pane: the line, the slot's equipped item as the rows (camp menu part 4).</summary>
+    private void SayEquipMember(string line, int charId, int slot, int at, int of)
     {
-        var (_, items) = PersonaDetailRow(entry, pid, _pRow);
-        if (items.Length == 0) return;
-        _pItem = _pItem < 0 ? (dir > 0 ? 0 : items.Length - 1)
-                            : Math.Clamp(_pItem + dir, 0, items.Length - 1);
-        string text = items[_pItem];
-        if (_pRow == 3) // Skills: speak name + description
-        {
-            int sid = PersonaNthSkill(entry, _pItem);
-            if (sid > 0)
-            {
-                string nm = Skill.GetName(sid), d = Skill.GetDescription(sid);
-                if (!string.IsNullOrEmpty(nm)) text = string.IsNullOrEmpty(d) ? nm : $"{nm}. {d}";
-            }
-        }
-        else if (_pRow == 4 && text.StartsWith("learns"))
-        {
-            text = Battle.Battle.PersonaNextLearnDetail(entry, pid) ?? text;
-        }
-        Speak(text);
-        Log($"[PlayerMenu][Persona] row {_pRow} item {_pItem}: {text}");
+        SayPane("camp.equip.member", ScreenWords.Get("camp.p.equip_whose", "Change whose equipment?"), line,
+                ModWords.RowsWithPlace(EquipItemRows(charId, slot), at, of), $"{charId}|{slot}");
+    }
+
+    /// <summary>The I J K L rows of the item the equipment screen points at — the list's highlighted item, else what the
+    /// member wears in the slot (P5R's equip rows, Haru 2026-12-20): I / K move between 0 name · 1 numbers · 2 effect · 3 help
+    /// text · 4 (clothes, weapons) Description = the costume's / weapon's look; J / L say the row again. Y says a highlighted
+    /// costume's or weapon's look.</summary>
+    private void EquipPanel(nint obj, int charId, int slot, int listRow)
+    {
+        int id = -1;
+        if (_eqInList && listRow is >= 0 and <= 128 && IsReadable(obj + 0x4E + listRow * 4, 2)) id = *(ushort*)(obj + 0x4E + listRow * 4);
+        else if (charId > 0) id = EquippedItemId(charId, slot);
+        if (slot == Describe.CostumeLooks.ClothesSlot && id > 0) Describe.CostumeLooks.Focus(id);
+        if (slot == Describe.WeaponLooks.WeaponSlot && id > 0) Describe.WeaponLooks.Focus(id);
+        // its rows are MenuPanel's since camp menu part 4 (12-29): the own I J K L keys here are retired
+    }
+
+    /// <summary>The item's rows, only those with something to say (Haru 2026-12-21: clothes had two empty rows): name ·
+    /// numbers · effect · help text · (clothes, weapons) Description.</summary>
+    private static List<string> EquipRows(int id, int charId, int slot, bool help)
+    {
+        var rows = new List<string>();
+        void Add(string? t) { if (!string.IsNullOrWhiteSpace(t)) rows.Add(t!); }
+        Add(Item.GetName(id));
+        Add(EquipStatText(id, charId, slot).TrimStart(',', ' ', '.'));
+        Add(EquipAddEffect(id) is { Length: > 0 } e ? ModWords.Fill("camp.eq.effect", "effect {e}", ("e", e)) : null);
+        if (help) Add(DescribeItem(id));                     // the help text only while the info box is shown (Haru 12-29)
+        if (slot == Describe.CostumeLooks.ClothesSlot)
+            Add(ModWords.Get("bm.row.description", "Description") + ". " + (Describe.CostumeLooks.Of(id) ?? Describe.DescWords.Say(Describe.DescWords.En("No description yet."))));
+        else if (slot == Describe.WeaponLooks.WeaponSlot)   // the weapon's look (Haru 12-28: "add the description as a row")
+            Add(ModWords.Get("bm.row.description", "Description") + ". " + (Describe.WeaponLooks.Of(id) ?? Describe.DescWords.Say(Describe.DescWords.En("No description yet."))));
+        return rows;
     }
 
     // Mirrors Battle.PersonaStockRow but for an explicit camp stock entry.
-    private static (string label, string[] items) PersonaDetailRow(nint entry, int pid, int row)
+    /// <summary>The Persona panel's rows 0..<see cref="PersonaDetailRows"/>-1 (shared with the Shuffle Time release menu's View Status).</summary>
+    internal const int PersonaDetailRows = 6;
+    internal static (string label, string[] items) PersonaDetailRow(nint entry, int pid, int row)
     {
+        if (row == 5) return Describe.BattleLooks.Row(Describe.BattleLooks.PersonaLook(pid));   // what it looks like (2026-12-20)
         switch (row)
         {
             case 0:
@@ -663,17 +599,11 @@ internal sealed unsafe class PlayerMenu
                 var items = new List<string>();
                 foreach (var (eid, nm) in Battle.Battle.ProfileElements)
                     items.Add(Battle.Battle.PersonaElementAffinityText(pid, eid, nm));
-                return ("Elements", items.ToArray());
+                return (AffinityWords.Label, AffinityWords.Items(items));
             }
             case 2:
             {
-                var t = Battle.Battle.PersonaTotalStats(entry);
-                if (t == null) return ("Stats", new[] { "unknown" });
-                return ("Stats", new[]
-                {
-                    $"Strength {t[0]}", $"Magic {t[1]}", $"Endurance {t[2]}",
-                    $"Agility {t[3]}", $"Luck {t[4]}"
-                });
+                return Battle.Battle.StatsRow(Battle.Battle.PersonaTotalStats(entry));   // the panels' own words (the leftovers 12-30)
             }
             case 3:
             {
@@ -695,109 +625,18 @@ internal sealed unsafe class PlayerMenu
         return (null, Array.Empty<string>());
     }
 
-    private static int PersonaNthSkill(nint entry, int index)
-    {
-        short* sk = (short*)(entry + 0x0C);
-        int seen = -1;
-        for (int s = 0; s < 8; s++)
-        {
-            int sid = sk[s];
-            if (sid <= 0) continue;
-            if (++seen == index) return sid;
-        }
-        return -1;
-    }
-
-    private static bool NavKey(int vk) => IsGameFocused() && (GetAsyncKeyState(vk) & 0x8000) != 0;
-
     // ── camp-menu money readout (G, 2026-07-18) — same wallet global the shop
     // and battle ResultReader use ─────────────────────────────────────────────
-    private bool _gWas;
-    private static readonly nint WalletAddr = unchecked((nint)0x1451BCD70L);
-    private static unsafe uint ReadWalletU32() => *(uint*)WalletAddr;
 
-    // Social Link: record at +0x40 — {u16 arcana (1-based, live 2 =
-    // Magician ✓), u16 ? (live 7), u16 rank (live 1)}. Holder names from
-    // the fixed P4G arcana→character map (user wants "Yosuke Hanamura,
-    // Magician, rank 1"). Stride/cursor unconfirmed until 2+ links exist —
-    // announce record 0 on open, log the first 4 candidate records.
-    // Social Link list (cursor + records live-verified 2026-06-17 with 3 links).
-    // Cursor = the ABSOLUTE 0-based index at +0x28 (it stepped 0,1,2 across the
-    // 3 links). +0x30 is the viewport scroll offset — do NOT add it (it hit 1 at
-    // the last of 3 items, which would over-count). Records are a contiguous
-    // array of the player's UNLOCKED links at +0x40, stride 0x0C:
-    //   +0x00 u16 arcana (in-game id: 1=Investigation Team, 2=Yosuke, 8=Chie …)
-    //   +0x04 u16 rank.
-    private void ReadSocialLink(nint obj)
-    {
-        if (!IsReadable(obj, 0x100)) return;
-        // ABSOLUTE row = visible-window cursor (+0x28) + scroll offset (+0x2A). The OLD code used
-        // only +0x28, so scrolling the list (which moves the window while the visible cursor stays
-        // put) didn't change `row` → the dedup silenced it → "a lot of choices don't read."
-        // (Live-verified 2026-06-28: cursor on Margaret/Empress had +0x28=2, +0x2A=1 → row 3, and
-        // record[3] @+0x40+3*0xC = {arcana 4, mid 20, rank 1} = Empress, rank 1. ✓)
-        int row = *(short*)(obj + 0x28) + *(short*)(obj + 0x2A);
-        if (row < 0 || row > 23) return;
-        if (row == _slinkRow) return;
-        nint rec = obj + 0x40 + (nint)row * 0x0C;
-        int arcana = *(ushort*)(rec + 0);
-        int rank = *(ushort*)(rec + 4);
-        // Golden remaps the late arcana ids vs the tarot table, so they need explicit names here
-        // (verified live 2026-06-28 against the on-screen labels): internal id 25 = Jester (Adachi —
-        // the shared ArcanaName wrongly gives "Hunger"), 27 = Aeon (Marie). Both are past the 25-entry
-        // tarot table, so the old "> 25" guard also silenced Marie's row.
-        if (arcana < 1 || arcana > 27) return;   // empty/invalid row — don't latch
-        _slinkRow = row;
-        Log($"[PlayerMenu][SLink] row {row} arcana {arcana} rank {rank} (mid={*(ushort*)(rec + 2)})");
-        string holder = SLinkHolder(arcana);
-        string arcName = arcana switch
-        {
-            25 => "Jester",   // Golden internal id 25 = Jester (Adachi); ArcanaName(25) wrongly = "Hunger"
-            27 => "Aeon",     // Golden internal id 27 = Aeon (Marie)
-            _  => Battle.Battle.ArcanaName(arcana)
-        };
-        string rk = (rank >= 1 && rank <= 10) ? $", rank {rank}" : "";
-        Speak(holder.Length > 0 ? $"{holder}, {arcName}{rk}" : $"{arcName}{rk}");
-    }
+    // The Social Link screen is Components/Camp/CampSocialLink (camp menu part 2, 12-29: the game's own text, no hand names).
 
-    // Fixed P4G social-link holders by arcana (1-based). Strength and Sun
-    // depend on the player's choice — arcana-only for those.
-    private static string SLinkHolder(int arcana) => arcana switch
-    {
-        1 => "Investigation Team",
-        2 => "Yosuke Hanamura",
-        3 => "Yukiko Amagi",
-        4 => "Margaret",
-        5 => "Kanji Tatsumi",
-        6 => "Ryotaro Dojima",
-        7 => "Rise Kujikawa",
-        8 => "Chie Satonaka",
-        9 => "Nanako Dojima",
-        10 => "Fox",
-        11 => "Naoto Shirogane",
-        13 => "Naoki Konishi",
-        14 => "Hisano Kuroda",
-        15 => "Eri Minami",
-        16 => "Sayoko Uehara",
-        17 => "Shu Nakajima",
-        18 => "Teddie",
-        19 => "Ai Ebihara",
-        21 => "Seekers of Truth",
-        23 => "Marie",
-        24 => "Tohru Adachi",
-        25 => "Tohru Adachi",
-        27 => "Marie",            // Golden internal Aeon id (records use 27, not the tarot 23)
-        _ => ""
-    };
 
-    // Quest: handled by QuestMenu.cs (hooks the UI-text fn to read real titles). This is a
-    // no-op so the two don't double-speak. See memory/quest_menu_deadend.md → quest_menu_solved.
-    private void ReadQuest(nint obj) { }
+    // The Quest screen is Components/Camp/CampQuest (camp menu part 3, 12-29: titles and objectives from the game's data).
 
-    // System: option ids s16[] at +0x3E, scroll +0x32, in-page cursor +0x2C,
-    // visible count +0x4E. Ids live: [1,2,3,5,4,6,7]. id1=Config CONFIRMED
-    // (entering it fired the ConfigMenu hooks); id6=Return to Title
-    // CONFIRMED by user. Others best-guess pending user verification.
+    // ── SYSTEM (camp menu part 6, 2026-12-29): option ids s16[] at +0x3E (live [1,2,3,5,4,6,7]), scroll +0x32, in-page cursor +0x2C, count
+    // +0x4E. Every word is the game's own TEXT from the camp's table (cmpTable.bin cmpSystemMenu / cmpSystemHelp by option id — the old
+    // English list said "Config" where the screen draws "Settings"); the prompt "What will you do?" = help row 8. The small grey second
+    // line under each name is a picture (decoration): not said.
     private void ReadSystem(nint obj)
     {
         int scroll = *(short*)(obj + 0x32);
@@ -805,25 +644,17 @@ internal sealed unsafe class PlayerMenu
         int count = *(short*)(obj + 0x4E);
         int row = scroll + cur;
         if (row == _systemRow || cur < 0 || count <= 0 || count > 16 || row < 0 || row > 15) return;
-        _systemRow = row;
         int id = *(short*)(obj + 0x3E + row * 2);
+        var tables = Camp.CampData.Tables();
+        string? name = Camp.CampData.Text(tables?.SystemName(id));
+        if (name == null) return;                                     // the camp's table not read yet: try the next poll
+        _systemRow = row;
+        string? help = Camp.CampData.Text(tables?.SystemHelp(id));
+        if (help != null && string.Equals(help.TrimEnd('.'), name.TrimEnd('.'), StringComparison.OrdinalIgnoreCase)) help = null;   // "Change difficulty"
         Log($"[PlayerMenu][System] row={row} id={id}");
-        Speak(SystemOptionName(id));
+        SayPane("camp.system", Camp.CampData.Text(tables?.SystemPrompt()) ?? "", ModWords.WithPlace(help == null ? name : $"{name}. {help}", row + 1, count),
+                ModWords.RowsWithPlace(PartRows(name, help), row + 1, count), id.ToString());
     }
-
-    // EXACT on-screen labels (systemMenu.jpeg, 2026-06-13). Display order is
-    // [1,2,3,5,4,6,7] so Load Data appears above Delete Data on screen.
-    private static string SystemOptionName(int id) => id switch
-    {
-        1 => "Config",
-        2 => "Change Difficulty",
-        3 => "Suspend",
-        4 => "Delete Data",
-        5 => "Load Data",
-        6 => "Return to Title",
-        7 => "End Game",
-        _ => $"Option {id}"
-    };
 
     // ── Party member array (0x1451BD9E4, stride 0x84) ─────────────────────
     // member+0x04 char id · +0x08 cur HP · +0x0A cur SP. The +0x00 word is an
@@ -831,7 +662,7 @@ internal sealed unsafe class PlayerMenu
     // it can't be used to enumerate the roster — index the array directly by
     // the menu cursor (join order == charId-1 == array slot for the early
     // party; revisit if a custom/gapped party ever mis-maps).
-    private static string MemberLine(int idx)
+    private static string[] MemberParts(int idx)
     {
         nint arr = (nint)PartyArrayAddr;
         if (idx >= 0 && idx < 12 && IsReadable(arr, 0x84 * (idx + 1)))
@@ -839,9 +670,9 @@ internal sealed unsafe class PlayerMenu
             nint m = arr + (nint)idx * 0x84;
             int charId = *(ushort*)(m + 4);
             if (charId >= 1 && charId <= 16)
-                return $"{CharIdName(charId, idx)}. HP {*(ushort*)(m + 8)}. SP {*(ushort*)(m + 0xA)}";
+                return HpSpParts(CharIdName(charId, idx), m);
         }
-        return $"Member {idx + 1}";
+        return new[] { ModWords.Fill("bm.member_id", "Member {id}", ("id", idx + 1)) };
     }
 
     // Map a skill/item member CURSOR (display position) → roster slot. The menu obj's list at +0x32
@@ -854,26 +685,104 @@ internal sealed unsafe class PlayerMenu
     // obj+0x34 (u16 per entry = char id directly, in display order) — confirmed 2026-06-30: party
     // MC/Chie/Yukiko/Kanji gave +0x34=[1,3,4,6]. This tracks the live party (unlike the +0x32 list,
     // which goes stale to the default layout after a swap). Falls back to the old slot path if absent.
-    private static string MemberLineByCursor(nint obj, int cursor)
+    // ── HOW MANY ROWS A PANE SHOWS (Haru 12-30: every menu says "…, 1 of x") ─────────────────────────────────────────
+
+    /// <summary>The members a Skill / Item pane lists: its char ids from +0x34 (as <see cref="MemberPartsByCursor"/> reads them), up to the
+    /// first that is not one. 0 = unknown (the place is then not said).</summary>
+    private static int MemberCount(nint obj)
+    {
+        ushort* ids = stackalloc ushort[8];
+        if (!TryReadRaw(obj + 0x34, ids, 16)) return 0;
+        int n = 0;
+        while (n < 8 && ids[n] is >= 1 and <= 16) n++;
+        return n;
+    }
+
+    /// <summary>The item list's length: its {id, count} pairs from +0x3E end at id 0 (a full inventory runs past 128 rows).</summary>
+    private static int ItemListCount(nint obj)
+    {
+        uint* pairs = stackalloc uint[64];
+        for (int at = 0; at < 1024; at += 64)
+        {
+            if (!TryReadRaw(obj + 0x3E + at * 4, pairs, 64 * 4)) return 0;
+            for (int k = 0; k < 64; k++) if ((pairs[k] & 0xFFFF) == 0) return at + k;
+        }
+        return 0;
+    }
+
+    /// <summary>The Equip screen's candidate list length: its {id, count} rows from +0x4E end at id 0 (live 12-30: Yosuke's weapons 2 and
+    /// accessories 18, the cursor on the last one = row 17, Up from the first wraps there).</summary>
+    private static int EquipCandidateCount(nint obj)
+    {
+        uint* rows = stackalloc uint[129];
+        if (!TryReadRaw(obj + 0x4E, rows, 129 * 4)) return 0;
+        for (int k = 0; k < 129; k++) if ((rows[k] & 0xFFFF) == 0) return k;
+        return 0;
+    }
+
+    /// <summary>The Equip screen's members (their ids at +0x38, the count at +0x4C).</summary>
+    private static int EquipMemberCount(nint obj)
+    {
+        short n;
+        return TryReadRaw(obj + 0x4C, &n, 2) && n is >= 1 and <= 10 ? n : 0;
+    }
+
+    /// <summary>THE MEMBER ROW of the Skill / Item member lists (Haru 12-30: "in use skill let's add IJKL one row for name + hp + sp"):
+    /// the line "Yukiko. 452 of 480 HP. 300 of 410 SP, 2 of 4" and ONE I J K L row of the same — I / K the whole row, J / L its parts
+    /// (the name, the HP, the SP), the place on the row and its last part as everywhere.</summary>
+    private static (string Line, List<RowCursor.Row> Rows) MemberRow(nint obj, int cursor)
+    {
+        string[] parts = MemberPartsByCursor(obj, cursor);
+        string line = string.Join(". ", parts);
+        int count = MemberCount(obj);
+        return (ModWords.WithPlace(line, cursor + 1, count),
+                ModWords.RowsWithPlace(new List<RowCursor.Row> { new(line, parts) }, cursor + 1, count)!);
+    }
+
+    // the "Use it on whom?" member's last line: a heal changes the HP / SP under the same cursor (round-2 review 12-30 #1 — the row kept the
+    // old HP and nothing said the new one, so a second item could be wasted)
+    private string? _targetLine;
+
+    private void RefreshTargetRow(nint obj, int m, string pane)
+    {
+        var (line, rows) = MemberRow(obj, m);
+        if (line == _targetLine) return;
+        _targetLine = line;
+        MenuPanel.Set(this, $"{pane}|{m}", rows);   // the same key as SayPane's: the row stays where it is
+        Speak(line);
+    }
+
+    private static string[] MemberPartsByCursor(nint obj, int cursor)
     {
         if (cursor >= 0 && cursor <= 7 && IsReadable(obj + 0x34 + (nint)cursor * 2, 2))
         {
             int id = *(ushort*)(obj + 0x34 + (nint)cursor * 2);
-            if (id >= 1 && id <= 16) return MemberLineById(id);
+            if (id >= 1 && id <= 16) return MemberPartsById(id);
         }
-        return MemberLine(cursor);
+        return MemberParts(cursor);
     }
 
-    private static string MemberLineById(int charId)
+    private static string[] MemberPartsById(int charId)
     {
         nint arr = (nint)PartyArrayAddr;
         if (charId >= 1 && charId <= 16 && IsReadable(arr, 0x84 * 16))
         {
             nint m = arr + (charId - 1) * 0x84;
             if (*(ushort*)(m + 4) == charId)
-                return $"{CharIdName(charId, -1)}. HP {*(ushort*)(m + 8)}. SP {*(ushort*)(m + 0xA)}";
+                return HpSpParts(CharIdName(charId, -1), m);
         }
-        return CharIdName(charId, -1);
+        return new[] { CharIdName(charId, -1) };
+    }
+
+    /// <summary>A member record as its parts: the name, "400 of 400 HP", "120 of 250 SP" (Haru 12-30: the list said the amount, not of
+    /// what) — the TRUE max, as the Status screen reads it; the bare amounts when it cannot be read.</summary>
+    private static string[] HpSpParts(string name, nint m)
+    {
+        int hp = *(ushort*)(m + 8), sp = *(ushort*)(m + 0xA);
+        if (Battle.Battle.PartyTrueMax(m, out int maxHp, out int maxSp) && maxHp >= hp && maxSp >= sp && maxHp <= 9999 && maxSp <= 9999)
+            return new[] { name, ModWords.Fill("bm.hp_of", "{hp} of {max} HP", ("hp", hp.ToString()), ("max", maxHp.ToString())),
+                                 ModWords.Fill("bm.sp_of", "{sp} of {max} SP", ("sp", sp.ToString()), ("max", maxSp.ToString())) };
+        return new[] { name, $"HP {hp}", $"SP {sp}" };
     }
 
     // ── Equip stat readout ────────────────────────────────────────────────
@@ -916,11 +825,11 @@ internal sealed unsafe class PlayerMenu
     // equipped item + stats. Used by open, char-switch, and slot navigation.
     private static string EquipSlotPart(int charId, int slot)
     {
-        string label = slot >= 0 && slot < EquipSlotNames.Length ? EquipSlotNames[slot] : $"Slot {slot}";
+        string label = SlotName(slot);
         string current = EquippedItemName(charId, slot);
         if (string.IsNullOrEmpty(current)) return label;
         string eff = EquipAddEffect(EquippedItemId(charId, slot));
-        return $"{label}: {current}{EquippedStatText(charId, slot)}{(eff.Length > 0 ? $", effect {eff}" : "")}";
+        return $"{label}: {current}{EquippedStatText(charId, slot)}{(eff.Length > 0 ? ", " + ModWords.Fill("camp.eq.effect", "effect {e}", ("e", eff)) : "")}";
     }
 
     // ", attack 42, hit 93" — the EQUIPPED item's stats (no delta), appended
@@ -930,8 +839,8 @@ internal sealed unsafe class PlayerMenu
         int id = EquippedItemId(charId, slot);
         if (id <= 0) return "";
         var cat = EquipItemStats(id, out int a, out int b);
-        if (cat == EquipCat.Weapon) return $", attack {a}, hit {b}";
-        if (cat == EquipCat.Armor) return $", defense {a}, evade {b}";
+        if (cat == EquipCat.Weapon) return $", {ModWords.Get("camp.eq.attack", "attack")} {a}, {ModWords.Get("camp.eq.hit", "hit")} {b}";
+        if (cat == EquipCat.Armor) return $", {ModWords.Get("camp.eq.defense", "defense")} {a}, {ModWords.Get("camp.eq.evade", "evade")} {b}";
         return "";
     }
 
@@ -955,7 +864,7 @@ internal sealed unsafe class PlayerMenu
         int effId = *(int*)(rec + 0x28);
         if (effId <= 0) return "";
         string t = ReadHelpText(Dialog.HelpBmd.AddEffect, effId);
-        if (string.IsNullOrWhiteSpace(t) || t == "None" || t == "blank" || t == "????") return "";
+        if (Native.Text.GameText.IsPlaceholder(t)) return "";
         return t;   // already begins with "+"
     }
 
@@ -965,16 +874,16 @@ internal sealed unsafe class PlayerMenu
     {
         var cat = EquipItemStats(id, out int a, out int b);
         if (cat != EquipCat.Weapon && cat != EquipCat.Armor) return ""; // accessory/unknown: no numbers
-        string nameA = cat == EquipCat.Weapon ? "attack" : "defense";
-        string nameB = cat == EquipCat.Weapon ? "hit" : "evade";
+        string nameA = cat == EquipCat.Weapon ? ModWords.Get("camp.eq.attack", "attack") : ModWords.Get("camp.eq.defense", "defense");
+        string nameB = cat == EquipCat.Weapon ? ModWords.Get("camp.eq.hit", "hit") : ModWords.Get("camp.eq.evade", "evade");
         int curId = EquippedItemId(charId, slot);
         int ca = 0, cb = 0;
         var curCat = curId > 0 ? EquipItemStats(curId, out ca, out cb) : EquipCat.Unknown;
         bool haveCur = curCat == cat;
         string text = $". {nameA} {a}";
-        if (haveCur && ca != a) text += a > ca ? $", up {a - ca}" : $", down {ca - a}";
+        if (haveCur && ca != a) text += ", " + (a > ca ? ModWords.Fill("camp.eq.up", "up {n}", ("n", a - ca)) : ModWords.Fill("camp.eq.down", "down {n}", ("n", ca - a)));
         text += $", {nameB} {b}";
-        if (haveCur && cb != b) text += b > cb ? $", up {b - cb}" : $", down {cb - b}";
+        if (haveCur && cb != b) text += ", " + (b > cb ? ModWords.Fill("camp.eq.up", "up {n}", ("n", b - cb)) : ModWords.Fill("camp.eq.down", "down {n}", ("n", cb - b)));
         return text;
     }
 
@@ -993,9 +902,9 @@ internal sealed unsafe class PlayerMenu
     {
         int id = EquippedItemId(charId, slot);
         if (id < 0) return "";
-        if (id == 0) return "Nothing";
+        if (id == 0) return ModWords.Get("camp.eq.nothing", "Nothing");
         var name = Item.GetName(id);
-        return string.IsNullOrEmpty(name) ? $"Item {id}" : name;
+        return string.IsNullOrEmpty(name) ? ModWords.Fill("num.item", "Item {n}", ("n", id)) : name;
     }
 
     // ── Item description by id block (extends Item.GetDescription) ───────
@@ -1018,10 +927,11 @@ internal sealed unsafe class PlayerMenu
         else { Log($"[PlayerMenu] no desc mapping for item id {id}"); return ""; }
         string txt = ReadHelpText(bmd, idx);
         Log($"[PlayerMenu] desc id {id} -> bmd {bmd} idx {idx} -> \"{txt}\"");
-        return txt;
+        // a placeholder the game left in Japanese (Default Clothing: ブランク) is not spoken in a Latin-alphabet game (2026-12-21)
+        return Native.DescribeRules.ForeignScript(txt, Native.Text.GameText.LanguageId) ? "" : txt;
     }
 
-    private static string ReadHelpText(Dialog.HelpBmd helpBmd, int idx)
+    internal static string ReadHelpText(Dialog.HelpBmd helpBmd, int idx)
     {
         try
         {
@@ -1045,85 +955,6 @@ internal sealed unsafe class PlayerMenu
         catch { return ""; }
     }
 
-    // Status: SOLVED via the input handler FUN_140199DE0 — selected member
-    // = char-id list at +0x24 indexed by the cursor at **+0x3A** (the 0/1
-    // toggle the early diags dismissed as animation).
-    // Status menu (k=4). Member-select cursor +0x3A → charId list +0x24. The
-    // member-select speaks name+level+HP/SP; I/K/J/L explore the detail of the
-    // selected character (vitals · attack/defense · persona · equipment),
-    // mirroring the persona/equip pattern. Per-member data from the persistent
-    // member struct (0x1451BD9E4, stride 0x84): curHP +0x08, curSP +0x0A,
-    // MC level +0x34, gear +0x4C/+0x4E/+0x50/+0x52, ally persona id +0x56
-    // (level +0x58). DEFERRED: max HP/SP, EXP, and the F social-stats page
-    // (those live in the separate status-panel renderer).
-    // The Status screen's PAGE (2026-10-18, snapshot-diffed live): u16 at obj+0x1C — 2 = the "View whose status?"
-    // member list, 4 = the character page (HP/SP of max, next EXP, persona, attack/defense), 6 = the protagonist's
-    // Social Stats (X), 7 = the Persona page (D-pad). LB/RB on a page moves the member cursor +0x3A, so a page is
-    // spoken whole when it opens AND when the member changes on it (Haru: "make it speak the details when you open").
-    private const int StatusPageList = 2, StatusPageMain = 4, StatusPageSocial = 6, StatusPagePersona = 7;
-    private int _statusPage = -1;
-
-    private void ReadStatus(nint obj)
-    {
-        if (!IsReadable(obj, 0x40)) return;
-        int sel = *(short*)(obj + 0x3A);
-        if (sel < 0 || sel > 9) return;
-        int charId = *(ushort*)(obj + 0x24 + sel * 2);
-        if (charId < 1 || charId > 16) return;
-        int page = *(ushort*)(obj + 0x1C);
-        // any other value is a frame between pages: wait for the page to settle (no double speech, no lost first read)
-        if (page is not (StatusPageList or StatusPageMain or StatusPageSocial or StatusPagePersona)) return;
-
-        if (sel != _statusSel || page != _statusPage)
-        {
-            bool selChanged = sel != _statusSel;
-            _statusSel = sel;
-            _statusPage = page;
-            _stRow = 0; _stItem = -1;
-            Log($"[PlayerMenu][Status] sel={sel} charId={charId} page={page}");
-            if (page != StatusPageList) Speak(StatusPageText(charId, page));
-            else if (selChanged) Speak(StatusVitals(charId));   // the member list: name, level, HP, SP, as before
-        }
-
-        // Rows: 0 vitals · 1 atk/def · 2 persona · 3 elements · 4 stats ·
-        // 5 skills · 6 experience · 7 equipment · 8 social stats (MC only —
-        // they're the protagonist's).
-        int maxRow = charId == 1 ? 8 : 7;
-        bool i = NavKey(0x49), k = NavKey(0x4B), j = NavKey(0x4A), l = NavKey(0x4C);
-        if (i && !_stiW) { _stRow = Math.Max(0, _stRow - 1); _stItem = -1; StatusAnnounceRow(charId); }
-        if (k && !_stkW) { _stRow = Math.Min(maxRow, _stRow + 1); _stItem = -1; StatusAnnounceRow(charId); }
-        if (j && !_stjW) StatusStep(charId, -1);
-        if (l && !_stlW) StatusStep(charId, +1);
-        _stiW = i; _stkW = k; _stjW = j; _stlW = l;
-    }
-
-    private void StatusAnnounceRow(int charId)
-    {
-        var (label, items) = StatusRow(charId, _stRow);
-        string body = items.Length > 0 ? string.Join(", ", items) : "nothing";
-        Speak(label != null ? $"{label}. {body}" : body);
-        Log($"[PlayerMenu][Status] row {_stRow}: {body}");
-    }
-
-    private void StatusStep(int charId, int dir)
-    {
-        var (_, items) = StatusRow(charId, _stRow);
-        if (items.Length == 0) return;
-        _stItem = _stItem < 0 ? (dir > 0 ? 0 : items.Length - 1)
-                              : Math.Clamp(_stItem + dir, 0, items.Length - 1);
-        string text = items[_stItem];
-        nint m = StatusMember(charId);
-        // Skills row: J/L speaks element + cost + description (like the battle
-        // persona panel); the row overview stays a short name list.
-        if (_stRow == 5) text = StatusSkillDetail(charId, m, _stItem) ?? text;
-        // Experience row's "learns ..." item: add the skill's description.
-        if (_stRow == 6 && text.StartsWith("learns "))
-        {
-            var (entry, pid) = StatusPersona(charId, m);
-            text = Battle.Battle.PersonaNextLearnDetail(entry, pid) ?? text;
-        }
-        Speak(text);
-    }
 
     private static nint StatusMember(int charId) => (nint)PartyArrayAddr + (nint)(charId - 1) * 0x84;
 
@@ -1138,55 +969,6 @@ internal sealed unsafe class PlayerMenu
         return (m + 0x54, *(ushort*)(m + 0x56));
     }
 
-    /// <summary>"Name: Element skill that costs N SP. Description" for the
-    /// index-th non-empty skill on the Status persona — the camp equivalent of
-    /// PersonaNav's RichSkillDetail (cost from the member record directly; no
-    /// battle acting-unit here). Null on any failure (caller keeps the name).</summary>
-    private static string StatusSkillDetail(int charId, nint m, int index)
-    {
-        var (entry, _) = StatusPersona(charId, m);
-        if (!IsReadable(entry, 0x30)) return null;
-        short* sk = (short*)(entry + 0x0C);
-        int sid = -1, seen = -1;
-        for (int s = 0; s < 8 && sid < 0; s++)
-        {
-            if (sk[s] <= 0) continue;
-            if (++seen == index) sid = sk[s];
-        }
-        if (sid <= 0) return null;
-        string nm = Skill.GetName(sid);
-        if (string.IsNullOrEmpty(nm)) return null;
-        var sb = new System.Text.StringBuilder(nm);
-        try
-        {
-            if (Skill.GetSkillType(sid) == Skill.SkillType.Passive)
-            {
-                sb.Append(": Passive skill.");
-            }
-            else
-            {
-                var elem = Skill.GetSkillElement(sid);
-                string elemText = elem > Skill.ElementalType.Dark ? "Support" : elem.ToString();
-                sb.Append($": {elemText} skill");
-                var costType = Skill.GetActiveSkillData(sid)->CostType;
-                if (costType != Skill.SkillCostType.None && IsReadable(m, 0x84))
-                {
-                    int cost = PartyMember.GetSkillCost((PartyMember.PartyMemberInfo*)m, sid);
-                    if (cost > 0) sb.Append($" that costs {cost} {costType}");
-                }
-                sb.Append('.');
-            }
-        }
-        catch { return nm; }
-        try
-        {
-            string d = Skill.GetDescription(sid);
-            if (!string.IsNullOrEmpty(d)) sb.Append(' ').Append(d);
-        }
-        catch { }
-        return sb.ToString();
-    }
-
     private static int StatusLevel(int charId, nint m)
     {
         // MC's protagonist level is at +0x06 (live-verified: Haru = 4). Allies'
@@ -1194,96 +976,6 @@ internal sealed unsafe class PlayerMenu
         // is the Courage social stat, NOT level — earlier mistake.)
         if (charId == 1) return IsReadable(m + 0x06, 1) ? *(byte*)(m + 0x06) : 0;
         return IsReadable(m + 0x58, 2) ? *(ushort*)(m + 0x58) : 0;
-    }
-
-    private static string StatusVitals(int charId)
-    {
-        nint m = StatusMember(charId);
-        if (!IsReadable(m, 0x84)) return CharIdName(charId, -1);
-        return $"{CharIdName(charId, -1)}, level {StatusLevel(charId, m)}, " +
-               $"HP {*(ushort*)(m + 8)}, SP {*(ushort*)(m + 0xA)}";
-    }
-
-    /// <summary>A whole Status page, spoken as it opens (2026-10-18): the character page, the protagonist's Social Stats,
-    /// or the Persona page — what the screen shows, in its order. I/K/J/L still step through the detail rows.</summary>
-    private static string StatusPageText(int charId, int page)
-    {
-        nint m = StatusMember(charId);
-        if (!IsReadable(m, 0x84)) return CharIdName(charId, -1);
-        if (page == StatusPageSocial) return $"Social stats. {string.Join(". ", SocialStats(m))}.";
-        if (page == StatusPagePersona) return StatusPersonaPageText(charId, m);
-
-        // the character page: name, level, HP and SP of their max, next EXP, the persona, attack and defense
-        var sb = new System.Text.StringBuilder($"{CharIdName(charId, -1)}, level {StatusLevel(charId, m)}. ");
-        int hp = *(ushort*)(m + 8), sp = *(ushort*)(m + 0xA);
-        if (Battle.Battle.PartyTrueMax(m, out int maxHp, out int maxSp))
-            sb.Append($"HP {hp} of {maxHp}, SP {sp} of {maxSp}. ");
-        else sb.Append($"HP {hp}, SP {sp}. ");
-        int next = StatusNextExp(charId, m);
-        if (next >= 0) sb.Append($"Next EXP {next}. ");
-        var (_, persona) = StatusRow(charId, 2);
-        if (persona.Length > 0) sb.Append($"Persona {string.Join(", ", persona)}. ");
-        var (_, atkDef) = StatusRow(charId, 1);
-        if (atkDef.Length > 0) sb.Append(string.Join(", ", atkDef)).Append('.');
-        return sb.ToString().TrimEnd();
-    }
-
-    /// <summary>The Persona page: name, arcana, level, next EXP, the affinities that are not normal, the five stats, the
-    /// skills, and the next skill to learn.</summary>
-    private static string StatusPersonaPageText(int charId, nint m)
-    {
-        var (entry, pid) = StatusPersona(charId, m);
-        if (pid < 1 || pid > 512) return "No persona.";
-        var sb = new System.Text.StringBuilder();
-        var (_, persona) = StatusRow(charId, 2);
-        sb.Append(string.Join(", ", persona)).Append(". ");
-        int next = Battle.Battle.PersonaNextExp(entry);
-        if (next >= 0) sb.Append($"Next EXP {next}. ");
-        sb.Append(AffinitySummary(pid)).Append(' ');
-        var (_, stats) = StatusRow(charId, 4);
-        if (stats.Length > 0) sb.Append(string.Join(", ", stats)).Append(". ");
-        var (_, skills) = StatusRow(charId, 5);
-        if (skills.Length > 0) sb.Append("Skills: ").Append(string.Join(", ", skills)).Append(". ");
-        int lvl = IsReadable(entry + 4, 1) ? *(byte*)(entry + 4) : 0;
-        if (lvl > 0 && Battle.Battle.PersonaNextLearn(pid, lvl, out int ll, out int sid))
-        {
-            string sn = null;
-            try { sn = Skill.GetName(sid); } catch { }
-            if (!string.IsNullOrEmpty(sn)) sb.Append($"Next skill at level {ll}: {sn}.");
-        }
-        return sb.ToString().TrimEnd();
-    }
-
-    /// <summary>"Weak to Electric. Resists Wind." — only the elements that are not normal, grouped the way the
-    /// screen's row reads at a glance; "No weaknesses or resistances." when every one is normal.</summary>
-    private static string AffinitySummary(int pid)
-    {
-        var groups = new List<(string kind, List<string> names)>();
-        foreach (var (eid, nm) in Battle.Battle.ProfileElements)
-        {
-            string t = Battle.Battle.PersonaElementAffinityText(pid, eid, nm);
-            string kind = t.Length > nm.Length ? t.Substring(nm.Length + 1) : "normal";
-            if (kind is "normal" or "unknown") continue;
-            int g = groups.FindIndex(x => x.kind == kind);
-            if (g < 0) groups.Add((kind, new List<string> { nm }));
-            else groups[g].names.Add(nm);
-        }
-        if (groups.Count == 0) return "No weaknesses or resistances.";
-        var parts = new List<string>();
-        foreach (var (kind, names) in groups)
-        {
-            string list = names.Count == 1 ? names[0] : string.Join(", ", names.GetRange(0, names.Count - 1)) + " and " + names[^1];
-            parts.Add(kind switch
-            {
-                "weak" => $"Weak to {list}.",
-                "resist" => $"Resists {list}.",
-                "null" => $"Nulls {list}.",
-                "drain" => $"Drains {list}.",
-                "repel" => $"Repels {list}.",
-                _ => $"{list} {kind}.",
-            });
-        }
-        return string.Join(" ", parts);
     }
 
     // The protagonist's EXP to reach level L = u32 at 0x14090DBF0 + (L − 1) × 4 (level 1 = 0, 2 = 28; found live from
@@ -1306,140 +998,6 @@ internal sealed unsafe class PlayerMenu
         return need < 0 ? 0 : need;
     }
 
-    private static (string label, string[] items) StatusRow(int charId, int row)
-    {
-        nint m = StatusMember(charId);
-        if (!IsReadable(m, 0x84)) return (null, Array.Empty<string>());
-        switch (row)
-        {
-            case 0:
-                return (null, new[]
-                {
-                    CharIdName(charId, -1), $"level {StatusLevel(charId, m)}",
-                    $"HP {*(ushort*)(m + 8)}", $"SP {*(ushort*)(m + 0xA)}"
-                });
-            case 1:
-            {
-                // Attack/Defense = the computed values the equip screen shows,
-                // from the equipped weapon/armor in the runtime stat table.
-                int wId = *(ushort*)(m + 0x4C), aId = *(ushort*)(m + 0x4E);
-                var items = new List<string>();
-                if (EquipItemStats(wId, out int atk, out _) == EquipCat.Weapon) items.Add($"Attack {atk}");
-                if (EquipItemStats(aId, out int def, out _) == EquipCat.Armor) items.Add($"Defense {def}");
-                if (items.Count == 0) items.Add("unknown");
-                return ("Attack and defense", items.ToArray());
-            }
-            case 2:
-            {
-                var (entry, pid) = StatusPersona(charId, m);
-                if (pid < 1 || pid > 512) return ("Persona", new[] { "none" });
-                var items = new List<string>();
-                string name = GetName(pid);
-                if (!string.IsNullOrEmpty(name)) items.Add(name);
-                string arc = Battle.Battle.PersonaArcanaName(pid);
-                if (!string.IsNullOrEmpty(arc)) items.Add(arc);
-                int plv = IsReadable(entry + 4, 1) ? *(byte*)(entry + 4) : 0;
-                if (plv > 0) items.Add($"level {plv}");
-                return ("Persona", items.ToArray());
-            }
-            // Rows 3-6 = the persona DETAIL panel (v1.3.5): same content as the
-            // battle PersonaNav I/K/J/L panel, built from the PersonaInfo entry
-            // (ally embedded @m+0x54 / MC equipped stock) + the species tables.
-            case 3:
-            {
-                var (_, pid) = StatusPersona(charId, m);
-                if (pid < 1 || pid > 512) return ("Elements", new[] { "no persona" });
-                var items = new List<string>();
-                foreach (var (eid, nm) in Battle.Battle.ProfileElements)
-                    items.Add(Battle.Battle.PersonaElementAffinityText(pid, eid, nm));
-                return ("Elements", items.ToArray());
-            }
-            case 4:
-            {
-                var (entry, _) = StatusPersona(charId, m);
-                var t = Battle.Battle.PersonaTotalStats(entry);
-                if (t == null) return ("Stats", new[] { "unknown" });
-                return ("Stats", new[]
-                {
-                    $"Strength {t[0]}", $"Magic {t[1]}", $"Endurance {t[2]}",
-                    $"Agility {t[3]}", $"Luck {t[4]}"
-                });
-            }
-            case 5:
-            {
-                var (entry, _) = StatusPersona(charId, m);
-                var names = new List<string>();
-                if (IsReadable(entry, 0x30))
-                {
-                    short* sk = (short*)(entry + 0x0C);   // PersonaInfo.Skills[8]
-                    for (int s = 0; s < 8; s++)
-                    {
-                        int sid = sk[s];
-                        if (sid <= 0) continue;
-                        string snm = Skill.GetName(sid);
-                        if (!string.IsNullOrEmpty(snm)) names.Add(snm);
-                    }
-                }
-                if (names.Count == 0) names.Add("no skills");
-                return ("Skills", names.ToArray());
-            }
-            case 6:
-            {
-                var (entry, pid) = StatusPersona(charId, m);
-                if (pid < 1 || pid > 512) return ("Experience", new[] { "no persona" });
-                return Battle.Battle.PersonaGrowthRow(entry, pid);
-            }
-            case 7:
-                return ("Equipment", new[]
-                {
-                    $"Weapon, {EquipName(*(ushort*)(m + 0x4C))}",
-                    $"Armor, {EquipName(*(ushort*)(m + 0x4E))}",
-                    $"Accessory, {EquipName(*(ushort*)(m + 0x50))}",
-                    $"Clothes, {EquipName(*(ushort*)(m + 0x52))}"
-                });
-            case 8: // social stats (MC only)
-                return ("Social stats", SocialStats(m));
-        }
-        return (null, Array.Empty<string>());
-    }
-
-    // Social stats: 5 point values at MC member +0x34..+0x3C (cheat-table
-    // _segParty+0x34). Rank word from the cumulative thresholds; verified vs
-    // the on-screen page (Haru: Courage 3 → "Average", all rank 1).
-    private static readonly string[] _courageW = { "Average", "Reliable", "Brave", "Daring", "Heroic" };
-    private static readonly string[] _knowledgeW = { "Aware", "Informed", "Expert", "Professor", "Sage" };
-    private static readonly string[] _diligenceW = { "Callow", "Persistent", "Strong", "Persuasive", "Rock Solid" };
-    private static readonly string[] _understandW = { "Basic", "Kindly", "Generous", "Motherly", "Saintly" };
-    private static readonly string[] _expressionW = { "Rough", "Eloquent", "Persuasive", "Touching", "Enthralling" };
-
-    private static string SocialRank(int pts, int[] thr, string[] words)
-    {
-        int rank = 1;
-        foreach (int t in thr) if (pts >= t) rank++;
-        return words[Math.Clamp(rank - 1, 0, 4)];
-    }
-
-    private static string[] SocialStats(nint m)
-    {
-        // +0x34 Courage · +0x36 Knowledge · +0x38 Diligence · +0x3A
-        // Understanding · +0x3C Expression. Announced in the screen's order.
-        return new[]
-        {
-            $"Knowledge, {SocialRank(*(ushort*)(m + 0x36), new[] { 30, 80, 150, 240 }, _knowledgeW)}",
-            $"Courage, {SocialRank(*(ushort*)(m + 0x34), new[] { 16, 40, 80, 140 }, _courageW)}",
-            $"Diligence, {SocialRank(*(ushort*)(m + 0x38), new[] { 16, 40, 80, 130 }, _diligenceW)}",
-            $"Understanding, {SocialRank(*(ushort*)(m + 0x3A), new[] { 16, 40, 80, 140 }, _understandW)}",
-            $"Expression, {SocialRank(*(ushort*)(m + 0x3C), new[] { 13, 33, 53, 85 }, _expressionW)}",
-        };
-    }
-
-    private static string EquipName(int id)
-    {
-        if (id == 0) return "none";
-        var n = Item.GetName(id);
-        return string.IsNullOrEmpty(n) ? $"item {id}" : n;
-    }
-
     // The MC's currently equipped stock persona (entry, id).
     private static (nint entry, int pid) McEquippedPersona()
     {
@@ -1458,10 +1016,12 @@ internal sealed unsafe class PlayerMenu
     private static string CharIdName(int charId, int cursorFallback)
     {
         if (charId == 1) return Protagonist();
+        // the game's own party names in its language (GameText.PartyName, 0x14090CA10; camp menu part 4, 12-29) — the English list is the fallback
+        if (charId is >= 2 and <= 8 && Native.Text.GameText.PartyName(charId) is { Length: > 0 } party) return party;
         if (charId >= 2 && charId < CharNames.Length) return CharNames[charId];
         if (cursorFallback >= 0 && cursorFallback + 1 < CharNames.Length)
             return cursorFallback == 0 ? Protagonist() : CharNames[cursorFallback + 1];
-        return $"Character {charId}";
+        return ModWords.Fill("num.character", "Character {n}", ("n", charId));
     }
 
     private static string Protagonist()
@@ -1480,22 +1040,87 @@ internal sealed unsafe class PlayerMenu
     /// any NON-printable byte (not necessarily NUL — an ==0 check missed real tasks before).</summary>
     private static bool CampTaskRunning()
     {
+        // 2026-12-10 (review 1, C3): runs 20x a second all session — each node is COPIED in one RPM read
+        // (a probe followed by raw reads left a window for a freed node to kill the game).
+        byte* buf = stackalloc byte[0x58];   // once, outside the loops
         foreach (nint head in TaskHeads)
         {
-            if (!IsReadable(head, 8)) continue;
-            nint node = *(nint*)head;
+            nint node;
+            if (!TryReadRaw(head, &node, 8)) continue;
             for (int i = 0; i < 512 && node != 0; i++)
             {
-                if (!IsReadable(node, 0x58)) break;
+                if (!TryReadRaw(node, buf, 0x58)) break;
                 bool match = true;
                 for (int j = 0; j < CampTaskName.Length; j++)
-                    if (*(byte*)(node + j) != CampTaskName[j]) { match = false; break; }
-                byte after = *(byte*)(node + CampTaskName.Length);
+                    if (buf[j] != CampTaskName[j]) { match = false; break; }
+                byte after = buf[CampTaskName.Length];
                 if (match && (after < 0x20 || after > 0x7E)) return true;
-                node = *(nint*)(node + 0x50);
+                node = *(nint*)(buf + 0x50);
             }
         }
         return false;
+    }
+
+    // ── THE MENUS CONTRACT for Skill / Item / Equip (camp menu part 4, 2026-12-29) ─────────────────────────────────────────────
+    /// <summary>The pane up now for KeyHelp.Screen ("camp.skill.list" …), null outside these screens.</summary>
+    internal static volatile string? Pane;
+    private string? _saidPane;
+    private readonly HashSet<string> _paneKeysSaid = new();
+
+    /// <summary>Speak a pane's line: its rows offered through MenuPanel (I J K L), and on entering the pane the game's own prompt
+    /// first ("Use which skill?") and — once per opening of the camp — the pane's keys after the line.</summary>
+    private void SayPane(string pane, string prompt, string line, List<RowCursor.Row>? rows, string rowsKey)
+    {
+        if (rows is { Count: > 0 }) MenuPanel.Set(this, $"{pane}|{rowsKey}", rows); else MenuPanel.Clear(this);
+        Pane = pane;
+        if (pane != _saidPane)
+        {
+            _saidPane = pane;
+            if (!string.IsNullOrEmpty(prompt)) line = Sentences(prompt, line);
+            if (_paneKeysSaid.Add(pane)) line = KeyHelp.WithKeys(line, pane, rows: rows is { Count: > 0 });
+        }
+        Speak(line);
+    }
+
+    /// <summary>An entry's rows (Haru 12-29): the name with its numbers in ONE row (its parts the items), the help text as a second row only
+    /// while the game's info box is shown (F) — never read while it is hidden.</summary>
+    private static List<RowCursor.Row> InfoRows(string?[] head, string? help, bool info)
+    {
+        var parts = head.Where(t => !string.IsNullOrWhiteSpace(t)).Select(t => t!).ToArray();
+        var rows = new List<RowCursor.Row>();
+        if (parts.Length > 0) rows.Add(new(string.Join(", ", parts), parts));
+        if (info && !string.IsNullOrWhiteSpace(help)) rows.Add(new(help!, new[] { help! }));
+        return rows;
+    }
+
+    private bool _skillInfo, _itemInfo;
+
+    /// <summary>One row a part: the parts that have something to say (the row's single item is the part itself).</summary>
+    private static List<RowCursor.Row> PartRows(params string?[] parts)
+        => parts.Where(t => !string.IsNullOrWhiteSpace(t)).Select(t => new RowCursor.Row(t!, new[] { t! })).ToList();
+
+    private static List<RowCursor.Row> ItemRows(int id, int count, string? desc, bool info)
+    {
+        string name = Item.GetName(id);
+        if (string.IsNullOrEmpty(name)) name = ModWords.Fill("camp.eq.item", "item {n}", ("n", id));
+        return InfoRows(new[] { name, count > 1 ? count.ToString() : null }, desc, info);
+    }
+
+    /// <summary>A screen over the camp (Load / Delete Data, a held System screen): the rows and the pane name go — no dead screen's rows
+    /// (review 12-29 #3); the pane's prompt is not said again when the row comes back.</summary>
+    private void WithdrawRows()
+    {
+        if (Pane == null) return;
+        MenuPanel.Clear(this);
+        Pane = null;
+    }
+
+    private void LeavePanes()
+    {
+        if (Pane == null && _saidPane == null) return;
+        MenuPanel.Clear(this);
+        Pane = null;
+        _saidPane = null;
     }
 
     private void Speak(string msg)
@@ -1508,13 +1133,12 @@ internal sealed unsafe class PlayerMenu
         if (msg == _lastSpoken && now - _lastSpokeTick < 350) { _lastSpokeTick = now; return; }
         _lastSpoken = msg;
         _lastSpokeTick = now;
+        Speech.Say(msg, true);   // speak first, log after (review 1, I1)
         Log($"[PlayerMenu] speak: {msg}");
-        Speech.Say(msg, true);
     }
 
     private void ResetCursors()
     {
-        _lastStripId = -1;
         _itemRow = _itemTab = _itemPendingRow = -1;
         _skillRow = _skillMember = -1;
         _skillPaneList = false;
@@ -1522,18 +1146,15 @@ internal sealed unsafe class PlayerMenu
         _itemTargeting = false;
         _equipChar = _equipSlot = _equipListRow = -1;
         _equipInit = false;
-        _personaSel = -1;
-        _pRow = 0; _pItem = -1;
-        _statusSel = -1;
-        _statusPage = -1;
-        _stRow = 0; _stItem = -1;
+        _personaKey = _statusKey = null;
         _systemRow = -1;
-        _slinkRow = -1;
     }
 
     private void ResetAll()
     {
         ResetCursors();
+        LeavePanes();
+        _paneKeysSaid.Clear();
         _lastSpoken = "";
         Log("[PlayerMenu] menu closed");
     }
@@ -1545,9 +1166,7 @@ internal sealed unsafe class PlayerMenu
         return IsReadable(p, 0x20) ? p : 0;
     }
 
-    // ── AV-safe read guard (VirtualQuery; AVE is uncatchable on .NET 9) ───
-    [DllImport("kernel32.dll")]
-    private static extern nint VirtualQuery(nint lpAddress, byte* lpBuffer, nint dwLength);
+    // ── AV-safe read guard (RPM probe; AVE is uncatchable on .NET 9) ───
 
     private static bool IsReadable(nint addr, int size)
         => Utils.ProbeReadable(addr, size);   // RPM probe (2026-08-31) — was a VirtualQuery copy; see Utils.ProbeReadable

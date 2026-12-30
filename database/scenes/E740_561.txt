@@ -1,0 +1,37 @@
+# E740_561 (0:56): Daidara Metalworks, a Social Link outing; Yukiko and Teddie join Marie and {player} before the owner.
+^Shopping District, Daidara => Daidara Metalworks. {player} and Marie stand in the shop; at the back the bald shopkeeper in his white headband stands with his arms folded.
+^They sell these => Marie looks around at the shelves, her head tilted.
+0:07.0 Yukiko walks in from the left with Teddie behind her; white marks flash above {player}'s head.
+^Huhhhh => An exclamation mark and a question mark pop up above Teddie's head.
+^Oh, Sensei, I know that => Teddie beams and wags a finger.
+^Who is this => A question mark pops up above Marie's head.
+^Oh, that's right => Yukiko smiles at Marie.
+0:17.0 Marie stares at Teddie; a question mark pops up above her head.
+^Correct! That's my Emmy-chan => Teddie throws one arm up; orange flowers burst above his head.
+^I forgot... Normal people => Yukiko closes her eyes with a small, awkward smile.
+^Hey, do you know what this is => Marie lifts the bamboo comb toward the others.
+^Oh, I see. I don't know anything => White marks flash above {player}'s head.
+^Leave the inbearogation to me => Teddie steps up to the shopkeeper, one hand out.
+^For me? Well, unless => The shopkeeper stays with his arms folded and a cigarette in his mouth, scowling.
+0:26.0 Blue sweat drops fly above three of them as they gather before the shopkeeper.
+^Marie: Um... Do you know anything => Marie steps up to the shopkeeper and holds out the comb.
+^This here's a beaut => The shopkeeper studies the comb, frowning, the cigarette in his mouth.
+^I see... => A gray cloud puffs above Marie's head.
+^But it's not? => A question mark pops up above Marie's head.
+^Another world? So what world => A question mark pops up above Teddie's head.
+^I don't understa => Marie closes her eyes tightly.
+0:34.8 Marie bows her head, wincing.
+^Marie looks like she's in pain => Blue sweat drops fly above Teddie's head.
+^I'm... un-all right => Marie keeps her eyes shut, her face pinched.
+^Whoa whoa whoa => Daidara turns and heads off to the back of the shop.
+^Wait up, Yuki-chan => Yukiko and Teddie hurry away from the shop.
+^Marie: Ugh... => Marie lowers her head, her eyes squeezed shut.
+^What is this...? What the heck => A gray cloud puffs above Marie's head.
+^I know! I know, but => White marks flash above {player}'s head.
+^Marie is trying hard => Marie stands with her head lowered.
+^going home. My head still hurts => Marie turns away, her head bowed.
+0:55.0 Marie walks away across the shop.
+^It's all piled up next to the store => A gray cloud puffs above Teddie's head.
+
+^Oh, no! What should I do => White marks flash above {player}'s head.
+^I'm buying supplies for the inn => White marks flash above Yukiko's head.

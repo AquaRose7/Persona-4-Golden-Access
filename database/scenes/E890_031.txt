@@ -1,0 +1,8 @@
+# E890_031 (0:09): Class 2-2, 15 August daytime; a remedial lesson in the summer holidays.
+0:00.4 Class 2-2 again: a few students sit scattered at the wooden desks in white short sleeves, books open before them, tall windows with green curtains at the left.
+0:01.8 Ms. Kashiwagi stands in front of the blackboard, arms folded; {player} sits in the middle of the room.
+^Alright, let's begin => Ms. Kashiwagi lifts one hand and gestures toward the class.
+^...Ohhh, someone's already focused => She smiles knowingly and looks along the rows of desks.
+^That explains the looks => Ms. Kashiwagi stands with her arms crossed again, head tilted.
+^Rise whispers => Rise leans toward {player} and whispers.
+@Oh yeah, guess what => Rise smiles at {player}.

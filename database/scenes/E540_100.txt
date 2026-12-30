@@ -1,0 +1,33 @@
+# E540_100 (0:48): {player}'s room, any day; Yukiko's rank 10 scene, she decides to stay, her Persona is reborn, and she gives {player} a charm and says she loves him.
+0:00.4 {player}'s room, with its sofa and low table.
+^You invited Yukiko here => {player} and Yukiko stand in the room a few steps apart.
+^So this is your room => Yukiko looks slowly around the room, her face curious.
+0:04.2 Yukiko walks a few steps into the room and gazes about it.
+^Oh, s-sorry => Yukiko's cheeks flush pink and she turns back toward {player}.
+^Oh, you sleep on a futon => Yukiko looks down at the floor, her blush deepening.
+^Umm, sorry... I don't know what to talk about => Her eyes drift about the room.
+^fine with anything => Yukiko smiles shyly and tilts her head.
+^You don't need to worry about me => She winks one eye closed with a flustered smile.
+0:10.8 {player} and Yukiko sit side by side on the sofa.
+^Oh, yes. I'm still studying => Yukiko speaks easily now, a little smile on her lips.
+^I'm glad I realized sooner => Her eyes drop and she nods slowly, then looks up.
+^I wanted to become completely self-sufficient => She sits upright, her hands in her lap, speaking gravely.
+^That's why... I'm going to stay here => Yukiko turns her face to {player} with a firm, warm smile.
+0:21.0 A yellow question mark hovers above Yukiko's head.
+0:23.0 Yukiko stands alone under glittering stars, looking up.
+0:25.2 A wheel of pink feathers fans round a woman in white.
+^Yukiko's Persona has been reborn => A slender figure rises in glittering blue light at the heart of a vast fan of long pleated blades, a slim sword across her body.
+0:30.6 The room again, with {player} and Yukiko sitting side by side on the sofa.
+^This is... my new power => Yukiko's eyes are wide, her lips parted in wonder.
+^The power you've shown to me => Her cheeks flush and her eyes close in a soft smile.
+0:33.6 Yukiko rises from the sofa and stands before {player}.
+^I want you to have this => Yukiko faces {player}, looking at him.
+^I'm staying here => Her head bows and her eyes lower.
+^Yukiko's voice is trembling => Yukiko stands stiffly with her cheeks flushed red.
+^Um... => She raises her face a little, her eyes shining and shy.
+^I love you => Yukiko's blush deepens and her eyes close.
+^You can feel Yukiko's pure and simple love => {player} sits quietly on the sofa, looking up at her.
+0:45.2 Yukiko stands blushing before {player}, her gaze fixed on him.
+0:46.4 The screen fades to black.
+^Can I say it again => Yukiko's face shows on the dark screen, blushing, her eyes closed in a shy smile.
+^You passed a long while with Yukiko => Her face fades into the dark.

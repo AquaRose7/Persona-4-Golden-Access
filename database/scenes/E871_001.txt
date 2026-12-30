@@ -1,0 +1,5 @@
+# E871_001 (0:05): Class 2-2 at lunch on test-result day; a classmate calls out the news.
+0:01.0 Class 2-2. {player} sits at his desk; Yosuke stands beside it. Students chat in small groups at the back.
+^Hey, everyone => At the back of the room, a girl in a sailor uniform turns toward the whole class and calls out.
+^Argh => Yosuke's face scrunches into a grimace, brows pinched.
+^Oh well => His grimace slackens into a crooked half-smile.

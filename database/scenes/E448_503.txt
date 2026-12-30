@@ -1,0 +1,36 @@
+# E448_503 (0:20): 12 February daytime in snow, the ski slope again; the friends argue over who skis with {player}.
+0:00.8 The ski slope again, in snow, with the orange net fence.
+0:01.9 The friends gather by the COURSE GUIDE board.
+^All right! Time to hit => Chie beams, her eyes bright with excitement.
+^Someone's full of energy => Yosuke gives a sidelong look.
+^How do you know about that => Yukiko whips round, an orange !? above her head.
+^It's no surprise => Naoto speaks with a level, serious look.
+^O-Oh. So that's all => Yukiko lowers her gaze with an embarrassed smile.
+^We were talking about some => Rise smiles sideways, teasing.
+^Shuddup => Kanji scowls, lip curled.
+^I think I would => Yosuke winks with a lopsided smile.
+^I maaaaaay => Teddie squeezes his eyes shut in a wide smile.
+^Stop lying, Ted => Chie's brows draw down.
+^Wait, what about my shape => Yukiko stares, mouth open.
+^H-Have I changed => Yukiko looks down, eyes half shut.
+^Geez, forget about it => Rise smiles brightly and waves it off.
+^Hold it right there => Chie turns with a stiff, strained smile.
+^Hey, what're you gettin => Kanji flushes red, mouth open.
+^C'mon, Senpai, let's go => A pink heart floats by Rise's head, her cheeks pink.
+^Her logic is => Chie nods, eyes wide.
+^Why're you impressed => Yosuke stares, mouth open and brows raised.
+^Oh crap, you're right => Kanji's eyes go wide with a jolt.
+^Sometimes, when you say => A blue sweat drop slides by Yosuke's head as he looks aside.
+^Hey, that's no fair => Teddie scowls, brows slanted.
+^Why don't we let Senpai => Rise turns toward {player} with a coaxing smile.
+^Seeing everyone staring => All of them turn to stare at {player}.
+^Whoa, wait a sec => Yosuke holds up both hands, wide-eyed.
+^That would be best => Naoto nods firmly, eyes lowered.
+^Thanks for not answering => Yosuke heaves a sigh, shoulders dropping.
+@partner who understands your needs => Yosuke winks at {player}.
+0:18.0 The friends turn and file away across the snow.
+0:19.2 Black closes in around the group.
+^Raaaaagh => Yosuke clenches his jaw, brows pulled down, glaring and shouting.
+^Am I jealous => Yosuke scowls, brows knitted tight, his mouth twisted in frustration.
+^Wait, you were gonna choose me => Yosuke's eyes go wide and his mouth drops open in shock.
+^I'd be too afraid => Yosuke winces, brows drawn together, mouth open.

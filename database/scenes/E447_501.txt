@@ -1,0 +1,24 @@
+# E447_501 (1:08): the Dojima living room and entrance hall in the winter break before the ski trip; Chie comes to do homework.
+0:01.2 The Dojima living room: ringing marks flash above {player}'s head as he stands by the table.
+0:03.8 {player} lifts a phone to his ear.
+0:09.6 {player} lowers the phone and stands by the table.
+0:14.0 {player} lifts the phone to his ear again.
+^I know I'm the one who suggested this => Yosuke winces, his eyes sliding aside.
+@Gotta go => {player} lowers the phone as Teddie steps in beside him.
+^It seems he wants me by his side => Orange flowers float up beside Teddie.
+@Well, I'm off => Teddie turns and walks out of sight.
+^thanks for letting me come over => The Dojima entrance hall: Chie stands on the tiled step, hands on her hips, facing {player}.
+^Really? Man, it must be tough => Chie sweeps one arm out to the side.
+^W-Wait, that means => Chie throws an arm out, her eyes wide.
+0:39.0 Chie's face flushes bright red.
+0:45.0 The Dojima living room: {player} and Chie sit at the kotatsu over a homework book.
+0:48.0 Blue sweat drops run beside Chie's head.
+0:52.2 The small TV on its dark chest lights up.
+^Valentine's Day is only a month away => Blue sweat drops slide beside Chie's head.
+^O-Oh, that's good => Chie's eyes go wide and her face reddens.
+^sigh => A blue sweat drop slides beside Chie's head.
+1:06.0 Black closes in a shrinking circle round the two at the kotatsu.
+^I can't be a murderous => A blue sweat drop slides beside Chie's head.
+^R-Really? You really won't complain => Three white flash marks burst above {player}'s head as he answers.
+^Hmm... That seems like the most troublesome => Three white flash marks burst above {player}'s head as he answers.
+^G-Geez! How can you say lines like that => Three white flash marks burst above {player}'s head as he answers.

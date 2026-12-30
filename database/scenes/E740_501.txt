@@ -1,0 +1,10 @@
+# E740_501 (0:17): the hill overlooking town, a Social Link outing; Marie murmurs a rhyme and blushes.
+^Hmmm... It's really green => Marie looks about at the trees, turning her head slowly; {player} stands a few steps behind her.
+@moon of the night => Marie stands very still, lips moving softly.
+0:07.6 {player} stands with a hand on his hip, a small drop beside his head.
+0:10.9 Open grass by a wooden fence; {player} and Marie look out.
+^Wow, it's pretty big => A wooden signboard stands by the fence, and the town lies far below them.
+@It reminds me of something => Marie looks out over the town.
+^Please do. => A small mark of surprise pops up over Marie's head as she turns to {player}.
+0:15.4 {player} and Marie walk away together across the grass.
+0:16.4 Black closes in a shrinking circle.

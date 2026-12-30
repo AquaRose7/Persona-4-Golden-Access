@@ -1,0 +1,9 @@
+# E217 — the girl in the white robe (encounter 535). Written 2026-12-27 from the real fight (slot 12, test line "battle 535"), a
+# picture at each line. Words as her look (boss_looks em115). Her lines are voiced; her first is spoken at 80 %, the others by the
+# script's flags; the fight ends with "Marie looks bewildered..." (flag 5604), not a defeat.
+start => In a dark place of grey stone and thick ropes hung with white paper streamers, a pale blue mask-like shape drifting overhead, Marie, a slender girl in a long white hooded robe stands above a glowing woven floor, one arm held out.
+^Senpai, we can't lose here => Seen across the party, she floats in the air above the floor, her wide white sleeves spread.
+^Here goes... This is for your own good => She floats barefoot above the glowing woven floor, arms spread in her wide white sleeves, a blue glow spreading on the floor beneath her.
+^Stay out of this => Close, from below, she holds her arms out stiffly in the wide white sleeves, a red gown showing at her collar.
+^Why do you still come => Seen from behind, she floats toward the party, her robe catching a soft pink glow.
+^Marie looks bewildered => She spins slowly in the air, her robe flaring out, and then floats still above the glowing floor, arms limp at her sides, gazing down.

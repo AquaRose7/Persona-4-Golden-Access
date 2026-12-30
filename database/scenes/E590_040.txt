@@ -1,0 +1,28 @@
+# E590_040: the Samegawa riverbank, Chie's Social Link rank 4; Chie's old classmate Takeshi stops to tease her.
+^Samegawa riverbank => The Samegawa riverbank, the grassy slope with the bench under the tree.
+^Whew => Chie rolls her shoulders and shakes out her arms, breathing hard.
+0:02.4 A boy walks in from the left.
+^Whatcha doing => The boy is slim, with short messy dark-brown hair and a dark school uniform with a red tie. He grins at Chie, one hand in a pocket.
+^T-Takeshi => Chie jerks upright, eyes wide, hands clenched at her sides.
+^training! => Chie hurries to fold her arms and plant her feet, forcing a grin.
+^graduate to being => Takeshi tilts his head and smirks at Chie.
+^King of the hill...? => Chie blinks, her shoulders tensing.
+^In kindergarten => Takeshi counts the names off on his fingers, grinning.
+^What is it now => Takeshi leans toward her, eyebrows raised.
+^Huh? Wh-What => {player} leans in and takes Chie's hand; Chie stares at it, startled.
+^Oh, uhhh => Takeshi waves both hands in front of him.
+^I'm Takeshi Kouno => Takeshi scratches the back of his head and looks at {player}.
+^Hey, what are you => Chie steps toward Takeshi, frowning.
+^Yukiko-san doing => Takeshi's grin goes sheepish, and he rubs the back of his neck.
+^She's fine => Chie answers flatly, her mouth drawn tight.
+^I see. Cool, cool => Takeshi nods, smiling to himself.
+^Maybe I should try => Takeshi stares dreamily into the distance.
+^......  => Chie narrows her eyes and her fists tighten.
+^I'll see you later => Takeshi lifts a hand in a casual wave.
+0:09.1 Takeshi strolls off to the left; Chie watches him go.
+^Hahaha! What => Chie bursts out laughing, doubling over with a hand on her stomach.
+@Chie is laughing hysterically => Chie straightens up, one hand on her hip.
+^always staring at Yukiko => Chie crosses her arms and looks off at the grass.
+^don't get me wrong => Chie waves both hands in front of her, flustered.
+^We're just friends => Chie lowers her hands and her smile fades to a small, wistful one.
+^But that's all in the past => Chie lifts her chin, her grin returning, and turns to {player}.

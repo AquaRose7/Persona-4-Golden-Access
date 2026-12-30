@@ -79,13 +79,69 @@ internal static unsafe class BmdImage
         return -1;
     }
 
+    /// <summary>Message number <paramref name="index"/> (all its pages, decoded and joined), its variables filled by
+    /// <paramref name="vars"/> — for files whose message NAMES repeat (Shuffle Time's card help: 24-character names cut short, the
+    /// game picks by number). Null when out of range.</summary>
+    internal static string? MessageAt(byte[] img, int index, Func<int, string>? vars = null)
+    {
+        if (img.Length < Base + 8) return null;
+        int count = BitConverter.ToInt32(img, 0x18);
+        if (index < 0 || index >= count || Base + index * 8 + 8 > img.Length) return null;
+        if (BitConverter.ToUInt32(img, Base + index * 8) != 0) return null;              // a message, not a selection
+        int pos = BitConverter.ToInt32(img, Base + index * 8 + 4) + Base;
+        if (pos < Base || pos + 28 > img.Length) return null;
+        int pages = BitConverter.ToUInt16(img, pos + 24);
+        if (pages < 1 || pages > 16 || pos + 28 + pages * 4 > img.Length) return null;
+        var parts = new List<string>(pages);
+        for (int p = 0; p < pages; p++)
+        {
+            string t = DecodeAt(img, BitConverter.ToInt32(img, pos + 28 + p * 4) + Base, vars);
+            if (t.Length > 0) parts.Add(t);
+        }
+        return string.Join(" ", parts);
+    }
+
+    /// <summary>The GROUPS of message <paramref name="name"/>'s first page — the parts the game shows one after another, a blank line
+    /// between them (the S.Link bond poem, <see cref="MsgGroups"/>) — each decoded, its variables filled by <paramref name="vars"/>. Null
+    /// when the message is not there.</summary>
+    internal static List<string>? MessageGroups(byte[] img, string name, Func<int, string>? vars = null)
+        => MessageGroupLines(img, name, vars)?.Select(g => g.Text).ToList();
+
+    /// <summary>As <see cref="MessageGroups"/>, each group with its LINES as the screen breaks them (<see cref="MsgGroups.Lines"/>) — the
+    /// S.Link poem's I J K L rows (Haru 12-30: "add IJKL a line for each row as they apeer").</summary>
+    internal static List<(string Text, string[] Lines)>? MessageGroupLines(byte[] img, string name, Func<int, string>? vars = null)
+    {
+        int pos = Find(img, name, 0);
+        if (pos < 0 || pos + 32 > img.Length) return null;
+        int pages = BitConverter.ToUInt16(img, pos + 24);
+        int start = Base + BitConverter.ToInt32(img, pos + 28);
+        if (pages < 1 || start < Base || start >= img.Length) return null;
+        var groups = new List<(string, string[])>();
+        foreach (var (s, e) in MsgGroups.Split(img, start))
+        {
+            if (e <= s) continue;
+            string t = DecodeRun(img, s, e, vars);
+            if (t.Length == 0) continue;
+            var lines = MsgGroups.Lines(img, s, e).Select(l => DecodeRun(img, l.Start, l.End, vars)).Where(l => l.Length > 0).ToArray();
+            groups.Add((t, lines.Length > 0 ? lines : new[] { t }));
+        }
+        return groups;
+    }
+
+    private static string DecodeRun(byte[] img, int s, int e, Func<int, string>? vars)
+    {
+        var run = new byte[e - s];
+        Array.Copy(img, s, run, 0, run.Length);
+        return GameText.DecodeMsg(run, run.Length, vars).Replace('　', ' ').Trim();
+    }
+
     // One page / option run (function tokens + glyph pairs), decoded with the active glyph table.
-    private static string DecodeAt(byte[] img, int start)
+    private static string DecodeAt(byte[] img, int start, Func<int, string>? vars = null)
     {
         if (start < Base || start >= img.Length) return "";
         int len = Math.Min(1024, img.Length - start);
         var run = new byte[len];
         Array.Copy(img, start, run, 0, len);
-        return GameText.DecodeMsg(run, len).Replace('　', ' ').Trim();
+        return GameText.DecodeMsg(run, len, vars).Replace('　', ' ').Trim();
     }
 }

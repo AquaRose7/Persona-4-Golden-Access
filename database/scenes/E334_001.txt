@@ -1,0 +1,18 @@
+# E334_001 (0:30): the festival hallway, 30 October daytime; Dojima leaves Nanako with the friends, and Yukiko invites everyone to stay at her inn.
+0:00.3 The festival hallway again: the friends crowd round a red-clothed stall.
+0:03.6 Nanako runs from the stall to {player}'s side, pigtails flying, beaming up at him.
+0:06.2 Dojima walks up from the left.
+^Sorry to dump this on you => Dojima's brows draw together in an apologetic frown.
+^Would you like to walk around => Yukiko bends toward Nanako with a gentle smile.
+@Can I? => Nanako looks up at Dojima, eyes wide and hopeful.
+0:13.2 Dojima turns away and leaves; Nanako watches him go, smiling.
+^Huh? Huh? Huh? => Teddie's eyes go wide, his mouth hanging open.
+^Oooh, a celebration => Rise's face lights up in a wide grin.
+^Is that okay with you => Kanji's eyes go wide and he stiffens.
+^Hell yeah => Yosuke winks and gives a big grin.
+^Can I boil eggs => Teddie leans forward, eyes shining.
+^Let's go! I wanna spend => Nanako beams, her eyes squeezed shut.
+^Wheeee => Teddie flings both arms into the air, face shining.
+^Are you sure it's okay => Chie frowns, her brows knit with worry.
+@Man, when was the last time => Chie's worry melts into a small smile.
+0:25.8 Teddie punches the air with both arms while the others look on.

@@ -1,0 +1,5 @@
+# E383_001 (0:07.4): Namatame's hospital suite at night, 3 December evening; Namatame murmurs in his sleep, the guard dozes.
+0:00.2 Namatame's hospital suite again, dim and blue.
+^couldn't save => Namatame lies on his back, head on the pillow, murmuring, his brow creased; a policeman sits slumped in a chair behind him.
+^Mm...? What's the matter => Blue Z marks drift up beside the policeman's cap; his head is bowed and his arms are crossed.
+0:05.0 The room lies quiet, the empty bed in the foreground, as the screen fades to black.

@@ -1,0 +1,23 @@
+# E900_010 (0:19): Chinese Diner Aiya; Kou and Daisuke, the last farewell (version one).
+^Whoa! => Chinese Diner Aiya. Kou and Daisuke stand at the counter as {player} walks in; Kou turns, his mouth open in surprise.
+^Haha, what a coincidence => Daisuke grins at {player}, his eyes bright.
+@We were just talking about you => The screen fades to black, then returns on {player}, Daisuke and Kou sitting in a row on the counter stools.
+^W-Well... => Kou looks away from {player}, uneasy.
+^We were consoling each other => A gray scribble cloud hangs over Daisuke's head as he speaks.
+^Why you gotta blurt => Kou's face scrunches up, flustered.
+^You shared a joyful moment => Kou and Daisuke sit beside {player} at the counter.
+^After I graduate => Kou lifts his eyes, a dreamy look on his face.
+^Not only does it sound like a blast => Kou grins, one brow raised.
+^Come on, you're not doing this => Daisuke frowns, his brows drawn together.
+^I know. It's for my own sake => Kou's grin fades and his gaze steadies.
+^'Course, Daisuke's gonna be a loner => Kou laughs, his eyes crinkling.
+^Not really... => Daisuke looks at Kou, calm and sure.
+^Friends are still friends => Daisuke's expression turns gentle.
+^Wh-What? => Daisuke turns, startled, his brows pinched.
+^Those were some touching words => Kou grins at Daisuke, his eyes bright.
+^I was even thinking about hopping => Kou talks on, his eyes lifted.
+^Haha, that doesn't sound like a bad idea => Daisuke laughs and smiles at Kou.
+^Umm => Kou turns to {player}, his smile softening.
+0:14.0 Kou and Daisuke sit quietly at the counter beside {player}.
+^I'm sure you've got other people => Kou smiles, his eyes warm.
+^Hey, don't steal my lines => Kou's mouth opens in mock outrage as he turns to Daisuke.

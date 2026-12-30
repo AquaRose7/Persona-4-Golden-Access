@@ -1,0 +1,12 @@
+# E427_001 (0:18): the Dojima living room, 20 March daytime; the last morning-before-leaving talk with Dojima and Nanako.
+0:00.5 The Dojima living room in daylight: Nanako stands by the kotatsu while Dojima and {player} sit down.
+^All done packing => Dojima and {player} sit on either side of the low table, Nanako between them, sunlit trees outside the window.
+@mail it to you => Nanako kneels on a pink cushion and looks across the table.
+^Can I go answer the door => Nanako turns her head toward the entrance, wide-eyed and eager.
+@Sure, go answer it => Nanako jumps up and trots off across the tatami, out of the room.
+0:07.5 Nanako hurries away from the table; Dojima and {player} stay seated on the dark cushions.
+^Seeing her so cheerful => Dojima watches after her with a soft smile,.
+^Go see your friends => Dojima turns toward {player} with a grin.
+0:13.0 {player} walks through the dim kitchen; Nanako stands waiting on the parquet floor.
+^Are you going out => Nanako waves at {player} with a wide, shut-eyed smile.
+0:16.0 {player} walks away through the kitchen as Nanako watches him go.

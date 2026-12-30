@@ -1,0 +1,10 @@
+# E850_003 (0:17): Junes electronics department, a Sunday outing with Yosuke, Kou, Daisuke and Nanako.
+0:00.3 An aisle of flat-screen TVs.
+0:01.0 Four friends and a small girl walk down it.
+@Nanako-chan sure loves => Yosuke gives a wink.
+@Nanako: I-I'm not cute => Nanako's eyes go wide.
+^I'm definitely not stupid => Daisuke scowls, mouth open.
+^Heheh, don't flatter me => Daisuke breaks into a grin.
+^B-Big bro => A very large TV stands at the left of the aisle.
+@It promises to be an entertaining day => Yellow music notes pop up above the group.
+^You spend an afternoon => The screen fades to black.

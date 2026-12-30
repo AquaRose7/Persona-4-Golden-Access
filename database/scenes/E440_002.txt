@@ -1,0 +1,8 @@
+# E440_002 (0:13): the Velvet Room, 20 March after school; Margaret asks for a duel.
+0:00.4 The Velvet Room glows blue again, seen from the bar end. Margaret sits alone on the far sofa, a dark book on her knees.
+^Welcome to the Velvet Room => Margaret raises one hand, fingers curled, her golden eyes calm.
+0:04.8 Margaret holds still, her gaze steady.
+@Would you fight a match against me => Margaret keeps her hand raised, her face serious.
+0:08.3 Margaret waits at the far end.
+^I look forward to seeing you again => Margaret holds a small item between her raised fingers.
+0:11.2 The blue room fades out to white.

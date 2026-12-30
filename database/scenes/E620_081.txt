@@ -1,0 +1,23 @@
+# E620_081: Yasoinaba Station, Kou's Social Link rank 8 (variant); Kou shows his friends a letter from the orphanage.
+0:00.2 The Yasoinaba Station entrance.
+0:01.5 Kou waits near the ticket gate; Daisuke and {player} walk up to him.
+^What are you two doing here => Kou turns toward the two of you, eyebrows raised.
+^You guys came all the way out here => Kou's face is hard to hold; he looks down, trying to scowl.
+@Contrary to his words => A small smile tugs at Kou's mouth.
+^The orphanage hasn't changed => Kou speaks to the ground, shoulders slumped.
+^No kidding => Daisuke stares at Kou, brows pulled together.
+^They did give me this => Kou pulls a folded paper from his pocket and holds it out.
+^It's a letter from the person => Kou's fingers tighten on the paper.
+0:07.2 The three sit in a row on the station steps.
+^I-I'm gonna read it => Kou unfolds the letter with both hands and draws a breath.
+^Dear Kou-kun => Kou's eyes move slowly along the page.
+^They loved you very dearly => Kou's lips press together and his hands tremble.
+^No names. Not a single clue => Kou lowers the letter to his knees, staring ahead.
+^My real parents are dead => Kou's eyes shine and his shoulders sink.
+^Daisuke: ...... => Daisuke sits very still, arms crossed, watching Kou.
+^I have no one => Kou's head droops and his hands hang between his knees.
+@You think so? I really don't know => Kou's mouth curves in a crooked, wry smile.
+^But I'm glad to have found out => Kou lifts the letter and looks at it, calmer.
+^Thanks, man => Kou turns his smile toward {player}, a little weak.
+^Let's head home => Daisuke stands up and holds out a hand toward the road.
+0:18.4 Black closes in a shrinking circle round the steps.

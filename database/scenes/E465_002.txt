@@ -1,0 +1,11 @@
+# E465_002 (0:29): April 11 evening; {player} alone in a bright misty place, then a thick fog.
+^living in this town => A long path of red square tiles edged in dark teal runs away into pale cyan mist, a thin black line down its middle.
+^living in this town => {player} stands on it facing front, hands loose at his sides, in his black jacket.
+^living in this town => White mist swallows everything.
+0:04.0 Only white mist fills the screen.
+0:07.2 {player} kneels low in the thinning mist, head bowed, one forearm resting on his knee.
+0:11.5 He lifts his head slowly and rises, his hair falling back; red tiles show beneath him.
+0:15.8 He stands upright, shoulders straight, and turns his head from side to side with a wary look.
+0:20.0 The pale cyan sky is empty; the red tiles stretch out in front of him.
+^......!? => {player} faces away into the mist, one hand on his hip.
+@proceed forward => White fog swallows the path and {player} as the scene fades away.

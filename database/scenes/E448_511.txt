@@ -1,0 +1,12 @@
+# E448_511 (0:18): the ski slope, 12 February; time alone with Yukiko.
+0:00.9 Yukiko skis down the slope toward {player} and stops beside him, poles planted.
+^My legs are all wobbly => Yukiko tilts her head with a shy smile.
+^I think doing downhill => A tiny gold sparkle flashes; a blue sweat drop slides beside {player}'s head.
+^Have I ever told you => Yukiko lowers her eyes with a faint smile.
+^But I don't hate it anymore => Yukiko looks up, smiling warmly.
+^Which way is it to the lodge => Yukiko glances to one side, then the other.
+0:07.7 {player} turns his head, peering across the slope, while Yukiko waits beside him.
+^You're not too sure either => A blue sweat drop slides beside {player}'s head.
+0:16.2 Yukiko and {player} trudge along a high snow bank, skis over their shoulders, the pines fading into thick snow.
+^Oh, no! I didn't mean => Yukiko's eyes widen and her mouth falls open in dismay.
+^Snrk => A tiny gold sparkle flashes by Yukiko's head as she laughs.

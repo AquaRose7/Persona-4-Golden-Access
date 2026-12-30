@@ -1,0 +1,13 @@
+# E610_010: the Samegawa flood plain, Naoto's Social Link rank 1; Naoto and {player} talk over a mysterious card.
+^Samegawa flood plain => The Samegawa flood plain. Naoto and {player} sit across from each other at the wooden table of the rain shelter.
+@Samegawa flood plain => A small white card lies on the table between them.
+^I apologize => Naoto looks up from under her cap's brim, serious and apologetic.
+^Wearing those in a town => Naoto's brows draw together as she frowns in thought.
+^The man must also know you well => Naoto taps a finger on the table beside the card.
+^Oh, I'll keep the card => Naoto picks up the card and tucks it away, then fixes {player} with a firm look.
+^Huh... => Naoto's eyes widen and a faint blush rises as she glances away.
+^Err, well => Naoto fumbles for words and rubs the back of one hand, flustered.
+^tin ear => Naoto lowers both eyes and gives a small, embarrassed shrug.
+^I'll look into this card => Naoto straightens and meets {player}'s eyes again, calmer.
+^While we are here => Naoto sits up, looking at {player} with a faint, curious smile.
+0:10.1 Black closes in a circle round the two.

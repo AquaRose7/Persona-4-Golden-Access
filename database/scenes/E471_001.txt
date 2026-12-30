@@ -1,0 +1,4 @@
+# E471_001 (0:05): a lesson in Class 2-2. It plays on about 29 school days; the teacher and the lesson follow the date (its script). 14 April: Ms. Sofue's first lesson.
+0:00.1 Class 2-2 during a lesson; the students sit at their desks, facing the chalkboard.
+^My name is Kimiko Sofue => At the chalkboard stands a woman in a tan jacket, a gold-and-black striped headdress like a pharaoh's on her head.
+^Our transferee => Ms. Sofue points straight at {player}, who rises from his desk.

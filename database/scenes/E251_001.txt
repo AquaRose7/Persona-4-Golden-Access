@@ -1,0 +1,29 @@
+# E251_001 (1:01): June 24 after school, inside the TV; Rise's double is faced, Teddie's double rises.
+0:00.6 A round hall glows pink and magenta like a theater, its wide floor tiled in pink and gray checks.
+^Teddie! => A ring of pink carpet patterned with hearts circles the floor's middle; red tufted sofas curve along the walls below tall magenta curtains.
+^Teddie! => Dark silhouettes of a dancing woman and of red lips are lit on the curtains; a ring of striped colored-glass panels runs around the ceiling.
+^Teddie! => A long red carpet runs off from the hall to a pink neon heart edged with round white bulbs.
+^Teddie! => Rise lies face down on the checkered floor, blue light flickering around her. Teddie slumps between Yosuke and Kanji, with Chie, Yukiko and {player} beside them.
+^Ngh... => Teddie's big round head tumbles off his shoulders and rolls onto the red carpet.
+^Wh-What in the world => The body stands up without its head: a squat shape of dark blue fur with a red belly and blue feet.
+@gonna be just fine => Yosuke glances down at the headless Teddie, one eyebrow raised.
+0:06.3 Yosuke and Chie lean in toward the hunched Teddie as an orange "!?" pops up over him.
+^Rise-chan => The friends turn and gather around Rise, now lying on her back on the floor; Kanji strides off to one side.
+^Mm...? Where => Rise stirs, her eyelids fluttering.
+0:12.5 Rise pushes herself up and gets to her feet, swaying, among the friends.
+0:14.1 Her double sits on the floor, head low.
+0:17.0 Rise holds out a hand; her double rises.
+0:19.2 Her double faces her, blue light at its feet.
+0:24.0 A tall figure in a long white gown glows over Rise, blue light at its feet.
+0:26.8 A dark red crown tops it; an orange band crosses its waist.
+0:29.3 The figure fades; pink light bursts before Rise.
+^Rise-chan! Careful => Rise sags; Yosuke dashes in, drops to one knee and catches her with an arm around her back.
+^There's... no real me...? => Everyone faces Teddie, who stands alone at the far end of the red carpet, his round head back on, his back to them.
+^No, get back! => Kanji steps forward, one hand stretched out toward Teddie.
+0:41.1 A huge round red figure rises behind Teddie, towering over him.
+^What is that thing => Its pale head has big yellow eyes, a yellow "!?" badge sits on its red suit, and rows of white lights run up the pillars behind it.
+^Wh-What's going on => Teddie spins around, mouth open wide.
+^Wh-Whoaa => Teddie is knocked off his feet and sprawls backward on the floor.
+^I said shaddup => Teddie scrambles up and lunges forward, head tilted and fists raised.
+0:53.3 Kanji, Chie and Yukiko spread out and brace.
+0:57.4 Under a gold chandelier, the friends fan out in fighting stances, a pale robed figure glowing among them.

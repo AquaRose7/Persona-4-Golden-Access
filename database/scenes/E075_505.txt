@@ -1,0 +1,10 @@
+# E075_505 (0:18): Mr. Edogawa's TV classroom, lecture 6 (TV Listings bonus lecture, no date).
+0:01.0 Red and orange shapes sweep across a dark screen.
+0:03.9 The tall title card appears: "Mr. Edogawa's TV Classroom. Everyone Loves Jungian Psychology! Personas and Sociability. Lesson 6."
+^Hello there, everyone => Mr. Edogawa's TV classroom. He stands behind the lectern.
+^When a person plays a role in life => Little lines flash above his head; he leans on the lectern with one hand out.
+^The human mind is not a standalone => The board is a white slide: "The Persona is a mask your ego wears."
+^The human mind is not a standalone => A plain white figure holds a smiling yellow mask by its head. Below it float three more masks: red and angry, blue with glasses, orange and sad with a mustache.
+^The human mind is not a standalone => Beside them: "It plays a role in social interaction. It is a mediator between you and others."
+^Now, when I say => The class is back.
+0:17.3 The screen fades to black.

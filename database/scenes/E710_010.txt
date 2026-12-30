@@ -1,0 +1,32 @@
+# E710_010 (0:22): the music room after school; {player} joins the symphonic band and meets Ayane Matsunaga; Social Link rank 1.
+0:00.1 The music room, now a rehearsal. Students in the Yasogami uniform sit in rows with flutes, violins and a gold euphonium.
+^Oh, and don't forget => A student conducts from the low red podium, baton raised; {player} stands among the players.
+^Okay, no problem => A girl with a dark green bob, straight bangs, big brown eyes and round rosy cheeks stands beside {player}.
+^Ahh! => She turns and finds {player} close in front of her, her eyes going wide.
+^Oh, okay. Umm, wait right here => She smiles with her eyes shut and bobs her head.
+^Captain! Caaaaptain! => She calls across the room, then hurries off.
+0:06.4 {player} stands at the front beside a student with short black hair.
+^This is HUHU KUKU => The band captain, the student with short black hair, turns to the players with a hand held out toward {player}.
+^Welcome! => The players call out together, some bowing their heads.
+^And... hey, Ayane! => The band captain gives a nod and a small wave toward the players.
+@hey, Ayane! => The girl with the dark green bob stands at the edge of the group.
+^Y-Yes!? => Ayane jerks upright, eyes wide, her cheeks flushed.
+^Umm, er, my name is Ayane Matsunaga => Ayane lowers her eyes, her hands clasped in front of her.
+^I-I play the trombone => Her eyes slide to one side as she fidgets.
+^Alright, she'll get you brought up to speed => The band captain turns away from them.
+^Bring it in, guys => The players lift their instruments and take their places behind the stands.
+^The band members went home => The music room stands empty, chairs and stands scattered in rows. {player} and Ayane stand a few steps apart.
+^Oh, Senpai... You're still here => Ayane looks up at {player}, startled, her eyes round.
+^Umm, we meet on Mondays, Tuesdays, and Thursdays... => Her eyes dart aside as she rattles off the details.
+^learn to express yourself => Ayane's face brightens as she speaks.
+^Though... I'm not the best example => Ayane gives a small, embarrassed smile with her eyes closed.
+^Do you have any questions, Senpai => She tilts her head, waiting.
+^We aren't a big enough band => Ayane's gaze drops, her brows drawn together.
+^A-Anyway, I have to tidy up => Ayane smiles with her eyes closed.
+^Why don't you go on ahead, Senpai => Her smile widens, her cheeks glowing.
+^Cleanup looks like a big task => Chairs and music stands stand scattered across the room; {player} and Ayane stand among them.
+^Huh? Uh, ummm => Ayane's eyes widen and her brows lift.
+^N-No, i-it's okay => Ayane shakes her head with a flustered smile, eyes shut.
+@faint bond forming => The room washes out to pale white for a moment.
+^Oh, it's already getting dark => Ayane smiles brightly, her eyes closed.
+^You decided to go home => Black fills the screen.

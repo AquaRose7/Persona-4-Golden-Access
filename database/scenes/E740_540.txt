@@ -1,0 +1,50 @@
+# E740_540 (1:36): the Junes food court, a Social Link outing; Marie meets the whole gang.
+^You decided to come here => {player} and Marie stand by a round white table.
+^I'm thirsty => White marks flash above Marie's head.
+0:08.0 Teddie bounds up from the right toward the table.
+0:11.5 Yellow sparkles flicker around Teddie as he bounces up to Marie.
+^Who's this girl => Teddie leans toward Marie, a question mark and an exclamation mark above his head.
+^Is she your => A pink heart floats above Teddie.
+0:16.8 Marie stares hard at Teddie.
+^Ahem => White marks flash above Teddie's head.
+^What about the other half => A question mark pops up above Marie's head.
+^Kindness and => A blue sweat drop flicks beside Marie's head.
+^it's HUHU and Marie => Yosuke walks up from the right.
+^Welcome to Junes => White marks flash above Yosuke's head.
+^Whoooooooa => A green music note floats above Teddie.
+^Yo, Yosuke-senpai => Kanji walks up from the left.
+^Uh, who's this => A question mark pops up above Kanji's head.
+^Old-timer!? => An exclamation mark and a question mark pop up above Kanji's head.
+^Who are ya callin => Kanji leans in toward Yosuke and {player}, glaring.
+^Kanji, what are you yelling => Rise walks up from the left and stops beside Kanji.
+^Oh! Senpa => A pink heart pops up beside Rise.
+0:36.0 Rise hurries over to {player} and stands close at his side.
+0:38.5 A question mark floats above Marie's head.
+^Whoa => A gray puff rises above Rise's head.
+^I know this person => White marks flash above Marie's head.
+^"Mate"...? => An exclamation mark and a question mark pop up above Rise's head.
+^I think I just added => A blue sweat drop falls from Yosuke's head.
+^Huh? Heyyyy => Chie and Yukiko come up from the left, Chie waving.
+^Senpais, you know her => A question mark pops up above Kanji's head.
+^We had fun together => White marks flash above Kanji's head.
+^supposed to mean => A question mark floats above Marie's head.
+^I don't know much about her => A question mark pops up above Yosuke's head.
+^I don't remember => Blue sweat drops flick above Marie's head as she closes her eyes.
+^You're scaring the poor girl => Blue sweat drops spray from Chie's head.
+^Not very sub-buttle => White marks flash above Kanji's head.
+^you brought it up => An exclamation mark and a question mark pop up above Yosuke's head.
+^Did you think the word => White marks flash above Rise's head, her eyes shut.
+^Quit talking about my butt => A gray cloud puffs above Kanji's head.
+^snrk => Yukiko laughs, her eyes shut tight.
+1:14.0 The friends stand laughing in a loose circle round the table.
+^Ha... Ha => Marie lets out a small, stiff laugh.
+1:19.8 The screen fades to black.
+^After everyone is done => {player} and Marie stand alone among the tables, Marie with her arms folded.
+^I don't get them => White marks flick above Marie's head.
+^not asking you to help => White marks flash above Marie's head.
+1:34.0 {player} and Marie walk off across the food court as the screen fades.
+^What's wrong, everyone => Naoto walks up from the right and stops behind {player}.
+^I see... So you are => Naoto turns toward Marie with a grave look.
+^Tsure is a term => White marks flash above Naoto's head.
+^Noh? Noh what => A question mark floats above Marie's head.
+^This is gonna take forever => Yosuke shuts his eyes, his head tilted.

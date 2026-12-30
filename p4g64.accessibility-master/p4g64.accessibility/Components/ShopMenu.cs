@@ -102,6 +102,15 @@ internal unsafe class ShopMenu
     private static bool DaidaraFieldActive =>
         FieldTracker.CurrentMajor == 8 && FieldTracker.CurrentMinor is 4 or 5;
 
+    /// <summary>How many members the character select lists (0 = unknown).</summary>
+    internal static int CharSelectCount()
+    {
+        var p = _lastPtr;
+        if (p == null) return 0;
+        ushort n;
+        return TryReadRaw((nint)p + CharSelCountOff, &n, 2) && n is >= 1 and <= 10 ? n : 0;
+    }
+
     internal static int CharSelectToCharId(int cursor)
     {
         var p = _lastPtr;
@@ -115,11 +124,22 @@ internal unsafe class ShopMenu
         return id >= 1 && id <= 16 ? id : -1;
     }
 
+    /// <summary>The buy-for-whom cursor (+0x4E0) and the amount (+0x4E2) — past the validated struct size, so read guarded (leftovers
+    /// 12-30, review minor); null when unreadable.</summary>
+    private static short? Who(ShopStruct* p) { short v; return TryReadRaw((nint)p + 0x4E0, &v, 2) ? v : null; }
+    private static short? Qty(ShopStruct* p) { short v; return TryReadRaw((nint)p + 0x4E2, &v, 2) ? v : null; }
+
+    /// <summary>A member by their id (1 = the hero), in the game's words.</summary>
+    private static string? MemberName(int id) =>
+        id == 1 ? ProtagonistName() : Native.Text.GameText.PartyName(id) ?? (id < CharIdNames.Length ? CharIdNames[id] : null);
+
     internal static string CharSelectName(int cursor)
     {
         int id = CharSelectToCharId(cursor);
         if (id == 1) return ProtagonistName();
-        return id >= 1 && id < CharIdNames.Length ? CharIdNames[id] : $"Member {cursor}";
+        // the game's own party names in its language (shops part 1, 12-29), the English list the fallback
+        if (id is >= 2 and <= 8 && Native.Text.GameText.PartyName(id) is { Length: > 0 } party) return party;
+        return id >= 1 && id < CharIdNames.Length ? CharIdNames[id] : ModWords.Fill("shop.member", "Member {n}", ("n", ModWords.Number(cursor + 1)));
     }
 
     // ── Hook state ───────────────────────────────────────────────────────
@@ -137,7 +157,6 @@ internal unsafe class ShopMenu
     private bool  _fPressedRawWas;       // 'F' key previous state ignoring focus (diagnostic)
     private bool  _escWas;              // Escape key previous state
     private bool  _yButtonWas;           // Gamepad Y button previous state (XInput)
-    private bool  _gKeyWas;              // 'G' key previous state (wallet readout)
     private bool  _xInputLogged;         // one-time XInput diagnostic
 
     internal ShopMenu(IReloadedHooks hooks)
@@ -174,6 +193,7 @@ internal unsafe class ShopMenu
     private const ushort ST_NONE    = 0xFFFF;
     private const ushort ST_TOP     = 0x07;
     private const ushort ST_SELL    = 0x12;
+    private const ushort ST_SELL_INFO = 0x13;   // the sell screen with its info box shown (F) — live 12-29
     private const ushort ST_TALK    = 0x1C;
     private const ushort ST_EXIT0   = 0x1E;
 
@@ -219,6 +239,7 @@ internal unsafe class ShopMenu
             _lastListPtr    = 0;
             _lastRow = -2;
             _lastWho = -1;
+            ForgetItem();
         }
         _lastPtr = pShop;
         _active  = true;
@@ -248,19 +269,19 @@ internal unsafe class ShopMenu
             // this. Outside Daidara the DaidaraCharSelect hook is field-gated off
             // and the poll owns the names (v1.3.5) — orient with the initially-
             // selected member too (at Daidara the hook announces it itself).
-            short who = *(short*)((nint)pShop + 0x4E0);
-            string nm = !DaidaraFieldActive && CharSelectToCharId(who) > 0
-                ? $" {CharSelectName(who)}." : "";
-            Speech.Say($"Character select.{nm}", true);
+            // the hook speaks only on a MOVE: the opening is ours (live 12-29); any shop's buy-for-whom screen the same way (leftovers 12-30:
+            // "Character select." was English)
+            if (Who(pShop) is short who) SayWho(who);
         }
         else if (state == 0x0C)
         {
             // amount window (quantity at +0x4E2, F10-diff verified): orient
             // with the starting quantity + unit price
-            short qty = *(short*)((nint)pShop + 0x4E2);
-            int unit = RowPrice(pShop);
-            Speech.Say(unit > 0 ? $"How many? {qty}. {unit} yen each."
-                                 : $"How many? {qty}.", true);
+            if (Qty(pShop) is short qty) SayAmount(pShop, qty, opening: true);
+        }
+        else if (state == 0x0A && prev == 0x0B && KindOf(pShop) is ShopKind.Weapon or ShopKind.Item or ShopKind.Trade or ShopKind.Costume)
+        {
+            _rowsOnlyIn = 2;                          // the box closed: this item's rows without the box's info, nothing said (camp rule)
         }
         else if (state == 0x0B)
         {
@@ -269,6 +290,8 @@ internal unsafe class ShopMenu
             // right after a row move, so the user hears the full read once.
             _announceListIn = 1;
         }
+        else if (state == ST_SELL && prev == ST_SELL_INFO) { _sellRowsOnly = true; _lastSellRow = -1; }   // the box closed: rows, silent
+        else if (state == ST_SELL_INFO) _lastSellRow = -1;        // the info box opened (F): the row again, with its help
         else if (state == ST_SELL)
         {
             // The sell list is now read live in the poll (AnnounceSellCursor off
@@ -276,7 +299,13 @@ internal unsafe class ShopMenu
             // shows "Nothing to sell" through the dialogue UI (its own reader).
             _lastSellRow = -1;
         }
-        // ST_TALK: dialogue reader owns it.
+        // ST_TALK: dialogue reader owns it — and the purchase / equip questions (0x0D-0x0F): no rows under them; the shop closing: none
+        if (state >= ST_EXIT0) LeaveShopScreen();
+        else if (state is ST_TALK or 0x0D or 0x0E or 0x0F) Shop.ShopScreen.Clear();
+        // #2: a member / tab named for the next item is forgotten once the list is left (E then Back named the wrong member later)
+        if (state is ST_TOP or 0x08 or ST_TALK || state >= ST_EXIT0) ForgetItem();
+        // back in the list (amount, purchase): the item again — the one said before, even while the cursor still reads -1 (review #3)
+        if (state == 0x0A && prev is 0x0C or 0x0D or 0x0E or 0x0F) { _announceListIn = 1; _backToItem = true; }
     }
 
     // ── Sell screen (state 0x12) — RE'd 2026-06-18 (builder FUN_140280f60) ──
@@ -351,13 +380,11 @@ internal unsafe class ShopMenu
         bool first = _lastSellCatKey == 0;     // screen just opened — row 0 announces anyway
         _lastSellCatKey = key;
         if (first) return;
-        string cat = probeId < 256 ? "Weapons"
-            : probeId < 512 ? "Armor"
-            : probeId < 768 ? "Accessories"
-            : probeId < 1024 ? "Expendables"
-            : "Materials";
+        // the tab as drawn (shop_daidarax2.spr 74-78: Materials, Weapons, Armor, Accessories, Expendable — screen_words shop.tab.N)
+        int tab = probeId < 256 ? 1 : probeId < 512 ? 2 : probeId < 768 ? 3 : probeId < 1024 ? 4 : 0;
+        string cat = TabWord(tab);
         Log($"[ShopMenu] Sell tab -> {cat} (count={count} probeId={probeId})");
-        Speech.Say(cat, true);
+        _tabPrefix = cat;                      // said with the tab's first row (one line, no cut-in)
         _lastSellRow = -1;                     // re-announce the new tab's row 0
     }
 
@@ -379,20 +406,29 @@ internal unsafe class ShopMenu
         // category BLOCK-BASE (e.g. 1280 for materials, "Blank" → GetName empty)
         // and whose price is the TOTAL. Label it instead of "Item 1280".
         string name = Item.GetName(id);
+        Describe.WeaponLooks.Focus(id, shop: true);   // Y says a highlighted weapon's look (12-28)
         if (string.IsNullOrEmpty(name))
         {
             if (price <= 0) return false;   // genuinely empty entry, not Sell all
             Log($"[ShopMenu] Sell[{index}/{count}] SELL ALL id={id} price={price}");
-            Speech.Say($"Sell all. {price} yen", true);
+            string all = $"{ScreenWords.Get("shop.sell_all", "Sell all materials")}, {Yen(price)}";
+            SaySell(ModWords.WithPlace(all, index + 1, count), ModWords.RowsWithPlace(Shop.ShopScreen.Parts(all, MoneyRow(0)), index + 1, count), $"all|{price}");
             return true;
         }
         if (id > 0x3000) return false;
-        string msg = qty > 1 ? $"{name}, {qty}" : name;
-        if (price > 0) msg += $". {price} yen";
+        // the row as the screen shows it (shops part 1, 12-29): "Myth-like Sword, 2,400 yen"; rows: that · how many you have · your
+        // money · its numbers · its help (only while the info box shows, F — Haru's camp rule)
+        // one row as Haru set it (12-29): the name, how many you have, the price — then your money; the box's info only while it shows
+        string have = ModWords.Fill("shop.owned", "you have {n}", ("n", ModWords.Number(qty)));
+        string head = $"{name}, {have}, {Yen(price)}";
         string desc = Item.GetDescription(id);
-        if (!string.IsNullOrEmpty(desc)) msg += ". " + desc;
+        string numbers = GearNumbers(id, -1);
+        var rows = new List<Native.RowCursor.Row> { new(head, new[] { name, have, Yen(price) }) };
+        rows.AddRange(Shop.ShopScreen.Parts(_sellInfo ? numbers : null, _sellInfo ? desc : null, MoneyRow(0)));   // the money LAST (Haru 12-29)
+        rows = ModWords.RowsWithPlace(rows, index + 1, count)!;   // the place, first row (Haru 12-30)
+        string line = ModWords.WithPlace(_sellInfo ? Sentences(head, numbers, desc) : head, index + 1, count);
         Log($"[ShopMenu] Sell[{index}/{count}] id={id} qty={qty} price={price} \"{name}\"");
-        Speech.Say(msg, true);
+        SaySell(line, rows, $"{id}|{index}");
         return true;
     }
 
@@ -417,11 +453,19 @@ internal unsafe class ShopMenu
     // SHOP-AGNOSTIC: the ShopUpdate dispatch maps 8->organize/sell screen,
     // 9->talk, 10->exit etc., and the equip-shop builder writes 0..3 for the
     // buy categories. Labels per id (extend as other shops reveal theirs).
-    private static readonly Dictionary<int, string> OptionLabels = new()
+    /// <summary>A top-menu option's word by its id, from the game's tables (leftovers 12-30 — the English list is gone): 0-2 the equipment
+    /// categories, 3 Buy items, 4 Item exchange, 5 Buy clothes, 8 Sell, 9 / 11 Talk, 10 Leave, 12 the Pub's Talk.</summary>
+    private static string? OptionWord(int optId) => optId switch
     {
-        [0] = "Weapon", [1] = "Armor", [2] = "Accessory", [3] = "Buy",
-        [4] = "Buy", [5] = "Buy", [6] = "Buy", [7] = "Buy",
-        [8] = "Sell", [9] = "Talk", [10] = "Exit", [11] = "Talk", [12] = "Special",
+        >= 0 and <= 2 => Shop.ShopWords.Text(ShopTables.WeaponTopMenu, optId),
+        3 => Shop.ShopWords.Text(ShopTables.ItemTopMenu, 0),
+        4 => Shop.ShopWords.Text(ShopTables.TradeTopMenu, 0),
+        5 => Shop.ShopWords.Text(ShopTables.CostumeTopMenu, 0),
+        8 => Shop.ShopWords.Text(ShopTables.WeaponTopMenu, 3),
+        9 or 11 => Shop.ShopWords.Text(ShopTables.WeaponTopMenu, 4),
+        10 => Shop.ShopWords.Text(ShopTables.WeaponTopMenu, 5),
+        12 => Shop.ShopWords.Text(ShopTables.TradeTopMenu, 2),
+        _ => null,
     };
 
     private void AnnounceOuterCursor(ShopStruct* pShop, int cursor35C)
@@ -431,17 +475,30 @@ internal unsafe class ShopMenu
         if (cursor35C >= 0 && cursor35C < optCount && optCount <= 16)
         {
             short optId = *(short*)((nint)pShop + 0x340 + cursor35C * 2);
-            string label = OptionLabels.TryGetValue(optId, out var l) ? l : $"Option {optId}";
-            // Daidara's confirmed labels win where applicable
-            if (IsInDaidara() && cursor35C < DaidaraMainMenu.Length)
-                label = DaidaraMainMenu[cursor35C];
-            Log($"[ShopMenu] Outer {cursor35C}: optId={optId} label \"{label}\"");
-            Speech.Say(label, true);
-            return;
-        }
-        if (IsInDaidara() && cursor35C >= 0 && cursor35C < DaidaraMainMenu.Length)
-        {
-            Speech.Say(DaidaraMainMenu[cursor35C], true);
+            if (IsWeaponShop(pShop) && WeaponTopRow(optId) is int wr and >= 0)
+            {
+                // the game's own option words and question (fclTable.bin fclWeaponTopMenu / fclWeaponHelp; shops part 1, 12-29)
+                string word = Shop.ShopWords.Get(ShopTables.WeaponTopMenu, wr, DaidaraMainMenu[wr]);
+                Shop.ShopScreen.Say("shop.top", Shop.ShopWords.Get(ShopTables.WeaponHelp, 0, "What will you do?"), ModWords.WithPlace(word, cursor35C + 1, optCount),
+                                    ModWords.RowsWithPlace(Shop.ShopScreen.Parts(word, MoneyRow(0)), cursor35C + 1, optCount), cursor35C.ToString());
+                return;
+            }
+            if (KindOf(pShop) is ShopKind.Item or ShopKind.Trade or ShopKind.Costume && ShiroTopWord(pShop, optId) is { } shiro)
+            {
+                var kind = KindOf(pShop);
+                string help = kind == ShopKind.Trade ? ShopTables.TradeHelp : kind == ShopKind.Costume ? ShopTables.CostumeHelp : ShopTables.ItemHelp;
+                Shop.ShopScreen.Say("shop.top", Shop.ShopWords.Get(help, 0, "What will you do?"), ModWords.WithPlace(shiro, cursor35C + 1, optCount),
+                                    ModWords.RowsWithPlace(Shop.ShopScreen.Parts(shiro, MoneyRow(0)), cursor35C + 1, optCount), cursor35C.ToString());
+                return;
+            }
+            if (OptionWord(optId) is { } any)        // any other shop: the option's own word (an id is the same option in every shop)
+            {
+                Shop.ShopScreen.Say("shop.top", Shop.ShopWords.Get(ShopTables.WeaponHelp, 0, "What will you do?"), ModWords.WithPlace(any, cursor35C + 1, optCount),
+                                    ModWords.RowsWithPlace(Shop.ShopScreen.Parts(any, MoneyRow(0)), cursor35C + 1, optCount), cursor35C.ToString());
+                return;
+            }
+            Log($"[ShopMenu] Outer {cursor35C}: optId={optId} has no word");
+            Speech.Say(ModWords.Fill("shop.option", "Option {n}", ("n", ModWords.Number(cursor35C + 1))), true);
             return;
         }
         Log($"[ShopMenu] Outer {cursor35C}: silent (optCount={optCount})");
@@ -509,6 +566,7 @@ internal unsafe class ShopMenu
         else if (gameItemId < 2560)  { helpBmd = Dialog.HelpBmd.Weapon2;   dialogIdx = gameItemId - 2304; }
 
         string name = Item.GetName(gameItemId), desc = "";
+        Describe.WeaponLooks.Focus(gameItemId, shop: true);   // Y says a highlighted weapon's look (12-28)
         bool full = _shopState == 0x0B;   // description window open → long form
         if (full && helpBmd is { } hb)
             desc = ReadDescription(hb, dialogIdx);
@@ -522,70 +580,311 @@ internal unsafe class ShopMenu
             return false;
         }
 
-        // TRADE shop (Shiroku Pub "Trade Items"): there's no yen price — the cost is
-        // MATERIALS, stored inline in the entry as up to two {u16 matId, u16 needed}
-        // pairs at +0x0C and +0x10. Owned count = *(byte*)(*(0x141165930) + matId).
-        // (RE'd live 2026-06-18: Spiked Bat 2311 needs Iolite 2128 ×5, owned 1.)
-        string trade = price == 0 ? TradeRequirement(entryPtr) : "";
+        int listCount = 0;
+        TryReadRaw((nint)pShop + 0x68, &listCount, 4);
+        _buyPlace = (index + 1, listCount is > 0 and <= 255 ? listCount : 0);   // the row's place (Haru 12-30: every menu "1 of x")
+        Log($"[ShopMenu] {source}[{index}] of {listCount}");
+        if (IsWeaponShop(pShop))
+        {
+            // entry +0x08 = 1: the "New Item" badge (live 12-29: Yosuke's first three weapons 1, the rest 0)
+            SayWeaponItem(pShop, gameItemId, price, name, desc, full, *(ushort*)(entryPtr + 0x08) == 1);
+            return true;
+        }
 
-        // Browsing (no description window): name, price, your money — short
-        // and scannable (user spec 2026-06-12). Description window open:
-        // name + description + price.
-        string text;
-        if (full)
-        {
-            text = string.IsNullOrEmpty(desc) ? name : $"{name}. {desc}";
-            // Special add-effect (resists, stat boosts, Auto-buffs) — read by the
-            // real effect-id at record +0x28, NOT the item index (which misaligned).
-            string addEff = ReadAddEffect(gameItemId);
-            if (!string.IsNullOrEmpty(addEff)) text += $". {addEff}";
-            // Selected character (char-select cursor) for the equipped comparison.
-            int charCursor = IsReadable((nint)pShop + 0x4E0, 2) ? *(short*)((nint)pShop + 0x4E0) : -1;
-            text += WeaponArmorStatText(gameItemId, charCursor);  // ". Attack 88, up 11, hit 92"
-            if (price > 0) text = $"{text}. {price} yen";
-        }
-        else
-        {
-            text = name;
-            if (price > 0) text = $"{text}. {price} yen";
-            // Wallet is irrelevant on a trade screen — only show it for yen shops.
-            if (string.IsNullOrEmpty(trade))
-            {
-                uint wallet = ReadWallet();
-                if (wallet > 0) text = $"{text}. You have {wallet} yen";
-            }
-        }
-        if (!string.IsNullOrEmpty(trade)) text = $"{text}. {trade}";
-        Speech.Say(text, true);
+        // every other shop (the Store, the Pub, Croco Fur — and any shop not met yet): the contract reader, in the game's words (leftovers
+        // 12-30: the old English line "… You have N yen. Needs …" is gone)
+        SayShirokuItem(pShop, gameItemId, price, name, desc, full, entryPtr);
         return true;
     }
 
-    // ── Trade-shop requirement (Shiroku Pub) ────────────────────────────
-    // Entry holds up to two {u16 matId @+0x0C/+0x10, u16 needed @+0x0E/+0x12} pairs.
-    // Speaks "Needs Iolite times 5, you have 1" (+ a second material if present).
+    // ── THE MENUS CONTRACT (shops part 1, 2026-12-29: Haru — "cleaner … IJKL and read the info … a row for the player money for each
+    // item, x money you have y") ── Daidara's screens through Shop/ShopScreen, in the game's words (Shop/ShopWords = fclTable.bin).
+    private string? _whoPrefix, _tabPrefix;
+    private int _rowsOnlyIn;                 // polls until the closed box's rows are rebuilt (silently)
+    private short _lastItemRow = -1;         // the list row last read (the closed box's item)
+    private bool _backToItem;                // back in the list from the amount / a purchase question: the item said before (review #3)
+
+    /// <summary>The visit's spoken state: the member / tab said with the next item, the remembered row (review 12-30 #2).</summary>
+    private void ForgetItem() { _whoPrefix = null; _tabPrefix = null; _lastItemRow = -1; _backToItem = false; }
+
+    /// <summary>This reader's shop screen goes (rows, name, keys) — never a hook reader's (the bookstore's "shop.book", the sofa's, the
+    /// bait menu's), which share ShopScreen (review 12-30 #1).</summary>
+    private static void LeaveShopScreen()
+    {
+        if (Shop.ShopScreen.Current is { } cur && cur.StartsWith("shop.", StringComparison.Ordinal) && cur != "shop.book") Shop.ShopScreen.Leave();   // lang: id
+    }
+    private bool _rowsOnly;
+    private bool _sellInfo;
+
+    /// <summary>The weapon facility (Daidara): its top-menu option ids hold the three equip categories 0, 1, 2 — wherever it opens (the
+    /// district, the TV world's entrance through the Custom Sub Menu, the last dungeon's entrance).</summary>
+    private static bool IsWeaponShop(ShopStruct* p)
+    {
+        if (p == null) return false;
+        nint b = (nint)p;
+        short n;
+        if (!TryReadRaw(b + 0x35A, &n, 2) || n < 3 || n > 16) return false;
+        short* ids = stackalloc short[16];
+        if (!TryReadRaw(b + 0x340, ids, n * 2)) return false;
+        bool w = false, a = false, c = false;
+        for (int i = 0; i < n; i++) { if (ids[i] == 0) w = true; else if (ids[i] == 1) a = true; else if (ids[i] == 2) c = true; }
+        return w && a && c;
+    }
+
+    /// <summary>A Daidara option id's row in fclWeaponTopMenu (Buy Weapon, Buy Armor, Buy Accessory, Sell, Talk, Leave).</summary>
+    private static int WeaponTopRow(int optId) => optId switch { 0 or 1 or 2 => optId, 8 => 3, 9 => 4, 10 => 5, _ => -1 };
+
+    private static readonly string[] TabEnglish = { "Materials", "Weapons", "Armor", "Accessories", "Expendable" };
+    private static string TabWord(int tab) => ScreenWords.Get($"shop.tab.{tab}", TabEnglish[tab]);
+
+    internal static string Yen(long n) => ModWords.Fill("camp.money", "{n} yen", ("n", ModWords.Number(n)));
+
+    /// <summary>The money row: "52,000 yen, you have 821,516 yen" (a price), else "you have 821,516 yen".</summary>
+    internal static string MoneyRow(long price)
+        => price > 0 ? ModWords.Fill("shop.money", "{price}, you have {money}", ("price", Yen(price)), ("money", Yen(ReadWallet())))
+                     : ModWords.Fill("shop.wallet", "you have {money}", ("money", Yen(ReadWallet())));
+
+    internal static string Sentences(params string?[] parts)
+        => parts.Where(t => !string.IsNullOrWhiteSpace(t)).Aggregate("", (acc, t) => acc.Length == 0 ? t!.Trim() : CommandMenus.PlayerMenu.Sentences(acc, t!.Trim()));
+
+    /// <summary>Daidara's character select (0x08): the member, their equipment as the screen shows it (rows), the drawn question.</summary>
+    private static int _whoSaid = -1;
+    private static long _whoSaidAt;
+
+    internal static void SayWho(int cursor)
+    {
+        int id = CharSelectToCharId(cursor);
+        if (id <= 0) return;
+        long now = Environment.TickCount64;
+        if (cursor == _whoSaid && now - _whoSaidAt < 400) return;   // the poll and the char-select hook can both see the same move
+        _whoSaid = cursor; _whoSaidAt = now;
+        string name = CharSelectName(cursor);
+        var rows = new List<Native.RowCursor.Row> { new(name, new[] { name }) };
+        nint m = PartyArrayAddr + (nint)(id - 1) * 0x84;
+        bool clothes = KindOf(_lastPtr) == ShopKind.Costume;
+        if (clothes)
+        {
+            // Croco Fur: the clothes they have on (slot 4, record +0x52; 1792 = their own clothes, nothing to say — live 12-29)
+            ushort cid;
+            if (TryReadRaw(m + 0x52, &cid, 2) && cid > 1792 && cid < 2048 && Item.GetName(cid) is { Length: > 0 } worn)
+            {
+                string row = $"{ScreenWords.Get("camp.slot.clothes", "Clothes")}: {worn}";
+                rows.Add(new(row, new[] { row }));
+            }
+        }
+        else for (int slot = 0; slot < 3; slot++)
+        {
+            ushort eid;
+            if (!TryReadRaw(m + 0x4C + slot * 2, &eid, 2) || eid == 0) continue;
+            string item = Item.GetName(eid);
+            if (string.IsNullOrEmpty(item)) continue;
+            string cat = Shop.ShopWords.Get(ShopTables.WeaponCategoryName, slot, slot switch { 0 => "Weapon", 1 => "Armor", _ => "Accessory" });
+            string row = $"{cat}: {item}";
+            rows.Add(new(row, new[] { row }));
+        }
+        string prompt = clothes ? Shop.ShopWords.Get(ShopTables.CostumeHelp, 1, "Buy for whom?")
+                                : Shop.ShopWords.Get(ShopTables.WeaponHelp, 1, "Buy whose equipment?");
+        int members = CharSelectCount();
+        Shop.ShopScreen.Say("shop.who", prompt, ModWords.WithPlace(name, cursor + 1, members), ModWords.RowsWithPlace(rows, cursor + 1, members), id.ToString());
+    }
+    private static readonly nint PartyArrayAddr = unchecked((nint)0x1451BD9E4L);
+
+    /// <summary>Daidara's list: "Hattori, 52,000 yen" (with the info box: its effect, help and numbers); rows: the name and price · the money
+    /// · its numbers against the member's own · the effect · how many you own · what the member has on now · the help (info box) · the look.</summary>
+    private void SayWeaponItem(ShopStruct* p, int id, int price, string name, string desc, bool info, bool isNew)
+    {
+        short charCursor = -1;
+        TryReadRaw((nint)p + 0x4E0, &charCursor, 2);
+        int charId = CharSelectToCharId(charCursor);
+        string? fresh = isNew ? ScreenWords.Get("shop.new", "New Item") : null;   // the badge as drawn (shop_daidarax2.spr 52)
+        int owned = OwnedCount(id);
+        string? have = owned > 0 ? ModWords.Fill("shop.owned", "you have {n}", ("n", ModWords.Number(owned))) : null;
+        // the name, the price and how many you have in ONE row (Haru 12-29: "like the other game stuff"); the line says the first three
+        string[] headItems = new[] { name, fresh, price > 0 ? Yen(price) : null, have }.Where(t => t != null).Select(t => t!).ToArray();
+        string head = string.Join(", ", headItems);
+        string line0 = string.Join(", ", new[] { name, fresh, price > 0 ? Yen(price) : null }.Where(t => t != null));
+        string numbers = GearNumbers(id, charCursor);
+        string effect = ReadAddEffect(id);
+        string? look = Describe.WeaponLooks.Of(id) ?? Describe.CostumeLooks.Of(id);
+        var rows = new List<Native.RowCursor.Row> { new(head, headItems) };
+        // the info box's contents (its effect, help, numbers, the equipped item) only while it shows (F); the look; your money LAST (Haru 12-29)
+        rows.AddRange(Shop.ShopScreen.Parts(info ? effect : null, info ? numbers : null, info ? EquippedRow(charId, id) : null,
+                                            info ? desc : null, look, MoneyRow(0)));
+        rows = ModWords.RowsWithPlace(rows, _buyPlace.at, _buyPlace.of)!;   // the place, first row (Haru 12-30)
+        if (_rowsOnly) { Shop.ShopScreen.Rows("shop.list", rows, $"{charId}|{id}"); return; }
+        string line = ModWords.WithPlace(info ? Sentences(line0, effect, desc, numbers) : line0, _buyPlace.at, _buyPlace.of);
+        if (_whoPrefix != null) { line = Sentences(_whoPrefix, line); _whoPrefix = null; }
+        Shop.ShopScreen.Say("shop.list", Shop.ShopWords.Get(ShopTables.WeaponHelp, 2, "What will you buy?"), line, rows, $"{charId}|{id}");
+    }
+
+    /// <summary>"Equipped: Hunting Nata, attack 48, hit 96" — what the member has on in the candidate's slot (the info box's upper half).</summary>
+    private static string? EquippedRow(int charId, int candidateId)
+    {
+        int slot = candidateId < 256 ? 0 : candidateId < 512 ? 1 : candidateId < 768 ? 2 : -1;
+        if (charId <= 0 || slot < 0) return null;
+        int cur = EquippedItemId(charId, slot);
+        if (cur <= 0 || Item.GetName(cur) is not { Length: > 0 } nm) return null;
+        string numbers = GearNumbers(cur, -1);
+        string row = $"{ScreenWords.Get("shop.equipped", "Equipped")}: {nm}";
+        return numbers.Length > 0 ? $"{row}, {numbers}" : row;
+    }
+
+    /// <summary>A weapon's or armor's numbers ("attack 311, up 263, hit 98, up 2" — against the selected member's own when
+    /// <paramref name="charCursor"/> names one), in the camp's words; "" for anything else.</summary>
+    private static string GearNumbers(int gameItemId, int charCursor) =>
+        GearNumbersOf(gameItemId, charCursor >= 0 ? CharSelectToCharId(charCursor) : -1);
+
+    /// <summary>The numbers against what member <paramref name="charId"/> holds now (up / down); -1 = no comparison.</summary>
+    private static string GearNumbersOf(int gameItemId, int charId)
+    {
+        int cat = EquipStats(gameItemId, out int a, out int b);
+        if (cat < 0) return "";
+        string nameA = cat == 0 ? ModWords.Get("camp.eq.attack", "attack") : ModWords.Get("camp.eq.defense", "defense");
+        string nameB = cat == 0 ? ModWords.Get("camp.eq.hit", "hit") : ModWords.Get("camp.eq.evade", "evade");
+        int ca = 0, cb = 0; bool haveCur = false;
+        if (charId > 0)
+        {
+            int curId = EquippedItemId(charId, cat);
+            if (curId > 0 && curId != gameItemId && EquipStats(curId, out ca, out cb) == cat) haveCur = true;
+        }
+        string text = $"{nameA} {a}";
+        if (haveCur && a != ca) text += ", " + (a > ca ? ModWords.Fill("camp.eq.up", "up {n}", ("n", a - ca)) : ModWords.Fill("camp.eq.down", "down {n}", ("n", ca - a)));
+        text += $", {nameB} {b}";
+        if (haveCur && b != cb) text += ", " + (b > cb ? ModWords.Fill("camp.eq.up", "up {n}", ("n", b - cb)) : ModWords.Fill("camp.eq.down", "down {n}", ("n", cb - b)));
+        return text;
+    }
+
+    private bool _sellRowsOnly;
+    private (int at, int of) _buyPlace;   // the buy list row's place, set before its reader speaks
+
+    private void SaySell(string line, List<Native.RowCursor.Row>? rows, string key)
+    {
+        if (_sellRowsOnly) { _sellRowsOnly = false; if (rows != null) Shop.ShopScreen.Rows("shop.sell", rows, key); return; }
+        if (_tabPrefix != null) { line = Sentences(_tabPrefix, line); _tabPrefix = null; }
+        string prompt = IsWeaponShop(_lastPtr) ? Shop.ShopWords.Get(ShopTables.WeaponHelp, 3, "What will you sell?")
+                                               : Shop.ShopWords.Get(ShopTables.CostumeHelp, 3, "What will you sell?");
+        Shop.ShopScreen.Say("shop.sell", prompt, line, rows, key);
+    }
+
+    /// <summary>The amount window (0x0C): "3, 2,400 yen in all" — rows: that and the money.</summary>
+    private void SayAmount(ShopStruct* p, short qty, bool opening)
+    {
+        int unit = RowPrice(p);
+        long total = (long)qty * unit;
+        string line = unit > 0 ? ModWords.Fill("shop.in_all", "{n}, {total} in all", ("n", ModWords.Number(qty)), ("total", Yen(total)))
+                               : ModWords.Number(qty);
+        // the screen keeps "What will you buy?" (live 12-29, the Shiroku Store): opening, the item's name before the number
+        if (opening && RowItemId(p) is int iid and > 0 && Item.GetName(iid) is { Length: > 0 } iname) line = $"{iname}, {line}";
+        Shop.ShopScreen.Say("shop.amount", null, line, Shop.ShopScreen.Parts(line, MoneyRow(0)), qty.ToString());
+    }
+
+    // ── THE SHIROKU STORE AND PUB (shops part 2, 12-29) ──────────────────
+    private enum ShopKind { Other, Weapon, Item, Trade, Costume }
+
+    /// <summary>Which shop this is, by the options it offers: Daidara its equip categories, the Pub its Item exchange / Work (SHIROKU_SHOP
+    /// opens the Store by day, the Pub at night), the Store its Buy items, Croco Fur its Buy clothes.</summary>
+    private static ShopKind KindOf(ShopStruct* p)
+    {
+        if (p == null) return ShopKind.Other;
+        if (IsWeaponShop(p)) return ShopKind.Weapon;
+        short n;
+        if (!TryReadRaw((nint)p + 0x35A, &n, 2) || n < 1 || n > 16) return ShopKind.Other;
+        // by the options it offers (live 12-29): the Pub [4 Item exchange, 12 Talk, 10 Leave] (+ Work some nights, its id unseen; its shop
+        // type +0x08 read 2), the Store [3 Buy items, 9 Talk, 10 Leave]
+        bool buy = false;
+        for (int i = 0; i < n; i++)
+        {
+            short id;
+            if (!TryReadRaw((nint)p + 0x340 + i * 2, &id, 2)) continue;
+            if (id is 4 or 12) return ShopKind.Trade;   // the Pub: 4 Item exchange, 12 Talk (its own Talk id)
+            if (id == 5) return ShopKind.Costume;        // Croco Fur [5 Buy clothes, 10 Leave] (live 12-29; its shop type +0x08 read 3)
+            if (id == 3) buy = true;
+        }
+        return buy ? ShopKind.Item : ShopKind.Other;
+    }
+
+    /// <summary>The Store's / Pub's option word as drawn (fclItemTopMenu: Buy items, Talk, Leave; fclTradeTopMenu: Item exchange, Work,
+    /// Talk, Leave). The Store's ids are live (3, 9, 10); the Pub's are read the same way (3 or 12 the exchange, 9 / 11 Talk, 10 Leave,
+    /// another id Work) — ledger: to check by ear.</summary>
+    private static string? ShiroTopWord(ShopStruct* p, int optId)
+    {
+        if (KindOf(p) == ShopKind.Costume)   // fclCostumeTopMenu: Buy clothes, Leave (ids 5, 10 live)
+            return optId switch { 5 => 0, 10 => 1, _ => -1 } is int c and >= 0 ? Shop.ShopWords.Text(ShopTables.CostumeTopMenu, c) : null;
+        bool pub = KindOf(p) == ShopKind.Trade;
+        // the Pub's ids (Haru's game 12-29, [4, 12, 10] on screen as Item exchange, Talk, Leave — Haru 12-30: "the talk choice is reading as
+        // work"): 4 Item exchange, 12 Talk, 10 Leave; Work was not offered that night, so it is the one id left (fclTradeTopMenu row 1)
+        int row = pub ? optId switch { 4 => 0, 12 => 2, 10 => 3, _ => 1 }
+                      : optId switch { 3 => 0, 9 or 11 => 1, 10 => 2, _ => -1 };
+        if (row < 0) return null;
+        return Shop.ShopWords.Text(pub ? ShopTables.TradeTopMenu : ShopTables.ItemTopMenu, row);
+    }
+
+    /// <summary>The Store's list: "Medicine, 850 yen, you have 1" (the screen's Own); the Pub's: "Spiked Bat, 5 Iolite, you have 1" (the
+    /// materials it costs and how many of them you have). Rows: that · your money · (the box) its help and numbers · the look.</summary>
+    private void SayShirokuItem(ShopStruct* p, int id, int price, string name, string desc, bool info, byte* entry)
+    {
+        bool pub = KindOf(p) == ShopKind.Trade, clothes = KindOf(p) == ShopKind.Costume;
+        int owned = OwnedCount(id);
+        string have = ModWords.Fill("shop.owned", "you have {n}", ("n", ModWords.Number(owned)));
+        var items = new List<string> { name };
+        if (clothes && (*(ushort*)(entry + 0x08) & 1) != 0) items.Add(ScreenWords.Get("shop.new", "New Item"));   // drawn pink, as new
+        int forWho = pub ? *(ushort*)(entry + 0x0A) : -1;           // the Pub: the member the weapon is for
+        if (forWho is >= 1 and <= 8 && MemberName(forWho) is { Length: > 0 } who) items.Add(who);
+        else forWho = -1;
+        if (price > 0) items.Add(Yen(price));
+        if (pub) items.AddRange(TradeNeeds(entry));
+        if (!pub || owned > 0) items.Add(have);
+        string head = string.Join(", ", items);
+        string numbers = GearNumbersOf(id, forWho);
+        string effect = ReadAddEffect(id);
+        string? look = Describe.WeaponLooks.Of(id) ?? Describe.CostumeLooks.Of(id);
+        var rows = new List<Native.RowCursor.Row> { new(head, items.ToArray()) };
+        rows.AddRange(Shop.ShopScreen.Parts(info ? effect : null, info ? numbers : null, info ? desc : null, look, MoneyRow(0)));   // money last
+        rows = ModWords.RowsWithPlace(rows, _buyPlace.at, _buyPlace.of)!;   // the place, first row (Haru 12-30)
+        if (_rowsOnly) { Shop.ShopScreen.Rows(pub ? "shop.trade" : clothes ? "shop.list" : "shop.list.item", rows, id.ToString()); return; }
+        string line = ModWords.WithPlace(info ? Sentences(head, effect, desc, numbers) : head, _buyPlace.at, _buyPlace.of);
+        if (_whoPrefix != null) { line = Sentences(_whoPrefix, line); _whoPrefix = null; }   // Q / E: the member, then their list's item
+        string prompt = pub ? Shop.ShopWords.Get(ShopTables.TradeHelp, 1, "Select the item you want.")
+                      : clothes ? Shop.ShopWords.Get(ShopTables.CostumeHelp, 2, "What will you buy?")
+                      : Shop.ShopWords.Get(ShopTables.ItemHelp, 1, "What will you buy?");
+        string screen = pub ? "shop.trade" : clothes ? "shop.list" : "shop.list.item";   // Croco Fur's keys = Daidara's (Q E Switch Char)
+        Shop.ShopScreen.Say(screen, prompt, line, rows, id.ToString());
+    }
+
+    /// <summary>A trade's cost: "5 Iolite, you have 1" for each material it asks (entry +0x0C / +0x10: {u16 material, u16 count}).</summary>
+    private static List<string> TradeNeeds(byte* entry)
+    {
+        var needs = new List<string>(2);
+        for (int m = 0; m < 2; m++)
+        {
+            ushort matId = *(ushort*)(entry + 0x0C + m * 4), need = *(ushort*)(entry + 0x0E + m * 4);
+            if (matId == 0 || matId > 0x3000 || need == 0 || need > 999) continue;
+            string mn = Item.GetName(matId);
+            if (string.IsNullOrEmpty(mn)) continue;
+            needs.Add(ModWords.Fill("shop.needs", "{n} {item}, you have {have}", ("n", ModWords.Number(need)), ("item", mn),
+                                    ("have", ModWords.Number(OwnedCount(matId)))));
+        }
+        return needs;
+    }
+
+    /// <summary>The item id of the row the amount window is for (the same row RowPrice reads).</summary>
+    private static int RowItemId(ShopStruct* p)
+    {
+        nint list = p->ActiveListPtr;
+        short row = *(short*)((nint)p + 0x32), scroll = *(short*)((nint)p + 0x34), total = *(short*)((nint)p + 0x68);
+        if (scroll > 0 && scroll < 512 && total > 0 && row + scroll < total) row = (short)(row + scroll);
+        if (list == 0 || row < 0 || row >= 64) return 0;
+        ushort id;
+        return TryReadRaw(list + row * ActiveEntryStride + 4, &id, 2) ? id : 0;
+    }
+
+    // ── Item counts ─────────────────────────────────────────────────────
     private static readonly nint InvCountBasePtr = unchecked((nint)0x141165930L);
-    private static int OwnedCount(int id)
+    internal static int OwnedCount(int id)
     {
         if (id <= 0 || !IsReadable(InvCountBasePtr, 8)) return 0;
         nint b = *(nint*)InvCountBasePtr;
         return (b != 0 && IsReadable(b + id, 1)) ? *(byte*)(b + id) : 0;
-    }
-
-    private static string TradeRequirement(byte* entryPtr)
-    {
-        var parts = new List<string>(2);
-        for (int m = 0; m < 2; m++)
-        {
-            ushort matId = *(ushort*)(entryPtr + 0x0C + m * 4);
-            ushort need  = *(ushort*)(entryPtr + 0x0E + m * 4);
-            if (matId == 0 || matId > 0x3000 || need == 0 || need > 999) continue;
-            string mn = Item.GetName(matId);
-            if (string.IsNullOrEmpty(mn)) mn = $"item {matId}";
-            // Concise so it doesn't get cut off during fast list navigation:
-            // "5 Iolite, have 1".
-            parts.Add($"{need} {mn}, have {OwnedCount(matId)}");
-        }
-        return parts.Count == 0 ? "" : "Needs " + string.Join("; ", parts);
     }
 
     // ── wallet (same global the battle ResultReader uses) ───────────────
@@ -600,27 +899,56 @@ internal unsafe class ShopMenu
     // the field before it. Decoded to ASCII for speech; "You" if unreadable.
     private static readonly nint FirstNameAddr = unchecked((nint)0x1451BCD8EL);
 
-    internal static string ProtagonistName()
+    /// <summary>The hero's given name as the game holds it now (0x1451BCD8E, 16 bytes). Live 2026-12-29: the English game keeps the save's
+    /// name in full-width Shift-JIS (ＨＡＲＵ → "Haru"); the Japanese game the default in Shift-JIS kanji (悠); the European games the default
+    /// in plain letters (Yu); the Korean and Chinese games through their glyph table. Before, only full-width letters were read, so every
+    /// other language said "You".</summary>
+    internal static string ProtagonistName() => ReadHeroName(FirstNameAddr) ?? "You";
+
+    /// <summary>The hero's FULL name as the Status page draws it (camp menu part 5, 12-29): the family name at 0x1451BCD7C beside the given
+    /// name — given name first in the English and European games ("Haru Asuka"), family name first in the Japanese, Korean and Chinese ones
+    /// (the game's own 鳴上 悠). Just the given name when the family name is unreadable.</summary>
+    internal static string ProtagonistFullName()
     {
-        if (!IsReadable(FirstNameAddr, 16)) return "You";
-        var sb = new System.Text.StringBuilder(8);
-        for (int i = 0; i + 1 < 16; i += 2)
+        string given = ProtagonistName();
+        if (ReadHeroName(FamilyNameAddr) is not { } family) return given;
+        return Native.Text.GameText.LanguageId is 0 or 2 or 3 or 4 ? $"{family} {given}" : $"{given} {family}";
+    }
+
+    private static readonly nint FamilyNameAddr = unchecked((nint)0x1451BCD7CL);
+
+    /// <summary>A name the game holds at <paramref name="addr"/> (16 bytes), decoded for the language; null when empty or unreadable.</summary>
+    private static string? ReadHeroName(nint addr)
+    {
+        byte[] raw = new byte[16];
+        unsafe { fixed (byte* p = raw) if (!Utils.TryReadRaw(addr, p, 16)) return null; }
+        int n = Array.IndexOf(raw, (byte)0);
+        if (n == 0) return null;
+        if (n < 0) n = raw.Length;
+        int lang = Native.Text.GameText.LanguageId;
+        string name;
+        try
         {
-            byte hi = *(byte*)(FirstNameAddr + i);
-            byte lo = *(byte*)(FirstNameAddr + i + 1);
-            if (hi == 0) break;
-            char c;
-            if (hi == 0x82 && lo >= 0x60 && lo <= 0x79) c = (char)('A' + (lo - 0x60));
-            else if (hi == 0x82 && lo >= 0x81 && lo <= 0x9A) c = (char)('a' + (lo - 0x81));
-            else if (hi == 0x82 && lo >= 0x4F && lo <= 0x58) c = (char)('0' + (lo - 0x4F));
-            else if (hi == 0x81 && lo == 0x40) c = ' ';
-            else break;   // non-Latin glyph — bail to whatever we decoded
-            sb.Append(c);
+            if (lang is 2 or 3 or 4) name = Native.Text.GameText.DecodeMsg(raw, n);          // kr, cht, chs: the glyph table
+            else
+            {
+                System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
+                name = System.Text.Encoding.GetEncoding(932).GetString(raw, 0, n);
+            }
         }
-        if (sb.Length == 0) return "You";
-        // ＨＡＲＵ → Haru (title case reads better than all-caps)
-        string s = sb.ToString();
-        return char.ToUpperInvariant(s[0]) + s[1..].ToLowerInvariant();
+        catch { return null; }
+        var sb = new System.Text.StringBuilder(name.Length);
+        bool fullWidth = false;
+        foreach (char c in name)
+        {
+            if (c is >= '\uFF01' and <= '\uFF5E') { sb.Append((char)(c - 0xFEE0)); fullWidth = true; }
+            else if (c == '\u3000') sb.Append(' ');
+            else if (c != '\uFFFD') sb.Append(c);
+        }
+        string s = sb.ToString().Trim();
+        if (s.Length == 0) return null;
+        // ＨＡＲＵ → Haru (the name entry writes capitals; title case reads better)
+        return fullWidth && s.All(char.IsLetter) ? char.ToUpperInvariant(s[0]) + s[1..].ToLowerInvariant() : s;
     }
 
     // ── Announce current item (called on F keypress and inner cursor change) ──
@@ -670,28 +998,27 @@ internal unsafe class ShopMenu
         return cur;
     }
 
-    private void AnnounceCurrentItem()
+    private bool AnnounceCurrentItem()
     {
-        if (_lastPtr == null) return;
+        if (_lastPtr == null) return false;
         short row = EffectiveRow(_lastPtr);
+        bool back = _backToItem;
+        _backToItem = false;
+        // the box just closed / back from the amount or a purchase question: the cursor reads -1 for a while — the item said before,
+        // never the top item (Haru 12-29; review 12-30 #3)
+        if ((row < 0 || row >= 64) && (_rowsOnly || back) && _lastItemRow >= 0) row = _lastItemRow;
+        if ((row < 0 || row >= 64) && _rowsOnly) return false;         // (the list OPENING reads -1 too: its first row is right then)
         if (row < 0 || row >= 64) row = 0;
-        AnnounceFromActiveList(_lastPtr, row, "F");
+        _lastItemRow = row;
+        return AnnounceFromActiveList(_lastPtr, row, "F");
     }
 
     // ── Combine name + description into a single announcement string ─────
     // Filters out internal game name codes like "item_3C6" or "weapon_004" as a safety net.
     private static string CombineNameDesc(string name, string desc)
     {
-        bool goodName = !string.IsNullOrWhiteSpace(name)
-                        && !name.StartsWith("item_", StringComparison.OrdinalIgnoreCase)
-                        && !name.StartsWith("weapon_", StringComparison.OrdinalIgnoreCase)
-                        && !name.StartsWith("armor_", StringComparison.OrdinalIgnoreCase)
-                        && !name.StartsWith("accessory_", StringComparison.OrdinalIgnoreCase)
-                        && name != "blank"
-                        && name != "????";
-        bool goodDesc = !string.IsNullOrWhiteSpace(desc)
-                        && desc != "blank"
-                        && desc != "????";
+        bool goodName = !Native.Text.GameText.IsPlaceholder(name);   // the tables' empty slots in every language (12-30)
+        bool goodDesc = !Native.Text.GameText.IsPlaceholder(desc);
 
         if (goodName && goodDesc) return $"{name}. {desc}";
         if (goodName) return name;
@@ -705,34 +1032,6 @@ internal unsafe class ShopMenu
 
     private static bool IsReadable(nint addr, int size)
         => Utils.ProbeReadable(addr, size);   // RPM probe (2026-08-31) — was a VirtualQuery copy; see Utils.ProbeReadable
-
-    // ── Weapon/armor stats + equipped comparison for the shop description window ──
-    // Reads the candidate item's numbers from the runtime stat table, then appends
-    // up/down deltas against the SELECTED character's currently-equipped item in the
-    // same slot (charCursor = pShop+0x4E0). e.g. ". Attack 88, up 11, hit 92, down 1".
-    private static string WeaponArmorStatText(int gameItemId, int charCursor)
-    {
-        int cat = EquipStats(gameItemId, out int a, out int b);
-        if (cat < 0) return "";                        // not weapon/armor, or stale table
-        string nameA = cat == 0 ? "Attack" : "Defense";
-        string nameB = cat == 0 ? "hit" : "evade";
-
-        // Compare against the selected character's equipped item in this slot
-        // (weapon→slot 0, armor→slot 1). Same table → same character bonus folded in.
-        int ca = 0, cb = 0; bool haveCur = false;
-        int charId = CharSelectToCharId(charCursor);
-        if (charId > 0)
-        {
-            int curId = EquippedItemId(charId, cat);
-            if (curId > 0 && EquipStats(curId, out ca, out cb) == cat) haveCur = true;
-        }
-
-        string text = $". {nameA} {a}";
-        if (haveCur && a != ca) text += a > ca ? $", up {a - ca}" : $", down {ca - a}";
-        text += $", {nameB} {b}";
-        if (haveCur && b != cb) text += b > cb ? $", up {b - cb}" : $", down {cb - b}";
-        return text;
-    }
 
     // Read an equipment item's ADD-EFFECT (the "+…" line above the description:
     // stat boosts, Auto-buffs, elemental resists, ailment resists). The effect-id
@@ -755,7 +1054,7 @@ internal unsafe class ShopMenu
         int effId = *(int*)(rec + 0x28);
         if (effId <= 0) return "";
         string t = ReadDescription(Dialog.HelpBmd.AddEffect, effId);
-        if (string.IsNullOrWhiteSpace(t) || t == "None" || t == "blank" || t == "????") return "";
+        if (Native.Text.GameText.IsPlaceholder(t)) return "";
         return t;   // e.g. "+2 Endurance", "+Auto-Sukukaja", "+Reduce Fire damage 10%"
     }
 
@@ -893,18 +1192,19 @@ internal unsafe class ShopMenu
         while (true)
         {
             System.Threading.Thread.Sleep(50);
+            try   // review 5, R5-1: an exception here ended the thread unhandled — .NET then ends the game
+            {
 
             // Ignore keys entirely when the game is not the foreground window —
             // otherwise F/Esc fire while the user is Alt-Tabbed away.
             bool focused = IsGameFocused();
 
-            bool fPressedRaw = (GetAsyncKeyState(0x46) & 0x8000) != 0;
+            bool fPressedRaw = Input.Keys.Down(0x46);
             _fPressedRawWas = fPressedRaw;
 
             // Read key states regardless of shop active (prevents stuck toggles)
             bool fNow   = focused && fPressedRaw;                               // 'F'
-            bool escNow = focused && (GetAsyncKeyState(0x1B) & 0x8000) != 0;    // Escape
-            bool gNow   = focused && (GetAsyncKeyState(0x47) & 0x8000) != 0;    // 'G' = wallet
+            bool escNow = focused && Input.Keys.Down(0x1B);    // Escape
 
             // Gamepad Y button via XInput (all four possible controllers).
             // Log controller state once at startup to diagnose connectivity.
@@ -944,6 +1244,8 @@ internal unsafe class ShopMenu
                 // arbitrary values. ~500ms of not-interactive ⇒ the shop is gone: clear.
                 if (state > 0x1D) { if (++_staleStrikes >= 10) {
                     _lastPtr = null; _active = false; _shopState = ST_NONE; _announceListIn = 0; _staleStrikes = 0;
+                    ForgetItem();
+                    LeaveShopScreen();
                     Log($"[ShopMenu] stale latch cleared (state=0x{state:X2} not interactive for ~500ms)");
                     continue;
                 } }
@@ -970,8 +1272,9 @@ internal unsafe class ShopMenu
                 // than before). Q/E tab switches rebuild the list; the count+firstId change
                 // re-announces the new category (classified from the item-id block — the
                 // tabs themselves are baked art).
-                if (_shopState == ST_SELL)
+                if (_shopState is ST_SELL or ST_SELL_INFO)
                 {
+                    _sellInfo = _shopState == ST_SELL_INFO;
                     nint work = FindShopBaseWork();
                     // EMPTY TAB (user 2026-07-30, post-sell-everything): the game shows
                     // "There is nothing to sell." but the stale list kept announcing the
@@ -986,9 +1289,13 @@ internal unsafe class ShopMenu
 #if DEBUG
                             Log($"[SellDiag] EMPTY tab (workCount={workCount} shopCount={shopCount})");
 #endif
-                            Speech.Say("Nothing to sell.", true);
+                            string nothing = Shop.ShopWords.Get(ShopTables.WeaponSellList, 0, "There is nothing to sell.");
+                            if (_tabPrefix != null) { nothing = Sentences(_tabPrefix, nothing); _tabPrefix = null; }
+                            SaySell(nothing, Shop.ShopScreen.Parts(nothing, MoneyRow(0)), "none");
                         }
                         _lastSellRow = -1;
+                        _lastSellCatKey = -1;           // an empty tab: the next tab is a switch too (its name is said)
+                        Describe.WeaponLooks.Clear();   // the sold weapon is gone (review 12-28)
                     }
                     else
                     {
@@ -1034,8 +1341,9 @@ internal unsafe class ShopMenu
                         AnnounceOuterCursor(ptr, cursor35C);
                     else if (safeInList && IsInDaidara() && cursor35C >= 0 && cursor35C <= 2)
                     {
-                        // tab switch inside the buy screen
-                        Speech.Say(DaidaraMainMenu[cursor35C], true);
+                        // tab switch inside the buy screen: the category as the game words it (fclWeaponCategoryName), said with
+                        // the list's item (one line — shops part 1, 12-29)
+                        _whoPrefix = Shop.ShopWords.Get(ShopTables.WeaponCategoryName, cursor35C, DaidaraMainMenu[cursor35C]);
                         _announceListIn = 2;
                     }
                 }
@@ -1071,7 +1379,7 @@ internal unsafe class ShopMenu
                         Log($"[ShopMenu] row {_lastRow} -> {row} (9E={*(short*)((nint)ptr + 0x9E)} 9C={*(short*)((nint)ptr + 0x9C)} state=0x{_shopState:X2})");
                         bool wasNone = _lastRow < 0;
                         _lastRow = row;
-                        if (row >= 0 && !wasNone)
+                        if (row >= 0 && !wasNone && _announceListIn == 0)   // review #2: a pending announce says it (with its prefix)
                             AnnounceCurrentItem();
                     }
                 }
@@ -1086,7 +1394,7 @@ internal unsafe class ShopMenu
                 // the name repeat, user 2026-06-12).
                 if (inBuy)
                 {
-                    short who = *(short*)((nint)ptr + 0x4E0);
+                    short who = Who(ptr) ?? (short)-1;
                     if (who != _lastWho)
                     {
                         Log($"[ShopMenu] character {_lastWho} -> {who} (state=0x{_shopState:X2})");
@@ -1096,7 +1404,9 @@ internal unsafe class ShopMenu
                         if (CharSelectToCharId(who) > 0 && !wasNone
                             && (inListExact || charSelScreen))
                         {
-                            Speech.Say(CharSelectName(who), true);
+                            if (inListExact && KindOf(ptr) is ShopKind.Weapon or ShopKind.Costume) _whoPrefix = CharSelectName(who);   // with their list's item
+                            else if (charSelScreen && KindOf(ptr) is ShopKind.Weapon or ShopKind.Costume) SayWho(who);
+                            else Speech.Say(CharSelectName(who), true);
                             if (inListExact) _announceListIn = 3;   // their list rebuilds
                         }
                     }
@@ -1106,44 +1416,45 @@ internal unsafe class ShopMenu
                 // amount window: announce quantity changes with running total
                 if (_shopState == 0x0C)
                 {
-                    short qty = *(short*)((nint)ptr + 0x4E2);
+                    short qty = Qty(ptr) ?? (short)-1;
                     if (qty != _lastQty)
                     {
                         bool wasNone = _lastQty < 0;
                         _lastQty = qty;
-                        if (qty > 0 && !wasNone)
-                        {
-                            int unit = RowPrice(ptr);
-                            Speech.Say(unit > 0 ? $"{qty}. Total {qty * unit} yen."
-                                                 : qty.ToString(), true);
-                        }
+                        if (qty > 0 && !wasNone) SayAmount(ptr, qty, opening: false);
                     }
                 }
                 else _lastQty = -1;
 
                 // deferred announce after entry/tab/character switch — only
                 // when the LIST is actually in front of the user
-                if (_announceListIn > 0 && --_announceListIn == 0 && inListExact)
+                if (_announceListIn > 0 && --_announceListIn == 0)
+                {
+                    if (inListExact && !AnnounceCurrentItem() && _whoPrefix != null)
+                    {
+                        // review #2: no item to say it with (an empty / unreadable list): the member alone, with the money row
+                        Shop.ShopScreen.Say("shop.list", null, _whoPrefix, Shop.ShopScreen.Parts(_whoPrefix, MoneyRow(0)), "who|" + _whoPrefix);
+                        _whoPrefix = null;
+                    }
+                    else if (_shopState == 0x09) _announceListIn = 1;   // the Pub's list fills during the step before it shows (live 12-29)
+                }
+                if (_rowsOnlyIn > 0 && --_rowsOnlyIn == 0 && _shopState == 0x0A)
+                {
+                    _rowsOnly = true;                    // the same item's rows, silent
                     AnnounceCurrentItem();
+                    _rowsOnly = false;
+                }
 
-                if (fNow && !_fKeyWas)
+                // Daidara: F is the GAME's Show / Hide Info — the box's own states (0x0B / 0x13) say it; a press the game ignored says
+                // nothing (Haru 12-29: "sometimes when I press F but the game didn't open the panel the mod will read the weapon again")
+                if (fNow && !_fKeyWas && KindOf(ptr) is not (ShopKind.Weapon or ShopKind.Item or ShopKind.Trade or ShopKind.Costume))
                 {
                     if (inListExact) AnnounceCurrentItem();
                     else Log($"[ShopMenu] F: ignored — state=0x{_shopState:X2} not a list");
                 }
 
-                // G = wallet readout (works on any shop screen). Defer to the Velvet
-                // Room's own G (money + level): the shop struct stays readable after
-                // you leave a shop, so _active lingers and the velvet UI would double
-                // up the money readout (user report 2026-07-20).
-                if (gNow && !_gKeyWas && Environment.TickCount64 - VelvetFusion.LastVelvetTick > 400)
-                {
-                    uint w = ReadWallet();
-                    Speech.Say($"You have {w} yen.", true);
-                }
-
                 // Gamepad Y/X button: re-read the current item.
-                if (yNow && !_yButtonWas)
+                if (yNow && !_yButtonWas && KindOf(ptr) is not (ShopKind.Weapon or ShopKind.Item or ShopKind.Trade or ShopKind.Costume))
                 {
                     Log($"[ShopMenu] Y/X button edge (state=0x{_shopState:X2})");
                     if (inListExact) AnnounceCurrentItem();
@@ -1158,69 +1469,24 @@ internal unsafe class ShopMenu
                 _active         = false;
                 _shopState      = ST_NONE;
                 _announceListIn = 0;
+                ForgetItem();
+                LeaveShopScreen();                    // review 12-30 #1: the rows go with the shop, however it closed
                 Log("[ShopMenu] Shop struct freed — poll state cleared.");
             }
 
             _fKeyWas    = fNow;
             _escWas     = escNow;
             _yButtonWas = yNow;
-            _gKeyWas    = gNow;
+            }
+            catch (Exception ex)
+            {
+                long nowMs = Environment.TickCount64;
+                if (nowMs - _pollErrMs > 5000) { _pollErrMs = nowMs; Log($"[ShopMenu] key poll error (caught): {ex.GetType().Name}: {ex.Message}"); }
+            }
         }
     }
 
-    // ── F10 v3: cursor-hunt differ ───────────────────────────────────────
-    // Snapshots pShop (0x700) + the shop UI widget statics (0x140BEA800..
-    // 0x140BEC000) and prints WHAT CHANGED since the previous F10. Usage:
-    // sit in a list → F10 → scroll ONE row → F10 → the diff lines contain
-    // the row cursor, wherever the widget system keeps it.
-    private byte[]? _diffShop;
-    private byte[]? _diffStatics;
-    private const long StaticsBase = 0x140BEA800L;
-    private const int  StaticsLen  = 0x1800;
-
-    private void DumpDiff()
-    {
-        var ptr = _lastPtr;
-        if (ptr == null || !IsReadable((nint)ptr, 0x700))
-        {
-            Log("[ShopMenu] F10diff: no shop struct");
-            return;
-        }
-        var shop = new byte[0x700];
-        for (int i = 0; i < shop.Length; i++) shop[i] = *((byte*)ptr + i);
-        var stat = new byte[StaticsLen];
-        if (IsReadable((nint)StaticsBase, StaticsLen))
-            for (int i = 0; i < StaticsLen; i++) stat[i] = *(byte*)(StaticsBase + i);
-
-        if (_diffShop != null && _diffStatics != null)
-        {
-            var sb = new System.Text.StringBuilder("[ShopMenu] F10diff vs previous:\n");
-            int n = 0;
-            for (int off = 0; off < shop.Length - 1 && n < 60; off += 2)
-            {
-                short a = (short)(_diffShop[off] | (_diffShop[off + 1] << 8));
-                short b = (short)(shop[off] | (shop[off + 1] << 8));
-                if (a != b && Math.Abs(b) < 1000 && Math.Abs(a) < 1000)
-                { sb.AppendLine($"  pShop+0x{off:X3}: {a} -> {b}"); n++; }
-            }
-            for (int off = 0; off < StaticsLen - 1 && n < 120; off += 2)
-            {
-                short a = (short)(_diffStatics[off] | (_diffStatics[off + 1] << 8));
-                short b = (short)(stat[off] | (stat[off + 1] << 8));
-                if (a != b && Math.Abs(b) < 1000 && Math.Abs(a) < 1000)
-                { sb.AppendLine($"  static 0x{StaticsBase + off:X}: {a} -> {b}"); n++; }
-            }
-            Log(sb.ToString().TrimEnd());
-            Speech.Say($"Diff logged, {n} changes.", true);
-        }
-        else
-        {
-            Log("[ShopMenu] F10diff: baseline captured");
-            Speech.Say("Baseline captured. Scroll one row, press F10 again.", true);
-        }
-        _diffShop = shop;
-        _diffStatics = stat;
-    }
+    private long _pollErrMs;
 
     private void DumpShopStruct()
     {

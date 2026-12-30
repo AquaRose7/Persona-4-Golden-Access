@@ -103,7 +103,22 @@ internal static class ToneCue
         else PlayTonesAt(gain, pan, azimuthDeg, fallback);
     }
 
-    internal static void PlayWav(float[] mono, float gain, int maxMs = 2000, float pan = 0f, float azimuthDeg = float.NaN)
+    // CHANNELS (round 4, Haru 2026-12-23: "if we target another thing it'll cut off the old one"): a one-shot started on a
+    // channel fades out the one still playing on it (~5 ms, no click).
+    private static readonly object ChannelLock = new();
+    private static readonly Dictionary<string, (OneShot slot, int gen)> Channels = new();
+
+    private static void OnChannel(string? channel, OneShot slot, int gen)
+    {
+        if (channel == null) return;
+        lock (ChannelLock)
+        {
+            if (Channels.TryGetValue(channel, out var old) && old.slot != slot) old.slot.Stop(old.gen);
+            Channels[channel] = (slot, gen);
+        }
+    }
+
+    internal static void PlayWav(float[] mono, float gain, int maxMs = 2000, float pan = 0f, float azimuthDeg = float.NaN, string? channel = null)
     {
         try
         {
@@ -117,7 +132,24 @@ internal static class ToneCue
                 float env = i > n - fade ? (n - i) / (float)fade : 1f;
                 buf[i] = mono[i] * gain * env;
             }
-            Submit(buf, pan, azimuthDeg);
+            Submit(buf, pan, azimuthDeg, channel);
+        }
+        catch { }
+    }
+
+    /// <summary>A one-shot already placed per ear (design 2026-12-22-town-scanner §9.1: the placement model renders both ears
+    /// itself — the level difference, the far ear's delay and shadow, the rear shelf); no head, no pan law on top.</summary>
+    internal static void PlayStereo(float[] left, float[] right, string? channel = null)
+    {
+        try
+        {
+            if (_pool == null || left.Length == 0 || left.Length != right.Length) return;
+            var pool = _pool;
+            OneShot slot = pool[0];
+            foreach (var v in pool) if (v.Idle) { slot = v; break; }
+            _lastPlayTick = Environment.TickCount64;
+            DungeonAudio.SetWant(_wantKey, true);
+            OnChannel(channel, slot, slot.StartStereo(left, right));
         }
         catch { }
     }
@@ -125,14 +157,14 @@ internal static class ToneCue
     internal static bool TryLoadWav(string fileName, out float[] mono)
         => BeaconVoice.TryLoadMono(fileName, out mono);
 
-    private static void Submit(float[] rendered, float pan = 0f, float azimuthDeg = float.NaN)
+    private static void Submit(float[] rendered, float pan = 0f, float azimuthDeg = float.NaN, string? channel = null)
     {
         var pool = _pool!;
         OneShot slot = pool[0];
         foreach (var v in pool) if (v.Idle) { slot = v; break; }   // else steal pool[0]
         _lastPlayTick = Environment.TickCount64;
         DungeonAudio.SetWant(_wantKey, true);
-        slot.Start(rendered, pan, azimuthDeg);
+        OnChannel(channel, slot, slot.Start(rendered, pan, azimuthDeg));
     }
 
     private static void LingerCheck()
@@ -164,36 +196,84 @@ internal static class ToneCue
         private bool _3d;
         public bool Idle => _buf == null;
 
-        public void Start(float[] buf, float pan = 0f, float azimuthDeg = float.NaN)
+        private volatile float[]? _bufR;   // a stereo one-shot's right ear (PlayStereo); null = mono with the pan law
+
+        private volatile int _stopGen = -1;   // Stop(gen): fade out the cue of that generation (a channel's next cue started)
+        private int _fade = -1;
+        private const int StopFadeFrames = 240;
+        private int _tail;                       // 3D: frames the head's echo of the last cue still rings
+        private const int TailFrames = 4096;     // ~93 ms, longer than the head's filter
+
+        /// <summary>Fades this slot out if it still plays the cue <paramref name="gen"/> started.</summary>
+        public void Stop(int gen) { if (_gen == gen && _buf != null) _stopGen = gen; }
+
+        public int StartStereo(float[] left, float[] right)
         {
+            _gl = 1f; _gr = 1f;
+            _az = float.NaN;
+            _pos = 0;
+            _bufR = right;
+            _buf = left;
+            return ++_gen;
+        }
+
+        public int Start(float[] buf, float pan = 0f, float azimuthDeg = float.NaN)
+        {
+            _bufR = null;
             float a = (Math.Clamp(pan, -1f, 1f) + 1f) * MathF.PI / 4f;   // equal power: centre = 0.707 each
             _gl = MathF.Cos(a);
             _gr = MathF.Sin(a);
             _az = azimuthDeg;
             _pos = 0;
             _buf = buf;
-            _gen++;   // the audio thread re-aims the head at its next read (the head is never touched from here)
+            return ++_gen;   // the audio thread re-aims the head at its next read (the head is never touched from here)
         }
 
         public int Read(float[] buffer, int offset, int count)
         {
             int frames = count / 2;
             var buf = _buf;
+            var bufR = _bufR;
             int gen = _gen;
             if (gen != _seenGen)
             {
                 // a new cue: heard from its direction at once (Reset = "silent", so the first sound starts AT the aim)
                 _seenGen = gen;
+                _fade = -1;
                 float az = _az;
                 _3d = _spatial != null && BeaconVoice.Hrtf3D && float.IsFinite(az);
                 if (_3d) { _spatial!.Reset(); _spatial.Aim(az, 0f); }
             }
+            if (_stopGen == gen && _fade < 0 && buf != null) _fade = StopFadeFrames;
+            // IDLE: nothing to compute (BeaconVoice.Read, perf 2026-12-26) — in 3D the head convolved silence forever; it rings out
+            // the last cue's echo first
+            if (buf == null && bufR == null)
+            {
+                if (!_3d || _tail <= 0) { Array.Clear(buffer, offset, count); return count; }
+                _tail -= frames;
+            }
+            else _tail = TailFrames;
             for (int n = 0; n < frames; n++)
             {
                 float s = 0f;
+                float env = 1f;
+                if (_fade >= 0 && buf != null)   // stopped: a short fade, then the cue ends
+                {
+                    if (_fade == 0) { _buf = null; _bufR = null; buf = null; bufR = null; }
+                    else env = _fade-- / (float)StopFadeFrames;
+                }
+                if (bufR != null && buf != null)   // stereo: each ear its own buffer
+                {
+                    float sl = 0f, sr = 0f;
+                    if (_pos < buf.Length && _pos < bufR.Length) { sl = buf[_pos] * env; sr = bufR[_pos] * env; _pos++; }   // a new cue mid-read: never past either
+                    else { _buf = null; _bufR = null; buf = null; bufR = null; }
+                    buffer[offset + n * 2] = sl;
+                    buffer[offset + n * 2 + 1] = sr;
+                    continue;
+                }
                 if (buf != null)
                 {
-                    if (_pos < buf.Length) s = buf[_pos++];
+                    if (_pos < buf.Length) s = buf[_pos++] * env;
                     else { _buf = null; buf = null; }
                 }
                 if (_3d)

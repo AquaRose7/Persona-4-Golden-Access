@@ -1,0 +1,24 @@
+# E615_100: the Samegawa riverbank, Naoto's Social Link rank 10 (a variant); the gift of a badge, the Persona reborn.
+^Samegawa riverbank => The Samegawa riverbank, by the rain shelter. {player} and Naoto stand facing each other at the foot of its steps.
+^It feels like such a long time ago => Naoto looks up at {player} from under her cap's brim, calm and fond.
+@What about you => Naoto waits, head tilted a little, for an answer.
+@Hmhm, I bet you can become => Naoto smiles, pleased, and her eyes crinkle.
+@Never give in => Naoto's smile widens and a fist is raised in encouragement.
+@I wanted to give you something => Naoto fidgets and glances aside, cheeks coloring.
+^Please accept it => Naoto holds something out to {player} with both hands.
+@Oh, but it flashes => Naoto points to a small badge pinned on her chest that blinks.
+^Now you're my assistant => Naoto grins proudly, one hand on a hip.
+@Alright! You realize => Naoto nods firmly, smiling cheerfully.
+^The title of "detective" => Naoto's eyes lower and her face turns grave.
+@With everyone => Naoto looks up and smiles gently, sure and calm.
+0:20.8 A question mark pops up over {player}.
+0:22.3 {player} stands alone in a starry field.
+0:25.2 A small winged figure with a silver sword hangs in the starry sky, then a white flash fills the screen.
+^Naoto's Persona has been reborn => A tall winged figure rises in the sky, wide wings spread, dark at the base and pale beyond, a long blade raised.
+0:30.7 The riverbank returns, pale at first, its colors deepening.
+^This potential => Naoto's eyes are steady and serious.
+@When I'm with you => Naoto smiles with confidence.
+@Well then, let us begin => Naoto crosses both arms and raises her chin, resolute.
+@There's a lot you must learn => Naoto's eyes close for a moment, then open with fire.
+0:38.4 Blue drops of sweat fly beside {player}'s head as Naoto keeps talking.
+0:41.4 Black fills the screen.

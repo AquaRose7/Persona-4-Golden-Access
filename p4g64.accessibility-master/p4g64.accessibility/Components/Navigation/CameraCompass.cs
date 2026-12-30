@@ -1,3 +1,4 @@
+using p4g64.accessibility.Native;
 using static p4g64.accessibility.Utils;
 
 namespace p4g64.accessibility.Components.Navigation;
@@ -25,7 +26,8 @@ internal sealed class CameraCompass
     private const long TailMs = 400;        // the camera eases on a moment after a held turn is let go
     private const long SnapTailMs = 800;    // a snap / recentre press: the game eases that turn over several frames
     private const float MarginDeg = 5f;
-    private static readonly string[] Words = { "North", "Northeast", "East", "Southeast", "South", "Southwest", "West", "Northwest" };
+    private static readonly PerLanguage<string[]> Words = ModWords.PerLanguage(() =>
+        ModWords.List("nav.compass", "North", "Northeast", "East", "Southeast", "South", "Southwest", "West", "Northwest"));
 
     private static readonly nint PadHeld = unchecked((nint)0x15E3FD8E0L);
     private static readonly nint PadPress = unchecked((nint)0x15E3FD8E4L);
@@ -121,6 +123,6 @@ internal sealed class CameraCompass
         float off = MathF.Abs((bearing - _sector * 45f + 540f) % 360f - 180f);
         if (off <= 22.5f + MarginDeg) return;
         _sector = Sector(bearing);
-        Speech.Say(Words[_sector], true);
+        Speech.Say(Words.Value[_sector], true);
     }
 }

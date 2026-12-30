@@ -1,0 +1,14 @@
+# E680_030 (0:10): the Nakajima home study; tutoring at the low table, Shu talks about school; Social Link rank 3.
+0:00.2 The Nakajima study. Shu stands by the low table, {player} beside him.
+^You tutored Shu => Shu sits at the desk, bent over a page; {player} stands at his side, hands at his sides.
+^This forms a circle => Shu taps his pencil along the page, murmuring; his brows are knit.
+0:01.9 {player} and Shu sit across the low table.
+^What do you think of your school => Shu looks up at {player}, hands on the table edge.
+@I thought so => Shu's eyes drop and his mouth turns down.
+^There's a transfer student in my class => Shu leans back and frowns at the table, then lowers his eyes.
+@Is that so => Shu's mouth falls open and his eyes widen.
+@Oh, that's why => Shu looks aside, deep in thought.
+^School is a pain => Shu scowls and his shoulders hunch.
+^Your lessons are a lot easier => He glances at {player}, then away, his cheeks a little pink.
+^The Tutored Student Social Link has reached => A card with a blue-green figure turns in the air in a burst of yellow shards.
+^time's up => Shu puts both hands on the table and straightens.

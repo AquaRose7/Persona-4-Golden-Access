@@ -1,0 +1,5 @@
+# E550_060 (0:08): the Junes grocery department, any day; Yosuke's rank 6 scene, helping him restock.
+^Junes grocery department => The Junes grocery department. Shoppers browse the shelves while Yosuke, in his Junes apron, works the aisle.
+^Welcome, one and all => Yosuke raises one hand as he calls out, and {player} stands by a stack of boxes beside him.
+^And while you're at it => Two shoppers stand near the shelves as Yosuke holds out one arm toward the cheese.
+^Restock this shelf => Yosuke turns to {player} and gestures at the shelf.

@@ -1,0 +1,14 @@
+# E560_020 (0:14): the Dojima living room, any day in the evening; Dojima's rank 2 scene, a talk across the table that ends in laughter.
+0:00.4 The Dojima living room.
+^What have you been doing => Dojima sits at the low table across from {player}, one hand lifted as he asks.
+^Are you really just => Dojima leans back and eyes {player}, his brow low.
+^Whoops. This is turning into => Dojima rubs his hand over his face, then gives an awkward half smile.
+^No... That's not why => Dojima shakes his head slowly, his eyes steady on {player}.
+^But you know, it really is good => Dojima's face softens and a smile tugs at his lips.
+^You're more like a very young brother => Dojima grins at {player}.
+^What!? You're saying => Dojima raises one hand and glares, mock offended.
+^I think it's been a while => Dojima's laugh fades into a gentle, surprised smile.
+^Alright, I have to finish => Dojima sits up straight, ready to leave the table.
+^You said goodnight => Black fills the screen.
+^Dojima is fretting => A gray cloud puffs above Dojima's head.
+^You're pretty responsible => Dojima's eyebrows lift and a small smile forms as he looks at {player}.

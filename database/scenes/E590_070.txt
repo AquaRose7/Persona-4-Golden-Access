@@ -1,0 +1,38 @@
+# E590_070: the central shopping district in front of Chinese Diner Aiya, then a back lane; Chie's Social Link rank 7; Chie steps in on bullies robbing Takeshi.
+^Central shopping district => The central shopping district, in front of Chinese Diner Aiya: a brick-patterned shop wall with two frosted windows pasted with colorful paired-doll posters, under a red band and a cream awning.
+^Central shopping district => A menu poster hangs beside the windows, and a green notice board under a small red awning stands on a post at the pavement's edge.
+^You finished => {player} and Chie stand facing each other on the pavement.
+^Steak bowl => Chie taps her chin and frowns at the menu poster, torn between the two.
+^S-Stop it => Chie's head lifts and she stiffens, listening.
+^Shut up, dumbass => Chie's eyes go wide and her hands curl into fists.
+^Let's go => Chie jerks her head toward the voices.
+@Let's go => Chie bolts away with {player} at her heels, and the screen goes black.
+0:03.6 A narrow back lane between dark walls.
+^Takeshi...!? => A yellow plaster wall with one shuttered window rises on the left, and a red banner hangs from a dark wall on the right.
+^Takeshi...!? => Three tough-looking youths crowd a brown-haired boy in a dark school uniform and red tie: two in black school uniforms, one in a red hooded coat and a brown knit cap.
+@Takeshi...!? => Chie and {player} stop at the edge of the group, and the youths turn round.
+^Hey, someone's here => One of the youths jerks his chin at Chie, scowling.
+^Whatever => The youths shrug and sneer, shoulders loose.
+0:06.7 Takeshi breaks away from the youths and runs to Chie's side.
+^Whaddaya runnin' for => The youths glare, shoulders squared, the one in the red coat stepping forward.
+^Are you all right => Chie turns to Takeshi, her brow creased.
+^I-I'm fine => Takeshi lifts a shaky hand, forcing a smile.
+^Well, it does tick => Chie plants her fists on her hips and glares at the youths.
+^Hey, cowards => Chie jabs a finger at the youths.
+@T-Take care of them => Takeshi turns and sprints away along the lane.
+^Uh, wow => Chie glances after him with a flat, annoyed look.
+0:13.6 Chie strides toward the youths with her fists raised.
+^Huh? What's with => The youths scowl and square up.
+^Wha--Stop that => {player} has stepped in front of Chie's shoulder and holds her back, one hand on her arm; she stays at his side.
+^Huh...? => {player} steps in beside Chie, ahead of her; she stares at him, lips parted.
+^What a pain in the ass => The youths slouch, glaring at {player}.
+^Screw this => The youths turn and slouch away to the left, the one in the red coat last.
+^Hey, hold on => Chie takes a step after them, one hand stretched out.
+^Running away when you step in => Chie stands with her hands on her hips, staring after them, {player} beside her.
+^Why'd you butt in => Chie wheels on {player}, glaring, hands on her hips.
+^Sorry => Chie's glare melts and her head droops.
+^Thanks => Chie lifts her head with a small, relieved smile.
+^You're right, huh => Chie rubs the back of her neck and looks at the ground.
+^It's always like that => Chie looks off down the lane, her smile gone.
+^Haha... I'm so stupid => Chie gives a weak laugh and lowers her head.
+^Thank you => Chie faces {player}, starts to speak, then shuts her mouth and shakes her head.

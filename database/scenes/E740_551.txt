@@ -1,0 +1,43 @@
+# E740_551 (1:05): Tatsumi Textiles, a Social Link outing; Kanji, Rise and Kanji's mother look at Marie's comb.
+^Shopping District, Tatsumi Textiles => Tatsumi Textiles. Kanji crouches by the edge of the raised floor and Rise stands beside him, Marie and {player} facing them.
+^Yo, welco => Kanji looks up, startled, then narrows his eyes.
+^Oooh, Senpai => Rise leans forward with a bright smile and a wave.
+^the two of you are on a date => Rise clasps her hands, her eyes wide.
+^Did you come here to see Kanji => Rise lets out a relieved breath.
+^Huh...? What's up => A question mark pops up above Kanji's head.
+0:10.0 Marie raises the bamboo comb in her hand toward Kanji.
+^Do you know what this is => Marie steps closer, comb in her open palm.
+^It's a comb => Kanji squints at it, his head tilted.
+^That's a comb => Rise peers over at it, her brow furrowed.
+^Hey! Mom => Kanji turns and shouts toward the back of the shop.
+^I hear you, I hear you => Kanji's mother hurries over from the back of the shop.
+0:21.0 Kanji's mother walks up to the group and stops before Marie, who shows her the comb.
+^A comb? Let me see => A question mark pops up above Kanji's mother's head.
+0:24.5 The screen fades to black, then back in.
+^Hmm... This is very old => Kanji's mother kneels on the tatami, turning the comb over in her fingers.
+^Can you tell me anything => Marie leans in toward her, white marks flashing above her head.
+^Museum...? => Rise tilts her head, puzzled.
+^Huh? If it's not sold => Kanji throws up one hand, scowling.
+^Don't talk to your mother => Kanji's mother glares up at him.
+^Why do I have this => Marie lowers her eyes to the comb; a question mark floats above her head.
+^Combs don't make very good gifts => Kanji's mother shakes her head slowly.
+^Are you in, Tatsumi-san => Kanji's mother turns toward the shop door.
+0:35.0 The screen fades to black, then back in.
+@make yourselves at home => Kanji's mother has gone; Kanji, Marie, {player} and Rise stand in a loose row.
+^Separation...? => Marie lowers her head, her eyes closed.
+^Marie-chan, are you all right => Rise steps toward her, worried.
+^Marie grimaces => Marie scrunches her face, her eyes shut tight.
+^I don't know... => Marie keeps her eyes shut.
+^Ugh, it's gone => Marie opens her eyes; a gray puff rises above her head.
+^Marie looks vexed => Marie frowns, her lips pressed together.
+^Don't worry about it => Marie glances aside, her mouth set.
+0:50.0 Marie turns to {player}.
+^This isn't a normal comb => Marie looks straight at {player}.
+^You can feel Marie's trust => Marie stands facing {player}, a faint smile on her lips.
+^I'm tired. I'm going home => Marie turns away from the group.
+0:59.0 Marie walks off to the right, out of sight.
+^What's up with her => Kanji scratches his head, staring after her.
+^Marie-chan's leaving => Rise waves a hand toward {player}, urging him after Marie.
+1:04.5 Black fills the screen.
+
+^A date...? => White marks burst above {player}'s head.

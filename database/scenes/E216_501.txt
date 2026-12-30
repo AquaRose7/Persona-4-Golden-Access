@@ -1,0 +1,26 @@
+# E216_501 (0:43): beside the Dojima house, 22 May daytime; {player} and Nanako make a vegetable garden.
+0:00.3 Close on a blue plastic bucket stuffed with seed packets and tool handles, beside {player}'s and Nanako's legs.
+0:02.3 Under an overcast sky, a narrow gray lane runs past the Dojima house and its red mailbox.
+^Is this where => Next to the house lies an untended plot of bare dark soil, with a heap of earth, stacked wooden planks and a blue tarp.
+^Is this where => The plot is edged by a pierced block wall and a brown wooden fence. A rusty white guardrail follows the lane.
+^Is this where => {player} and Nanako stand on the lane beside the bucket, whose tools include a red-handled shovel; Nanako faces the plot.
+0:06.2 Yellow sparks flash above the bucket as Nanako looks at the plot.
+0:09.0 {player} steps along the lane toward the soil, hands at his sides, and Nanako follows.
+@Was someone once planning => {player} stands at the edge of the plot, looking down at the tools.
+^Wow! Can we plant => The plot is now a tidy raised bed of dark soil edged with pale stones. Nanako beams, her eyes shut in a smile.
+^Do you think the veggies => Small green seedlings stand in rows in the dark soil. Nanako looks up at {player}.
+^Really!? => Nanako beams again, eyes closed, delighted.
+0:24.6 Nanako turns toward the bed, and a lightbulb mark flashes over her head.
+^Yay! Thanks! => Nanako smiles, eyes shut.
+^You put up the sign => The view is from the other side: a rough sign of nailed planks with dark scrawled marks stands at the bed's edge, and Nanako holds something pink.
+^We did it => Orange flowers burst above Nanako, who smiles broadly with her eyes shut.
+^I'll be in charge => Nanako holds up a pink watering can over the bed.
+^I'll do my best to take care => Nanako beams again, eyes closed, delighted.
+^Um, umm => Nanako stands at the bed holding the pink watering can, silent and unsure.
+^Okay! => Nanako nods with a closed-eyed smile as {player} stands by the bucket.
+^If a lot of veggies => Nanako looks up, mouth open, wide-eyed.
+^giggle => Orange flowers float up beside Nanako as she giggles with her eyes shut.
+^Um, a big one => Nanako smiles with her eyes shut.
+^Oh... => Nanako's face falls, her eyes dropping.
+^Nanako seems upset => Nanako stands beside the bucket, turned away from {player}.
+^You will!? => Nanako looks up with a start, then beams, her eyes shut.

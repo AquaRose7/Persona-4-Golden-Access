@@ -1,0 +1,11 @@
+# E845_508 (0:07): the shopping district, any day; a talk with Yumi.
+0:00.2 A street with white road markings and a dark signboard.
+^Do you like home cooking => Yumi stands facing {player}, hands held together in front of her.
+@I really only know how => A gray cloud of worry puffs up above Yumi's head.
+^Huh? Is that even cooking => A red burst and a question mark flash over Yumi's head.
+@I mean, it's just a raw egg => Yumi smiles with her eyes closed.
+@Ugh... Talking about food => Yumi blushes, eyes squeezed shut, and laughs.
+^Still... When I don't feel => Yumi turns her face back toward {player}.
+@feel like I've been slacking => {player} raises one hand beside the body.
+@Oh, that's right => Yumi smiles with one eye winking shut.
+@Good night => The screen fades to black.

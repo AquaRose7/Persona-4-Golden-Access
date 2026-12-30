@@ -1,0 +1,14 @@
+# E124_001 (0:23): inside the TV, April 14 after school; the three wake in a foggy, yellow-lit studio and find no way out.
+0:00.2 Yellow haze fills a huge stage with a red-and-blue checkered floor.
+0:01.8 Steel scaffolds and spotlights surround it; {player}, Chie and Yosuke stand in the middle.
+^So... uh... we're still alive => A round pale circle of dancing figures is painted on the floor.
+^So... uh... we're still alive => Chie stands unsteadily, hands loose at her sides, glancing about. Yosuke rubs his behind; {player} looks around.
+0:06.5 Chie jumps, a bubble with an exclamation mark and a question mark above her head.
+^Is this... a studio => Dark steel towers with stairs and tangled cables rise into thick yellow fog; round spotlights glow far off.
+@Hell no => The three stand small in the haze, looking up at the scaffolds.
+0:12.0 Chie turns on the spot, one hand on her hip, searching the haze.
+0:14.8 Chie spins to look behind her, worried; the boys look around too.
+^What? That can't be right => Yosuke flings out an arm in alarm.
+^I don't know! => Chie covers her head, wincing.
+@Let's calm down and think => Yosuke holds both palms out, then crosses his arms.
+0:21.4 The screen closes to a small yellow circle around {player} and Yosuke, then goes black.

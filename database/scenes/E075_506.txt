@@ -1,0 +1,10 @@
+# E075_506 (0:17): Mr. Edogawa's TV classroom, lecture 7 (TV Listings bonus lecture, no date).
+0:01.0 Red and orange shapes sweep across a dark screen.
+0:03.9 The tall title card appears: "Mr. Edogawa's TV Classroom. Everyone Loves Jungian Psychology! Lesson 7."
+^Hello there, everyone => Mr. Edogawa's TV classroom. He stands behind the lectern.
+^Generally, when we say => A small mark flashes above his head.
+^I will give you a more concrete => He holds one hand out to the side.
+^So, how are these complexes => The board is a white slide: the triangle in its blue block, yellow tip "Conscious", orange "Personal Unconscious", red "Collective Unconscious".
+^So, how are these complexes => A cluster of blue and red stars sits in the orange band, labelled "Complex".
+^Now, then, all people carry => The class is back. Little lines flash above his head and he raises a hand.
+0:16.3 The screen fades to black.

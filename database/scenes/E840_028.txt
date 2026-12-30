@@ -1,0 +1,2 @@
+# E840_028 (0:05): the hospital corridor, any day; {player} sits with Yumi.
+0:01.2 The hospital corridor. {player} sits on a bench beside Yumi, who holds a book.

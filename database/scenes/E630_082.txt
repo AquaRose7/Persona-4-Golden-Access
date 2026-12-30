@@ -1,0 +1,11 @@
+# E630_082: the Samegawa riverbank, Daisuke's Social Link rank 8 (part); Daisuke opens up about his ex-girlfriend.
+0:00.2 The Samegawa riverbank, by the water. {player}, Daisuke and Kou sit side by side in the long grass, Daisuke in the middle.
+^Kou's right => Daisuke gazes ahead, his brows drawn, speaking low.
+^You're talking about that girl => Kou turns his head toward Daisuke.
+^She was my first girlfriend => Daisuke's mouth opens, his eyes soft and far away.
+^Ahh... You really liked her => Kou gives Daisuke a gentle, knowing smile.
+^...Thanks => Daisuke gives a small, awkward smile.
+^Knock it off => A small white burst mark flashes over {player}'s head as Daisuke ducks his head, scowling.
+@You felt your bond strengthen => A card with a blue-green figure turns in the air in a burst of yellow shards.
+^it'll be your job => Kou grins at {player}.
+^I won't, dang it => Daisuke scowls and juts out his chin, flustered.

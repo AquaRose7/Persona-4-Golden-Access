@@ -1,0 +1,6 @@
+# E880_033 (0:06): {player}'s room, 29 May daytime; a home-shopping program on the old TV.
+0:01.9 {player} steps past the low table toward the old TV, its screen glowing pale cyan.
+^Hellllllo => A man appears at the right, the show's host: a long narrow face, dark hair parted and swept aside, heavy-lidded eyes, thin flat lips.
+^Hellllllo => He wears a gray-green suit jacket, a white shirt and an orange-and-yellow striped tie.
+@satisfaction for a fair market price => Tanaka stays motionless, his half-lidded eyes unchanged.
+^The shopping program has ended => Tanaka's face disappears, leaving {player} by the pale-glowing TV.

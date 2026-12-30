@@ -1,0 +1,20 @@
+# E520_090 (0:18): the Dojima living room and kitchen, any day; Nanako's rank 9 scene, the lost paper and the photograph.
+0:00.4 The Dojima living room.
+^I lost the paper => {player} and Nanako sit across the low table from each other; Nanako sits with her head low.
+?1690 ^I lost the paper => The low table wears a thick dark-gray quilt: a kotatsu.
+^What should I do => Nanako's shoulders sag and her eyes glisten.
+^The papers Dojima is always => The Dojima kitchen. {player} bends over the kitchen table, turning over a pile of papers.
+^Is this the paper => {player} holds a sheet up and studies it.
+^something else hidden => {player} draws a photo from among the papers and looks at it.
+^You handed the paper => The Dojima living room. {player} sits across from Nanako and slides the paper and the photo toward her.
+^It says "Anytime => Nanako holds the paper in both hands, her eyes on the writing.
+^he can come anytime => Nanako looks up at {player}, her face lighting up.
+^giggle => Nanako smiles with her eyes closed.
+^And this is => Nanako gazes down at the photo, her lips parted.
+^Why did Dad stop smiling => Nanako's face falls as she looks down at the photo.
+^So that's it => Nanako's eyes widen and her lips part.
+^After Mom died => Nanako speaks quietly, her eyes on the photo on the table.
+^Nanako looks more mature => Nanako sits upright, her face calm and serious.
+^Will Dad ever smile => Nanako looks at {player}, then back down at the photo.
+^Nanako stares at the photo => Nanako sits very still, her eyes on the photo.
+^It's getting late, so you put => Black fills the screen.

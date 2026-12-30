@@ -1,0 +1,10 @@
+# E890_077 (0:08): the Dojima living room, August 28 evening; {player} helps Nanako with her homework.
+^look over Nanako => The Dojima living room, dim at evening: Nanako stands by the low table, {player} beside her.
+^I have to write => {player} kneels at the low table; Nanako sits across from him and writes on a sheet of paper.
+^Hmm... Which one => Nanako tilts her head, pencil at her chin, eyes wide as she thinks.
+^Oh, I know => Her eyes close and she smiles broadly, proud of her idea.
+^eagerly begins => Nanako bends over her sheet and writes busily while {player} watches her from across the table.
+^The platypus lays eggs => Nanako looks up with wide eyes, then lifts her face, mouth open, pleased with what she has found.
+^...Question => Her eyes close in a grin as she poses her question.
+@Nanako is impressed => A small yellow music note floats up beside her; she beams, eyes shut.
+0:05.0 Nanako writes on across the low table from {player}; the room fades to black.

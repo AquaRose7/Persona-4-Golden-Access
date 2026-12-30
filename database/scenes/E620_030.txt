@@ -1,0 +1,12 @@
+# E620_030: the school gym, Kou's Social Link rank 3; after practice Kou drops the plan to eat and Daisuke asks for help.
+0:00.2 The gym. A basketball arcs toward the hoop.
+^You attended basketball practice => A player in a black jersey leaps for a basketball with both hands.
+^Okay! The balls've been polished => Kou and {player} stand on the empty court, Kou's arms folded and a big grin on his face.
+0:05.0 Daisuke strolls up from the side and joins them.
+^How do you always pop up => A blue drop of sweat beads beside Kou's head.
+^Oh damn => Kou's eyes widen and his mouth drops open.
+^What are you arguing => A blue drop of sweat runs beside Daisuke's head.
+^Sorry, I just remembered => Kou gives a sheepish grin and raises a hand in apology.
+0:08.6 Kou hurries off across the court, leaving {player} and Daisuke.
+^Today's the day he goes => Daisuke shakes his head with a wry look.
+^Hm, well, I guess it wouldn't hurt => Daisuke's face turns serious, brows pulled together.

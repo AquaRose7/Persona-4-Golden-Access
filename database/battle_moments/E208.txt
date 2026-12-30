@@ -1,0 +1,6 @@
+# E208 — the heaven fight (encounter 520). Written 2026-12-27 from the real fight (slot 12, test line "battle 520"), a picture at each
+# line; HP lines by tools/boss/boss_hp.py (its 50 / 25 % lines wait while one of Quad Converge's four "atmospheres" holds — flags
+# 5573-5576). Words as its look (boss_looks em108). A friend's line that plays only when they are in the party adds nothing on screen.
+start => Against a bright blue sky, huge dark steel girders arch overhead crossed by yellow stripes, and Kunino-sagiri, a tall, thin figure in a loose white shirt, hangs beneath a great red ring of gears and spikes.
+^I'm going to save her => Close: its dark, ridged head striped with red lines, glowing orange-red eyes and an open mouth; a long, spindly arm reaches out, and its white shirt bears a red heart and a peace sign.
+^I... I'm...! => Seen whole, it floats above a pale, misty floor among towers of blue steel and drifting clouds, old televisions hanging around it, the party small on a round stone dais below.

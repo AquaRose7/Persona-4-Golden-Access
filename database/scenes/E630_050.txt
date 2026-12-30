@@ -1,0 +1,8 @@
+# E630_050: the school field, Daisuke's Social Link rank 5; a practice match in which {player}'s play wins the team over.
+0:00.2 The school field. Players in orange and green bibs stand near the goal; the P.E. teacher watches.
+0:02.6 The match begins; an orange-bib player dribbles the ball past two green-bib players.
+^Whoa! => Daisuke's mouth drops open and he presses a hand to his chest, startled.
+^What was that => Two players stand still, staring across the field.
+^he's open => A player in a green bib waits far off, hand lifted.
+^I didn't know you could hustle => The players gather round {player} in a ring, grinning.
+@Man, I'm glad you came along => The players nod together, and the ring stays close round {player}.

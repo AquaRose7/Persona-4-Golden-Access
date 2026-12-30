@@ -1,0 +1,7 @@
+# E169_001 (0:11): the Junes Food Court, April 17 after school; Yosuke and Chie get ready to go in.
+0:01 The Junes Food Court glows orange in evening light; Yosuke, Chie and {player} stand among empty tables.
+^We really stick out => Yosuke glances around the tables, one hand raised, his school jacket open over his white shirt.
+@get going => Yosuke squares his shoulders and turns toward Chie, brows pinched.
+^I'm going => Chie gives a quick, determined nod and sets her jaw.
+@got it => Chie marches off between the tables, her back to Yosuke; he stands with a hand raised, watching her go.
+0:08.5 {player} turns and follows Chie across the tiled floor as the screen goes dark.

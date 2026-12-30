@@ -1,0 +1,9 @@
+# E354_001 (0:19): a new place inside the TV, November 6; the friends step into a sky of flowers and rainbows.
+0:00.4 A dazzling white glare clears into a bright blue sky of soft clouds, a rainbow arching across it.
+0:03.4 Dark blue slabs of rock float in the sky, and a thick twisting green stalk with big leaves rises behind a high stone wall.
+0:08.8 In the wall stands a stone archway hung with pink and blue flowers, its iron gate raised and blinding white light beyond.
+^This... is => A wide path of pale tiles edged in gold leads up to broad stone steps, between huge stone planters spilling over with pink, yellow and blue flowers.
+^This... is => The friends walk slowly up the path toward the gate: {player}, Chie and Yosuke in front, Teddie waddling in his bear suit among the others.
+^Like heaven, huh => Yosuke gazes up ahead, his face soft.
+^We have to do everything => Yukiko's eyes are fierce behind her glasses, her lips set.
+^Of course => Teddie, in his bear suit, glares with fierce slanting brows.

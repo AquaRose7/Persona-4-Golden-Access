@@ -1,0 +1,14 @@
+# E194_001 (0:12): Class 2-2, May 12 after school; Chie, Yosuke and Yukiko talk about the exam, students gossip about a TV crew.
+0:00.2 Class 2-2 again, in dull cloudy light, papers and test booklets spread over the desks.
+^It's finally over => Yosuke stands beside a desk, winks at the room and stretches one arm up, grinning.
+^Hey, quiet down => Chie turns toward him with a frown, scolding.
+^Um... I put => Yukiko sits upright at her desk, answering in a small voice, her eyes lowered.
+@Um... I put => Chie leans in, eyes wide, mouth open in dismay.
+^Rice cakes...? => A blue sweat drop pops up beside Yukiko's head as she blinks, puzzled.
+^Oh, seriously => Small burst marks flick above {player}'s head as he gives his answer.
+^I can't wait for our grades => Yosuke scratches his head under a gray scribble cloud, his face twisted in a grimace.
+^Hey, did you hear => By the windows, a boy with short brown hair stands talking to a black-haired boy seated at a desk.
+0:08.0 Yosuke stands at the left, Yukiko sits, {player} and Chie at the right.
+^Yeah, I know there are => Yosuke raises one hand, palm up, as he explains.
+^D-Did you say => Small yellow flowers float above Yukiko's head, her eyes bright and wide.
+^Uh, it's not what you think => Blue sweat drops fly off Chie's head as she winces, one hand half raised.

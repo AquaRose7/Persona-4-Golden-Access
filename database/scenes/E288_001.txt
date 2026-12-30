@@ -1,0 +1,20 @@
+# E288_001 (0:18): the Junes food court, 1 September after school; the friends talk about the class trip.
+0:00.3 The Junes food court again, in warm orange light: empty round white tables and chairs on reddish tiles.
+^man, did you see => {player}, Chie, Yosuke, Yukiko, Rise and Kanji sit round one table with drinks, {player} with his back turned.
+^whoa, yukiko => Yosuke grins slyly at Yukiko.
+^no, that's not what => A blue sweat drop pops up beside Yukiko.
+^......  => Kanji slouches in his chair, scowling and silent.
+@that's true => A gray scribble cloud hangs over Yosuke, who sits glum.
+^tatsumi port island => Yukiko smiles as she explains.
+^huh? port island => Rise perks up, eyes bright.
+^ugh... they're => A blue sweat drop slides down beside Rise.
+^i'll show you guys => Rise beams at the boys.
+^but we're in different => A blue sweat drop appears by Yosuke.
+^why must you torture => Yosuke squeezes his eyes shut, a gray scribble cloud over his head.
+^noooo... king => Teddie's round bear face looms in at the right, eyes drooping.
+0:12.9 Kanji sits slouched at the right of the table, scowling sideways.
+^you don't even know => Kanji turns a flat glare on Teddie.
+^hey, tell me more => Teddie's eyes close in a happy smile.
+^get back to work => Yosuke snaps at him, a blue sweat drop by his head.
+^s-sorry => Kanji glances away, flustered.
+^...snrk => Yukiko stifles a giggle, eyes closed.

@@ -1,0 +1,26 @@
+# E680_095 (0:55): the Nakajima home study; Shu's birthday, a surprise party with the friends, then Shu tells why he cheated; Social Link rank 9, a variant.
+^I'm sorry about what happened last time => The Nakajima study. Shu sits on a cushion at the low table, head down; {player} stands by the desk.
+0:03.0 Shu stays bent over the table. {player} stands still. The room is silent.
+^Today's date is circled on the calendar => On the wall, a calendar shows one day ringed in red.
+^Mom forgot it, too => Shu's head hangs low over the table.
+^Yo, what's up => {player} holds a hand to one ear; Yosuke's face fills the screen, a wink on it.
+0:08.3 {player} stands by the desk with a hand raised to one ear.
+^Huh...? What's...? => Shu looks up at {player}, startled.
+^Hey, I called the whole gang => Yosuke, Chie and Yukiko sit round the low table with a white cake on it; more friends sit beside them, all facing Shu.
+@Hey, I called the whole gang => Shu sits very still.
+^Yosuke just called us up => Chie smiles broadly at Shu.
+^Me too. But we have to start => Yukiko smiles at Shu.
+0:18.0 Purple music notes float over the friends as they sing round the cake.
+0:21.0 Shu sits motionless in front of the cake, eyes wide.
+^Whoa, it got dark => The room goes black.
+^Is the cake okay => The lights are back. Someone lies sprawled on the floor beside the low table and the cake.
+0:32.5 Everyone is seated round the cake again.
+^How old are you => Chie smiles at Shu.
+^Shu-kun. Your life is only beginning => Yukiko smiles gently at Shu.
+^Of course you should've => Yosuke winks at Shu with a grin.
+^Alright, now for the cake => Chie smiles at the cake.
+^Shu begins to cry => The Nakajima study. The friends are gone; {player} sits on a cushion at the low table, Shu opposite.
+^I was so worried about the test => Shu's face crumples and his head sinks.
+^It's Mom... She's back => Shu lifts his head.
+^I'll go... talk with her => Shu keeps his eyes lowered.
+^Come back again. I'll do my best => Shu looks up at {player} and gives a small, trembling smile.

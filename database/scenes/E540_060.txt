@@ -1,0 +1,17 @@
+# E540_060 (0:16): the Junes grocery department, any day; Yukiko's rank 6 scene, she practises cooking and blushes when asking {player} to taste again.
+0:00.4 The Junes grocery department.
+^Junes grocery department => Yukiko stands at a trolley with a teal basket before the shelves, {player} beside her.
+^I wrote down everything I need => Yukiko faces {player} and smiles, the list done.
+^I'm studying the basics => Her eyes drop and she shuts them, her head bowed a little.
+^Our cooks help me out => Yukiko speaks quickly, her eyes wide, her face earnest.
+^Before I knew it => Yukiko turns her gaze to the side, her cheeks tinted pink.
+^My parents got involved => She laughs softly, a spray of tiny yellow flowers above her head.
+^But... maybe it wasn't all a lie => Yukiko looks straight at {player}, her face quiet and serious.
+@maybe it wasn't all a lie => Yukiko stays still, her eyes lowered.
+^T-Taste my food again => Her eyes close and her blush deepens as she asks.
+^Yukiko is blushing => Yukiko stands with her face red, her eyes cast down.
+^Ummm... Oh yeah => Yukiko lifts her face and smiles brightly.
+0:14.0 The screen fades to black.
+^That's... I hope so => Yukiko tilts her head toward {player} with a small, sheepish smile.
+^What? Really? => Yukiko looks at {player} with her lips parted, eyes wide in surprise.
+^I'll pass, but thanks anyway => Yukiko's brows tilt up apologetically as she gives a small, polite smile.

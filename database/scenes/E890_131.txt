@@ -1,0 +1,15 @@
+# E890_131 (0:14): {player}'s room, 24 December evening; Chie spends a romantic Christmas Eve with {player}.
+0:00.1 {player}'s room; Chie stands on the carpet.
+^You invited Chie => {player} sits on the left of the low orange table, Chie kneels opposite him, a cake between them.
+^Umm... I-I'm => Chie looks at {player} with a small, shy smile.
+^But now, we're here => Chie's cheeks turn pink.
+^C-Come on => Chie's mouth opens in an embarrassed protest.
+^That cake looks => Chie smiles warmly and glances at the cake.
+0:04.2 The screen fades to black.
+^I'm sure it'll look => Chie beams, her head tilted.
+0:09.3 The screen fades to black, then back in.
+^Oh, it's this late => Chie's cheeks are pink, her brows lifted.
+^Th-They won't be => Chie's brows lift and her lips part, still pink-cheeked.
+^H-Hey, wipe that grin => Chie's mouth opens in a flustered pout.
+^...Stupid => Chie gives a shy, tight smile.
+0:13.0 The screen fades to black.

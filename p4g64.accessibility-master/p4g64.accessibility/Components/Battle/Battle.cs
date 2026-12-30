@@ -31,9 +31,8 @@ internal unsafe class Battle
     private PersonaMenuHook _personaMenuHook;
     private SkillInfoSelect _skillInfoSelect;
     private ResultReader _resultReader;
-    private ShuffleReader _shuffleReader;
-    private ShuffleText _shuffleText;   // TEMP diag — rooted here (hook delegate must not be GC'd)
-    private EnemyActionHook _enemyActionHook;
+    private ShuffleCards _shuffleCards;   // Shuffle Time, one reader from the game's own data (F2, 2026-12-26: ShuffleReader retired)
+    private ShuffleText _shuffleText;     // the panel's drawn text, ONLY for a card a change card made (rooted: its hook delegate)
 
     /// <summary>
     /// <c>GetUnitName(BtlUnitInfo*)</c> @ 0x1400CC1A0 — returns a NameRecord* for any
@@ -72,6 +71,11 @@ internal unsafe class Battle
     /// (species growth curve), found via the post-battle exp distributor
     /// FUN_1401013a0. NEXT EXP = this(entry, level+1) − exp(entry+0x08).</summary>
     private static PersonaExpForLevelDelegate _personaExpForLevel;
+    // THE STAT AS THE GAME DRAWS IT (2026-12-26 — Naoto's panel drew St 62 where the three arrays sum to 53): FUN_1400D6800(entry, stat)
+    // = base + growth + bonus + FUN_1400D69D0 (the owner's equipment and boosts), clamped 0..99 — the stat bars' drawer (0x140419B..)
+    // calls it for the number and the plain sum FUN_1400D67A0 for the bar's base part. A pure getter (reads tables).
+    private static PersonaStatDelegate _personaShownStat;
+    internal delegate byte PersonaStatDelegate(nint personaEntry, ushort stat);
     internal delegate int PersonaExpForLevelDelegate(nint personaEntry, int level);
 
     // GetAffinityKnown(nameId, element) @ 0x1400993F0 — true if the analyze grid
@@ -93,6 +97,7 @@ internal unsafe class Battle
     private delegate void AnalyzeRenderDelegate(nint param1, nint param2);
 
     internal static volatile nint AnalyzeSkillUnit;       // enemy the analyze panel is drawing (0 = closed)
+    internal static long AnalyzeDrawTick;                 // when the panel last DREW visibly (the battle rebuild: shown = drawn now)
     internal static volatile bool AnalyzeSkillsRevealed;   // game is showing skills (panel flag bit 0x8 clear)
     // Panel flag bit 0x8 = the "?"/hidden state for the WHOLE basic-info block (level,
     // Max HP/SP, arcana) — the analyze render gates all of it on (flag & 8) == 0
@@ -144,6 +149,7 @@ internal unsafe class Battle
         AnalyzeSkillsRevealed = revealed;
         AnalyzeBasicRevealed = (pflag & 8) == 0;   // level/HP/SP/arcana shown, not "?"
         AnalyzeSkillUnit = unit;
+        Interlocked.Exchange(ref AnalyzeDrawTick, Environment.TickCount64);
     }
 
     /// <summary>Names of the enemy skills the analyze panel is currently revealing.</summary>
@@ -154,7 +160,7 @@ internal unsafe class Battle
         foreach (int sid in ids)
         {
             string n; try { n = Skill.GetName(sid); } catch { n = null; }
-            names.Add(string.IsNullOrEmpty(n) ? $"skill {sid}" : n);
+            names.Add(string.IsNullOrEmpty(n) ? ModWords.Fill("bm.skill.id", "skill {id}", ("id", sid.ToString())) : n);
         }
         return names.ToArray();
     }
@@ -208,66 +214,8 @@ internal unsafe class Battle
         string full = UnitName(unit);
         if (string.IsNullOrWhiteSpace(full)) return full;
         if (IsReadable(unit, 0xCF8) && *(byte*)(unit + 0xA2) == 0)
-        {
-            int sp = full.IndexOf(' ');
-            if (sp > 0) return full.Substring(0, sp);
-        }
+            return PersonNames.GivenName(full, Describe.DescWords.Code) ?? full;   // the game's name order (family-first in JP / KR / SC / TC)
         return full;
-    }
-
-    /// <summary>Diagnostic: dump every panel flag + selected unit so we can see
-    /// what's actually live when the F persona panel (and the enemy analyze) are
-    /// open. Game-thread (called from the F12 handler).</summary>
-    internal static void DumpPanelFlags()
-    {
-        nint info = ActiveBtlInfo;
-        var sb = new System.Text.StringBuilder("[PanelDiag]");
-        if (IsReadable(info, 0x1540))
-        {
-            nint turn = *(nint*)(info + 0xCB8);
-            int cmd = IsReadable(turn + 0xAE, 2) ? *(ushort*)(turn + 0xAC) : -1;
-            sb.Append($" cmd={cmd} D08={*(ushort*)(info + 0xD08)} D10=0x{*(nint*)(info + 0xD10):X} D18={*(ushort*)(info + 0xD18)}");
-
-            // F-panel candidates from persona_fpanel_hunt.md:
-            nint bt1530 = IsReadable(info + 0x1530, 8) ? *(nint*)(info + 0x1530) : 0;
-            int subTab = IsReadable(bt1530 + 4, 2) ? *(short*)(bt1530 + 4) : -999;
-            nint acting = IsReadable(turn + 0x40, 8) ? *(nint*)(turn + 0x38) : 0;
-            int actPid = IsReadable(acting + 0xA4, 2) ? *(ushort*)(acting + 0xA4) : -1;
-            nint d10 = *(nint*)(info + 0xD10);
-            int d10Pid = IsReadable(d10 + 0xA4, 2) ? *(ushort*)(d10 + 0xA4) : -1;
-            sb.Append($" subTab={subTab} acting=0x{acting:X} actPid={actPid}(\"{Native.Persona.GetName(actPid >= 0 ? actPid : 0)}\") d10Pid={d10Pid}");
-        }
-        else sb.Append(" info-unreadable");
-
-        nint s = AnalyzeSubObject();
-        if (s != 0 && IsReadable(s + 0x52F2, 2))
-            sb.Append($" S=0x{s:X} 52F0={*(ushort*)(s + 0x52F0)} 52F2={*(ushort*)(s + 0x52F2)}");
-        else sb.Append(" S=0");
-
-        nint au = AnalyzeSelectedEnemy();
-        sb.Append($" analyzeUnit=0x{au:X}");
-        if (au != 0) sb.Append($"(side={*(byte*)(au + 0xA2)} name={UnitName(au)})");
-
-        nint pu = PersonaDetailUnit();
-        sb.Append($" personaUnit=0x{pu:X}");
-        if (pu != 0 && IsReadable(pu + 0xA4, 2))
-            sb.Append($"(side={*(byte*)(pu + 0xA2)} pid={*(ushort*)(pu + 0xA4)} name={UnitName(pu)})");
-
-        // Full-panel persona array at BtlInfo+0xCE0 (count BtlInfo+0xD08); each
-        // entry's +0xA4 = persona id → name.
-        if (IsReadable(info, 0xD0A))
-        {
-            int cnt = *(ushort*)(info + 0xD08);
-            sb.Append($" | CE0[] count={cnt}:");
-            for (int i = 0; i < cnt && i < 14; i++)
-            {
-                nint e = IsReadable(info + 0xCE0 + i * 8, 8) ? *(nint*)(info + 0xCE0 + i * 8) : 0;
-                int pid = (e != 0 && IsReadable(e + 0xA4, 2)) ? *(ushort*)(e + 0xA4) : -1;
-                sb.Append($" [{i}]e=0x{e:X} pid={pid}(\"{Native.Persona.GetName(pid >= 0 ? pid : 0)}\")");
-            }
-        }
-
-        Log(sb.ToString());
     }
 
     /// <summary>Enemy max HP/SP from the static table (enemyId = statNode+0x02).
@@ -360,6 +308,20 @@ internal unsafe class Battle
         return (index, count);
     }
 
+    /// <summary>The ONE enemy still standing, else 0 (a boss alone: the user of a banner no member owns — live 2026-12-27, Kunino-sagiri's
+    /// Control waited 6 s for a name and was said "Control." alone; its record names the controlled member as its own attacker).</summary>
+    internal static nint SoleEnemy()
+    {
+        nint one = 0;
+        foreach (var (u, s, stat) in EnumerateUnits())
+        {
+            if (s != 1 || !IsReadable(stat, 0x10) || *(ushort*)(stat + 0x08) == 0) continue;
+            if (one != 0) return 0;
+            one = u;
+        }
+        return one;
+    }
+
     /// <summary>True if <paramref name="text"/> exactly matches some combatant's
     /// name. Used to suppress the plain top-bubble announcement for target names
     /// (BattleLog speaks those with HP%/ordinal), while leaving other bubble text
@@ -383,6 +345,11 @@ internal unsafe class Battle
     /// <summary>The enemy the player last targeted (set by BattleLog). The profile
     /// reads this one; cleared when battle ends.</summary>
     internal static volatile nint LastTargetedEnemy;
+    // THE UNIT BEING AIMED AT (the battle rebuild, 2026-12-26, Haru: "when I target the enemy in analize or with an attack IJKL still
+    // read my info"): the info window shows a unit's NAME while the player aims; BattleLog keeps these, refreshed every frame it shows
+    internal static volatile nint AimedUnit;
+    internal static long AimedTick;
+    internal static volatile string? AimedText;
 
     // ── TACTICS member screen (2026-07-11) ─────────────────────────────────
     // The member rows are drawn by the "full panel" renderer FUN_1400e6900, once
@@ -394,6 +361,10 @@ internal unsafe class Battle
     internal static volatile nint TacticsSelUnit;   // unit of the p6==1 row
     internal static long TacticsSelTick;            // last time a p6==1 row drew
     internal static long TacticsRowTick;            // last time ANY member row drew
+    // FRAME BY FRAME (Haru 2026-12-26: "in taktiks when you go up and down between choices all members is laggy a litle"): the rows draw
+    // in index order each frame — a whole frame of rows with no selected one = "All members", known at once (was: 200 ms of silence)
+    internal static volatile bool TacticsNoneSelected;
+    internal static long TacticsFrameTick;          // when the last whole frame of rows was judged
 
     /// <summary>The enemy-side unit of the most recent info-window banner event
     /// (set by BattleLog on EVERY enemy banner, spoken or deduped). The player-turn
@@ -456,6 +427,7 @@ internal unsafe class Battle
         (4, "Wind"), (6, "Light"), (7, "Dark")
     };
 
+    // The kinds returned here (and by ClassifyPersonaRaw) and the element names are TOKENS that Native/AffinityWords parses and words.
     private static string ClassifyAffinity(uint r)
     {
         // Affinity TYPE is a FLAG in the high byte (bits 24-31); the low word is just
@@ -518,7 +490,7 @@ internal unsafe class Battle
         var known = _getAffinityKnown;
         var aff = _getAffinity;
 
-        var sb = new System.Text.StringBuilder(UnitDisplayName(unit) ?? "Enemy");
+        var sb = new System.Text.StringBuilder(UnitDisplayName(unit) ?? ModWords.Get("bm.enemy", "Enemy"));
         sb.Append(". ");
         foreach (var (id, ename) in _profileElements)
         {
@@ -543,7 +515,8 @@ internal unsafe class Battle
     {
         if (elemId < 0 || elemId == 5 || elemId > 7) return null;
         int total = 0;
-        var cnt = new System.Collections.Generic.Dictionary<string, int>();
+        // the NAMES under each mark, P5R's "All enemies. Weak: Incubus, Succubus." (the gap review, 12-26 — was a count, "3 weak")
+        var cnt = new System.Collections.Generic.Dictionary<string, System.Collections.Generic.List<string>>();
         foreach (var (unit, side, stat) in EnumerateUnits())
         {
             if (side != 1) continue;                                   // enemies
@@ -554,16 +527,24 @@ internal unsafe class Battle
             // matching the analyze grid. Verified live 2026-07-03 via a temporary AoEDiag:
             // same enemy read unknown 4× then "drain" only after the player discovered it.)
             string aff = KnownAffinity(unit, elemId);
-            if (aff == null || aff == "normal") continue;
-            cnt[aff] = cnt.TryGetValue(aff, out int c) ? c + 1 : 1;
+            if (aff == null || aff == "normal") continue;   // lang: id
+            (cnt.TryGetValue(aff, out var l) ? l : cnt[aff] = new()).Add(UnitDisplayName(unit) ?? ModWords.Get("bm.enemy", "Enemy"));
         }
         if (total == 0 || cnt.Count == 0) return null;
         var parts = new System.Collections.Generic.List<string>();
-        foreach (var key in _affOrder)
-            if (cnt.TryGetValue(key, out int c)) parts.Add($"{c} {key}");
-        return parts.Count == 0 ? null : string.Join(", ", parts);
+        for (int k = 0; k < _affOrder.Length; k++)
+            if (cnt.TryGetValue(_affOrder[k], out var names)) parts.Add($"{AffListWord(_affOrder[k])}: {string.Join(", ", names)}");
+        return parts.Count == 0 ? null : string.Join(". ", parts);
     }
     private static readonly string[] _affOrder = { "weak", "resist", "null", "drain", "repel" };
+    private static string AffListWord(string kind) => kind switch   // lang: id (the target line's words)
+    {
+        "weak" => ModWords.Get("bm.aff.list_weak", "Weak"),
+        "resist" => ModWords.Get("bm.aff.list_resist", "Resists"),
+        "null" => ModWords.Get("bm.aff.list_null", "Nulls"),
+        "drain" => ModWords.Get("bm.aff.list_drain", "Drains"),
+        _ => ModWords.Get("bm.aff.list_repel", "Repels"),
+    };
 
     /// <summary>Active stat buffs/debuffs on a unit as spoken text ("attack up, defense down"), or
     /// null when none. Layout: NIBBLE-PAIRED channels in +0x1C..+0x1F (signed-nibble stage) with
@@ -576,7 +557,8 @@ internal unsafe class Battle
     }
 
     /// <summary>Buff/debuff text straight from a stat node (for allies, the persistent party record
-    /// IS the in-battle stat node — see PartyStatus).</summary>
+    /// IS the in-battle stat node — see PartyStatus). English TOKENS (BattleWords.BuffChanges parses them): a speaker words them with
+    /// BattleWords.BuffSaid.</summary>
     internal static string BuffTextFromStat(nint stat)
     {
         if (!IsReadable(stat, 0x30)) return null;
@@ -633,7 +615,7 @@ internal unsafe class Battle
             int st = b[0x1E] >> 4;
             if (st != 0) crit = (st & 0x8) != 0 ? "down" : "up";
         }
-        if (crit != null) parts.Add($"critical rate {crit}");
+        if (crit != null) parts.Add($"critical rate {crit}");   // lang: id (tokens: BattleWords.BuffSaid words them)
         // (+0x1C lo was the long-standing "unmapped channel" — resolved above as
         // the attack pair's second half, player log 2026-07-06.)
         // Mind Charge (Concentrate — 2.5x next magic attack): stat +0x16 bit 0x10. Verified live
@@ -645,6 +627,13 @@ internal unsafe class Battle
         // 2026-07-02 via the ChargeDiag after the user's controlled Power Charge use
         // (sibling bit of Mind Charge 0x10, same flag byte).
         if ((b[0x16] & 0x08) != 0) parts.Add("power charged");
+        // the ATTACK WALL (Shield of Justice on the party, live 2026-12-26: +0x16 bit 0x01 set on each member, the game's "An attack wall
+        // has been erected!")
+        if ((b[0x16] & 0x01) != 0) parts.Add("attack wall");
+        // Tetrakarn / Makarakarn (Haru's Physical Mirror / Magic Mirror, live 12-26): bits 0x02 / 0x04 — the game's "A Phys wall" /
+        // "A Magic wall has been erected!" (init_free_000 jyokyohelp_TETRKN / _MAKRKN)
+        if ((b[0x16] & 0x02) != 0) parts.Add("physical wall");
+        if ((b[0x16] & 0x04) != 0) parts.Add("magic wall");
         // (The ChargeDiag unknown-bits log was removed in the v1.3.5 cleanup; the
         // remaining bits in 0x16/0x17 — guard? enrage? — are still unmapped.)
         return parts.Count == 0 ? null : string.Join(", ", parts);
@@ -683,7 +672,15 @@ internal unsafe class Battle
     /// arcana sit at 25=Jester (live-verified on the SLink screen, Adachi) / 26=Hunger
     /// (Jester's evolution) / 27=Aeon (live-verified, Marie + Ame-no-Uzume) — the old
     /// 25-entry table had them at 23/24/25, two slots early, so Aeon read "arcana 27".</summary>
-    internal static string ArcanaName(int aid) => aid switch
+    internal static string ArcanaName(int aid)
+    {
+        // the game's own arcana table in its language (2026-12-29, battle/MSG.TBL — GameText.ArcanaName); the English list only when unreadable
+        string g = null;
+        try { g = Native.Text.GameText.ArcanaName(aid); } catch { }
+        return string.IsNullOrWhiteSpace(g) || g.Trim('?', ' ').Length == 0 ? ArcanaEnglish(aid) : g;
+    }
+
+    private static string ArcanaEnglish(int aid) => aid switch
     {
         >= 1 and <= 22 => _arcana[aid - 1],
         24 => "World",    // Izanagi-no-Okami's species byte (on screen "World", 2026-10-18)
@@ -736,7 +733,7 @@ internal unsafe class Battle
         var aff = _getAffinity;
         bool isKnown = false;
         if (known != null) { try { isKnown = known(nameId, elemId) != 0; } catch { } }
-        if (!isKnown || aff == null) return $"{elemName} unknown";
+        if (!isKnown || aff == null || !IsReadable(stat, 0x100)) return $"{elemName} unknown";   // stat checked (review 2, I7)
         uint r = 0;
         try { r = aff(stat, elemId); } catch { }
         string cls = ClassifyAffinity(r);
@@ -967,6 +964,15 @@ internal unsafe class Battle
         return IsReadable(e, 0x30) && *(byte*)e != 0 ? e : 0;
     }
 
+    /// <summary>A stock Persona's place in the list (1 up) and the list's size, by its id; (0, count) when not found.</summary>
+    internal static (int at, int count) PersonaStockPosition(int id)
+    {
+        var stock = RegisteredStock();
+        for (int i = 0; i < stock.Count; i++)
+            if (IsReadable(stock[i], 0x30) && *(short*)(stock[i] + 2) == id) return (i + 1, stock.Count);
+        return (0, stock.Count);
+    }
+
     internal static (nint entry, int id) PersonaCursor()
     {
         // PRIORITY (rebuilt 2026-08-02 from live logs — read this before changing it):
@@ -1069,7 +1075,7 @@ internal unsafe class Battle
                 string arcana = PersonaArcanaName(pid);
                 if (!string.IsNullOrEmpty(arcana)) items.Add(arcana);
                 int lvl = *(byte*)(e + 0x04);            // PersonaInfo.Level
-                items.Add($"level {lvl}");
+                items.Add(ModWords.Fill("bm.level", "level {n}", ("n", lvl)));
                 return (null, items.ToArray());
             }
             case 1:
@@ -1077,18 +1083,13 @@ internal unsafe class Battle
                 var items = new List<string>();
                 foreach (var (eid, nm) in _profileElements)
                     items.Add(PersonaElementAffinityText(pid, eid, nm));
-                return ("Elements", items.ToArray());
+                return (AffinityWords.Label, AffinityWords.Items(items));
             }
             case 2:
             {
                 // Displayed stats are the SUM of base+growth+bonus arrays.
                 var t = PersonaTotalStats(e);
-                if (t == null) return ("Stats", new[] { "unknown" });
-                return ("Stats", new[]
-                {
-                    $"Strength {t[0]}", $"Magic {t[1]}", $"Endurance {t[2]}",
-                    $"Agility {t[3]}", $"Luck {t[4]}"
-                });
+                return StatsRow(t);
             }
             case 3:
             {
@@ -1103,8 +1104,8 @@ internal unsafe class Battle
                     string snm = Skill.GetName(sid);
                     if (!string.IsNullOrEmpty(snm)) names.Add(snm);
                 }
-                if (names.Count == 0) names.Add("no skills");
-                return ("Skills", names.ToArray());
+                if (names.Count == 0) names.Add(ModWords.Get("bm.no_skills", "no skills"));
+                return (ModWords.Get("bm.row.skills", "Skills"), names.ToArray());
             }
             case 4:
                 return PersonaGrowthRow(e, pid);
@@ -1245,15 +1246,54 @@ internal unsafe class Battle
     /// <summary>Displayed persona stats = the SUM of the three 5-byte arrays at
     /// entry+0x1C / +0x21 / +0x26 (base + growth + bonus — the same sum the
     /// level-up code caps at 99, FUN_1400D7A90).</summary>
+    /// <summary>FUN_1400D6800's own tables are loaded (it reads them unguarded: the persona table 0x140EC0980, the item table
+    /// 0x1411A5940, the party records 0x1411A5948 — decoded 2026-12-26).</summary>
+    private static bool ShownStatReady()
+    {
+        foreach (long a in new[] { 0x140EC0980L, 0x1411A5940L, 0x1411A5948L })
+        {
+            nint p;
+            if (!TryReadRaw(unchecked((nint)a), &p, 8) || p == 0 || !IsReadable(p, 0x100)) return false;
+        }
+        return true;
+    }
+
     internal static int[] PersonaTotalStats(nint entry)
     {
         if (!IsReadable(entry, 0x30)) return null;
         var b = (byte*)entry;
         var r = new int[5];
+        var shown = ShownStatReady() ? _personaShownStat : null;
+        ushort pid = *(ushort*)(entry + 0x02);
         for (int i = 0; i < 5; i++)
+        {
             r[i] = b[0x1C + i] + b[0x21 + i] + b[0x26 + i];
+            if (shown != null && pid > 0 && pid < 0x200)
+                try { r[i] = shown(entry, (ushort)i); } catch { }   // the number the game draws (the equipment's part too)
+        }
         return r;
     }
+
+    /// <summary>The panels' "Stats" row from <see cref="PersonaTotalStats"/> (null = unknown).</summary>
+    internal static (string label, string[] items) StatsRow(int[] t)
+    {
+        string label = ModWords.Get("bm.row.stats", "Stats");
+        if (t == null) return (label, new[] { ModWords.Get("bm.unknown", "unknown") });
+        return (label, new[]
+        {
+            ModWords.Fill("bm.stat.strength", "Strength {n}", ("n", t[0])), ModWords.Fill("bm.stat.magic", "Magic {n}", ("n", t[1])),
+            ModWords.Fill("bm.stat.endurance", "Endurance {n}", ("n", t[2])), ModWords.Fill("bm.stat.agility", "Agility {n}", ("n", t[3])),
+            ModWords.Fill("bm.stat.luck", "Luck {n}", ("n", t[4])),
+        });
+    }
+
+    private static volatile string _learnsItem;
+    /// <summary>True when <paramref name="text"/> is the Experience row's "learns …" part (as last built, in any language).</summary>
+    internal static bool IsLearnsItem(string text) => text != null && text == _learnsItem;
+
+    private static string LearnsText(string skill, int skillId, int level) => string.IsNullOrEmpty(skill)
+        ? ModWords.Fill("bm.learns_id", "learns skill {id} at level {level}", ("id", skillId.ToString()), ("level", level))
+        : ModWords.Fill("bm.learns", "learns {skill} at level {level}", ("skill", skill), ("level", level));
 
     /// <summary>The "Experience" row shared by the MC and ally panels:
     /// current EXP · EXP to next level · next learned skill + its level.</summary>
@@ -1262,22 +1302,22 @@ internal unsafe class Battle
         var items = new List<string>();
         if (IsReadable(entry, 0x30))
         {
-            items.Add($"EXP {*(int*)(entry + 0x08)}");
+            items.Add(ModWords.Fill("bm.exp", "EXP {n}", ("n", (*(int*)(entry + 0x08)).ToString())));
             int next = PersonaNextExp(entry);
-            if (next >= 0) items.Add($"next level in {next}");
+            if (next >= 0) items.Add(ModWords.Fill("bm.next_level", "next level in {n}", ("n", next.ToString())));
             int lvl = *(byte*)(entry + 0x04);
             if (PersonaNextLearn(pid, lvl, out int ll, out int sid))
             {
                 string sn = null;
                 try { sn = Skill.GetName(sid); } catch { }
-                items.Add(string.IsNullOrEmpty(sn)
-                    ? $"learns skill {sid} at level {ll}"
-                    : $"learns {sn} at level {ll}");
+                string learns = LearnsText(sn, sid, ll);
+                _learnsItem = learns;
+                items.Add(learns);
             }
-            else items.Add("no more skills to learn");
+            else items.Add(ModWords.Get("bm.no_more_skills", "no more skills to learn"));
         }
-        if (items.Count == 0) items.Add("unknown");
-        return ("Experience", items.ToArray());
+        if (items.Count == 0) items.Add(ModWords.Get("bm.unknown", "unknown"));
+        return (ModWords.Get("bm.row.experience", "Experience"), items.ToArray());
     }
 
     /// <summary>Detailed next-learn line: "learns X at level N. Description" —
@@ -1292,9 +1332,8 @@ internal unsafe class Battle
         try { sn = Skill.GetName(sid); } catch { }
         try { d = Skill.GetDescription(sid); } catch { }
         if (string.IsNullOrEmpty(sn)) return null;
-        return string.IsNullOrEmpty(d)
-            ? $"learns {sn} at level {ll}"
-            : $"learns {sn} at level {ll}. {d}";
+        string learns = LearnsText(sn, sid, ll);
+        return string.IsNullOrEmpty(d) ? learns : $"{learns}. {d}";
     }
 
     /// <summary>index-th non-empty skill id of the highlighted stock persona, or -1.</summary>
@@ -1356,7 +1395,7 @@ internal unsafe class Battle
     internal static string UnitAffinityText(nint statNode, int elemId, string name)
     {
         var aff = _getAffinity;
-        if (aff == null) return $"{name} unknown";
+        if (aff == null || !IsReadable(statNode, 0x100)) return $"{name} unknown";   // stat checked (review 2, I7)
         uint r = 0;
         try { r = aff(statNode, elemId); } catch { }
         return $"{name} {ClassifyAffinity(r)}";
@@ -1461,11 +1500,11 @@ internal unsafe class Battle
 
         return KnownAffinity(unit, elem) switch
         {
-            "weak"   => "weak",
-            "resist" => "resists",
-            "null"   => "nulls",
-            "drain"  => "drains",
-            "repel"  => "repels",
+            "weak"   => ModWords.Get("bm.aff.weak", "weak"),     // lang: id
+            "resist" => ModWords.Get("bm.aff.resists", "resists"),   // lang: id
+            "null"   => ModWords.Get("bm.aff.nulls", "nulls"),   // lang: id
+            "drain"  => ModWords.Get("bm.aff.drains", "drains"),   // lang: id
+            "repel"  => ModWords.Get("bm.aff.repels", "repels"),   // lang: id
             _        => null,
         };
     }
@@ -1511,60 +1550,6 @@ internal unsafe class Battle
     internal static int UnitSide(nint unit)
         => IsReadable(unit + 0xA2, 1) ? *(byte*)(unit + 0xA2) : -1;
 
-    /// <summary>True if a party unit has a real equipped persona (valid id + name).
-    /// Guards against junk side-0 "units" (e.g. during Shuffle Time) that would
-    /// otherwise read as "000, Fool, level unknown".</summary>
-    internal static bool HasRealPersona(nint unit)
-    {
-        if (!IsReadable(unit + 0xA4, 2)) return false;
-        int pid = *(ushort*)(unit + 0xA4);
-        if (pid <= 0 || pid > 1000) return false;
-        string n = Persona.GetName(pid);
-        return !string.IsNullOrWhiteSpace(n) && n != "000";
-    }
-
-    /// <summary>Persona profile for a PARTY unit (the analyze/status panel shows a
-    /// party member's persona). Element affinities from the persona species
-    /// tables; level from the unit's stat node; stats from the MC stock when the
-    /// persona is in it.</summary>
-    internal static (string label, string[] items) PersonaRow(nint unit, int row)
-    {
-        int pid = IsReadable(unit + 0xA4, 2) ? *(ushort*)(unit + 0xA4) : -1;
-        switch (row)
-        {
-            case 0:
-            {
-                var items = new List<string>();
-                string name = Persona.GetName(pid);
-                if (!string.IsNullOrEmpty(name)) items.Add(name);
-                string arcana = PersonaArcanaName(pid);
-                if (!string.IsNullOrEmpty(arcana)) items.Add(arcana);
-                int lvl = EnemyLevel(unit); // statNode+0x06 = level for any unit
-                items.Add(lvl >= 0 ? $"level {lvl}" : "level unknown");
-                return (null, items.ToArray());
-            }
-            case 1:
-            {
-                var items = new List<string>();
-                foreach (var (eid, nm) in _profileElements)
-                    items.Add(PersonaElementAffinityText(pid, eid, nm));
-                return ("Elements", items.ToArray());
-            }
-            case 2:
-            {
-                nint e = FindStockPersonaEntry(pid);
-                if (!IsReadable(e, 0x30)) return ("Stats", new[] { "unknown" });
-                var b = (byte*)e + 0x1C;
-                return ("Stats", new[]
-                {
-                    $"Strength {b[0]}", $"Magic {b[1]}", $"Endurance {b[2]}",
-                    $"Agility {b[3]}", $"Luck {b[4]}"
-                });
-            }
-        }
-        return (null, Array.Empty<string>());
-    }
-
     /// <summary>True if the unit is knocked down / dizzy (status &amp; 0x100000).</summary>
     internal static bool IsUnitDown(nint unit)
     {
@@ -1604,16 +1589,40 @@ internal unsafe class Battle
         uint bits = AilmentBits(status);
         if (bits == 0) return null;
         foreach (var (bit, name) in _ailmentNames)
-            if ((bits & bit) != 0) return name;
-        return "status effect";
+            if ((bits & bit) != 0) return AilmentWord(name);
+        return ModWords.Get("bm.ail.other", "status effect");
     }
+
+    private static string AilmentWord(string name) => name switch   // lang: mod text (_ailmentNames)
+    {
+        "afraid" => ModWords.Get("bm.ail.afraid", "afraid"),
+        "dizzy" => ModWords.Get("bm.ail.dizzy", "dizzy"),
+        "poisoned" => ModWords.Get("bm.ail.poisoned", "poisoned"),
+        "silenced" => ModWords.Get("bm.ail.silenced", "silenced"),
+        "enervated" => ModWords.Get("bm.ail.enervated", "enervated"),
+        "enraged" => ModWords.Get("bm.ail.enraged", "enraged"),
+        "panicked" => ModWords.Get("bm.ail.panicked", "panicked"),
+        "exhausted" => ModWords.Get("bm.ail.exhausted", "exhausted"),
+        "controlled" => ModWords.Get("bm.ail.controlled", "controlled"),
+        _ => name,
+    };
 
     /// <summary>The tactics options in the game's canonical ORDER_SEL order
     /// (init_free_006.msg); index = the tactic value at party record+0x10.</summary>
-    internal static readonly string[] TacticNames =
+    private static readonly string[] TacticEnglish =
     {
         "Act Freely", "Full Assault", "Conserve SP", "Heal/Support",
-        "Direct Commands", "Don't change tactics",
+        "Direct Commands",
+    };
+    internal const int TacticCount = 6;   // the five tactics + "Don't change tactics" (the menu's last row)
+
+    /// <summary>A tactic's name as the game writes it in its language (GameText.TacticName, 2026-12-29); the menu's last row
+    /// "Don't change tactics" is the mod's word; the English only when the game's table is unreadable.</summary>
+    internal static string TacticName(int t) => t switch
+    {
+        >= 0 and < 5 => GameText.TacticName(t) ?? TacticEnglish[t],
+        5 => ModWords.Get("bm.tac.nochange", "Don't change tactics"),
+        _ => null,
     };
 
     /// <summary>A party member's current tactic name from record+0x10, or null.</summary>
@@ -1621,7 +1630,7 @@ internal unsafe class Battle
     {
         if (!IsReadable(record + 0x10, 1)) return null;
         int t = *(byte*)(record + 0x10);
-        return t >= 0 && t < TacticNames.Length ? TacticNames[t] : null;
+        return TacticName(t);
     }
 
     // Confirmed ailment bits go here as (bit, spoken name); first match wins.
@@ -1637,11 +1646,13 @@ internal unsafe class Battle
         (0x8, "silenced"),    // CONFIRMED 2026-06-18 (MC "YUKI 0x0 -> 0x8" = Silence)
         (0x80, "enervated"),  // CONFIRMED 2026-06-29 (Yukiko "0x0 -> 0x80" + "Enervation" bubble)
         (0x2, "enraged"),     // CONFIRMED 2026-07-03 (Marukyu: Chie/Kanji/Haru "0x0 -> 0x2" = Rage, user-seen)
+        (0x10, "panicked"),   // 2026-12-26: the skill table's ailment field (+0x20) — Pulinpa / Tentarafoo = 0x10 (the game: "Inflicted with panic...")
+        (0x40, "exhausted"),  // 2026-12-26: Brain Shake = 0x40, the one ailment left ("Inflicted with exhaustion...", init_free_000 jyokyohelp)
+        (0x100, "controlled"), // CONFIRMED 2026-12-27: Kunino-sagiri's Control on Kanji, "0x0 -> 0x100" (the game's own word: "…controlled!")
     };
 
     /// <summary>Set by the F12 diagnostic to ask the next battle frame (game thread)
     /// to dump the active unit's NameRecord so we can decode the name string.</summary>
-    internal static volatile bool RequestNameDump;
 
     /// <summary>
     /// Live pointer to the current battle's <see cref="BtlInfo"/>, cached every
@@ -1674,9 +1685,8 @@ internal unsafe class Battle
         _personaMenuHook = new PersonaMenuHook(hooks);
         _skillInfoSelect = new SkillInfoSelect(hooks);
         _resultReader = new ResultReader(hooks);
-        _shuffleReader = new ShuffleReader();
+        _shuffleCards = new ShuffleCards();
         _shuffleText = new ShuffleText(hooks);
-        _enemyActionHook = new EnemyActionHook(hooks);
         // Tactics member screen: NO reader by user decision (2026-06-11) — the
         // real cursor is render-only and the virtual key-tracking cursor was
         // removed. The options-entry header (SkillInfoSelect) names the picked
@@ -1713,6 +1723,7 @@ internal unsafe class Battle
         _getAffinity = hooks.CreateWrapper<GetAffinityDelegate>(unchecked((nint)0x1400D35B0L), out _);
         _getAffinityKnown = hooks.CreateWrapper<GetKnownDelegate>(unchecked((nint)0x1400993F0L), out _);
         _personaExpForLevel = hooks.CreateWrapper<PersonaExpForLevelDelegate>(unchecked((nint)0x1400D8050L), out _);
+        _personaShownStat = hooks.CreateWrapper<PersonaStatDelegate>(unchecked((nint)0x1400D6800L), out _);
 
         // Enemy-analyze SKILLS: getter FUN_1400d4320 + a hook on the analyze render
         // FUN_1400e0e50 that publishes the reveal state (see CaptureAnalyzeSkills).
@@ -1720,9 +1731,30 @@ internal unsafe class Battle
         _analyzeHook = hooks.CreateHook<AnalyzeRenderDelegate>(OnAnalyzeRender, unchecked((nint)0x1400E0E50L)).Activate();
     }
 
+    private static long _lastHookErrorMs;
+
+    /// <summary>Logs an exception a battle hook caught, at most once a second (a draw hook can fail every frame).
+    /// Review 2, C2: an exception escaping a hook into the game's own call kills the game.</summary>
+    internal static void HookError(string where, Exception ex)
+    {
+        long now = Environment.TickCount64;
+        if (now - _lastHookErrorMs < 1000) return;
+        _lastHookErrorMs = now;
+        Log($"[Battle] {where} hook failed (caught): {ex.GetType().Name}: {ex.Message}");
+    }
+
+    private nint _lastProcessInfo;
+    private long _lastProcessTick;
+
     private void Process(BtlCommandsInfo* commands, BtlInfo* info, float* param_3)
     {
         _processHook.OriginalFunction(commands, info, param_3);
+        try { ProcessBody(commands, info); }
+        catch (Exception ex) { HookError("Btl::UI::Main", ex); }
+    }
+
+    private void ProcessBody(BtlCommandsInfo* commands, BtlInfo* info)
+    {
 
         // Cache the battle-info pointer so on-demand readouts (HP/SP, diagnostics)
         // can reach the unit list from a background poll thread.
@@ -1730,152 +1762,78 @@ internal unsafe class Battle
         CurrentCommand = (short)commands->SelectedCommand;
 
 
-        if (RequestNameDump && _getUnitName != null)
-        {
-            RequestNameDump = false;
-            try { DumpActiveUnitName(info); DumpBattleEnumeration(); DumpPanelFlags(); }
-            catch (Exception ex) { Log($"[BtlDiag] name dump error: {ex.GetType().Name}: {ex.Message}"); }
-        }
+        // review 2, I4: a NEW battle (another info block, or the hook idle for 5 s) re-announces its first command —
+        // the last battle's command (usually Attack) used to latch and keep the first one silent.
+        long nowMs = Environment.TickCount64;
+        if ((nint)info != _lastProcessInfo || nowMs - _lastProcessTick > 5000) _lastSelectedCommand = Command.None;
+        _lastProcessInfo = (nint)info;
+        _lastProcessTick = nowMs;
 
         var selectedCommand = commands->SelectedCommand;
         if (_lastSelectedCommand != selectedCommand)
         {
-            var command = _commandNames[selectedCommand];
-
-            Log($"Outputting currently selected battle command \"{command}\"");
-            TitleMenu.GameEventFired();
-            Speech.Say(command, true);
-
             _lastSelectedCommand = selectedCommand;
-        }
-    }
-
-    /// <summary>
-    /// Diagnostic: call GetUnitName on the active unit and hex-dump the returned
-    /// NameRecord so we can locate the name string (and decode the custom MC name).
-    /// Game-thread only (called from Process).
-    /// </summary>
-    private void DumpActiveUnitName(BtlInfo* info)
-    {
-        var turn = info->Turn;
-        if (turn == null) { Log("[BtlDiag] name dump: no turn"); return; }
-        var unit = turn->Unit;
-        if (unit == null) { Log("[BtlDiag] name dump: no active unit"); return; }
-
-        nint rec = _getUnitName((nint)unit);
-        Log($"[BtlDiag] GetUnitName(unit 0x{(nint)unit:X}) -> NameRecord=0x{rec:X}");
-        if (!IsReadable(rec, 0x40)) { Log("[BtlDiag] name dump: NameRecord not readable"); return; }
-
-        var b = (byte*)rec;
-        for (int off = 0; off < 0x40; off += 16)
-        {
-            var hex = new System.Text.StringBuilder();
-            var asc = new System.Text.StringBuilder();
-            for (int i = 0; i < 16; i++)
+            // review 2, C2: any value outside the table (None = -1, a stale byte) threw KeyNotFound here.
+            if (!_commandNames.TryGetValue(selectedCommand, out var command)) return;
+            TitleMenu.GameEventFired();
+            // the battle rebuild (2026-12-26): a new turn is said FIRST, the command after it with the game's own description line
+            bool newTurn = TurnReader.Check();
+            // an ALLY's Persona command only views the Persona (the game's own 9th line: "Persona: View your Persona's details.")
+            int descIdx = (int)selectedCommand;
+            if (descIdx == 5 && ActingUnit() is var au && au != 0 && UnitSide(au) == 0 && IsReadable(au + 0xA4, 2) && *(ushort*)(au + 0xA4) != 1) descIdx = 8;
+            // the command's own name in the game's words when its description line cannot be read (the per-language command table,
+            // 2026-12-29 — the English names only when that is unreadable too)
+            int nameIdx = selectedCommand switch
             {
-                byte v = b[off + i];
-                hex.Append($"{v:X2} ");
-                asc.Append(v >= 0x20 && v < 0x7F ? (char)v : '.');
-            }
-            Log($"[BtlDiag] name+0x{off:X2}: {hex.ToString().TrimEnd()}  |{asc}|");
-        }
-    }
-
-    /// <summary>
-    /// Verification probe for the battle-unit RE findings (read-only, fully
-    /// guarded — can't crash even if the chain interpretation is wrong). Walks
-    /// the combatant list from the manager global and logs each unit's side,
-    /// HP/SP/status, enemy max-HP table entry, and name. Game-thread only.
-    /// Manager 0x140EC08F0 -> list head +0x1C0, next +0x520, unit +0x38;
-    /// unit+0xA2 = side (1=party); statnode = unit+0xCF0 (+0x08 HP, +0x0A SP,
-    /// +0x0C status: &amp;0x60 down, &amp;0x80000 dead; +0x02 enemyId).
-    /// Enemy max table: *0x140EC0920 + enemyId*0x3C + {0x4 maxHP, 0x6 maxSP}.
-    /// </summary>
-    private void DumpBattleEnumeration()
-    {
-        nint mgrGlobal = unchecked((nint)0x140EC08F0L);
-        nint enemyTbl = unchecked((nint)0x140EC0920L);
-        if (!IsReadable(mgrGlobal, 8)) { Log("[BtlProbe] 0x140EC08F0 unreadable"); return; }
-
-        nint mgrPtr = *(nint*)mgrGlobal;
-        Log($"[BtlProbe] [0x140EC08F0]=0x{mgrPtr:X}");
-
-        // Two readings of the list head: manager-as-pointer vs manager-as-base.
-        nint headA = IsReadable(mgrPtr + 0x1C0, 8) ? *(nint*)(mgrPtr + 0x1C0) : 0;
-        EnumerateFrom(headA, enemyTbl, "A");
-        nint headB = IsReadable(mgrGlobal + 0x1C0, 8) ? *(nint*)(mgrGlobal + 0x1C0) : 0;
-        if (headB != headA) EnumerateFrom(headB, enemyTbl, "B");
-    }
-
-    private void EnumerateFrom(nint node, nint enemyTbl, string tag)
-    {
-        if (node == 0) { Log($"[BtlProbe-{tag}] null head"); return; }
-        int i = 0;
-        while (node != 0 && i < 24 && IsReadable(node, 0x528))
-        {
-            nint unit = *(nint*)(node + 0x38);
-            var sb = new System.Text.StringBuilder($"[BtlProbe-{tag}][{i}] node=0x{node:X} unit=0x{unit:X}");
-            if (IsReadable(unit, 0xCF8))
+                Command.Attack => 0, Command.Skill => 1, Command.Item => 2, Command.Tactics => 3, Command.Persona => 4,
+                Command.Escape => 5, Command.Guard => 6, Command.Analysis => 10, _ => -1,
+            };
+            var gameNames = GameText.BattleCommandNames();
+            if (nameIdx >= 0 && nameIdx < gameNames.Length && gameNames[nameIdx].Length > 0) command = gameNames[nameIdx];
+            if (GameText.BattleCommandDescription(descIdx) is { } desc) command = desc;
+            // a GREYED command (2026-12-28, Haru's leftovers: the final stand greys all but Skill, read as if choosable) — P5R's word
+            if (!CommandEnabled(info, (int)selectedCommand))
             {
-                byte side = *(byte*)(unit + 0xA2);
-                nint stat = *(nint*)(unit + 0xCF0);
-                sb.Append($" side={side} stat=0x{stat:X}");
-                if (IsReadable(stat, 0x10))
-                {
-                    ushort hp = *(ushort*)(stat + 8), spv = *(ushort*)(stat + 0xA), eid = *(ushort*)(stat + 2);
-                    uint status = *(uint*)(stat + 0xC);
-                    // side: 1 = enemy, 0 = party (confirmed). down bit = 0x100000.
-                    sb.Append($" HP={hp} SP={spv} eid={eid} status=0x{status:X} down={(status & 0x100000) != 0} dead={(status & 0x80000) != 0}");
-                    // Resistance nibbles (RE: null bitfield +0x14; base res +0x1C..; buff +0x25..).
-                    // Pure dump to pin element numbering vs shadow_table.json.
-                    if (IsReadable(stat + 0x14, 0x1A))
-                    {
-                        var rb = new System.Text.StringBuilder();
-                        for (int o = 0x1C; o < 0x2E; o++) rb.Append($"{*(byte*)(stat + o):X2}");
-                        sb.Append($" null=0x{*(ushort*)(stat + 0x14):X4} res[1C-2D]={rb}");
-                    }
-                    // Call the affinity classifier per element to read the true
-                    // resistance profile + pin element numbering.
-                    if (_getAffinity != null)
-                    {
-                        var ab = new System.Text.StringBuilder();
-                        foreach (int e in new[] { 0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18 })
-                        {
-                            uint r = 0;
-                            try { r = _getAffinity(stat, e); } catch { }
-                            ab.Append($"{e}:{r:X8} ");
-                        }
-                        sb.Append($" aff[{ab.ToString().Trim()}]");
-                    }
-                    if (side == 1 && IsReadable(enemyTbl, 8))
-                    {
-                        nint et = *(nint*)enemyTbl;
-                        nint rec = et + eid * 0x3C;
-                        if (IsReadable(rec + 8, 8))
-                            sb.Append($" eMaxHP={*(ushort*)(rec + 4)} eMaxSP={*(ushort*)(rec + 6)}");
-                    }
-                    else if (side == 0 && IsReadable(stat, 0x100) && _getMaxHp != null && _getMaxSp != null)
-                    {
-                        // Verify the party max getters (controlled F12 call only).
-                        int pmh = -1, pms = -1;
-                        try { pmh = _getMaxHp(stat); pms = _getMaxSp(stat); } catch { }
-                        sb.Append($" pMaxHP={pmh} pMaxSP={pms}");
-                    }
-                }
-                if (_getUnitName != null)
-                {
-                    nint nrec = _getUnitName((nint)unit);
-                    sb.Append($" name=\"{DecodeAtlusName(nrec)}\"");
-                }
+                int colon = command.IndexOfAny(new[] { ':', '：' });   // a full-width colon too; French writes a space before it
+                command = colon > 0 ? ModWords.Fill("bm.cmd.unavailable_desc", "{name}, unavailable{rest}", ("name", command[..colon].TrimEnd()), ("rest", command[colon..]))
+                                    : ModWords.Fill("bm.cmd.unavailable", "{name}, unavailable", ("name", command));
             }
-            Log(sb.ToString());
-
-            nint next = IsReadable(node + 0x520, 8) ? *(nint*)(node + 0x520) : 0;
-            if (next == node) break;
-            node = next;
-            i++;
+            // speak first, log after (review 1, I1); a new turn's command waits with its turn line until the action's result is said (the
+            // P5R order: banner, result, turn — the gap review, 12-26: "Naoto's turn." came before "Hell Knight took 316 damage.")
+            // (and while a turn line is HELD — TurnReader's own poll may have seen the turn first, review 12-26 #3: the command must not
+            // release it before the result; a newer command replaces the held one)
+            command = ModWords.WithPlace(command, (int)selectedCommand + 1, 8);   // the eight commands, Analysis to Escape (Haru 12-30: "1 of x")
+            if (newTurn || BattleFeed.HasDeferred) BattleFeed.SayAfterResults(command, isCommand: true);
+            else Speech.Say(command, true);
+            Log($"Outputting currently selected battle command \"{command}\"");
         }
-        if (i == 0) Log($"[BtlProbe-{tag}] head 0x{node:X} yielded no readable nodes");
+    }
+
+    // THE COMMAND RING'S OWN CHECK (2026-12-28, read from Btl::UI::Main 0x1400E9560's ring loop): a command is drawn greyed unless
+    // FUN_140099180(Turn, id) returns non-zero, id = the u16 table 0x14090B368[command] (11 4 7 1 2 5 3 6); Item also needs the item
+    // count BtlInfo +0x152C > 0. The check only READS (the encounter row — 533, the final stand, allows Skill alone —, the acting unit's
+    // +0xA2 / +0xA4 / stat +0xC, the turn +0x1C); called here on the game thread inside the same hook, after the game drew the ring.
+    private static readonly delegate* unmanaged<nint, ushort, int> CommandCheck = (delegate* unmanaged<nint, ushort, int>)0x140099180;
+    private static readonly nint CommandIds = unchecked((nint)0x14090B368L);
+
+    private static bool CommandEnabled(BtlInfo* info, int cmd)
+    {
+        try
+        {
+            if (cmd < 0 || cmd > 7 || info == null) return true;
+            nint bi = (nint)info, turn, unit, stat, mgr, row;
+            if (!IsReadable(bi + 0xCB8, 8) || (turn = *(nint*)(bi + 0xCB8)) == 0 || !IsReadable(turn, 0x40)) return true;
+            if ((unit = *(nint*)(turn + 0x38)) == 0 || !IsReadable(unit, 0xCF8)) return true;
+            if ((stat = *(nint*)(unit + 0xCF0)) == 0 || !IsReadable(stat, 0x10)) return true;
+            if (!IsReadable(unchecked((nint)0x140EC08F0L), 8) || (mgr = *(nint*)0x140EC08F0L) == 0 || !IsReadable(mgr + 0x1218, 8)
+                || (row = *(nint*)(mgr + 0x1218)) == 0 || !IsReadable(row + 0x10, 2)) return true;
+            if (!IsReadable(CommandIds + cmd * 2, 2)) return true;
+            ushort id = *(ushort*)(CommandIds + cmd * 2);
+            if (CommandCheck(turn, id) == 0) return false;
+            if (cmd == (int)Command.Item && IsReadable(bi + 0x152C, 2) && *(short*)(bi + 0x152C) <= 0) return false;
+            return true;
+        }
+        catch { return true; }
     }
 
     private static string DecodeAtlusName(nint addr)
@@ -1888,8 +1846,6 @@ internal unsafe class Battle
         try { return AtlusEncoding.P4.GetString(b, len).Trim('\0', ' '); } catch { return null; }
     }
 
-    [System.Runtime.InteropServices.DllImport("kernel32.dll")]
-    private static extern nint VirtualQuery(nint lpAddress, byte* lpBuffer, nint dwLength);
 
     private static bool IsReadable(nint addr, int size)
         => Utils.ProbeReadable(addr, size);   // RPM probe (2026-08-31) — was a VirtualQuery copy; see Utils.ProbeReadable

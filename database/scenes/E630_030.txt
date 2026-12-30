@@ -1,0 +1,16 @@
+# E630_030: the school field, Daisuke's Social Link rank 3; practice with Daisuke and Kou while a girl waits for Daisuke.
+0:00.2 The school field. Players in orange and green bibs run drills and kick balls.
+0:02.2 Four players huddle while {player} waits alone.
+0:05.8 The four players leave, and Daisuke walks up beside {player}.
+^Before we do any cleaning => Daisuke jabs a finger toward the ground, eager.
+0:08.8 Kou walks across the field toward them, arms folded.
+^Want me to toss balls at you => Kou tosses his head, grinning.
+^This isn't tennis, dude => Daisuke scowls and snaps back.
+^Defense? No problem => Kou grins and lifts his chin.
+@You sense their consideration towards you => A card with a blue-green figure turns in the air in a burst of yellow shards.
+0:12.4 A girl in a sailor uniform walks onto the field.
+^Uh, um, hey, D-Daisuke-kun => A girl with a short brown bob, a yellow neckerchief at her sailor uniform, steps up with her hands clasped, a second girl in the same uniform behind her.
+^Does it look like I'm done practicing => Daisuke answers with a hard, flat look.
+^Huh? Oh, uh... Would you mind if I waited => The girl shrinks back, hands clasped, eyes lowered.
+^H-Hey, don't mind him => Kou speaks quickly, one hand raised, awkward.
+0:18.8 The girl turns and walks away toward the far side of the field.

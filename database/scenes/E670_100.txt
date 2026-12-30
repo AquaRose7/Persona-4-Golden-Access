@@ -1,0 +1,15 @@
+# E670_100 (0:26): the hill overlooking the town; Ai talks about wanting to live, gives {player} a compact; rank 10, the Moon link complete.
+^The hill overlooking town => The hill overlooking the town. {player} sits on a wooden bench by a fence, and Ai stands beside it.
+^This is the first time I've been here => Ai looks out over the town with a small smile.
+^I still haven't figured it out => Ai lowers her gaze and sits down on the bench beside {player}.
+^But... I did finally realize => Ai lifts her eyes to {player}, hands in her lap.
+^I came to the conclusion that => Small gray marks of unease puff above Ai's head, then fade.
+^Still... I'm not good at being alone => Ai clasps her hands and turns toward {player}, cheeks pink.
+^Th-Thank you => Blue sweat drops fly from Ai's head; she gives a flustered smile.
+0:16.3 Ai and {player} both stand up from the bench, facing each other.
+@Here... Take this => Ai puts a small round object into {player}'s hand.
+^I've carried that thing around => Ai stands before {player} and speaks with her head tilted, smiling.
+^Because from now on, people like you will be my mirror => Ai raises her face to {player}, her eyes shining.
+^Social Link has reached its maximum => A card with a blue-green figure turns in the air in a burst of yellow shards.
+^Umm, if it's okay with you => Ai stands with her hands behind her back, cheeks pink.
+@Let's go get some food somewhere => Black closes in a shrinking circle round the two of them.

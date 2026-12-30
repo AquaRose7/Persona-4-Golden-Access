@@ -1,0 +1,6 @@
+# E865_118 (0:08): the day care's play yard; the day-care job.
+0:00.3 The day care's play yard. {player} stands in his apron under the wooden shelter's edge.
+^helped the day care => Children crowd round {player}; a girl in a pink top hops beside him.
+@Once again => A woman with wavy brown hair and a pale skirt stands close by, a boy in green clinging at {player}'s feet.
+0:04.2 A boy in green runs across the grass; a dark-haired girl in a pink cardigan walks up to {player}.
+^earned 4000 => The screen fades to black.

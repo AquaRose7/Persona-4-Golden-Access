@@ -1,0 +1,37 @@
+# E226_500 (0:43): Class 2-2, June 8 after school; Yosuke pitches motorcycles to {player}, and Kanji joins in.
+0:00.5 Class 2-2 after school, nearly empty: rows of wooden desks under tall windows, green curtains, gray light.
+^Hey, guess what => {player} sits at his desk as Yosuke crosses the room and stops beside it, grinning.
+^When they're sitting in back => Yosuke leans over the desk with raised eyebrows, as if sharing a secret.
+^Sorry, I got ahead of myself => Yosuke shuts his eyes and winces, one hand held out.
+^Man, you're a lot thicker => A blue sweat drop pops out beside Yosuke's head as he screws up his face.
+^Look, don't make me spell it out => Yosuke frowns, one hand raised, as he speaks.
+^I think motorcycles are the hot new thing => Yosuke straightens up with a confident grin.
+^It's a manual for getting => A thin white booklet lies on {player}'s desk.
+^Don't you think we deserve that much => Yosuke winks at {player}.
+0:17.3 At the back of the room, Kanji appears and walks toward them.
+^Motorcycles? You gonna => Kanji scowls, his chin low.
+^If you're bringin' a war => Kanji's mouth stretches into a fierce grin.
+^What does that mean, anyway => Yosuke waves a hand, exasperated.
+^Nah. I'm still 15 => Kanji straightens, his face blank.
+^Then why'd you say it like that => Yosuke throws out one hand, aghast.
+^"Up close and personal"...!? => Kanji's eyes go wide with alarm.
+^Keep it down => Yosuke spreads both hands and glances around the room.
+^"And then"...? => Kanji leans in, eyes round.
+^...A girlfriend => Yosuke winks and lets the word hang, grinning.
+^Why'd you bring that up => Yosuke's brows draw together and his face turns uneasy.
+^I gotta get over her => A gray puff hangs beside Yosuke's bowed head.
+^this isn't supposed to be a serious => Yosuke waves both hands in front of {player}, flustered.
+^You guys gonna get licensed => Kanji tilts his head, frowning in thought.
+^...I forgot about that => Big blue sweat drops run down beside Yosuke's head as he freezes.
+^Shut up! This'll work out => Yosuke whips around and waves an arm in the air.
+^...Now listen carefully => Yosuke winks and holds up one hand like a salesman.
+^F-Feral => A question mark floats above Kanji, whose head tilts.
+^No! We're not going to a cat house => Yosuke flails both arms.
+^Phero...mones => Kanji's cheeks flush pink under his scowl.
+^Dude... That's how a perv => Yosuke grimaces and gives him a flat stare.
+^What did you say!? => Kanji glares, his jaw jutting.
+^Not you! I don't even know => A red anger mark pulses above Yosuke's head.
+0:36.5 Yosuke folds his arms and stands beside {player}'s desk.
+^I'm serious about this => Yosuke gestures earnestly with one hand.
+^Man... Somewhere out there => Yosuke winks as little yellow flowers bloom above his head.
+^Yeah! I'm with you => Kanji gives a toothy smirk.

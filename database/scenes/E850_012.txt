@@ -1,0 +1,13 @@
+# E850_012 (0:15): {player}'s room, a Sunday outing with Kou and Daisuke; Nanako joins.
+^Your room... => {player}'s room. {player} sits at the desk. Daisuke sits on the sofa, arms crossed. Kou stands by the table.
+^Hey, don't bitch about other people's rooms => Daisuke frowns, one hand on his chest.
+^Wh-What? I wasn't bitching => Kou frowns, looking flustered.
+^Tadaaa => Kou grins, eyes bright.
+@I'm sure you'll understand it => {player} holds out a hand toward Kou.
+^Do we have guests, big bro => Nanako stands by the table, looking up at them.
+^Don't you get lonely => Kou looks down at Nanako.
+^No, I'm fine => Nanako's eyes go wide.
+^Alright, then let's do your homework => Daisuke grins, a hand on his chest.
+^I would!? => Kou turns toward Daisuke, mouth open.
+@I would!? => Yellow music notes pop up over the room.
+^You spend some precious moments => The screen fades to black.

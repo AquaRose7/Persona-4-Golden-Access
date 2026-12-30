@@ -1,0 +1,15 @@
+# E378_002 (0:18): Nanako's hospital room, 3 December evening; the doctor brings news, then Teddie's note.
+0:00.2 Nanako's room again, dim; the doctor and the nurse stand by the bed.
+0:01.3 The friends hurry in; a yellow exclamation mark flashes.
+^Oh, there they are => The doctor turns toward them, hands at his sides.
+^Huh...? => Rise stares wide-eyed, her mouth open.
+^Nanako-chan's... alive => Yukiko's lips part in shock, her eyes wide.
+^Are you serious => Yosuke stares, then looks hard at the doctor.
+@It's very rare => The doctor nods once toward Nanako, who lies in the bed.
+^Haha => Kanji grins crookedly, his eyes narrowed.
+^Miracles do happen => Naoto lowers both eyes, a faint smile on her face.
+^didn't know what I was gonna do => Rise cries, her eyes squeezed shut and her face crumpled.
+^Stop crying => Chie wipes her eyes with one hand, her face tight.
+0:08.0 The doctor leans over the bed and looks down at Nanako. Yukiko and Rise wipe their eyes.
+^Wait a second => Yosuke folds his arms; an orange question mark floats over his head.
+@Where did you go => The screen fades to black.

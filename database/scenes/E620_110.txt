@@ -1,0 +1,4 @@
+# E620_110: the gym, Kou's Social Link after the max; basketball practice.
+0:00.2 The gym; a ball bounces by itself.
+^You poured your heart into basketball practice => A player in black-and-gold jersey dribbles hard across the court.
+0:02.9 Black closes in a shrinking circle round the court.

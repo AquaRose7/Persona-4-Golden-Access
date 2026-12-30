@@ -1,0 +1,10 @@
+# E198_001 (0:19): the Junes food court, May 15 daytime; the group meets about last night's Midnight Channel.
+^Ahem, we will => At the Junes food court, {player} sits with his back turned at a round white table, with Chie on his left and Yosuke and Yukiko across from him.
+^Ahem, we will => Drinks stand on the table. Yosuke sits up straight, as if opening a meeting.
+^a nice ring to it => Small orange flowers float up beside Chie as she smiles, pleased.
+^Yes! Exactly => Yosuke winks and gives a pleased grin.
+^That's what we thought => Yosuke shuts his eyes and nods.
+^That's exactly what we just said => Yosuke frowns at Chie, one eyebrow raised.
+^Heehee, aha => Yukiko laughs aloud, eyes squeezed shut, her smile wide.
+^Not again => Blue sweat drops pop up over the table as Chie winces and winks.
+@A good one => Yukiko keeps laughing, eyes shut tight, as the scene fades to black.

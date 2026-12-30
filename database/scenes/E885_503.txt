@@ -1,0 +1,9 @@
+# E885_503 (0:11): the Samegawa flood plain road, April 23 early morning; three girls talk as {player} walks behind them.
+0:00.5 On the Samegawa flood plain road, two schoolgirls walk ahead of {player} while a boy in a black uniform cycles past on a blue bicycle.
+0:03.5 {player} walks along behind the two girls, a black bag in his hand.
+^Hey, did you hear => One girl has long dark-brown hair in two small bunches and round glasses. She wears a black sailor uniform with a yellow neckerchief and a gray plaid skirt, black knee socks, a navy bag.
+^Hey, did you hear => Beside her walks a girl with a short auburn bob in the same black uniform and plaid skirt, black stockings, a black schoolbag in her hand.
+^That's so mean => The girl in glasses turns her head toward her friend as they walk.
+^Huh? Ohhh => The girls glance back over their shoulders.
+^Hmph => A third girl walks briskly past them: long wavy orange-brown hair, the same black uniform with a gray plaid skirt, white stockings, a black bag in her hand.
+@Hmph => The two girls walk on along the road, {player} close behind them.

@@ -85,9 +85,8 @@ internal sealed unsafe class SkillRegainMenu
         if (string.IsNullOrEmpty(nm)) nm = $"skill {sid}";
         string desc; try { desc = Skill.GetDescription(sid); } catch { desc = ""; }
 
-        string body = string.IsNullOrEmpty(desc)
-            ? $"{nm}. {cursor + 1} of {count}."
-            : $"{nm}. {desc}. {cursor + 1} of {count}.";
+        // the place at the end in the mod's words (it was English "3 of 5" in every language — 12-30)
+        string body = ModWords.WithPlace(string.IsNullOrEmpty(desc) ? nm : $"{nm}. {desc}", cursor + 1, count);
         Log($"[SkillRegain] cursor={cursor}/{count} id={sid} say: {body}");
         Speech.Say(body, interrupt: true);
     }
@@ -104,7 +103,7 @@ internal sealed unsafe class SkillRegainMenu
                 bool match = true;
                 for (int j = 0; j < name.Length; j++)
                     if (*(byte*)(node + j) != name[j]) { match = false; break; }
-                if (match && *(byte*)(node + name.Length) == 0) return node;
+                if (match && IsNameEnd(*(byte*)(node + name.Length))) return node;   // review 5 / 6, R6-7
                 node = *(nint*)(node + 0x50);
             }
         }

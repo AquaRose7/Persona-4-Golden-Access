@@ -1,0 +1,26 @@
+# E172_001 (0:35): inside the castle, April 17 after school; Yukiko's voice echoes, then Chie meets her double.
+0:00.5 Inside the castle, a vast hall carpeted blood red with black leopard spots; Teddie bobs beside Yosuke and {player}.
+0:02.2 A golden chandelier hangs from swirling red velvet drapes; tall gothic windows glow pink in the dark walls.
+0:04 Far ahead, past a black-and-white checkered marble floor, Chie stands alone before a dark doorway framed by tall red curtains.
+^Chie! Are you all right => Rows of dark benches line the red carpet. Yosuke calls out, one hand raised.
+@Chie! Are you all right => Yosuke and {player} hurry across the carpet toward Chie, Teddie rolling after them.
+^She said that red looks good on me => Yosuke stops short, glancing around the hall, brows pinched.
+^Yukiko-san!? => Yosuke whips his head from side to side, looking for the speaker.
+0:10.9 {player}, Yosuke and Teddie stop in a row behind Chie, who stands small and still.
+^Chie... => Chie turns her head toward the hall, eyes wide, lips parted.
+^Yukiko, I-I... => Chie takes a half step forward, fists clenched at her chest.
+^huh? What a joke => Chie freezes, her head snapping up, eyes wide.
+0:15.5 Far off, a figure in blue flame stalks toward Chie, dressed exactly like her.
+0:17.8 She stops, fists on hips: Chie's face, yellow eyes, a grin.
+^Oh man... Is that => Yosuke leans forward, eyes round, an arm stretched toward her.
+^Are we talking about THAT Yukiko => The other Chie tilts her head and smirks, yellow eyes narrowed.
+^Wh-What're you saying => Chie stares at her double, trembling.
+^No! I have never thought that => Chie shakes her head hard, fists clenched.
+^We need to protect Chie-chan => Teddie jumps forward as blue flames flare behind the other Chie.
+^N-No, don't come near me => Chie backs away, arms crossed over her chest and her head turned aside.
+^W-Wait, stupid => Yosuke reaches out with an open hand, face tight.
+^Shut up! You're => Chie spins to face her double, fists shaking.
+^Heehee... Ahahahahahaha => The other Chie throws back her head and laughs as blue fire whirls up around her.
+0:28.6 Chie stands in blue fire, hands on hips like her double, head bowed.
+@Aaagh => A vast Shadow now towers in the hall: a figure in yellow armor and a tall, pointed helmet sits high above, golden chains hanging from her hands.
+^I-It's coming => Beneath it a small figure with brown hair crouches on the red carpet among dark feathers.

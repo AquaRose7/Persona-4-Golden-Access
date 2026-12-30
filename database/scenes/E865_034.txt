@@ -1,0 +1,4 @@
+# E865_034 (0:03): {player}'s room; the translating job.
+0:00.3 In {player}'s room, {player} sits at the low orange table over an open book beside a stack of books.
+@hard time translating => He turns a page, pen in hand, and bends closer to the text.
+@in the groove => The screen fades to black.

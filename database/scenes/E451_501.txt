@@ -1,0 +1,31 @@
+# E451_501 (0:35): 12 February daytime; the cottage; the friends tumble out together, talk over Marie, and plan to scan the other world.
+0:00.3 The cottage again, dim, with bars of pale light on its plank floor, the sunken hearth in the middle and the old TV at the back.
+^who was pushing me => {player}, Chie, Yukiko, Naoto, Yosuke, Rise, Kanji and Teddie are crowded into the small room, some standing, some sprawled on the planks.
+^who was pushing me => Rise kneels on the floor, Kanji sits back with his legs stretched out in front of him, and Teddie lies tipped over on his side.
+^Shut it => Kanji sits up on the floor, scowling.
+^I dented my head => Teddie, still lying on his side, turns his big round head toward the others.
+^What are you guys clowning => Chie, already on her feet, calls down to the others.
+0:05.2 The friends scramble up and stand in a loose group; Teddie turns his round back.
+^We do? What're we gonna => An orange question mark pops up beside Kanji's head.
+^I guess she just wanted => Yosuke stands with his arms folded across his chest.
+^Shut up! That's rude => A red anger mark flares beside Chie's head.
+@I couldn't even tell => White burst lines flash over {player}'s head.
+^The issue here is => Naoto's gaze stays steady, lips pressed together.
+^I just thought of something => Chie's face turns worried, her eyes wide.
+^You mean, sh-she's trying => Yosuke starts, eyes wide and mouth open.
+^She wants to kill herself => Yukiko's face is troubled, her gaze sinking.
+^Emmy-chan's like me => Teddie's round face droops, his eyes half closed and his brows low.
+^Rise: Teddie => Rise looks toward Teddie with a worried face.
+@What should you do => White burst lines flash over {player}'s head again.
+^Same shit with me => Kanji looks aside, his face grim.
+^We're all like that => Yukiko lowers her eyes with a faint, sad smile.
+^we were able to change => Naoto's eyes close for a moment, then open and look straight ahead.
+^I know now => Chie lifts her chin, her face set and sure.
+^That's that, then => Yosuke gives a quick wink.
+^let's do this => Kanji grins, his eyes bright.
+^super-sniffy time => Orange flowers and yellow stars drift up beside Teddie, his round face beaming.
+^Ewwww => Rise recoils, her arms held stiffly out from her sides.
+^don't damage the bear => Yosuke, arms still folded, looks sideways at Teddie.
+^What do you mean, "at least" => Teddie turns, glaring, his round eyes slanted.
+0:29.4 The others stand in a half circle round Yukiko, her back turned; Teddie waits at the left.
+^You return to the lodge => The cottage fades to black, the friends still standing in it.

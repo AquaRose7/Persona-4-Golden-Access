@@ -1,0 +1,28 @@
+# E444_506 (0:58): 1 January, daytime, snow; Tatsuhime Shrine, a New Year's visit with Yumi (one of several alternatives).
+0:00.6 Snow covers a shrine yard under a pale gray sky; a red wooden torii wears a white cap of snow.
+^Tatsuhime Shrine => Evergreens flecked with white and bare black branches crowd behind a low fence, a small snow-roofed side shrine beside the gate.
+^Tatsuhime Shrine => Snow lies in drifts across the stone-paved path and the round stepping stones; stone foxes and a lion-dog keep watch.
+^Tatsuhime Shrine => At the right, the dark wooden hall's roof is white; a thick straw rope with paper streamers hangs across its front.
+^Tatsuhime Shrine => {player} stands alone on the path in his school jacket, back half turned.
+0:05.2 Yumi walks in from the left and stops before {player}.
+^I wonder if I should really be here => Yumi wears her white blouse with the high round collar, the deep blue skirt and dark stockings.
+0:17.8 They stand at the hall's dark steps, snow falling lightly.
+^But you can make a wish => Yumi lifts one hand as she speaks.
+0:26.6 Yumi faces the hall, {player} beside her.
+0:28.4 Yumi turns and walks off across the snow, {player} following.
+^This year, I'm really curious => Yumi raises one hand, her eyes bright.
+0:32.2 They cross the round stepping stones toward a small side shrine.
+0:35.2 At the small shrine a stone fox crouches on a post; a gray box lies on its ledge.
+0:40.1 The view goes dark, then returns at the small shrine.
+^I'm glad I was able to thank God => {player} and Yumi walk back along the snowy path, a stone fox on a post behind them.
+^Many happy and sad things => They stop in front of the hall's dark steps; Yumi faces {player}, her hands at her sides.
+^And so I must say => Yumi smiles with her eyes closed.
+^Haha, I wasn't planning => Yumi lifts a hand beside her face.
+0:55.2 Black closes in around {player} and Yumi until only a small circle of the shrine shows.
+^Yeah, that's what I was thinking => Yumi lifts one hand beside her chin.
+^I... I can't think of my dad's death => Yumi's brows tilt upward and her face falls.
+^Since we're here we might as well => Yumi smiles with her eyes closed.
+^I want to hurry and improve myself => Yumi smiles with her eyes closed.
+^Or else... what => Yumi raises a hand in front of her chest.
+^Well, it's just a fortune => Yumi smiles with her eyes closed.
+^Should I draw a fortune for Mom => Yumi raises one hand as she asks.

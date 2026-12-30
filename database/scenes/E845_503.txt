@@ -1,0 +1,6 @@
+# E845_503 (0:07): the shopping district, any day; a talk with Kanji.
+0:00.4 A street of old shopfronts hung with red banners and small lamps.
+@Get this => Kanji scowls, one hand spread as he tells it.
+@Kanji is nodding repeatedly => Kanji nods again and again, arms folded.
+@Does he get like that => A blue drop of sweat appears beside {player}'s head.
+@catch you later => The screen fades to black.

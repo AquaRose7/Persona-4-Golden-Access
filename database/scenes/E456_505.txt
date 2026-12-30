@@ -1,0 +1,22 @@
+# E456_505 (0:37): the Samegawa riverbank, any day; Naoto after the link is maxed, a talk about change, the Persona reborn again.
+^Samegawa riverbank => The Samegawa riverbank. {player} and Naoto stand a few paces apart before the shelter and its wide stone steps.
+^This place is covered in snow => Naoto looks out over the water, hands at the sides.
+^But as time passes => Naoto's head dips; her cap hides her eyes for a moment.
+^Whenever I handle a serious case => Naoto frowns, hands folded, speaking with care.
+^But after meeting you => Naoto turns to {player} and meets the gaze.
+^Of course, I have people who are precious => Naoto's hand rests against her chest.
+^Thank you. Really => Naoto bows her head.
+0:17.0 Yellow marks pop up over Naoto's head.
+0:19.0 Blue flames rise round Naoto in a night of stars.
+^Naoto's heart, having developed => A slim figure with two great wings, dark at the base and pale beyond, hangs in the starry sky, a long sword in hand.
+0:22.5 White light fills the screen.
+^Naoto's Persona has been reborn => The figure stands changed: a red jacket, wings cream at the base and red beyond, a great mane of golden hair streaming, a slim sword held at its side.
+^There's... a new power => Naoto's eyes widen; a hand lifts to her chest.
+^I wonder if this means => Naoto looks at {player}, calm and steady.
+^Love is... frightening => Naoto's gaze drops, her cheeks flushed.
+^I'm starting to look forward => Naoto's face lifts, a small smile forming.
+0:36.0 Black closes in a shrinking circle round {player} and Naoto.
+^Haha, I'm not worried => White lines burst over {player}'s head.
+^You don't have to tell me twice => White lines burst over {player}'s head.
+^Err... => Naoto's cheeks flush pink.
+^...Just kidding => Naoto closes her eyes in a small smile.

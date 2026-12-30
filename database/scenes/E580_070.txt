@@ -1,0 +1,25 @@
+# E580_070 (0:37): the Samegawa flood plain rain shelter, any day after school; Kanji's rank 7 scene, he gives the boy knit dolls and Nanako turns up.
+0:00.3 The Samegawa flood plain rain shelter, a bench and table on stone steps.
+0:02.0 Kanji sets small knit dolls on the table before the boy; {player} stands apart.
+^I can have these => The boy bends over the row of dolls, stars flickering round his head.
+^Y-Yeah. If you don't need => Kanji shifts, looking away from the boy.
+^Thank you!! => The boy beams up at Kanji, yellow stars flying.
+^Oh, yeah! Mom said => The boy turns to Kanji, speaking fast.
+^I said I don't need it => Kanji scowls, shoulders squared.
+^Mister, you're from => The boy looks up at Kanji.
+^Oh, uh, nothing => The boy flinches and glances aside.
+^Ooh, dolls => Nanako stands at the table beside the boy, her face lit up as she looks at the dolls.
+^Uh, well => Kanji stiffens, caught out.
+^That's amazing => Nanako smiles wide, eyes shut tight.
+^She looked straight at me => Kanji flushes, glancing away.
+^Why? I think it's cool => Nanako looks up at Kanji, earnest.
+^I want to learn how => Nanako gazes at Kanji, eyes bright.
+^Th-That ain't what I meant => Kanji's eyes go wide and he flails, flustered.
+^Oh, I was on my way => Nanako turns to go.
+0:24.3 Kanji, the boy and {player} stand round the table.
+^I'm going to show these => The boy gathers the dolls into his arms.
+0:26.8 Kanji and {player} stand at the empty table.
+^My weak heart => Kanji lowers his eyes, his voice dropping.
+^It ain't that easy => Kanji sighs and lifts his gaze.
+^I'm takin' off => Kanji gives a bashful half-smile.
+0:35.8 Black fills the screen.

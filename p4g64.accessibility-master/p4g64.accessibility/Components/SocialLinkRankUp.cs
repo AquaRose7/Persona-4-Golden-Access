@@ -76,6 +76,7 @@ internal sealed unsafe class SocialLinkRankUp
     };
 
     private bool _bannerWasUp;
+    private static readonly object Owner = new();   // the rank up screen's I J K L rows (MenuPanel)
 
     // community id (cmmRankUp work+0x04) → (name, arcana). Loaded from
     // database/social_links.json — extendable without a rebuild; the ids are
@@ -132,7 +133,7 @@ internal sealed unsafe class SocialLinkRankUp
     private void Tick()
     {
         nint task = FindTask(RankUpTask, exact: true, out _);
-        if (task == 0) { _bannerWasUp = false; return; }
+        if (task == 0) { if (_bannerWasUp) MenuPanel.Clear(Owner); _bannerWasUp = false; return; }   // gone: its rows withdrawn
         if (_bannerWasUp) return;
         _bannerWasUp = true;
 
@@ -160,19 +161,35 @@ internal sealed unsafe class SocialLinkRankUp
         // CHARACTER NAME — best effort, appended only when confidently known
         // (verified id table, or a named SCR_COMMU_ task). Never guessed, so a
         // link with no confident name simply reads arcana + rank.
-        string name = "";
-        if (_commuIds.TryGetValue(commuId, out var byId)) name = byId.Name;
-        else
+        // The game's own title first (SocialLinkNames — the S.Link screen's text, every language, 2026-12-11); the old
+        // verified-id list and the named-task pick stay as fallbacks.
+        string name = SocialLinkNames.Title(commuId) ?? "";
+        if (name.Length == 0 && _commuIds.TryGetValue(commuId, out var byId)) name = byId.Name;
+        if (name.Length == 0)
         {
             string picked = FindNamedCommu();
             if (picked.Length > 0 && Links.TryGetValue(picked, out var link)) name = link.Name;
         }
 
-        var sb = new StringBuilder("Rank up! ");
-        if (arc.Length > 0) sb.Append(arc).Append(" Arcana. ");
-        if (name.Length > 0) sb.Append(name).Append(". ");
-        if (rank is >= 1 and <= 10) sb.Append("Rank ").Append(rank).Append('.');
-        string text = sb.ToString().Trim();
+        // THE RANK UP SCREEN (12-30, Haru: "a describtion for the rank up screen and add IJKL cursor for it for the arcana, useing our
+        // describtion and the level up and small describtion for what's on screen"): the line in the game's words (the arcana, the S.Link
+        // title and the rank as the camp's S.Link list says them — "Max" at 10), then on I J K L: the link, the arcana card's look
+        // (slink_looks.txt, said by itself the first time — "Menu descriptions"), the screen's own look (the same rule).
+        string arcana = arcanaByte > 0 ? Battle.Battle.ArcanaName(arcanaByte) : arc;
+        string rankText = rank >= 10 ? ScreenWords.Get("camp.sl.max", "Max")
+                        : rank >= 1 ? $"{ScreenWords.Get("camp.sl.rank", "Rank")} {ModWords.Number(rank)}" : "";
+        string linkLine = Native.SocialLinkPage.Link(name, arcana, rankText);
+        var (cardKey, card) = Camp.CampSocialLink.CardLook(arcanaByte);
+        string screen = Describe.DescWords.Say(Describe.DescWords.En(
+            "The arcana card turns in at the lower left among sparkles, and the rank up sweeps across a bar along the bottom in large letters, over the rank, its gauge and the link's name."));
+        var rows = new List<Native.RowCursor.Row> { new(linkLine, new[] { name, arcana, rankText }.Where(t => t.Length > 0).ToArray()) };
+        if (card != null) rows.Add(new(card, new[] { card }));
+        rows.Add(new(screen, new[] { screen }));
+        MenuPanel.Set(Owner, $"slink.rankup|{commuId}|{rank}", rows);
+
+        string text = $"{ModWords.Get("slink.rankup", "Rank up!")} {linkLine}.";
+        text = Camp.CampSocialLink.ByItself(text, cardKey, card);
+        text = Camp.CampSocialLink.ByItself(text, "rankup.screen", screen);   // lang: id
         Log($"[RankUp] id={commuId} rank={rank} arcanaByte={arcanaByte} row={BytesHex(row)} say: {text}");
         Speech.Say(text, false);   // queue after any dialogue being spoken
     }
@@ -239,7 +256,7 @@ internal sealed unsafe class SocialLinkRankUp
                 if (nm.Length > CommuPrefix.Length && MatchesBytes(node, CommuPrefix, false))
                 {
                     string suffix = nm.Substring(CommuPrefix.Length);
-                    int ri = suffix.IndexOf("_RANK", StringComparison.Ordinal);
+                    int ri = suffix.IndexOf("_RANK", StringComparison.Ordinal);   // lang: id
                     if (ri > 0) suffix = suffix[..ri];
                     if (Links.ContainsKey(suffix)) return suffix;   // named link wins
                 }
@@ -253,7 +270,7 @@ internal sealed unsafe class SocialLinkRankUp
     {
         for (int i = 0; i < name.Length; i++)
             if (*(byte*)(node + i) != name[i]) return false;
-        return !exact || *(byte*)(node + name.Length) == 0;
+        return !exact || IsNameEnd(*(byte*)(node + name.Length));   // review 6, R6-7
     }
 
     private static string? NameOf(nint node)

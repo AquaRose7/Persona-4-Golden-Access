@@ -1,0 +1,30 @@
+# E280_001 (0:34): the Junes Food Court, July 27 daytime; the friends plan a celebration and a cooking battle.
+^At least Adachi-san => The Junes Food Court again, at the long dark wooden table under the blue awning, drink bottles and cans standing along it.
+^At least Adachi-san => On one bench {player} sits with his back turned, Yukiko beside him and Kanji behind them; Teddie, Yosuke, Chie and Rise sit on the other.
+^At least Adachi-san => Teddie is in his human form again: blond, in a frilly white shirt with a red rose. Yosuke sits with his arms crossed.
+^Well, I guess this means => Yosuke looks off to one side, his head tilted, a faint frown on his face.
+^It's finally over => Rise looks down the table with a small, relieved smile.
+^Like scoring with guys => Teddie smiles brightly, blond hair swept to one side.
+^What...? Scoring => A dark mark flicks up beside Kanji's head as he stares across the table.
+^Urgh... W-Well => A blue sweat drop slides down beside Kanji's face as he looks away.
+^That's not fair => Rise pouts, brows drawn together.
+^C-C'mon, let's leave it at that => Yosuke winks, one hand up as if to push the subject away.
+^Speaking of which => Yosuke turns his head toward {player} with a lopsided look.
+^Sensei is da man => Teddie beams, his blue eyes crinkling.
+^But now that the case => Kanji frowns and glances sideways.
+0:10.4 The friends sit quietly around the table; Chie and Rise glance at {player}.
+^Hey, why don't we have a celebration => Rise smiles and leans toward the table.
+^You're right, Yukiko-senpai's => Kanji looks away to the side, his face blank.
+^W-Well, it sounds like fun => Yukiko closes her eyes and smiles awkwardly.
+^We can't do a sleepover => Teddie looks up with wide blue eyes, his lips pursed.
+^Hey, why don't we hit your place instead => Yosuke winks, a grin on his face.
+0:19.6 Everyone around the table turns toward {player}.
+^Great! Let's head over => Rise smiles warmly, her eyes bright.
+^Why would we leave her out => Yosuke winks again, grinning.
+^Oh yeah, if your uncle's a detective => Chie looks up, her brows slightly furrowed.
+^What are you saying => Yosuke frowns, his mouth turned down.
+^Hey, I'm a good cook too => Rise smiles, her head tilted.
+@I'll make something for you => Small yellow flowers float up beside Rise's head.
+^Tadaaaah => Teddie smiles widely, eyes bright.
+^Dude, listen to me => Yosuke looks anxious, his brows knit.
+^I can be a taster too => Kanji lifts his chin, a smirk on his face.

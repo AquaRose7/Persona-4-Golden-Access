@@ -1,0 +1,4 @@
+# E883_509 (0:09): a village road; {player} rides the scooter.
+0:00.6 {player} rides up to a crossing of narrow roads, white lines painted on the asphalt.
+0:02.6 He stops at another crossing beside a wooden pole striped orange and black.
+@Courage has increased => The screen fades to black.

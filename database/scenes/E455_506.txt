@@ -1,0 +1,20 @@
+# E455_506 (0:25): the Hollow Forest's last hall; Marie tells the friends what the fog is.
+0:00.3 A vast dark hall: its walls are huge slanting bands of woven blue and violet that rise to a point.
+0:01.2 The friends run across a dark cobbled floor.
+^There she is => Beyond them the floor is purple plaited stone that rises in wide steps to a long stone chest.
+^There she is => Thick straw rope and white zigzag paper streamers wrap the chest; a pale blue flame floats above it.
+^There she is => Huge dark feather-shaped stones stand around it in the gloom.
+0:04.6 Marie stands apart, her back turned, white hood bowed.
+^Marie-san, please listen => Naoto speaks steadily, brows drawn.
+^That's not true => Marie stands before the chest, her head turned down.
+^Control the fog"? => Rise's brows knit, her lips parted.
+^Don't you think it's strange => Marie stands high on the steps beside the chest, a small white figure, eyes lowered.
+^W-Wait => Yosuke's eyes go wide, his mouth open.
+^No way... So the fog => Chie stares, mouth open.
+^Hell no => Kanji snarls, brows low.
+^That's why...! That's why I left => Marie faces them with stiff arms, the blue flame glowing behind her head.
+@It's okay => Marie's eyes close and her head tilts down.
+0:19.9 Marie stands very still before the chest, arms hanging.
+0:21.6 Marie stands on the stone chest, arms flung wide.
+^Dammit => The friends crowd together on a dark cracked floor, Kanji's fists clenched.
+^We're not going to let anyone => Yukiko's chin lifts, her face set.

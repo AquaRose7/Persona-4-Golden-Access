@@ -1,0 +1,25 @@
+# E444_507 (0:57): 1 January, daytime, snow; Tatsuhime Shrine, a New Year's visit with Ayane (one of several alternatives).
+0:00.6 Snow covers a shrine yard under a pale gray sky; a red wooden torii wears a white cap of snow.
+^Tatsuhime Shrine => Evergreens flecked with white and bare black branches crowd behind a low fence, a small snow-roofed side shrine beside the gate.
+^Tatsuhime Shrine => Snow lies in drifts across the stone-paved path and the round stepping stones; stone foxes and a lion-dog keep watch.
+^Tatsuhime Shrine => At the right, the dark wooden hall's roof is white; a thick straw rope with paper streamers hangs across its front.
+^Tatsuhime Shrine => {player} stands alone on the path in his school jacket, back half turned.
+0:05.2 Ayane hurries in from the left and stops before {player}; blue sweat drops fly beside her head.
+^I didn't want to start the new year => Ayane wears her bright red cardigan over a pink blouse, a cream skirt and red shoes.
+0:13.4 {player} and Ayane set off along the snowy path together.
+@To become one with you and => An orange question mark and exclamation mark pop up over Ayane's head.
+^What I'm wishing is => Ayane smiles with her eyes closed.
+0:19.0 They cross to the dark wooden steps of the hall, snow falling lightly around them.
+0:26.5 They turn from the hall and walk back toward the stone lion-dog.
+0:32.6 They cross the round stepping stones to a small side shrine.
+0:35.6 At the small shrine a stone fox crouches on a post and a gray box lies on its ledge.
+0:38.9 The view goes dark, then returns at the small shrine.
+^What should we do now => {player} and Ayane walk back along the snowy path toward the hall's steps.
+^If you don't mind, um => Ayane stands facing {player}, her eyes closed in a smile.
+0:54.0 Black closes in around {player} and Ayane until only a small circle of the shrine shows.
+^Yeah, it was rough => Ayane smiles with her eyes closed.
+^Oh, I'm sorry! I felt a bit embarrassed => Ayane's cheeks flush red and she shuts her eyes.
+^That's a wonderful wish => Ayane smiles with her eyes closed, small orange flowers floating above her head.
+^That sounds even more weird => A blue sweat drop slides down beside Ayane's head.
+^Or else... you'll die => Ayane's eyes go wide and her mouth falls open.
+^I still don't mind wherever we go => Ayane smiles with her eyes closed.

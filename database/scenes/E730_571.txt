@@ -1,0 +1,5 @@
+# E730_571 (0:15): {player}'s room, December 7 evening; he stands alone, remembering his friends' promise.
+^It's a quiet night => {player}'s room again, dim: {player} stands barefoot by the low table, beside the orange door.
+0:03.2 {player} walks across the checkered carpet toward the black metal shelf.
+0:05.6 He stops before the shelf, back turned, hands behind him.
+^He might be calling to you => {player} stands motionless before the shelf, his head still.

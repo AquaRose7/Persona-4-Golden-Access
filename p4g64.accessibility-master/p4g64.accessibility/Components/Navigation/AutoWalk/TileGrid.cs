@@ -47,9 +47,8 @@ internal static class TileGrid
     /// <summary>Per walk thread: the last TryPlanTo answer came from this planner.</summary>
     [ThreadStatic] internal static bool LastPlanFine;
     /// <summary>Per walk thread: the last plan found NO way to the target while a LOCKED door stood in
-    /// the way — the same target IS reachable with the locked doors treated as open (Castle 5F before
-    /// the key, Bath #3 when the long loop is unexplored). The caller says so instead of walking into
-    /// the locked door.</summary>
+    /// the way — the same target IS reachable with the locked doors treated as open (a door found locked
+    /// by trying it, before its key). The caller says so instead of walking into the locked door.</summary>
     [ThreadStatic] internal static bool LastLockedBlock;
     /// <summary>Per walk thread: obstacles the drive bumped into this walk (not in the prefab data —
     /// a party member, the Fox, an odd prop). Cleared at every walk start.</summary>
@@ -165,11 +164,39 @@ internal static class TileGrid
 
             var sw = System.Diagnostics.Stopwatch.StartNew();
             var f = Build(raw, pieces, x00, z00);
+            // A SCRIPTED floor's live grid must be its own layout (review 12-25 #3: it can still hold the last maze floor's — 62_2 —
+            // and the self-check, comparing the grid with its own pieces, does not see that): every walkable cell as in the file
+            if (f.Usable && Native.FloorLayout.IsScripted(major) && StaleScripted(raw, major, minor) is { } why) { f.Usable = false; f.Why = why; }
             _floor = f; _fMajor = major; _fMinor = minor; _fEpoch = FieldTracker.LastAreaChangeMs; _fHash = hash;
             Log($"[TileGrid] floor {major}/{minor} tileset {ts}: {f.Cells} cells, {f.Segs} wall segments, edge check {f.EdgeOk} ok / {f.EdgeBad} bad ({f.BadCells}/{f.Checked} cells), "
                 + $"{f.Missing} unknown piece(s), {f.Partial} partly-seen room cell(s) — {(f.Usable ? "USABLE" : "OFF: " + f.Why)} ({sw.ElapsedMilliseconds} ms)");
             return f;
         }
+    }
+
+    /// <summary>The floor's composed prefab wall segments (world space, door panels still in) when the floor passed its self-check,
+    /// else null — for the exact wall readings (<see cref="ExactWalls"/>; Haru 2026-12-25, the wall sound and the opening winds).
+    /// The list is never changed after its floor is built.</summary>
+    internal static List<float[]>? UsableWalls()
+    {
+        try { return EnsureFloor() is { Usable: true } f ? f.WSegs : null; }
+        catch { return null; }
+    }
+
+    /// <summary>Why the live grid is not this scripted floor's own layout (its file, <see cref="Native.FloorLayout"/>), or null when
+    /// it is (a few cells may differ: a stale grid differs in dozens) — or when the file cannot be read (the self-check alone decides).</summary>
+    private static string? StaleScripted(byte[] raw, int major, int minor)
+    {
+        try
+        {
+            string? path = Native.GameData.Path(Native.FloorLayout.FileOf(major, minor));
+            if (path == null || Native.FloorLayout.Grid(System.IO.File.ReadAllBytes(path)) is not { } file) return null;
+            int differ = 0;
+            for (int i = 0; i < MinimapTracker.ROWS * MinimapTracker.COLS; i++)
+                if ((raw[i * MinimapTracker.CELL_SIZE] == 1) != (file[i * MinimapTracker.CELL_SIZE] == 1)) differ++;
+            return differ <= 4 ? null : $"the live grid is not this floor's layout ({differ} cells differ from {major}_{minor}'s file)";   // lang: id
+        }
+        catch { return null; }
     }
 
     private static void Rot(ref float x, ref float z, int k)
@@ -279,12 +306,12 @@ internal static class TileGrid
         var notBase = new bool[FCols * FRows];
         for (int i = 0; i < notBase.Length; i++) notBase[i] = !f.Base[i];
         f.BaseDist = Clearance(notBase);
-        if (f.Missing > 0) { f.Why = $"{f.Missing} piece(s) missing from the data"; return f; }
+        if (f.Missing > 0) { f.Why = $"{f.Missing} piece(s) missing from the data"; return f; }   // lang: id
         if (f.Checked < 2) { f.Why = "too few pieces to check"; return f; }
         // Judged per CELL: a dead-end STUB piece (Heaven sprite 5) does not cover its cell centre, so the
         // centre probe misreads all four sides of that one cell — the geometry itself is right. A wrong
         // convention / custom scripted geometry disagrees on MANY cells.
-        if (f.BadCells > Math.Max(2, f.Checked / 10)) { f.Why = $"{f.BadCells} of {f.Checked} pieces disagree with the minimap"; return f; }
+        if (f.BadCells > Math.Max(2, f.Checked / 10)) { f.Why = $"{f.BadCells} of {f.Checked} pieces disagree with the minimap"; return f; }   // lang: id
         f.Usable = true;
         return f;
     }

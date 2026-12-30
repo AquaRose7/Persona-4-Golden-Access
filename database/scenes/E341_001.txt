@@ -1,0 +1,17 @@
+# E341_001 (0:38): the Dojima living room, 4 November evening; Nanako waits for her father, and the kotatsu will not turn on.
+^Dad's late => The Dojima living room again, dim at night; Nanako kneels at the low table, {player} on the purple cushion opposite.
+^Dad's late => The small TV in the corner glows green.
+0:03.4 Nanako springs up and runs past the TV, out of the room.
+0:06.2 {player} waits alone at the low table.
+0:08.6 Across a dark parquet floor, Nanako walks back in from the left.
+0:13.2 Nanako crosses to a dark shelf at the back wall and stops there, her back turned.
+^But I'm not lonely => Nanako turns to face {player}, eyes closed in a bright smile.
+^It's cold today too => A small gray cloud puffs above Nanako's head.
+^Wanna bring out the kotatsu => White burst lines flash beside Nanako's head as she smiles.
+^You pulled the kotatsu out => The low table now wears a thick dark-gray quilt: a kotatsu. Nanako sits on one side, {player} on the other.
+^Okay, I'm turning it on => Nanako smiles, eyes closed.
+0:31.0 A gray scribble cloud drifts above Nanako's head.
+^What...? It's not coming on => Nanako's smile is gone; her mouth hangs open, brows drawn together.
+^Huh? We can buy one => Orange and yellow flowers float above Nanako; her eyes go wide.
+^Yaaay => White burst lines flash beside Nanako as she beams, eyes shut.
+^You promised to go shopping => Yellow and orange flowers drift above Nanako.

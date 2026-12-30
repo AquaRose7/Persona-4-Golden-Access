@@ -1,0 +1,10 @@
+# E216 — the fog-absorber fight (encounter 534). Written 2026-12-27 from the real fight (slot 12, test line "battle 534"), a picture at
+# each line. Words as her look (boss_looks em114). Her lines are voiced (in voice mode the moments still play before them). She
+# repels every attack; her Draining Fog hurts her own body ("Marie's body is breaking..."), which is how she is worn down.
+# A friend's lines that play only when they are in the party add nothing on screen.
+start => In a dark place of grey stone pillars and thick ropes hung with white paper streamers, Kusumi-no-Okami, a slender figure in black and silver armor, stands with her hands over her visor, branching red horns rising from her head, a vast red cape spread around her.
+^You want me to throw away => Seen from below and behind the party, her red cape pools across the floor in great folds, a pale blue mask-like shape drifting among the ropes beside her.
+^Ugh... Ahhhhh => Seen whole, she clutches her head with both hands, the thick ropes hung with paper streamers stretched out from behind her like a web.
+^Why don't you get it...! The truth => Seen over her shoulder, she looks down at the party across a glowing walkway of woven stone.
+^You're all hypocrites => Close: her face hidden behind her hands, branching red horns rising, the ropes stretching away behind her.
+^It's working... You can do it => She bows forward, one hand over her visor, the pale blue mask-like shape drifting among the ropes above her.

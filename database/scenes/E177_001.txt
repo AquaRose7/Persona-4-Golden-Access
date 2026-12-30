@@ -1,0 +1,17 @@
+# E177_001 (0:23): the castle's hall, April 18; a girl in a pink gown with a tiara sings in a spotlight and is not who she seems.
+^Yukiko...? => The castle's hall again, its red leopard-spotted carpet and checkered floor unchanged. {player}, Yosuke, Chie and Teddie stand in a row, facing the far end.
+^Yukiko...? => Far off, a girl in a pink ball gown stands in a pale beam of light, blue flame flickering round her feet.
+^Yukiko...? => She wears a thin gold tiara and a white off-shoulder wrap with a red rose, and holds a microphone in a pink-gloved hand.
+^Are you all right => Yosuke stares at the girl, eyes wide, mouth open in alarm.
+^what's wrong => Chie frowns at the girl, yellow-framed glasses on her nose, her lips parted.
+^Ahahahahahaha => A burst of exclamation and question marks flies up over Yosuke and Chie as the girl throws back her head, laughing.
+^Special guests => Close on her face: long straight black hair with blunt bangs, glowing yellow eyes, a wide, mocking smile.
+0:10.5 Rainbow letters under a gold crown flash up: Princess Yukiko's Hunt for her Prince Charming!
+^What the hell => Yosuke stares at the girl, stunned, hands low at his sides.
+^You're not Yukiko => Chie stares at the girl, wide-eyed, her jaw set.
+^What's with these voices => Yosuke looks around uneasily, his shoulders tense.
+^Shadows are getting agitated => Teddie's big white face fills the screen, black eyes round, brows drawn.
+@Hey, wait => The girl in the gown is gone. Only the four friends stand in the empty hall.
+^I think it was => Teddie's big round face turns toward Chie, his mouth set in a worried line.
+^Not again => Yosuke scowls, glaring at the empty carpet.
+

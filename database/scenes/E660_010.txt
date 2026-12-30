@@ -1,0 +1,10 @@
+# E660_010 (0:19): the Velvet Room; Margaret, alone, welcomes {player} and a bond with her begins.
+0:00.3 The Velvet Room glows blue again, seen from the bar end. Margaret sits alone on the far sofa.
+^Oh... => Margaret's portrait fills the right side, one hand lifted, fingers curled, her golden eyes level and calm.
+^Welcome to the Velvet Room => Margaret's portrait looks out, composed, her hand still raised beside her face.
+@I feel that is what I am called to do => Her portrait fades; Margaret sits upright and still on the far sofa.
+@You feel a faint bond forming => The screen floods pale and white for a moment.
+0:12.9 Margaret sits upright on the far sofa, quite still.
+^I've decided => Margaret's portrait returns, her head tilted, eyes steady.
+^Margaret is smiling => Margaret sits straight on the far sofa, and her face holds a gentle smile.
+0:18.2 The screen fades to black.

@@ -46,7 +46,7 @@ internal static unsafe class GameText
                 string note = expect == GameLanguage.ActiveTable
                     ? "matches the mod's glyph table"
                     : v == 0 ? "(startup default — will re-read)"
-                    : $"⚠ MISMATCH — mod decodes with {GameLanguage.ActiveTable}, the game runs {expect} (set F1 → Readers → Game text language)";
+                    : $"⚠ MISMATCH — mod decodes with {GameLanguage.ActiveTable}, the game runs {expect} (the mod follows the game's language in Steam: restart the game after changing it)";   // lang: id
                 Log($"[Language] game language id = {v} ({LanguageName(v)}); {note}");
             }
             return v;
@@ -100,6 +100,18 @@ internal static unsafe class GameText
         _ => new(0x15E439070, 0x1D),
     };
 
+    /// <summary>Arcana names — FUN_1400D5A2x (battle/MSG.TBL's first section, 1-based: 1 Fool … 21 Judgement, 22 Aeon, 23 ???,
+    /// 24 World, 25 Jester, 26 Hunger, 27 Aeon, 28 Outsider; the game shows 25 as 26 under story flag bitmap +0x100 bit 0x200000).
+    /// Stride 0x15 in every language (read live 12-26: the English cell holds "Fool" at 1).</summary>
+    private static NameTable ArcanaTable(int lang) => lang switch
+    {
+        0 => new(0x15E4390C0, 0x15),
+        1 => new(0x15E4390D0, 0x15),
+        2 or 3 or 4 => new(0x15E439098, 0x15),
+        _ => new(0x15E439090, 0x15),
+    };
+
+    internal static string ArcanaName(int id) => ReadEntry(ArcanaTable(LanguageId), id, 0x20);
     internal static string SkillName(int id) => ReadEntry(SkillTable(LanguageId), id, 0x800);
     internal static string PersonaName(int id) => ReadEntry(PersonaTable(LanguageId), id, 0x400);
     internal static string EnemyName(int id) => ReadEntry(EnemyTable(LanguageId), id, 0x800);
@@ -141,7 +153,27 @@ internal static unsafe class GameText
         return DecodeMsg(buf, total);
     }
 
-    internal static string DecodeMsg(byte[] b, int len)
+    internal static string DecodeMsg(byte[] b, int len) => DecodeMsg(b, len, null);
+
+    /// <summary>A text of the game's <c>event/cmm.bin</c> tables (cmmName / cmmMemberName): Shift-JIS in the Japanese game (its BASE
+    /// copy, 2026-12-29: 自称特別捜査隊 = 8EA98FCC…), the glyph table in every other language.</summary>
+    internal static string DecodeCmm(byte[] b)
+    {
+        if (LanguageId != 0) return DecodeMsg(b, b.Length);
+        if (!_sjisTried)
+        {
+            _sjisTried = true;
+            try { Encoding.RegisterProvider(CodePagesEncodingProvider.Instance); _sjis = Encoding.GetEncoding(932); }
+            catch (Exception e) { Log($"[GameText] Shift-JIS codepage unavailable: {e.Message}"); }
+        }
+        if (_sjis == null) return "";
+        int n = Array.IndexOf(b, (byte)0);
+        return _sjis.GetString(b, 0, n < 0 ? b.Length : n);
+    }
+
+    /// <summary>As <see cref="DecodeMsg(byte[], int)"/>, filling the message's VARIABLES (the function token F2 44 nn: variable
+    /// nn) with <paramref name="vars"/> — Shuffle Time's card help, "The equipped Persona's [stat] increases by [amount]".</summary>
+    internal static string DecodeMsg(byte[] b, int len, Func<int, string>? vars)
     {
         var sb = new StringBuilder(Math.Min(len, 256));
         var enc = AtlusEncoding.P4;
@@ -154,6 +186,7 @@ internal static unsafe class GameText
             if (c == 0) { if (started) break; i++; continue; }
             if (c >= 0xF0)
             {
+                if (vars != null && c == 0xF2 && i + 2 < len && b[i + 1] == 0x44) { sb.Append(vars(b[i + 2])); started = true; }
                 int args = ((c & 0x0F) - 1) * 2;
                 i += 2 + Math.Max(0, args);
                 continue;
@@ -186,7 +219,10 @@ internal static unsafe class GameText
     /// @0x140918E48). Lets MessageBubble recognise its own echo in any language.
     /// </summary>
     private const long BattleCommandTablesVA = 0x14090B310L;
-    internal const int BattleCommandCount = 12;
+    // 17 per language (read live 12-26: … 12 Stand By, 13 Escape, 14 All-Out Attack, 15 Help Recover, 16 Wake-Up Hit; the 18th is the
+    // next language's) — until 12-26 only 12 were read, so the All-Out's bubble was taken for a skill ("Haru used All-Out Attack.")
+    internal const int BattleCommandCount = 17;
+    internal const int CmdAllOut = 14, CmdHelpRecover = 15, CmdWakeUpHit = 16;
     internal const int BattleCommandChangePersonas = 4;
 
     private static int _cmdLang = int.MinValue;
@@ -210,6 +246,50 @@ internal static unsafe class GameText
         _cmdNames = names; _cmdLang = lang;
         Log($"[Language] battle command names: {string.Join(" / ", names)}");
         return names;
+    }
+
+    /// <summary>THE TACTICS NAMES (2026-12-29, Haru: "the commands are showing in the language of the game"): the game's own per-language
+    /// table right after the command names, <c>*(0x14090B380 + lang*8)</c> → char*[5]: 0 Act Freely · 1 Full Assault · 2 Conserve SP ·
+    /// 3 Heal/Support · 4 Direct Commands (FR "Action libre", DE "Frei handeln", IT "Azione libera", ES "Actuar libremente"; read live and
+    /// from the exe 12-29 — the exe's English table 0x140A42798 is entry 1). Null when unreadable.</summary>
+    private const long TacticTablesVA = 0x14090B380L;
+    internal const int TacticCount = 5;
+    private static int _tacLang = int.MinValue;
+    private static string[]? _tacNames;
+
+    internal static string? TacticName(int index)
+    {
+        if (index < 0 || index >= TacticCount) return null;
+        int lang = LanguageId;
+        if (lang < 0) return null;
+        var names = _tacNames;
+        if (names == null || lang != _tacLang)
+        {
+            nint tbl;
+            if (!TryReadRaw((nint)(TacticTablesVA + lang * 8), &tbl, 8) || tbl == 0) return null;
+            names = new string[TacticCount];
+            for (int i = 0; i < TacticCount; i++)
+            {
+                nint p;
+                names[i] = TryReadRaw(tbl + i * 8, &p, 8) && p != 0 ? ReadAtlusStringRpm(p, 48).Trim() : "";
+            }
+            _tacNames = names; _tacLang = lang;
+            Log($"[Language] tactics names: {string.Join(" / ", names)}");
+        }
+        return names[index].Length > 0 ? names[index] : null;
+    }
+
+    /// <summary>THE COMMAND MENU'S DESCRIPTIONS (the battle rebuild, 2026-12-26): the line the game draws under the menu ("Escape:
+    /// Search for an escape route."), from its own per-language table `*(0x14090B440 + lang*8)` — 9 strings in the command order
+    /// (Analyze, Tactics, Guard, Attack, Skill, Persona, Item, Escape, Persona view); null when unreadable.</summary>
+    internal static string? BattleCommandDescription(int index)
+    {
+        int lang = LanguageId;
+        if (lang < 0 || index < 0 || index >= 9) return null;
+        nint tbl, p;
+        if (!TryReadRaw((nint)(0x14090B440L + lang * 8), &tbl, 8) || tbl == 0 || !TryReadRaw(tbl + index * 8, &p, 8) || p == 0) return null;
+        string s = ReadAtlusStringRpm(p, 160).Trim();
+        return s.Length > 0 ? s : null;
     }
 
     // ── Field CHECK-prompt labels (2026-09-29) ────────────────────────────────
@@ -238,6 +318,81 @@ internal static unsafe class GameText
                 && TryReadRaw(tbl + id * 8, &p, 8) && p != 0)
                 s = NormalizeFullwidth(ReadAtlusStringRpm(p, 64)).Trim();
             _lblCache[id] = s;
+            return s.Length > 0 ? s : null;
+        }
+    }
+
+    // ── The game's character names (2026-12-25, Haru: the dungeon floors' people by the game's own names) ──
+    // Two static per-language pointer tables, read from the exe 2026-12-25 for all nine languages:
+    //   PARTY (short) 0x14090CA10[lang][id]: 1 the protagonist's default, 2 Yosuke … 8 Teddie (9 entries; the party's own names);
+    //   CHARACTER 0x14090C900[lang][id]: 1 "Yu Narukami", 2 "Yosuke Hanamura" … 8 "Teddie", 0x10 "Dojima", 0x11 "Sayoko",
+    //     0x12 the Fox ("Fox" / "Renard" / "Fuchs" / "Volpe"), 0x13 Kou … (the Social Link people).
+    private const long PartyNameTablesVA = 0x14090CA10L, CharacterNameTablesVA = 0x14090C900L;
+    internal const int FoxCharacter = 0x12;
+    private static readonly Dictionary<(long, int, int), string> _nameCache = new();
+
+    /// <summary>An EMPTY SLOT of a game table, not a real name or text (12-30, the leftovers' English checks): the tables' own markers —
+    /// "blank" / "BLANK" (English, Italian, Spanish), "VIDE" (French), "LEER" (German), as the TV title table writes them in each language —
+    /// "None", "????", or an internal code ("item_3C6", "weapon_004"). The checks used the English markers only.</summary>
+    internal static bool IsPlaceholder(string? s)
+    {
+        if (string.IsNullOrWhiteSpace(s)) return true;
+        string t = s.Trim();
+        if (t == "????") return true;   // lang: id
+        foreach (string w in PlaceholderWords) if (t.Equals(w, StringComparison.OrdinalIgnoreCase)) return true;   // lang: id
+        foreach (string p in PlaceholderCodes) if (t.StartsWith(p, StringComparison.OrdinalIgnoreCase)) return true;   // lang: id
+        return false;
+    }
+    private static readonly string[] PlaceholderWords = { "blank", "none", "vide", "leer" };
+    private static readonly string[] PlaceholderCodes = { "item_", "weapon_", "armor_", "accessory_" };
+
+    /// <summary>A TV Listings title in the game's language (12-30): the exe's per-language table *(0x140911210 + lang*8) of 0x40-byte
+    /// records — the Daily Personamations episodes by their id (1 "Welcome to the Velvet Room" … 43 "The New Opening"; Native/TvPlayers),
+    /// the Music King songs after them. Null when unreadable or empty.</summary>
+    internal static string? TvTitle(int id)
+    {
+        int lang = LanguageId;
+        if (lang < 0 || lang > 8 || id < 0 || id >= 256) return null;
+        nint tbl;
+        if (!TryReadRaw((nint)(0x140911210L + lang * 8), &tbl, 8) || tbl == 0) return null;
+        string s = NormalizeFullwidth(ReadAtlusStringRpm(tbl + id * 0x40, 0x40)).Trim();
+        return s.Length > 0 ? s : null;
+    }
+
+    /// <summary>A party member's own short name (2 Yosuke … 8 Teddie) in the game's language, or null.</summary>
+    internal static string? PartyName(int id) => id is >= 1 and <= 8 ? NameFrom(PartyNameTablesVA, id) : null;
+
+    /// <summary>A character's name from the game's character table (the Fox = <see cref="FoxCharacter"/>), or null.</summary>
+    internal static string? CharacterName(int id) => id is >= 1 and <= 0x40 ? NameFrom(CharacterNameTablesVA, id) : null;
+
+    // ── The game's dungeon FLOOR names (2026-12-29, Haru: "for the feeld areas … we also want to read as the game") ──
+    // One table per language, *(0x140910910 + lang*8) → string pointers indexed by the REAL floor id (the banner's own words: 5 "Yukiko's
+    // Castle, Gate", 6 "Yukiko's Castle 1F", 70 "Void Quest Endgame", 120 "Desolate Bedroom", 161 "Memories of Parting" …; French
+    // "Château de Yukiko N1", German "Yukikos Burg, E1"). Read from the exe for all nine languages 2026-12-29. 180 ids a language (the
+    // next table follows); an unused id holds its own number ("058") — no name.
+    private const long FloorNameTablesVA = 0x140910910L;
+
+    /// <summary>The game's own name of dungeon floor <paramref name="id"/> in its language, or null.</summary>
+    internal static string? FloorName(int id)
+    {
+        if (id <= 0 || id >= 180) return null;
+        string? s = NameFrom(FloorNameTablesVA, id);
+        return s == null || s.All(char.IsDigit) ? null : s;
+    }
+
+    private static string? NameFrom(long tables, int id)
+    {
+        int lang = LanguageId;
+        if (lang < 0 || lang > 8) return null;
+        lock (_nameCache)
+        {
+            if (_nameCache.TryGetValue((tables, lang, id), out var hit)) return hit.Length > 0 ? hit : null;
+            string s = "";
+            nint tbl, p;
+            if (TryReadRaw((nint)(tables + lang * 8), &tbl, 8) && tbl != 0 && TryReadRaw(tbl + id * 8, &p, 8) && p != 0)
+                s = NormalizeFullwidth(ReadAtlusStringRpm(p, 64)).Trim();
+            if (s.StartsWith("0x", StringComparison.Ordinal)) s = "";   // the tables' empty slots read "0x00C" … ; lang: id
+            _nameCache[(tables, lang, id)] = s;
             return s.Length > 0 ? s : null;
         }
     }

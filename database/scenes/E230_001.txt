@@ -1,0 +1,15 @@
+# E230_001 (0:14): the school camp, 17 June at night; Chie and Yukiko cannot sleep beside a snoring Hanako.
+^Meanwhile => A second dome tent, dark as the first, with the same dark blue patterned groundsheet and flat gray-green sleeping mats.
+^Meanwhile => The same kind of small lantern glows yellow against the back wall, beside a tan rucksack, a silver thermos and a dark pillow.
+^Zzz-Zzzz => Hanako lies flat on her back at the left, arms at her sides, bare feet toward the lantern, fast asleep.
+0:02.0 Chie stands, hands on hips. Yukiko kneels at the right.
+^Now I get why => A gray scribble cloud swirls above Chie's head as she sighs.
+^I can't sleep => Yukiko lowers her head, eyes closed.
+^I'm hungry => A blue sweat drop slides beside Chie.
+^It might've knocked => Yukiko bows her head and her black hair falls forward.
+^Zzzzz-Ghraaww => Small gray puffs of breath drift up from Hanako.
+^Uuuugh => Chie clamps both hands to her head, elbows high, bending back.
+^That does it => Chie drops her hands and faces Yukiko.
+^Do you think she'd stop => Yukiko smiles faintly, her head tilted.
+@N-Nonononono => A gray scribble cloud swirls over Chie as she stands stiff.
+^Wh-Who's there => Chie's face turns grim and she stares ahead.

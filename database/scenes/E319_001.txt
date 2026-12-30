@@ -1,0 +1,7 @@
+# E319_001 (0:06): Class 2-2, October 20 after school; the midterms are over and Yosuke goes home.
+^finally over => Class 2-2 again, quiet after the exam, sheets of paper scattered over the desks.
+^finally over => Yosuke stands at his desk with his mouth wide in a yawn; {player} sits at his desk, Chie and Yukiko close beside him.
+^about question 8 => Chie leans toward Yukiko, eyes wide and earnest.
+^completely absorbed => Chie and Yukiko bend over an exam paper together.
+^all-nighter => Yosuke slumps, eyes half shut, and waves one hand.
+@See ya later => Yosuke walks off along the aisle between the desks toward the door.

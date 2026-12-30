@@ -1,0 +1,21 @@
+# E445_500 (0:47): 2 January early morning, a snowy lane before a house gate; Nanako, Dojima and {player} build a snowman.
+0:00.3 A snowy lane runs past a house under a pale gray sky; fine snowflakes drift down.
+0:03.0 Snow lies thick on the ground and heaps against a low wall of gray blocks with a pierced pattern; a red mailbox is set into it.
+0:05.5 Beside the wall stands a dark wooden lattice gate, and a silver scooter is parked in the snow.
+^Look at all the snow => Nanako stands in the drift in a white coat with pink trim, dark tights and pink shoes, her pigtails behind her.
+^Look at all the snow => Beyond her, dark-tiled roofs wear caps of snow, and a few wires cross the sky.
+^Looks like we got => Dojima walks in with his jacket slung over one shoulder, and {player} stops beside him, hands in his pockets.
+^want to make a snowman => Nanako smiles with her eyes shut.
+@help you make one => Dojima presses a hand to his lower back.
+^don't get too worked up => Dojima holds out a hand toward Nanako, warning her.
+0:20.5 Nanako rolls a small snowball while {player} pushes a big one; Dojima watches, arms at his sides.
+^How did you get it so big => Nanako turns to him, her eyes wide.
+^think you two have done enough => Dojima raises a hand, stepping forward.
+0:31.2 The finished snowman stands by the wall, two stacked balls.
+^It still needs a face => Dojima lifts a hand to his shoulder, grinning.
+0:35.3 The snowman has a face now: round eyes, a smile and a mitten on a stick.
+^It's a Teddieman => Nanako smiles with her eyes shut, small yellow sparks glinting beside her.
+^If we don't go in soon => Dojima raises a hand beside his head and talks down at her.
+0:46.0 Black closes in a shrinking circle round Nanako, the snowman, Dojima and {player}.
+^Huh? Me? I'm fine => An orange question mark pops up over Nanako's head.
+^I know it's odd for me to ask you => Dojima stretches a hand out toward Nanako.

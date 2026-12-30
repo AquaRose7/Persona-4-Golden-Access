@@ -1,0 +1,22 @@
+# E176_001 (0:40): Class 2-2, April 18 early morning; Chie thanks the two boys and a bond forms.
+0:00.4 Class 2-2 in bright morning sun; light pours through the tall windows onto the desks. Yosuke stands by {player}'s desk.
+^I wonder how Chie's doing => Yosuke glances toward the front door, hands in his pockets, a worried frown on his face.
+0:04.0 Chie walks in at the front, jacket zipped to the chin, and comes down the aisle.
+0:07.5 She stops before the two boys, hands on her hips, a sheepish smile on her face.
+@Oh, mornin => Chie gives a small wave, smiling.
+^Thanks for everything yesterday => Chie rubs the back of her head and looks at the floor, cheeks faintly red.
+^Don't sweat it => Yosuke waves a hand loosely with a friendly grin.
+^Soooo => Chie leans toward Yosuke, eyes wide with curiosity.
+^how should I put this => Yosuke scratches his head and looks away, a drop of sweat at his temple.
+@could that be because => Yosuke points at {player} with a teasing grin.
+0:21.2 Yosuke waves both hands in front of him, laughing awkwardly.
+^what's most important right now => Chie puts a fist on her hip, jaw set, eyes fierce.
+^I'm dead set on coming => She jabs a finger at the two of them.
+^Oh crap, I still haven't gone => Yosuke clutches his stomach, hopping in place, face scrunched.
+0:26.0 Yosuke hurries off out of sight.
+^Hey, um => Chie turns toward {player}, hands behind her back, her face flushed.
+^There really is something different => She smiles gently and tilts her head.
+0:30.4 The room darkens around her as the bond forms.
+0:32.6 Chie blinks, then smiles shyly, her cheeks pink.
+0:35.4 The desks stand quiet in the morning light as {player} sits.
+^We have to be careful of the fog => Chie clenches a fist, bright-eyed and determined.

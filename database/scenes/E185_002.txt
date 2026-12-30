@@ -1,0 +1,11 @@
+# E185_002 (0:25): the Junes Food Court, 30 April after school; the four talk over grilled steak until Adachi strolls by.
+0:00.3 The Junes Food Court glows in warm orange light, a green menu board with a cartoon rabbit beside the round white tables.
+^talk about great timing => {player}, Chie, Yukiko and Yosuke sit around one table, plates of grilled steak before them; Yosuke winks with a grin.
+^I'll eat it => Yukiko keeps her eyes shut and her mouth set in a stubborn pout.
+^countryside would be a snooze => Adachi strolls up to the edge of the tables, looking around with a relaxed smile.
+0:06.0 Adachi wanders along the food stalls, reading the menu boards with a pleased smile, while the four eat on.
+^Isn't he that detective => A question mark pops up beside Chie as she looks back over her shoulder at him.
+0:12.4 Adachi crosses the tiles toward their table, a suited figure among the chairs.
+^were you listening to all that => Adachi's eyes go wide and his smile drops; his brows pinch in alarm.
+0:20.0 Adachi hurries off between the tables, his back turned, and shrinks to a small figure.
+^Could you shut up about the steak => A blue drop of sweat slides beside Yosuke's face as he scowls at Chie.

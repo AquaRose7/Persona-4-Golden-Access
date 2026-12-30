@@ -1,0 +1,5 @@
+# E871_005 (0:10): the ground-floor corridor at the bulletin board on test-result day; E871_005's rank.
+0:01.0 The ground-floor corridor at the bulletin board. Students in black uniforms crowd under the notice board by the dark stairs.
+0:04.5 {player} and Yosuke walk up behind the crowd and stop at its back.
+0:06.5 Both stand with their backs turned, looking up at the lists pinned to the board.
+^Don't feel bad => Yosuke squeezes his eyes shut and bares his teeth in a pained wince.

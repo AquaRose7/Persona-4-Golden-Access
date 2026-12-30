@@ -1,0 +1,14 @@
+# E406_001 (0:32): Nanako's hospital room, 6 December after school; Teddie hears Nanako's voice and his Persona changes.
+0:00.3 Nanako's hospital room again: the green-railed bed, the monitor, the drip stand. Teddie stands at the bed's right side, looking down at Nanako.
+^Teddie...? => In the bed, Nanako opens her eyes slightly and speaks.
+^N-Nana-chan => Teddie starts, eyes wide and mouth open.
+@Hold on, I'll get the doctor => Teddie hurries out of the room, and the screen fades to black.
+^It seems she's asleep again => The doctor stands at Nanako's bedside, looking down at her; Teddie waits across the bed.
+0:12.9 The doctor turns and walks out of the room, passing close by. Teddie stays beside the bed.
+0:17.0 Teddie stands at the bedside, looking down at Nanako asleep under the white sheet.
+0:19.6 Blue flames rise in a starry dark sky; a ghostly round figure hangs in them.
+^Teddie's strong will => Teddie's Persona, a round red robot with a long blue cape, lifts a white missile high above its head.
+0:24.0 A flash of white fills the whole screen.
+^Teddie's Persona has been reborn => A new figure floats in the starry dark: round, red above and white below, a big blue disc for a face, crests of yellow spikes on its round shoulders, a long red cape streaming.
+0:26.6 The hospital room again; Teddie stands beside the bed, Nanako asleep in it.
+@Hang in there, Nana-chan => The screen fades to black.

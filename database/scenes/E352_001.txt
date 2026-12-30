@@ -1,0 +1,8 @@
+# E352_001 (0:09): the Junes food court, November 6; the friends pledge to rescue Nanako.
+0:00.2 The Junes Food Court again; the friends gather at a table.
+^Nanako-chan's on => {player}, Yosuke, Chie, Yukiko, Rise, Naoto, Kanji and Teddie stand close together by a round white table, all of them grave.
+^Definitely => Teddie wears no smile, his blue eyes steady.
+^Yeah... This is it => Kanji's brows slant down in a fierce scowl.
+^I made a promise => Teddie's brows lift, his eyes earnest.
+^We do this the same way => Yosuke's face is calm and set.
+^so let's save her => Yosuke winks, a confident grin on his face.

@@ -1,0 +1,8 @@
+# E203 — the bathhouse's Shadow fight (encounter 515: the Shadow and his two companions). Written 2026-12-27 from the real fight
+# (slot 12, test line "battle 515"), a picture at each line; HP lines by tools/boss/boss_hp.py. Words as the looks (boss_looks
+# em103, em110). Its script's three other lines (MSG_KINDAN, MSG_FUNNU, MSG_NO_ANIKI) are never called in this version.
+start => A dim hall of steel scaffolding hung with red banners, stacks of wooden crates along the edges, a red carpet patterned with pink flowers under the party, and a great dark banner painted with big brush characters at the back.
+^I am a shadow => Close: Shadow Kanji, a huge, muscular figure split down the middle, one half black and the other white, wound about with thorny green vines, a great mound of red and pink roses in place of its head with a small, pale young man sitting bare among them. It swings two great golden rings with an arrow jutting from each, like the sign for male, and a ring of red rose petals whirls behind it.
+^I'm just being true to myself => Seen whole, the giant stands at the head of the carpet, and at either side crouch Nice Guy and Tough Guy, huge, bald, mustached men split black and white like him, in white loincloths.
+^Are these... Kanji-kun's => Seen from above, the small young man among the roses hugs his bare chest, his cheeks flushed.
+^I've already made my decision => Seen from below, the giant lifts both golden rings high, the young man among the roses frowning down.

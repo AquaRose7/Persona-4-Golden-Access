@@ -1,0 +1,9 @@
+# E405_001 (0:17): inside the TV, the studio entrance, 6 December after school; Rise searches for Adachi.
+0:00.5 The yellow-hazed studio stage again: checkered floor, steel scaffolds, pale gold circle. {player} and his friends stand in a half-circle, backs turned.
+^Give me a sec => Rise walks out alone to the middle of the pale gold circle, the friends watching her back.
+0:06.0 Blue light swirls round Rise as her tall white Persona appears behind her.
+^Yosuke: Does this mean => Yosuke turns his head toward Rise, glasses catching the glow.
+^Our glasses work => Yukiko lowers her eyes, her face still.
+^So he did come => Naoto speaks with a level gaze under the blue cap.
+^And I know Adachi is here => Seen from behind the group, Rise stands alone in the circle, the glow gone.
+@Gee, Ted => Black closes in a shrinking circle.

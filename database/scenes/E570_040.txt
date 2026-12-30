@@ -1,0 +1,8 @@
+# E570_040 (0:33): Inaba Municipal Hospital's hallway; the old lady in black returns, then Sayoko sends {player} to a room.
+^Inaba Municipal Hospital, hallway => The hospital hallway again. {player} stands at a tall window, wiping the glass.
+0:03.4 {player} walks along the windows. Far down the hall, a small dark figure stands.
+0:08.5 The old woman shuffles slowly up the hall on her cane toward {player}.
+^Good evening => The old woman stops a few steps from {player}, her cane planted before her.
+0:17.0 The old woman comes up the hall, cane tapping, passes close by {player} and walks on out of sight.
+0:25.0 Far down the hall, Sayoko appears, a clipboard against her chest.
+@Talk about timing => Sayoko walks up the hall toward {player}.

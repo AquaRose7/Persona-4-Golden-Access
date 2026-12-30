@@ -1,0 +1,5 @@
+# E884_500 (0:07): the hospital; {player} meets Sayoko, the New Year.
+0:01.2 The hospital corridor by the nurses' counter.
+0:02.4 Sayoko comes to {player} from the counter's far end, a notepad in her hands.
+^Oh, what's the matter => Sayoko stops before {player}, her head tilted.
+^Just kidding => Sayoko smiles, her eyes half-lidded.

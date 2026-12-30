@@ -1,0 +1,5 @@
+# E283_001 (0:20): {player}'s room, 12 August at midnight; he waits before the old TV.
+0:03.0 {player} stands barefoot on the checkered carpet, then walks toward the curtained window.
+0:08.8 He turns from the window and crosses the room, past the low table.
+0:12.4 {player} stops before the old TV and stares at it; its screen holds only a dull gray-green glow.
+0:15.4 Nobody appears on the screen.

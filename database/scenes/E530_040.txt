@@ -1,0 +1,16 @@
+# E530_040 (0:45): the shopping street, south, in front of the tofu shop, any day; Rise's rank 4 scene, her old manager waits at her door.
+0:04.0 Rise and {player} walk side by side along the street.
+^There is a suspicious man => A man stands at the tofu shop door: slim, short brown hair, round glasses, a plain dark suit over a white shirt, his hands at his sides.
+@Rise looks troubled => The man turns to face them as Rise walks up toward him.
+@Rise looks relieved => The man turns to face them. Rise stays pressed against {player}'s side, half behind him, her hand at his sleeve.
+@Inoue-san, is that you => Inoue stands stiffly in front of the shop, looking at Rise.
+0:22.3 Rise seizes {player}'s arm and presses herself against his side.
+^I understand. I'll go home => Inoue bows his head.
+0:28.5 Inoue turns and walks away down the street, head lowered.
+0:31.5 Rise lets go of {player}'s arm and steps back.
+^S-Senpai, umm => Rise fidgets, her eyes lowered.
+^Th-This isn't good => Her cheeks flush red.
+0:39.5 Rise turns away and walks toward the tofu shop.
+0:42.0 Rise reaches the shop door; {player} stands in the street, watching her.
+^He's just too shy to admit it => Rise stays close at {player}'s side, her cheeks flushing pink, a strained smile on her lips.
+^And why wouldn't he be => Rise squeezes her eyes shut, her cheeks red.

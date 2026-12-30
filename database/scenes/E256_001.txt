@@ -1,0 +1,4 @@
+# E256_001 (0:20): {player}'s room at midnight, July 9; the Midnight Channel shows nobody.
+0:03.4 {player} turns and walks to the curtained window, one hand reaching for the curtain.
+0:08.9 He walks back across the dim room, the checkered carpet dark under his bare feet.
+0:13.0 He stops before the old TV; its screen glows a dull gray-green, and nobody appears on it.

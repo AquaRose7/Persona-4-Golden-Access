@@ -1,0 +1,3 @@
+# E810_001 (0:03): {player}'s room, any day; he remembers a promise to meet someone and sets out.
+0:00.3 {player} stands in his room, facing the shelf.
+@It's time to go => The screen fades to black.

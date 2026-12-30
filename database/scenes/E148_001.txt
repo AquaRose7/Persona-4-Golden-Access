@@ -1,0 +1,21 @@
+# E148_001 (0:40): inside the TV, April 15 after school; Yosuke faces his double and wakes his Persona.
+0:00.3 In the dim blue liquor store, Yosuke lies on his back on the flowered carpet, one arm flung out.
+^are you okay => Teddie and {player} stand nearby, Teddie leaning forward in worry.
+@Y-Yeah => Yosuke pushes himself upright, wincing, and stares across the floor.
+0:05.0 The other Yosuke stands motionless with his back turned.
+^not me => Yosuke stares at his double, mouth open, eyes wide, backing a half step away.
+@reluctant to accept => Yosuke looks at the floor and clenches his fists.
+0:07.6 {player} steps forward and stops beside Yosuke.
+@Dammit => Yosuke grimaces and lowers his head, jaw tight.
+0:11.6 Yosuke walks slowly toward his double.
+0:14.0 The two stand face to face before a red banner and a blue banner.
+0:18.4 Blue light gathers around Yosuke, and the other Yosuke fades away.
+0:20.8 A tall, slender white figure hangs in the air above him, blue sparks swirling.
+0:23.4 It wears camouflage boots and star-shaped blades, with a long magenta scarf trailing behind.
+0:27.2 Yosuke walks to the counter heaped with sake bottles and leans on it.
+0:29.4 He crouches there, his head pressed down against his arms.
+^wasn't lying => Yosuke's head stays bowed; {player} and Teddie wait close by.
+@embarrassing => Yosuke straightens and rubs the back of his neck, with a small, shaky grin.
+0:33.2 Yosuke turns to {player} and holds out his hand; {player} grips it, and they shake firmly.
+^Sometimes the fog clears => Teddie nods slowly, his big eyes half-lidded.
+@Let's go back => The screen fades to black.

@@ -1,0 +1,18 @@
+# E580_050 (0:19): the hill overlooking town, any day after school; Kanji's rank 5 scene, he gives the quiet boy bunny dolls he sewed.
+0:00.3 The hill overlooking town: a wooden picnic table with log benches under an open timber frame, trees all round.
+^Here's the stuff => Kanji stands under the timber frame facing the boy, who waits with his back half turned; {player} stands at their side.
+^No complaining => Kanji hunches his shoulders, eyes darting away from the boy.
+0:02.4 Kanji holds a bundle out to the boy, stiff and awkward.
+^Whoa!! => The boy takes the doll in both hands and lifts it close to his face.
+^But I want one too => The boy turns up to Kanji, the doll in his hands.
+^Well, I got one for you => Kanji pulls a second doll out and holds it toward the boy, looking aside.
+^For me!? Thanks => The boy hugs the new doll to his chest.
+^Er... => Kanji stiffens and glances aside, lost for words.
+^I-I made it => Kanji lowers his head, red-faced, voice small.
+^Y'got a problem => Kanji glares down at the boy, tense.
+^You're so cool => The boy beams up at Kanji, both dolls pressed to him.
+^You promised => The boy backs away, waving a doll over his head.
+^I'm not that old => Kanji stands alone, scowling after the boy, then his scowl crumbles into a grin.
+^It ain't a bad feeling => Kanji smiles faintly with his eyes lowered, small marks of embarrassment flicking by his head.
+^This is a great place => Kanji looks out over the trees, his face open and calm.
+^Gaaaaaaah => Kanji's eyes go wide and his face stiffens in shock.

@@ -1,0 +1,9 @@
+# E457_501 (0:11): the Velvet Room, near the story's end; Marie says goodbye.
+0:01.0 The Velvet Room, glowing blue. Marie stands alone by the little round table.
+^I'm sorry to call you => Marie's head bows; her hands twist before her.
+^I came... to say goodbye => Marie lifts her eyes, a faint, sad smile on her lips.
+^Don't worry. The fog => Marie's gaze lowers as she speaks.
+^Listen to me => Marie looks straight at {player}, her face grave.
+^Until it's all done => Marie's eyes narrow, her voice firm.
+0:07.6 Marie turns her back on {player}, facing the bar.
+0:10.0 The screen fades to black.

@@ -1,0 +1,30 @@
+# E458_504 (1:49): Class 2-2, 14 February after school; the friends, Rise's chocolates, the girls who want to see {player} later.
+0:00.2 Class 2-2 again, in low golden light.
+^After school => Tall windows throw that light across the wooden desks.
+^More male students => A few boys in black uniforms stand in a knot near the blackboard, glancing around.
+0:06.4 The boys drift off toward the door.
+^Most of the girls => {player} sits at a desk in the middle of the room, Kanji standing behind, Yosuke at its right with arms crossed.
+^Hey... Man, all these guys => Kanji scowls over his shoulder, jaw set.
+^Right, Chie-san => Chie and Yukiko sit at the desks on the left, big shopping bags beside them.
+0:18.8 Rise walks over with a pink bag.
+^Here you go => The bag is pink and printed with white hearts.
+@Rise hands out chocolate => Rise stands among the friends, smiling, the pink bag in her hand.
+^Wow... Her ability => Rise walks off between the desks toward the back door, pigtails swinging.
+0:32.5 Naoto stops in the back doorway and stands there, hands at sides.
+!2387 0:38.8 Naoto crosses the room toward the friends.
+!2387 0:40.5 Naoto turns and leaves.
+^She never breaks a sweat => Blue sweat drops bead above the friends' heads.
+^Uh, well, Kanji => Yosuke turns to Kanji with a stiff grin.
+^Attention, everyone => Yukiko faces the group, back straight, her look stern.
+@Good luck, Chie => Yukiko turns and walks off to the left past Chie's desk.
+^I-I'm going to go make sure => Chie gets to her feet.
+@Oh, this has chocolate for everyone => Chie sets a red shopping bag lettered JUNES on {player}'s desk and steps away.
+^Hey, what about him => A question mark pops up over Yosuke, who stands among the desks.
+^So... see you later => Rise's cheeks flush pink as she holds the pink bag against her.
+^Oh, I wanted to talk to Senpai => Naoto stays in the back doorway, far from the friends.
+^If you can't find yours => Yukiko stands tall beside the desks, speaking to the whole room.
+^...Any questions => Yukiko stays on her feet beside the desk where Chie sits.
+^Come on... What are you doing => Yosuke waves an open hand toward {player}.
+@I've got candy for everybody but you => Chie jumps up and runs off between the desks, red bag left behind.
+^Man, it must suck being so popular => Blue sweat drops bead above Yosuke.
+^Things have become somewhat complicated => The screen goes black; the talk goes on over the dark.

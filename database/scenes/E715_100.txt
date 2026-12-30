@@ -1,0 +1,26 @@
+# E715_100 (0:21): the music room after school; the band captain praises Ayane, then she gives {player} a handmade ticket; Social Link rank 10, a variant.
+^Yasogami High music room => The music room. The band plays in rows behind their stands, the band captain conducting, {player} among the players with a trumpet.
+^Ayane's trombone is playing a beautiful harmony => Small yellow flowers float above one of the players.
+^Ayane, you sounded great today => The players have stopped. The band captain faces Ayane among the chairs and stands.
+^Huh? R-Really => Ayane smiles with her eyes shut, her cheeks rosy.
+^Yeah, I got totally lost in your solo => The band captain stands relaxed, facing Ayane.
+^Th-Thank you very much => Ayane keeps smiling, her eyes shut, her cheeks pink.
+^That reminds me. I've been thinking about getting us a manager => The band captain talks on, facing Ayane.
+^Huh? U-Um... Y-You mean => Ayane's smile drops; her brows tilt up and her eyes go wide.
+^Wha...? Er... no => The band captain turns to Ayane, speaking quickly.
+^I like doing those things => Ayane's brows pull together, her mouth open.
+^Uhhh, listen, what I mean is => The band captain stays facing Ayane, still talking.
+^Captain... => Ayane looks up at the band captain, her face soft.
+^Well, uhhh, okay. That's that => The band captain stops and lets out a breath.
+^That's a wrap for today => The band members start to pack up and leave.
+^Wow, that was great news => The room is empty. {player} and Ayane stand among the chairs, Ayane smiling with her eyes shut, her cheeks red.
+^Umm, here... Take this => Ayane keeps her eyes shut, a wobbly smile on her lips.
+^Ayane put something in your hand => Ayane gives {player} something small.
+^D-don't laugh, okay => Ayane smiles with her eyes shut, her cheeks glowing.
+^That... That's proof of my determination => Ayane's eyes open wide, brows drawn together with resolve.
+^I figured it was time to grab ahold of my dream => Ayane smiles with her eyes shut again.
+^I made this for you => Ayane keeps smiling, her cheeks red.
+^I hope I can help you like you helped me => Ayane's eyes open, her brows drawn together, her mouth earnest.
+^I'll always be rooting for you => Ayane smiles with her eyes shut, her cheeks glowing red.
+^Ayane nods firmly => Ayane gives a single firm nod.
+^You passed some special time with Ayane => Black fills the screen.

@@ -1,0 +1,23 @@
+# E268_001 (0:25): Class 2-2, July 11 early morning; a new teacher takes over the class and the students gossip.
+^classroom is bustling => Class 2-2 in the morning, everyone in summer white short sleeves, buzzes with talk; students stand in clusters between the rows of desks.
+^classroom is bustling => Yosuke stands by the tall windows with his arms crossed, looking over the room.
+^stuff about King Moron => A black-haired boy in glasses leans over a desk toward a girl, gesturing with one open hand.
+^It was on TV => The girl with a short dark bob and round glasses answers from her seat, looking up at him.
+0:07.3 At the front, a tall woman with swept-back auburn hair stands arms folded, in a lilac blouse and purple skirt.
+0:11.2 The students hurry back to their desks, the boy in glasses crossing the aisle.
+^Goooood mornin => Close on her face: light brown hair swept to one side, brown eyes, red lips, a thin necklace at the open neck of her blouse. She smiles broadly.
+@Goooood mornin => Ms. Kashiwagi gives a little wave, tilting her head.
+^I'll be taking good care => She presses her hands together at her chest, blinking sweetly.
+^Close your eyes => The students bow their heads; she lowers her own eyelids.
+@Close your eyes => The screen goes black.
+^That should be enough => Ms. Kashiwagi's portrait returns in the dark; the room fades back in, heads lifting.
+^I'll do my best to fill => Gold stars spin above her head as she lifts her chin proudly.
+^must be tough for you => She sways on her heels, hand at her cheek, grinning.
+^That idol in our first-year => She points a finger upward, eyebrows raised.
+^What's so great about an idol => Her smile turns to a sneer; she spreads her arms and glares at the class.
+^What's up with her => A boy and a girl at the back lean together, whispering behind their hands.
+^I bet King Moron => The whispering students at the back keep their heads together as the teacher goes on ranting at the board.
+^Risette was on a striptease => A question mark pops up over a student's head near the window.
+^The rumor about the Midnight Channel => Chie turns in her seat, brows knit in worry.
+^We'd better wrap => Yosuke turns to {player} and Chie, his face serious.
+0:24.2 The screen narrows to a dark circle around a desk and fades to black.

@@ -1,0 +1,30 @@
+# E570_080 (0:27): the empty hospital room; a nurse sends {player} out, then Sayoko rests on the bed.
+^empty hospital room => The empty hospital room again. {player} wipes a bed table.
+^You feel someone watching => {player} stops and looks around.
+0:03.6 {player} walks slowly between the beds and stops by one.
+^Hey you, you can stop => A nurse walks up from the left, short black hair under a small white cap, a navy cardigan over a white dress.
+^Uehara-san... One of the nurses => She looks toward the far bed and lowers her voice.
+^Here, help me => She beckons with one hand, her face worried.
+0:09.2 Sayoko lies on a bed; {player} sits on a chair beside it.
+^She didn't have to do that => Sayoko turns her head on the pillow toward {player}, her eyes tired.
+^They're trying to get rid of me => White burst marks flash over {player}'s head. Sayoko's mouth twists with irritation.
+^I'm lucky they didn't tie me down => Sayoko closes her eyes and breathes out.
+0:13.0 Sayoko stands by the bed, clipboard in hand; {player} stays seated.
+^I'll be going => Sayoko hugs the clipboard to her chest and half turns away.
+^It seems Sayoko is still set => {player} watches her, still seated.
+^Sh-Shut up => White burst marks flash over {player}'s head. Sayoko looks away, flustered.
+^I mean... => Sayoko turns her face toward {player}, eyes sad.
+^Otherwise... I'd never be able => Sayoko's voice drops and her gaze falls.
+^O-Of course he would => White burst marks flash over {player}'s head. Sayoko's eyes widen.
+^Wouldn't he => Sayoko looks down, unsure.
+0:18.6 Sayoko stares at the floor.
+^I was doing it for myself => Sayoko shuts her eyes and shakes her head slowly.
+^I wanted to escape => Sayoko looks up, her eyes wet.
+^Haha... I'm so stupid => Sayoko gives a small, broken laugh.
+^holding back tears => Sayoko presses her lips together and blinks hard.
+^I get it... Yeah => Sayoko wipes at her eye with her hand.
+^tries to smile => Her lips lift in a trembling smile.
+0:23.0 Sayoko stands with her head bowed.
+^I'm going to rest => Sayoko turns her face away from {player}.
+^Don't look at me => She lifts the clipboard in front of her face.
+0:26.0 The screen goes black.

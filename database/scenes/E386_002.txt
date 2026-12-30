@@ -1,0 +1,34 @@
+# E386_002 (0:45): the Velvet Room in a dream, 5 December evening; Teddie sits alone and says goodbye.
+0:01.5 The Velvet Room again, glowing blue, with no Igor, Margaret or Marie.
+0:03.3 Far along the sofa sits a small round figure, blue-topped and red, slumped with its back turned.
+^Teddie is sitting here => The round figure shifts a little on the sofa, its blue-topped head bowed.
+@Where... am I => The bear's eyes go wide.
+0:09.0 Teddie glances round the empty room.
+^Sensei? Why are you here => Teddie looks up, his black eyes wide with surprise.
+^I've been thinking all this time => Teddie's lids droop and his whole face sags, sad and tired.
+^I was just a Shadow in that world => Teddie lowers his gaze, mouth pulled down.
+^You're always so kind => Teddie shuts his eyes in a small, gentle smile.
+^I figured something out => Teddie keeps his half-closed eyes lowered, his small figure unmoving at the table.
+^So he made himself forget => Teddie's heavy-lidded gaze drifts to the side.
+^I really am stupid => Teddie droops his head, brows heavy, eyes shadowed.
+^I'll... probably turn back => Teddie stares ahead with a drawn, resigned look.
+^Tell her... I'm sorry => Teddie's face stays crumpled and sorry, eyes heavy.
+^Huh...? R-Really => Teddie's eyes fly open wide, round and white.
+^Nana-chan's => Teddie shuts his eyes, a smile spreading across his round face.
+^Heehee... My heart feels => Teddie keeps his eyes shut, smiling softly, swaying a little.
+^Aha... => Teddie smiles with his eyes closed.
+^But... I wonder why I met you here => Teddie's smile fades; his lids sink and his brows lower.
+^Yeah. I really don't know either => Teddie looks back at you with a slack, uncertain face.
+^I'm glad that I met you => Teddie closes his eyes in a warm smile.
+^But I have to get going => Teddie's small figure stays on the sofa, his large face sad and still.
+^Goodbye... Sensei => Teddie lowers his head, eyes drooping.
+0:26.0 White glare floods the room; Teddie fades away in it.
+0:28.4 Teddie is gone; Marie, Igor and Margaret are back.
+^It seems the words in your memory => Igor leans forward over his clasped hands, wide white eyes fixed and a broad grin on his face.
+^Shadows--mere fragments => Igor grins, his eyes wide and unblinking.
+^Well, now... It's about time => Igor sits back, still smiling, and glances along the sofa.
+0:32.6 Margaret sits at the right with a hand raised.
+0:35.8 The room stays still, blue light rippling over the empty sofas.
+^You are every inch the guest => Igor leans forward again, eyes narrowed in a pleased grin.
+^We'll be waiting for your next visit => Margaret lifts a hand, gold eyes calm.
+0:42.0 White light floods the room and washes it out.

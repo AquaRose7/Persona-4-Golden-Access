@@ -1,0 +1,18 @@
+# E670_062 (0:28): the school roof; Ai breaks down in tears and tells her past; the rank 6 talk ends close between them.
+0:00.9 The roof. Ai stands at the wire fence; {player} hurries toward her.
+^Don't come any closer => Ai spins toward {player}, her hands raised to ward him off.
+^Guys like pretty girls => Ai stands stiffly at the fence, her fists clenched at her sides.
+^But if I can't be loved => {player} stops short, white sweat drops flying from his head.
+^sniff => Ai bends over, one hand pressed to her face.
+0:07.6 The screen fades to black.
+0:10.0 Ai stands by the stairwell hut's door; {player} sits on a low pipe.
+^I used to be fat and clumsy => Ai keeps her eyes on the ground and her hands at her sides.
+^They used to surround me => Ai lowers her head so her hair hangs over her face.
+^About the time I entered middle school => Ai wrings her hands in front of her.
+^Ahaha => Ai lets out a weak laugh, one hand rising to her face.
+^I guess I'm doomed => Ai droops, her head bowed.
+^Haha, just kidding => Ai gives a small, forced laugh.
+^Sure. Y'know, I'd be fine with that => Ai looks up at {player} and smiles, her cheeks pink.
+^Social Link has reached level => A card with a blue-green figure turns in the air in a burst of yellow shards.
+@I'm going home now => Ai turns away and walks off; the screen fades to black.
+^Why don't you and I just go out => Ai turns to {player} and gives a small smile.

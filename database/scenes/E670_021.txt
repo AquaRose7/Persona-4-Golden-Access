@@ -1,0 +1,7 @@
+# E670_021 (0:10): Okina Station front; Ai and {player} sit on a bench; rank 2.
+^You returned to the station => Okina Station front. Ai and {player} sit side by side on a wooden bench by a hedged planter.
+^sigh => Ai talks with a sour frown, her hands in her lap, while a few passers-by cross the paving behind them.
+^Isn't it => Ai turns her eyes away, lips pressed together.
+@You feel like you understand Ai => A card with a blue-green figure turns in the air in a burst of yellow shards.
+0:07.0 Ai gets up from the bench and walks off.
+0:08.6 Black closes in a shrinking circle round Ai and {player}.

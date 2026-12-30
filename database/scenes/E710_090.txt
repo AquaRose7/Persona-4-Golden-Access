@@ -1,0 +1,14 @@
+# E710_090 (0:11): the music room after school; Ayane, flustered and happy, asks nothing and waits; Social Link rank 9.
+^Yasogami High music room => The music room. The band plays in rows behind their stands, the band captain conducting, {player} among the players with a trumpet.
+^Ayane is playing well => Small yellow flowers float above one of the players.
+^Senpai... => The room is empty. {player} stands among the scattered chairs and Ayane faces him, her eyes shut in a rosy smile.
+^I-I'm sorry! I shouldn't be saying things => Ayane's smile drops; her brows tilt up and her cheeks flush.
+^giggle => Ayane smiles with her eyes shut, her cheeks glowing red.
+^Ayane is smiling merrily => Ayane stands smiling, her cheeks rosy.
+^Um, I'll try to get the cleaning done fast => Ayane's eyes drop and her brows tilt up; she looks at the floor.
+^Oh, y-yes! I mean, sure => Ayane beams with her eyes shut, her cheeks burning.
+^I-I'm not picky => Ayane keeps her eyes shut in a wide smile.
+^Y-Your... house => Ayane's mouth falls open, her cheeks bright red.
+^It's okay with me => Ayane smiles shyly with her eyes shut, her cheeks glowing red.
+^L-Let me get this place cleaned up => Ayane keeps smiling, her eyes shut.
+^You stopped by a few places with Ayane => Black fills the screen.

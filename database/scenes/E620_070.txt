@@ -1,0 +1,21 @@
+# E620_070: the school gym, Kou's Social Link rank 7; the scrimmage that {player} and Daisuke planned is played.
+0:00.2 The gym.
+^Yasogami High gym => Four players in black-and-gold jerseys stand in a row with Daisuke in their midst, hands on his hips.
+^Is the other team here yet => Daisuke scans the doorway, frowning, while the players beside him fidget.
+0:01.6 Another player in black runs onto the court toward them.
+^Daisuke? This is the gym => Kou has arrived and stops in front of the row; a yellow exclamation mark flashes above his head.
+^I'm on the basketball team today => Daisuke grins at Kou and points a thumb at his own chest.
+0:04.2 Five players in green-and-white jerseys file onto the court.
+^Alright, they're here => Kou and Daisuke face the green team with the black-and-gold players at their sides.
+^Huh!? => Kou whips around to Daisuke, mouth open.
+^I see five of us right here => Daisuke sweeps a hand across the line of black-and-gold players.
+^But... that's counting... you => Kou stares at Daisuke, brows high.
+^Look, I know you think => Daisuke steps closer to Kou, eyes locked on him, serious.
+^But you can't do it all by yourself => Daisuke gestures to the players around them and smiles.
+@Don't forget that => Kou lowers his head, quiet, and the players around him nod.
+^The scrimmage began => Players in black-and-gold and in green-and-white sprint across the court, chasing the ball.
+^Kou's skills are undeniable => Kou dribbles hard past a green player.
+^But the opposing team is passing well => A green player fires a pass across the court.
+^You're playing your best today => {player} slides in front of a green player who dribbles the ball, arms spread wide.
+^Your defense is tenacious => {player} blocks the green player's path again and again, and the ball goes loose.
+^But the score is tied => Players in black and green crowd under the hoop.

@@ -1,0 +1,20 @@
+# E350_001 (0:42): a dark street and the road beside Dojima's car, November 5 evening; the friends find Dojima hurt and read Namatame's diary.
+0:00.5 Night on a narrow street, black but for round lamps glowing on tall poles; dark wooden houses line the left.
+^What the => A round traffic mirror glints on a pole, and thick dark hedges and trees crowd the right side of the street.
+^What the => A yellow exclamation mark flashes above Kanji, who stops short. {player}, Yosuke and Naoto race on past the lamp pole.
+0:03.8 The friends sprint down the dark street, then the screen goes black.
+0:08.4 Smoke curls from Dojima's white four-wheel-drive car, stopped at an angle.
+^Are you all right => At the left stands a small flatbed truck with a dark canvas back and glowing tail lights.
+^Are you all right => Dojima lies on the asphalt beside his car, Adachi kneeling over him, one hand reaching out.
+0:10.6 Chie, Yosuke, Yukiko, Rise and Teddie hurry up and crowd round them, faces tense.
+^Wh-Where's => Dojima's brow is knotted with pain, his eyes wide.
+^was on my way => Dojima speaks in broken breaths, his jaw tight and his face creased.
+0:18.5 Naoto walks toward the flatbed truck while the others watch; then the screen goes black.
+^Look! There => The friends stand in a loose half circle facing the truck, Adachi crouched beside Dojima at the right.
+^I also recovered => Naoto holds a small dark book open in both hands.
+^about Nanako-chan => A yellow !? flashes above Chie's head.
+^It's clear now => Yosuke's brows draw together and his mouth sets tight.
+^W-Wait a sec => Teddie's blue eyes go wide, his mouth open.
+^But...! => Kanji glares, teeth bared.
+^If we fail => Rise flings an arm out, her face stricken.
+0:35.2 The friends stand motionless in a loose ring on the dark road as the screen fades to black.

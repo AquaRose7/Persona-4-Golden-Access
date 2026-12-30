@@ -1,0 +1,13 @@
+# E881_501 (0:14): the Samegawa flood plain road, July 13 early morning in rain; Yukiko ducks under {player}'s umbrella.
+^Sorry! It's an emergency => The Samegawa flood plain road in steady rain, the tall stone bank dark and wet beside a green tree; {player} walks along it under a clear umbrella, bag at his side.
+0:03.0 Yukiko darts up beside him and ducks in under the umbrella, standing close at his shoulder.
+^I couldn't find my folding umbrella => Yukiko holds her bag in both hands, looking up at him with a relieved smile.
+^Oh, did I use it when I was with Chie => A gray scribble cloud puffs up above her head as she tilts her head to one side.
+^S-Sorry! I didn't mean to intrude => She jerks back half a step, eyes wide, a hand raised.
+^Huh...? R-Really? => Yukiko blinks at {player}, lips parted in surprise.
+^I hope it stops raining => Yukiko looks up at the clear umbrella and out at the rain, softly.
+0:09.0 They walk on side by side under the umbrella, close together.
+0:11.0 Yukiko walks on along the road, bag swinging, the rain pattering on the umbrella.
+^Y-You're right => Yukiko gives a small, quick smile.
+^Kind of a letdown => Yukiko tilts her head with a teasing smile.
+^You think it'll be a passing thing => Yukiko looks at {player}, a wondering look on her face.

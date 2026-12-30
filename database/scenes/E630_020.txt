@@ -1,0 +1,17 @@
+# E630_020: the school field, Daisuke's Social Link rank 2; {player} is told to clean up and Daisuke and Kou help.
+0:00.2 The school field again, with players in orange and green bibs running drills.
+^You attended soccer practice => {player} wears an orange bib over a black-and-yellow striped jersey, pale shorts and striped socks, like the team.
+0:02.3 Four players huddle, small white marks above their heads.
+^Haha, later => A green music note bobs up beside {player}'s head.
+0:06.0 The four players walk off toward the far goal, and Daisuke jogs up to {player} from the right.
+^What were those guys saying to you => Daisuke tilts his head, brows drawn together.
+^You told Daisuke that you're going to tear down => {player} gestures toward the goals.
+^What? Everyone's supposed to take turns => Daisuke scratches the back of his head, frowning.
+0:11.5 Kou strolls across the field toward them, arms folded.
+^Let me guess, they told you it was your job => Kou lifts his chin with a dry smirk.
+^How come? They got no right => A red anger mark flares above Daisuke's head.
+0:17.2 Daisuke runs across the field in a blur, a round gray puff of dust bursting at his feet.
+^Whew, I'm beat => The three stand in a rough triangle, {player} and Daisuke each with a hand on a hip, Kou with arms folded.
+^That's because you got so into polishing => Daisuke grins and shakes his head, teasing.
+^No problem => Daisuke smiles broadly, glad to be thanked.
+@You sense their consideration towards you => A card with a blue-green figure turns in the air in a burst of yellow shards.

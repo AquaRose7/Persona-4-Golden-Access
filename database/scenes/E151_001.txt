@@ -1,0 +1,9 @@
+# E151_001 (0:17): the Samegawa flood plain, April 15 after school, in the rain; Yukiko in a kimono.
+0:00.4 Rain falls on a grassy bank by the river; Yukiko sits in a wooden shelter.
+@Hm => {player}, under a clear umbrella, stops short; a yellow exclamation mark flashes above his head.
+^Oh... Are you surprised => The shelter is open on every side: dark wooden posts, a tiled roof, a bench and table, three wide stone steps.
+^Oh... Are you surprised => Yukiko sits on the bench in a pink kimono with flowers on the sleeves and a green sash.
+^Oh... Are you surprised => Her long black hair hangs loose, and a closed red umbrella leans against her knee. {player} sits beside her.
+^very supportive => Small yellow sparkles dance above Yukiko's head as she speaks of Chie.
+0:13.2 Yukiko stands, hands folded in front of her.
+@see you at school => The screen fades to black.

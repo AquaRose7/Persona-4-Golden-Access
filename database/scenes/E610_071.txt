@@ -1,0 +1,15 @@
+# E610_071: the Junes food court, Naoto's Social Link rank 7 (variant); a ballpen found under a table.
+^Junes, Food court => The Junes food court. Naoto and {player} stand among the empty tables.
+^I knew it was here => Naoto stands over the table, eyes bright.
+^This is another of the seven => Naoto holds up a thick ballpoint pen, turning it in her fingers.
+^I thought I had lost this => Naoto's eyes soften as they rest on the pen.
+^Hmhm, neither => Naoto gives a small, rueful smile.
+^When this pen was still mine => Naoto's gaze drops to the floor.
+^I had no friends => Naoto's brow creases and her lips draw tight.
+^But... why is it that => Naoto looks up, eyes searching.
+@I feel that => Naoto stands very still, eyes on the floor.
+^...I know. I can't become anyone => Naoto's eyes lower and her shoulders sag.
+^The need to change => Naoto's eyes close and her head bows.
+^...And it scares me => Naoto looks small, head bent.
+@...I want to hear about you => Naoto looks up at {player}, hopeful.
+^You chatted idly => Black fills the screen.

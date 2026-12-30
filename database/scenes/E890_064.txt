@@ -1,0 +1,12 @@
+# E890_064 (0:30): Tatsuhime Shrine, 21 August evening, the summer festival; {player} comes alone, makes a wish and wanders the stalls.
+0:00.4 A festival at night: a wide stone-paved path runs between stalls strung with round red paper lanterns that glow in the dark.
+0:02.0 {player} walks down the path alone, a few visitors in yukata standing by the stalls.
+^Tatsuhime Shrine => On the left, a large pale orange canopy shades a row of stalls with white price boards. On the right stand dark hedges and a stone lantern.
+^Tatsuhime Shrine => A candy-apple stall with a striped red awning stands farther on, beside a grill stall whose steam drifts up into the lantern light.
+^Tatsuhime Shrine => Beyond the stalls a low, dark shrine hall waits at the top of three stone steps, a stone lion-dog crouching beside the path.
+0:05.0 {player} walks away down the stone path, alone, hands at his sides.
+0:08.4 He stands alone before the three dark shrine steps.
+0:14.3 {player} walks back up the path past the stone lion-dog, red lanterns glowing ahead.
+0:18.0 At the candy-apple stall a man with short black hair, in a white shirt, stands behind the counter.
+0:21.3 Two visitors in pink and navy yukata stand there as {player} walks on.
+0:24.2 He stops, one hand on his hip, looking around.

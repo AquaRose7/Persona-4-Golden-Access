@@ -1,36 +1,27 @@
 using System.Runtime.InteropServices;
 using System.Text;
+using p4g64.accessibility.Native;
 using p4g64.accessibility.Native.Text;
 using static p4g64.accessibility.Utils;
 
 namespace p4g64.accessibility.Components.Battle;
 
 /// <summary>
-/// Press <c>O</c> to hear every active party member's current HP and SP:
+/// THE PARTY OUTSIDE BATTLE — <c>;</c> / <c>'</c> step through the party that came along, one member at a time: "Yukiko 452 of 480 HP,
+/// 300 of 410 SP". Only in the TV world, its lobbies and floors (Haru 12-30: "we first want this only to work in dungeons"); the members =
+/// the hero, then the game's own party list (Native/FieldParty — the records' +0 bit is set for every joined member, which read the whole
+/// roster). The pad: Left trigger + A, the next member (12-30). In battle the keys are BattleParty's (1-4, ; ' the detail, O whose turn);
+/// the old O (the whole party) and Shift + O (the acting member) are gone (Haru 12-30: "we can remove shift + o since we already can read in
+/// the IJKL").
 ///
-///   <c>"Yu 94 HP 57 SP. Yosuke 92 HP 63 SP."</c>
-///
-/// The persistent party stats live in a FIXED global array inside the EXE image
-/// (ASLR off, so the address is constant — confirmed by the same member address
-/// 0x1451BD9E4 reappearing across separate play sessions). Each record is 0x84
-/// bytes:
-///   +0x00 (u16)  in-active-party flag (1 = in the current battle party)
-///   +0x04 (u16)  character id (1 = protagonist, then party join order)
-///   +0x08 (u16)  CURRENT HP   (confirmed: dropped by exactly the damage taken)
-///   +0x0A (u16)  CURRENT SP   (confirmed: dropped by exactly a skill's SP cost)
-///
-/// Because the array is global, this works in battle AND in the field. Max
-/// HP/SP offsets aren't located yet (a Ghidra follow-up), so only current
-/// values are spoken for now.
-///
-/// See <c>memory/battle_structs_wip.md</c> for the reverse-engineering trail.
+/// The persistent party stats live in a FIXED global array inside the EXE image (ASLR off): 0x84-byte records from 0x1451BD9E4, indexed by
+/// character id - 1: +0x00 (u16) flags, +0x04 (u16) character id, +0x08 (u16) current HP, +0x0A (u16) current SP, +0x0C status; the TRUE
+/// max through Battle.PartyTrueMax (the camp's Status screen reads it the same way).
 /// </summary>
 internal sealed unsafe class PartyStatus
 {
     private const int PollMs = 50;
-    private const int VK_O = 0x4F;
-    private const int VK_SHIFT = 0x10;                   // Shift+O — read the current acting character
-    private const int VK_SEMI = 0xBA, VK_QUOTE = 0xDE;   // ; / ' — cycle one ally's status (works anywhere)
+    private const int VK_SEMI = 0xBA, VK_QUOTE = 0xDE;   // ; / ' — the previous / next member (the TV world)
     private bool _semiWas, _quoteWas;
     private int _cursor;
 
@@ -67,24 +58,18 @@ internal sealed unsafe class PartyStatus
 
     private readonly Thread _thread;
     private volatile bool _stopped;
-    private bool _keyWas;
 
-    /// Shared instance so ControllerInput can route RT+shoulders / RT+L3 to the same readers.
+    /// Shared instance so ControllerInput can route the pad's key to the same reader.
     internal static PartyStatus Instance;
-    /// Cycle one ally (battle only) — controller RT + left/right shoulder.
-    // RT + shoulders (pad equivalent of ; / '). Works ANYWHERE, like the keys — the
-    // old battle gate (ActiveBtlInfo != 0) made the pad silent out of battle while
-    // ; / ' worked (user 2026-07-08). CycleAlly's battle filter falls away off-battle.
-    internal static void CycleCurrentAlly(int dir) => Instance?.CycleAlly(dir);
-    /// Read the current acting character — controller RT + L3 (in battle).
-    internal static void ReadCurrentCharacter() => Instance?.AnnounceCurrent();
+    /// <summary>The pad's Left trigger + A (12-30): the next member, in the TV world only, as ' does.</summary>
+    internal static void CycleCurrentAlly(int dir) { if (InTvWorld()) Instance?.CycleAlly(dir); }
 
     public PartyStatus()
     {
         Instance = this;
         _thread = new Thread(PollLoop) { IsBackground = true, Name = "PartyStatus" };
         _thread.Start();
-        Log("[PartyStatus] ready (O = party HP/SP, Shift+O = current character, ; ' = cycle ally)");
+        Log("[PartyStatus] ready (; ' = the party, in the TV world)");
     }
 
     public void Stop() => _stopped = true;
@@ -96,23 +81,12 @@ internal sealed unsafe class PartyStatus
             Thread.Sleep(PollMs);
             try
             {
-                if (!Utils.GameHasFocus()) continue;   // ignore O while alt-tabbed
-                bool down = IsKeyDown(VK_O);
-                if (down && !_keyWas) { if (IsKeyDown(VK_SHIFT)) AnnounceCurrent(); else Announce(); }
-                _keyWas = down;
-
-                // ; / ' cycle through one party member's HP/SP at a time. Works
-                // ANYWHERE (2026-07-07, user request): in battle it filters to the
-                // members actually fighting; out of battle CycleAlly's battle
-                // filter falls away and it walks the whole active party. The
-                // overworld ; dev diagnostic was moved off this key to avoid the
-                // clash that previously forced a battle-only gate.
-                bool semi = IsKeyDown(VK_SEMI);
-                if (semi && !_semiWas) CycleAlly(-1);
-                _semiWas = semi;
-                bool quote = IsKeyDown(VK_QUOTE);
-                if (quote && !_quoteWas) CycleAlly(+1);
-                _quoteWas = quote;
+                if (!Utils.GameHasFocus()) continue;
+                bool semi = IsKeyDown(VK_SEMI), quote = IsKeyDown(VK_QUOTE);
+                bool here = InTvWorld() && !SettingsMenu.IsOpen;   // in battle the keys are BattleParty's (InTvWorld excludes it)
+                if (here && semi && !_semiWas) CycleAlly(-1);
+                if (here && quote && !_quoteWas) CycleAlly(+1);
+                _semiWas = semi; _quoteWas = quote;
             }
             catch (Exception ex)
             {
@@ -121,149 +95,82 @@ internal sealed unsafe class PartyStatus
         }
     }
 
-    /// <summary>
-    /// The stat nodes of the allies ACTUALLY FIGHTING — the ally battle units'
-    /// stat pointers (which ARE party-array entries). The array's bit-0 flag
-    /// also covers BENCHED members (a player's boss log 2026-07-06 read FIVE
-    /// names in a four-member fight, benched Kanji included, unbuffed by the
-    /// party-wide kaja — confusing and wrong). Empty set outside battle.
-    /// </summary>
-    private static HashSet<nint> BattleAllyStats()
-    {
-        var set = new HashSet<nint>();
-        if (Battle.ActiveBtlInfo == 0) return set;
-        foreach (var (_, side, stat) in Battle.EnumerateUnits())
-            if (side == 0 && stat != 0) set.Add(stat);
-        return set;
-    }
-
-    private void Announce()
-    {
-        var sb = new StringBuilder();
-        int spoken = 0;
-        var logSb = new StringBuilder();
-        var fighting = BattleAllyStats();
-
-        for (int i = 0; i < MaxSlots; i++)
-        {
-            nint slot = PartyArrayBase + i * Stride;
-            if (!IsReadable(slot, 0x10)) continue;
-
-            var b = (byte*)slot;
-            ushort inParty = *(ushort*)(b + OFF_IN_PARTY);
-            ushort id = *(ushort*)(b + OFF_CHAR_ID);
-            ushort hp = *(ushort*)(b + OFF_HP);
-            ushort sp = *(ushort*)(b + OFF_SP);
-
-            logSb.Append($" [slot{i} flag={inParty} id={id} hp={hp} sp={sp}]");
-
-            // Active party only — BIT test, not equality: the flag word gains
-            // other bits during battle (0x200 observed while Yosuke guarded,
-            // which made `!= 1` skip him — the "O only speaks the MC" bug).
-            if ((inParty & 1) == 0) continue;
-            if (id == 0 || id > 32) continue;
-            // In battle, only members with a live battle unit (benched excluded).
-            if (fighting.Count > 0 && !fighting.Contains(slot)) continue;
-
-            sb.Append(DescribeMember(slot, id)).Append(". ");
-            spoken++;
-        }
-
-        string msg = spoken > 0 ? sb.ToString().TrimEnd() : "No party data.";
-        Speech.Say(msg, true);
-        Log($"[PartyStatus] O ->{logSb} | {msg}");
-    }
-
-    /// Shift+O — read the CURRENT acting character (whose turn it is): name, HP/SP, ailments, buffs.
-    private void AnnounceCurrent()
-    {
-        if (Battle.ActiveBtlInfo == 0) { Speech.Say("Only in battle.", true); return; }
-        nint unit = Battle.ActingUnit();
-        if (unit == 0 || !IsReadable(unit + 0xCF8, 8)) { Speech.Say("No current character.", true); return; }
-        nint stat = *(nint*)(unit + 0xCF0);
-        if (!IsReadable(stat, 0x28)) { Speech.Say("No current character.", true); return; }
-        var b = (byte*)stat;
-        ushort hp = *(ushort*)(b + 0x08);
-        ushort sp = *(ushort*)(b + 0x0A);
-
-        string name = FirstName(Battle.UnitName(unit)) ?? "Current";
-        int maxHp = -1, maxSp = -1;
-        if (Battle.GetMaxHp != null && Battle.GetMaxSp != null)
-        {
-            try { maxHp = Battle.GetMaxHp(stat); maxSp = Battle.GetMaxSp(stat); } catch { }
-            if (maxHp < hp || maxHp > 9999) maxHp = -1;
-            if (maxSp < sp || maxSp > 9999) maxSp = -1;
-        }
-        string hpStr = maxHp > 0 ? $"{hp} of {maxHp} HP" : $"{hp} HP";
-        string spStr = maxSp > 0 ? $"{sp} of {maxSp} SP" : $"{sp} SP";
-
-        uint status = *(uint*)(b + 0x0C);
-        string ail = Battle.AilmentText(status);
-        if ((status & Battle.StatusDown) != 0) ail = ail == null ? "down" : $"down, {ail}";
-        string buffs = Battle.BuffTextFromStat(stat);
-        if (buffs != null) ail = ail == null ? buffs : $"{ail}, {buffs}";
-
-        string line = ail == null ? $"{name}, {hpStr}, {spStr}" : $"{name}, {hpStr}, {spStr}, {ail}";
-        Speech.Say(line, true);
-        Log($"[PartyStatus] Shift+O current -> {line}");
-    }
-
     /// One member's spoken line: "Name N of M HP, K of L SP[, ailment]".
     private string DescribeMember(nint slot, int id)
     {
         var b = (byte*)slot;
-        ushort inParty = *(ushort*)(b + OFF_IN_PARTY);
         ushort hp = *(ushort*)(b + OFF_HP);
         ushort sp = *(ushort*)(b + OFF_SP);
 
         string name = id == 1
-            ? (FirstName(DecodeAtlusName(McNameAddr)) ?? "Protagonist")
-            : (_names.TryGetValue(id, out var n) ? n : $"Member {id}");
+            ? (FirstName(DecodeAtlusName(McNameAddr)) ?? ModWords.Get("bm.protagonist", "Protagonist"))
+            : (Native.Text.GameText.PartyName(id)   // the game's own name in its language (2026-12-29); the English list only if unreadable
+               ?? (_names.TryGetValue(id, out var n) ? n : ModWords.Fill("bm.member_id", "Member {id}", ("id", id.ToString()))));
 
-        // Max HP/SP via the confirmed party getters (battle context only); sanity-gated.
+        // the TRUE max (2026-12-26), as the camp's Status screen reads it outside battle (12-30, Haru: "400 of 400"); sanity-gated
         int maxHp = -1, maxSp = -1;
-        if (FieldTracker.InBattle && Battle.GetMaxHp != null && Battle.GetMaxSp != null
-            && IsReadable(slot, 0x100))
+        if (IsReadable(slot, 0x100))
         {
-            try { maxHp = Battle.GetMaxHp(slot); maxSp = Battle.GetMaxSp(slot); } catch { }
+            try { if (!Battle.PartyTrueMax(slot, out maxHp, out maxSp)) maxHp = maxSp = -1; } catch { maxHp = maxSp = -1; }
             if (maxHp < hp || maxHp > 9999) maxHp = -1;
             if (maxSp < sp || maxSp > 9999) maxSp = -1;
         }
-        string hpStr = maxHp > 0 ? $"{hp} of {maxHp} HP" : $"{hp} HP";
-        string spStr = maxSp > 0 ? $"{sp} of {maxSp} SP" : $"{sp} SP";
+        string hpStr = maxHp > 0 ? ModWords.Fill("bm.hp_of", "{hp} of {max} HP", ("hp", hp.ToString()), ("max", maxHp.ToString())) : $"{hp} HP";
+        string spStr = maxSp > 0 ? ModWords.Fill("bm.sp_of", "{sp} of {max} SP", ("sp", sp.ToString()), ("max", maxSp.ToString())) : $"{sp} SP";
 
         uint status = *(uint*)(b + 0x0C);
         string ail = Battle.AilmentText(status);
-        if ((status & Battle.StatusDown) != 0) ail = ail == null ? "down" : $"down, {ail}";
-        if ((inParty & 0x200) != 0) ail = ail == null ? "guarding" : $"{ail}, guarding";
-        // Stat buffs (in battle the slot pointer IS the stat node, so read straight from it).
-        string buffs = FieldTracker.InBattle ? Battle.BuffTextFromStat(slot) : null;
-        if (buffs != null) ail = ail == null ? buffs : $"{ail}, {buffs}";
+        if ((status & Battle.StatusDown) != 0) ail = ail == null ? ModWords.Get("bm.status.down", "down") : $"{ModWords.Get("bm.status.down", "down")}, {ail}";
 
         return ail == null ? $"{name} {hpStr}, {spStr}" : $"{name} {hpStr}, {spStr}, {ail}";
     }
 
-    /// ; / ' move a cursor through the active party and speak ONE member's status.
+    /// <summary>The TV world's lobbies and floors, not a battle (the dungeon readers' range).</summary>
+    private static bool InTvWorld()
+    {
+        int major = FieldTracker.CurrentMajor;
+        return FieldTracker.InFieldLive && !FieldTracker.InBattle && major >= 20 && major < 220;
+    }
+
+    /// <summary>The party that came along, in its order — the hero, then the game's own party list (Native/FieldParty: every joined
+    /// member's record has the +0 bit, so the bit read the whole roster — Haru 12-30); null when the list cannot be read.</summary>
+    private static List<(nint slot, int id)>? FieldMembers()
+    {
+        nint list;
+        if (!TryReadRaw(unchecked((nint)FieldParty.ListPtr), &list, 8) || list == 0) return null;
+        ushort* slots = stackalloc ushort[FieldParty.Slots];
+        if (!TryReadRaw(list + FieldParty.ListOffset, slots, FieldParty.Slots * 2)) return null;
+        var members = new List<(nint, int)>();
+        foreach (int id in FieldParty.Members(new ReadOnlySpan<ushort>(slots, FieldParty.Slots)))
+        {
+            nint rec = PartyArrayBase + (id - 1) * Stride;   // the records are indexed by character id - 1 (PlayerMenu.StatusMember)
+            ushort recId;
+            if (TryReadRaw(rec + OFF_CHAR_ID, &recId, 2) && recId == id) members.Add((rec, id));
+        }
+        return members.Count > 0 ? members : null;
+    }
+
+    /// ; / ' move a cursor through the party and speak ONE member's status.
     private void CycleAlly(int dir)
     {
-        var actives = new List<(nint slot, int id)>();
-        var fighting = BattleAllyStats();
-        for (int i = 0; i < MaxSlots; i++)
+        var members = FieldMembers();
+        if (members == null)
         {
-            nint slot = PartyArrayBase + i * Stride;
-            if (!IsReadable(slot, 0x10)) continue;
-            var b = (byte*)slot;
-            ushort inParty = *(ushort*)(b + OFF_IN_PARTY);
-            ushort id = *(ushort*)(b + OFF_CHAR_ID);
-            if ((inParty & 1) == 0 || id == 0 || id > 32) continue;
-            // Fighting members only — the flag alone includes the BENCH
-            // (player report 2026-07-06: the cycle read non-combatants).
-            if (fighting.Count > 0 && !fighting.Contains(slot)) continue;
-            actives.Add((slot, id));
+            // the party list unreadable: every joined member (the records' +0 bit), as before 12-30
+            members = new List<(nint slot, int id)>();
+            for (int i = 0; i < MaxSlots; i++)
+            {
+                nint slot = PartyArrayBase + i * Stride;
+                if (!IsReadable(slot, 0x10)) continue;
+                var b = (byte*)slot;
+                ushort flags = *(ushort*)(b + OFF_IN_PARTY);
+                ushort id = *(ushort*)(b + OFF_CHAR_ID);
+                if ((flags & 1) != 0 && id is >= 1 and <= 32) members.Add((slot, id));
+            }
         }
-        if (actives.Count == 0) { Speech.Say("No party data.", true); return; }
-        _cursor = ((_cursor + dir) % actives.Count + actives.Count) % actives.Count;
-        var (cslot, cid) = actives[_cursor];
+        if (members.Count == 0) { Speech.Say(ModWords.Get("bm.no_party", "No party data."), true); return; }
+        _cursor = ((_cursor + dir) % members.Count + members.Count) % members.Count;
+        var (cslot, cid) = members[_cursor];
         Speech.Say(DescribeMember(cslot, cid), true);
     }
 
@@ -273,13 +180,10 @@ internal sealed unsafe class PartyStatus
     /// 0x00 LEAD byte — we only test lead bytes so a glyph whose low byte is 0x00
     /// isn't mistaken for the end.
     /// </summary>
-    /// <summary>First whitespace-separated token (the MC name is "first last";
-    /// we speak just the first to match the single-name party members).</summary>
+    /// <summary>The given name of a full name, in the game's name order (Native/PersonNames: family-first in JP / KR / SC / TC;
+    /// we speak just the given name, as the party members' single names).</summary>
     private static string FirstName(string full)
-    {
-        if (string.IsNullOrWhiteSpace(full)) return null;
-        return full.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries)[0];
-    }
+        => Native.PersonNames.GivenName(full, Describe.DescWords.Code);   // the game's name order (family-first in JP / KR / SC / TC, 2026-12-29)
 
     /// <summary>The first name the player typed (any language), or null before one is set.</summary>
     internal static string ProtagonistFirstName() => FirstName(DecodeAtlusName(McNameAddr));
@@ -300,11 +204,8 @@ internal sealed unsafe class PartyStatus
         catch { return null; }
     }
 
-    [DllImport("user32.dll")] private static extern short GetAsyncKeyState(int vKey);
-    private static bool IsKeyDown(int vKey) => (GetAsyncKeyState(vKey) & 0x8000) != 0;
+    private static bool IsKeyDown(int vKey) => Input.Keys.Down(vKey);
 
-    [DllImport("kernel32.dll")]
-    private static extern nint VirtualQuery(nint lpAddress, byte* lpBuffer, nint dwLength);
 
     private static bool IsReadable(nint addr, int size)
         => Utils.ProbeReadable(addr, size);   // RPM probe (2026-08-31) — was a VirtualQuery copy; see Utils.ProbeReadable

@@ -1,0 +1,13 @@
+# E670_050 (0:26): the school roof; Ai thanks {player}, confesses she has fallen for someone and asks for help; rank 5.
+^Yasogami High rooftop => The roof. {player} stands by the big tilted solar panels, and Ai a few steps away at the wire fence.
+^H-Hey. Umm => Ai turns toward {player}, one hand at her skirt, her gaze unsteady.
+^at the shoe lockers => Ai lowers her eyes and her cheeks turn pink.
+0:05.4 Ai takes a few shy steps toward {player} and stops, looking down.
+^I'm in a weird mood => Ai presses her hands together at her chest.
+^I think I'm... in love => Ai holds her cheek with one hand, blushing hard.
+0:12.2 Ai glances at {player}, then away again.
+^D-Do you know if he has a girlfriend => Ai leans toward {player}, her hands clasped in front of her.
+^Y-You think so => Ai droops, and small blue drops of gloom appear beside her head.
+^Social Link has reached level => A card with a blue-green figure turns in the air in a burst of yellow shards.
+^C'mon, please => Ai bows her head and looks up at {player}, hands clasped as if begging.
+@Um, y-you don't have to do it today => The screen fades to black.

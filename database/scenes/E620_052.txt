@@ -1,0 +1,23 @@
+# E620_052: the school roof, Kou's Social Link rank 5 (variant); Kou tells {player} that basketball has stopped feeling like anything.
+0:00.2 The roof, behind a railing.
+^You see Kou => Someone lies stretched out flat on the floor of the roof, one arm flung out.
+0:04.4 {player} stands over Kou, who lies flat on his back, eyes on the sky.
+^Hey. Practice over already => Kou turns his face toward {player}, calm and drowsy.
+^Wow... I've been up here => Kou blinks, a little startled.
+^Funny, I never really feel => Kou smiles faintly, his eyes falling shut.
+^I don't know if I like basketball => Kou has pushed himself up and sits cross-legged, shoulders slumped, {player} beside him; he stares at the floor, his smile gone.
+^It's not my family => Kou shakes his head slowly, eyes still lowered.
+^So I shot a few hoops => His hands hang limp over his knees.
+^It wasn't fun, it wasn't boring => Kou's mouth tightens, and he sags.
+^Kou looks up at the sky => Kou tips his head back toward the sky.
+^I wondered, why does everyone look => Kou's brows draw together, his eyes lost.
+^Ooh, a bird => Kou lifts his chin, watching something far above.
+^Birds have the life => Kou's gaze follows it across the sky.
+^But me, I'm feeling like => His head droops again.
+^Haha... Sorry, I'm not making much sense => Small sparks pop above {player}'s head while Kou laughs weakly.
+^Even I don't know what I'm saying => Kou's eyes close, a tired smile on his face.
+^Anyway, I'll be at the next practice => Kou lifts his head and grins at {player}.
+^Did you come up here just to find me => Kou smiles gratefully, his eyes warm.
+^I think I'll stay up here => Kou leans back on his hands, looking at the sky.
+^I got some relatives => Kou's smile turns thin and tired.
+^Sorry man, I just need => Kou's gaze slides away from {player}.

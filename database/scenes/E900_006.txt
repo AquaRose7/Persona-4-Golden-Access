@@ -1,0 +1,23 @@
+# E900_006 (0:17): the music room; Ayane's Social Link, the last farewell before {player} leaves.
+^Yasogami High music room => The music room.
+^Ayane is playing => Ayane stands among the black music stands and plays her gold trombone, {player} a few steps away.
+0:03.5 Ayane lowers the trombone as {player} steps closer.
+^Oh hey, Senpai => Ayane's eyes go wide and her mouth opens in surprise.
+^The band met to practice => Ayane smiles with her eyes shut, her cheeks rosy.
+^I decided not to call you => Ayane's brows tilt up and her eyes drop.
+^Because... you're leaving tomorrow => A white burst of lines flicks above {player}'s head as Ayane looks down, uneasy.
+^B-Besides, I might have cried => Ayane's gaze falls and her cheeks glow red.
+^But anyway, isn't it great => Ayane brightens and smiles with her eyes closed.
+0:06.5 {player} and Ayane stand facing each other between the music stands.
+^I've got something I want to tell you => Ayane looks straight at {player}, her eyes wide and earnest.
+^After I graduate => Her brows draw together, serious and hopeful.
+^The more I practice => Ayane's eyes glance down, then back up as she speaks.
+^I couldn't stand it => Her face tightens and her brows tilt up.
+^Then, I started to understand => Ayane's look steadies, calmer now.
+^Senpai, I'll probably be halfway => Her brows tilt up as her eyes grow moist.
+^you'll always be someone special => Ayane smiles with her eyes closed, cheeks pink.
+^My parents gave me their blessing => Ayane looks up at {player}, a small proud smile on her lips.
+^giggle => She laughs softly, eyes shut.
+^Senpai... I wish you the best of luck => Ayane smiles gently with her eyes closed.
+^Good-bye, Senpai => Ayane's brows tilt up, her smile trembling.
+^My love for you won't change => Ayane smiles with her eyes shut, her cheeks glowing red.

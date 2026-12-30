@@ -1,0 +1,40 @@
+# E226_504 (0:50): a station front, June 15 after school; Yosuke and Kanji try to get girls to talk to them.
+0:00.4 A sunlit city station front: pale paving with a yellow guide strip, bollards joined by chains, star shapes set into the ground.
+0:04.2 Ahead, a stone station entrance with a name plate reading Okina Station, and a wide stair between two escalators edged in blue.
+0:06.0 {player} and Yosuke stand at the kerb in white short-sleeved shirts and black trousers.
+^Hello, Okina Station => Beside them in marked bays stand a silver-white scooter with a spare wheel on its back, and a small orange scooter.
+^Hello, Okina Station => {player} stands by the silver one, Yosuke by the orange one, and Yosuke gives a cheerful wink.
+^Hello, Okina Station => Across the paving, a pillar of dark woven pattern holds a pink machine, with a red carpet climbing stone steps beyond.
+^Hello, Okina Station => Square brick planters with green hedges, an orange traffic cone, a street sign on a green pole: the street is busy and bright.
+0:09.6 A rider on a dark bicycle with a basket glides in from the right, brakes, and steps off.
+^That was a breeze => Kanji, in a black sleeveless top with an orange flame and a skull on the front, his arms bare, folds his arms and smirks.
+^Psh! If I hadn't => Yosuke waves a hand, sheepish, his brow tilting up.
+0:14.0 Kanji, Yosuke and {player} stand by the scooters.
+^Actually, uh => Kanji turns his eyes aside, awkward.
+^It's nothin' => Kanji glares and flings a hand out.
+0:20.0 Kanji walks away down the pavement and out of sight, leaving his bicycle behind.
+^Then... why'd he come => Yosuke closes his eyes and tilts his head, baffled.
+^You're right! => Yosuke winks, grinning, and nods firmly.
+0:24.0 {player} and Yosuke stand waiting under the bright sun.
+^Three hours passed => Yosuke now sits slumped sideways on his orange scooter; {player} still stands beside the silver one.
+^Sorry to make you => Kanji walks back up to them, hands loose at his sides.
+0:31.0 Yosuke sits hunched on his scooter; Kanji stands near {player}, watching him.
+^This is so weird => Yosuke glances around, brow knit.
+^H-Hold on => Yosuke jerks upright, one hand raised.
+^Dude, the sun's gonna set => Kanji frowns at Yosuke, a heavy-lidded stare.
+@It is!? Wow => Yosuke flings out a hand, mouth open, stunned.
+0:38.4 Yosuke stands by his orange scooter, arms hanging; Kanji stands further back, head up.
+^Nah, you're fine => Yosuke reaches a hand toward the silver scooter beside {player}.
+^Senpai, can you give me => Kanji steps forward, one arm thrown out.
+^Even you think I can't => A shock mark pops over Kanji's head; his eyes go wide.
+^Haha, told you so => Yosuke winks, smug, head cocked.
+^Fine. It's on => Kanji thrusts an arm out at Yosuke and glares.
+^Calm down => Yosuke leans in, brows pinched.
+^Ya chicken => Kanji smirks, one brow raised.
+^Well, I guess there's nothing => Yosuke lets his shoulders drop.
+^And if I lose => Kanji scowls, fist raised.
+^Only girls count => Yosuke looks aside, eyes narrowed.
+^You're still stuck => Kanji jabs a finger at Yosuke, teeth bared.
+0:47.0 Kanji stomps away and out of sight.
+^Mine!? => An orange exclamation-and-question mark pops above Kanji's head; his eyes go wide.
+^My face ain't got nothin' => Kanji flings an arm out to the side as he shouts back at Yosuke.

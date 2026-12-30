@@ -1,0 +1,19 @@
+# E491_501 (0:07): the Junes food court, any day; the fox shows up beside {player} and the friends, and they decide to let it help.
+0:00.3 The Junes food court. Yukiko, Chie and Yosuke stand with {player}.
+^Whoa, something's here => The fox sits at {player}'s side.
+^Whoa, where did this guy come from => Chie and Yosuke sit at a long wooden table, leaning away from the fox.
+^Dude, it looks scary too => A blue drop slides down beside Yosuke's head as Chie stares at the fox.
+^Oh... this apron => Yukiko leans toward the fox and studies the apron at its neck.
+^Huh...? Cure us with leaves => A question mark floats above Chie's head as she frowns.
+^Huh...? Cooperate with us => Yukiko tilts her head, a question mark above her.
+^Are you serious => Two blue drops fall beside Yosuke's face; he stares at the fox, mouth open.
+^The fox gave out a cry => Yellow exclamation marks flash above the friends' heads.
+^What's with this guy => Yosuke eyes the fox, one eyebrow raised.
+^It yipped again => Yukiko clasps her hands, eyes wide.
+^But when you think about it => Chie looks from the fox to the others, her brow knotted.
+^Huh...? Y'think it really understands => Chie shrinks back, her brow knotted.
+^Well... I'd feel bad => Yukiko turns to {player}, her head tilted.
+^Huh!? Are you suggesting => Yosuke jerks upright, eyes wide.
+^Mmm... I guess that might work => Yosuke lets out a breath, his eyes narrowed in thought.
+^The fox looks satisfied => The fox sits quietly beside {player}.
+^Hrmm => White lines burst over {player}'s head.

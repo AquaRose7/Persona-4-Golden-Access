@@ -1,0 +1,28 @@
+# E347_001 (1:11): the police station room, 5 November evening; the friends crowd in, Dojima rushes out, the delivery truck idea.
+^Some time later => The police station room again, now brightly lit, with its pale table and the old TV on its chest of drawers.
+^Some time later => A laptop glows on the desk by the door, and a gray telephone sits on the table, its cord trailing to the floor.
+^Some time later => {player} sits alone in his chair beside the table.
+@Nanako-chan's missing => Yosuke, Kanji and Teddie crowd round the table, Dojima facing them, while {player} stays seated.
+^Shirogane => Dojima holds a phone to his ear.
+^Nanako...  => A gray scribble cloud hangs over Dojima, one hand pressed to his mouth.
+@Wh-What are you doing => At the table, Dojima snatches up the telephone and punches in a number.
+^Traffic Division => Dojima leans over the table with the telephone at his ear.
+^Where are you going => Dojima strides away from the table toward the door; Adachi stretches an arm after him.
+0:30.2 Adachi waits by the door; Yosuke, Kanji, Teddie and {player} stand round the table.
+^So what's going on => Chie, Yukiko and Naoto hurry in through the door, with Rise behind them in an orange top patterned with flames.
+^Quit your bitching => Kanji faces Adachi, scowling, one hand jabbing toward him.
+@U-Umm => A question mark pops up over Adachi's head.
+@do you have any insight => All eyes turn to {player}, who stands at the table.
+^So it's someone Nanako-chan knows => A question mark appears over Rise's head.
+^A car no one would notice => A question mark pops up over Chie's head.
+^I think I remember now => Kanji's eyes go wide.
+^The delivery service! => Kanji thrusts a hand out, his face fierce.
+^Now I remember => Kanji's eyes go wide.
+^A delivery came! => Kanji thrusts a hand out, his face fierce.
+0:51.4 Adachi turns aside, looking down at papers on the table; an orange question mark appears.
+0:54.3 Two yellow exclamation marks flash over Adachi's head.
+0:59.0 Adachi crosses the room toward the door while the others bunch round the table.
+^I give him the clue => Adachi stands by the door, a gray scribble cloud over his head.
+@Teddie: Nana-chan => Adachi walks to the door with his back to the others.
+@Dojima-san's probably on his way => The friends turn toward the door as the room darkens.
+^I've been here this whole time => Adachi's eyes go wide, his face startled and uneasy.

@@ -1,0 +1,15 @@
+# E650_050 (0:16): Hisano's Social Link, rank 5; on the Samegawa riverbank Hisano says she does not want to see {player} again and walks away.
+0:00.1 The Samegawa riverbank, {player} by the water.
+^I'm happy we could meet again => Hisano stands stooped beside {player}, both hands on her cane, and looks up at him with a warm smile.
+^It must be boring => She tilts her head and lets out a small, self-mocking laugh.
+^you're just a special boy => A burst of marks flashes above {player}'s head; Hisano's whole face lights up as she nods at him.
+^Enough about me => Hisano straightens on her cane, her eyes bright with interest.
+^You told Hisano about school => {player} talks with his hands held at his sides while Hisano listens, nodding.
+^You must be brilliant in your classes => Hisano laughs softly, one hand rising to her mouth.
+^I wish I could listen => She looks at {player} with a tender, thankful smile.
+^But... I do not want to see you anymore => Hisano lowers her face, her hands tight on the cane.
+^I'm sorry... You just remind me => She looks up at him with pained eyes.
+^Thank you for everything => Hisano gives a small, slow bow of her head.
+0:09.0 Hisano turns and walks off slowly, bent over her cane, past {player} and out of sight; he stands alone, watching.
+^Hisano left => {player} stays where he is, his arms at his sides.
+^The sun has set => Black closes over the screen.

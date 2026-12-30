@@ -1,0 +1,20 @@
+# E340_501 (0:35): the Junes Food Court, 31 October daytime; Yosuke and {player} finish the Halloween decorations, and an employee says the fair was cancelled.
+^Junes, Food court => The Junes Food Court again, in bright sun, now dressed for Halloween.
+^Junes, Food court => A huge arch of orange and black balloons stands over the stalls, topped by a round sign reading HAPPY HALLOWEEN.
+^Junes, Food court => Orange-and-black paper bunting hangs from the blue awnings; pumpkins and bowls of sweets sit on orange tablecloths, beside a yellow ramen banner.
+0:00.8 {player} stands under the arch in a black top hat with a red band, black cape and white braces.
+^Nnngh, my back hurts => Yosuke turns, in an orange top and his cream Junes apron, face drawn and tired, eyes sliding sideways.
+^Heheh, well => Yosuke grins and winks.
+^But man => Under the cape, {player} wears a white shirt, a red sash and black trousers.
+^That costume's a good fit => Yosuke winks, one corner of his mouth lifting.
+0:14.0 A jack-o'-lantern mascot in a purple witch hat stands among balloons, two children before it.
+^I-It looks like he's having fun => Yosuke's eyebrows lift and his gaze drifts to the side.
+0:18.3 Yosuke folds his arms beside {player}.
+0:19.6 A man in glasses and a gray suit walks up behind them.
+0:23.2 The man walks past the tables, eyes on the balloon arch.
+0:27.0 He pauses, hands at his sides, gazing over the decorations.
+0:29.8 Then he steps out of view; Yosuke stands arms folded beside {player}.
+^S-Stop looking at me => Yosuke's brow furrows and he grimaces, eyes turned away.
+^Huh!? Wait, did you finish => Yosuke's eyebrows shoot up and his mouth falls open as he looks {player} over.
+^Why didn't you say anything => Yosuke's brow knits and he scowls, mouth wide, complaining.
+^Ooh, perfect timing => Yosuke grins broadly and winks.

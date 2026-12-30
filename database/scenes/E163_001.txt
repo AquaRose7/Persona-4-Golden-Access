@@ -1,0 +1,10 @@
+# E163_001 (0:21): the Dojima house, April 17 early morning in sunshine; {player} finds only Nanako at home.
+0:00.3 The Dojima living room in bright morning sun: green tatami, a low wooden table, pink and purple cushions.
+0:03.7 Tall windows with dark blue curtains show a leafy garden; Nanako sits at the table with a glass of orange juice.
+^good morning => Nanako looks up at {player} with a quick smile, her pigtail ribbons bobbing.
+^If you leave, Nanako => {player} stands beside the table and looks down at her, then toward the door.
+^Are you going somewhere => Nanako tilts her head, eyes wide and questioning.
+^I'll be fine by myself => She gives a small, brave smile and clasps her hands on the table.
+^--so the weather this weekend => A small TV flickers on in the corner, showing a bright blue weather map.
+^the sun's gonna come out => Nanako's face lights up and she glances at the window.
+^weren't you going somewhere => She looks up at {player}, head tilted, waiting.

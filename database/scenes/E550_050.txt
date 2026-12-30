@@ -1,0 +1,14 @@
+# E550_050 (0:28): {player}'s room, any day; Yosuke's rank 5 scene, he barges in, Nanako visits, the notice.
+^Your room => {player}'s room. Yosuke has come in and stands at the right, near the metal shelf.
+^Hmmmm, it's pretty clean => Yosuke looks about the room, then turns to {player} with his head cocked.
+^So, you ever invited a girl => Yosuke leans toward {player}, grinning.
+^Nanako-chan, are you free today => Nanako stands between {player} and Yosuke, hands at her sides; Yosuke bends a little toward her, winking.
+^A-A guy's house => Yosuke starts, eyes wide, and a blue sweat drop slides down beside his face.
+^Homework => Nanako looks up at Yosuke, her hands folded in front of her.
+^No... Well, maybe it is => Yosuke smiles at her, winking.
+0:15.9 Nanako turns and walks out of the room; Yosuke watches her go.
+^Oh, so did the notice reach you => Yosuke glances sideways at {player}, one eyebrow raised.
+^Alright, time to take a peek => Yosuke stands by the low table with a green music note over his head, grinning.
+^No need to play dumb => Yosuke winks at {player} with a sly grin.
+^Like I'd hide mine => Yosuke winks at {player} and laughs, one eye shut.
+^One time, my mom found it => A small gold music note floats above Yosuke as he winks and tells it.

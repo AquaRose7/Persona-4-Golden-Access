@@ -1,0 +1,19 @@
+# E745_590 (0:33): Souzai Daigaku, Marie's last Social Link scene (another version); she gives him the old comb.
+^Shopping District, Souzai Daigaku => Souzai Daigaku. {player} sits at the folding table, Marie across from him.
+^It's tough, hard to bite into => Marie looks down at the table, her mouth pinched.
+^It was tasty => Marie closes her eyes.
+^This is a memory => Marie keeps her eyes shut, a small smile on her lips.
+^Marie smiles happily => Yellow sparkles flutter above Marie's head.
+^When we were looking at clothes => Marie opens her eyes and looks across at {player}.
+^I wouldn't have been able to do that => Marie lowers her eyes to the table.
+^Stupidjerk => Marie glares at {player}; white marks flash above his head.
+^...I enjoyed it, too => Marie looks across at {player}, her face soft.
+^Marie smiles bashfully => Marie smiles, her cheeks flushed, her eyes turned aside.
+0:17.0 Marie stands up from the table and walks round it toward {player}.
+^Hey... You can have this => Marie stands before {player}, holding out her hand.
+0:24.0 {player} stands up, facing Marie, and takes what she holds out.
+^Finding my memories, making new ones => Marie keeps her hand raised toward {player}.
+^Good. Next! Let's go visit => Marie smiles broadly, her hands at her sides.
+^Whatever. You figure it out => Marie shrugs, smiling at {player}.
+^I'll leave EVERYTHING to you => Marie grins at {player}.
+0:31.2 The screen fades to black.

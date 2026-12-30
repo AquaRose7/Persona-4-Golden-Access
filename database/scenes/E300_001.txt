@@ -1,0 +1,10 @@
+# E300_001 (0:30): {player}'s room, September 14 evening; the Midnight Channel shows a hazy silhouette and Yosuke phones.
+0:00.2 {player}'s room, dim; he stands barefoot by the curtained window.
+0:04.5 {player} turns and walks across the checkered carpet toward the old TV in the far corner.
+0:09.0 He stops before it; a faint green glow flickers on its screen.
+^A silhouette appeared => Close on the old TV: green static, and in it a faint dark figure, head and shoulders blurred, no face showing.
+0:16.0 The glow fades to gray, and {player} turns away.
+0:20.3 He lifts a phone to his ear.
+^Did you see that => Yosuke's portrait shows him head tilted, brow creased, the headphones round his neck.
+^Argh, this is so frustrating => Yosuke screws his eyes shut in a grimace.
+0:26.0 {player} lowers the phone and stands still in the dim room as the screen fades to black.

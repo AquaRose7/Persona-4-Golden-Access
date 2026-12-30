@@ -1,0 +1,20 @@
+# E610_041: the Samegawa flood plain, Naoto's Social Link rank 4; the card is a challenge from the Phantom Thief.
+^Samegawa flood plain => The Samegawa flood plain. Naoto and {player} sit across from each other at the table of the rain shelter.
+^You checked out the card => A white card lies on the table between them; both lean over it.
+^It seems this is the work => Naoto taps the card with one finger and speaks with a sharp, businesslike air.
+^I'll send this to Yakushiji => Naoto picks up the card and holds it at arm's length, with a faint frown.
+^The Phantom Thief? How absurd => Naoto sets the card down and shakes her head in disdain.
+^Exactly. We're dealing => Naoto folds both arms and raises her chin, stern.
+^Just a ruffian => Naoto's mouth twists and she glares at the card.
+^Naoto looks bitter => Naoto's gaze drops, lips pressed tight.
+0:05.6 Naoto's shoulders tense and she stares down at the table.
+^Argh => Naoto's shoulders rise and she scowls, face red.
+^When I'm with you => Naoto presses a hand to the forehead, frustrated.
+^But... to ignore it => Naoto slams a fist on the table.
+^You're going to help me => Naoto leans in with a bold grin and a gleam in her eyes.
+^Now that it's been decided => Naoto leans over the card on the table, brow furrowed.
+^only intend to investigate => Naoto looks away and fidgets, blushing, then clears the throat.
+^I... have something else => Naoto sits up straight and stares ahead, eyes narrow.
+0:11.0 Black fills the screen.
+^I'm not fretting => Naoto's eyes widen and her lips part, flustered.
+^Running away => Naoto's eyes flare and her mouth tightens, her brow sharp.

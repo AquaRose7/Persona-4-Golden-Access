@@ -1,0 +1,19 @@
+# E428_002 (0:27): the Velvet Room, 20 March after school; Igor shows a gift of power, Marie speaks of her past.
+0:01.5 The Velvet Room again, glowing blue, its windows full of white mist.
+!5690 ^Welcome... to the Velvet Room => Igor sits at the little round table beside Margaret, Marie standing near the bar at the left.
+?5690 ^Welcome... to the Velvet Room => Igor sits at the little round table beside Margaret.
+^Welcome... to the Velvet Room => Igor leans forward over his clasped hands, eyes wide, a thin grin.
+@Welcome... to the Velvet Room => Margaret sits straight beside him, hands resting on her knees.
+!5690 0:07.0 Igor spreads both arms wide; Marie takes a step along the bar.
+?5690 0:07.0 Igor spreads both arms wide.
+0:10.9 Glittering shards swirl above the table; white sparks burst, then gather into a glowing golden orb.
+^Obtained => The room is gone; only the words on a white screen remain.
+!5690 0:20.2 The room is back; Marie, Igor and Margaret in the same places.
+?5690 0:20.2 The room is back; Igor and Margaret in the same places.
+^Hey... I remembered => Marie looks down and speaks quietly, her blue cap tilted forward.
+^People stopped wishing => Marie shuts her eyes for a moment, then looks up again.
+^Go... Follow what you believe => Marie lifts her head, her gaze firm.
+^Truth is a thing => Margaret looks ahead, her hand raised near her face, calm.
+^chuckle => Igor grins widely, eyes wide and shining.
+!5690 0:24.2 The three keep their places while the room fades to black.
+?5690 0:24.2 The two keep their places while the room fades to black.

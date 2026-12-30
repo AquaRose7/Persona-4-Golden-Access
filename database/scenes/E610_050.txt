@@ -1,0 +1,25 @@
+# E610_050: the Samegawa flood plain, Naoto's Social Link rank 5; Nanako helps Naoto read a scented blank card.
+^Samegawa flood plain => The Samegawa flood plain. Naoto and {player} sit across from each other at the table of the rain shelter.
+^Naoto is thinking carefully => Two white cards lie side by side on the table; Naoto's gaze moves from one to the other.
+^These cards came from => Naoto taps the nearer card with a fingertip.
+^This "Phantom Thief" purchased => Naoto lifts one card and turns it over, searching its back.
+^Although... I do detect => Naoto raises the card to her face and sniffs it, eyes narrowing.
+!2638 0:02.9 Nanako steps in from the right and stops beside the table.
+@Big bro...? What are you doing => Nanako cocks her head, eyes on the two cards.
+!2638 0:04.4 Nanako bends over the cards.
+^Err... What... are we doing => Naoto looks at Nanako, then at {player}, utterly lost.
+!2638 0:08.0 Nanako waits at the table's end, a question mark floating above her head.
+^That card is blank => Nanako points at the card in Naoto's hand.
+^No, we received this => Naoto holds the card out to Nanako.
+^I'll give you a hint => Naoto smiles awkwardly and holds up one finger.
+^It doesn't say anything, but it smells => Nanako's eyes go round and she frowns in thought.
+!2638 0:11.6 An exclamation mark flashes above Nanako's head.
+^I know! It's invisible ink => Nanako bounces up, eyes squeezed happily shut.
+^Impossible... He used => Naoto stares at the card, stunned.
+^Your house is closer => Naoto stands up, gripping the card, eager.
+^Thank you, Nanako-chan => Naoto bows her head to Nanako with a small smile.
+^Really? Yay => Nanako beams, eyes closed, and raises both hands.
+^You parted with Nanako => Black fills the screen.
+^What should I do => A small gray cloud hangs above Naoto's head.
+^Well, it is possible to treat => Short sparks flash above {player}'s head.
+^You headed to your house => Black fills the screen.

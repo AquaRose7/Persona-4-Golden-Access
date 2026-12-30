@@ -1,0 +1,4 @@
+# E883_501 (0:06): the Samegawa Flood Plain road; {player} rides the scooter.
+0:00.6 The Samegawa Flood Plain road.
+0:02.0 A stone bank covered in graffiti rises behind a row of trees; {player} rides a white scooter along the road in his white helmet.
+0:04.0 He rides on past a flight of stone steps and a grassy slope.

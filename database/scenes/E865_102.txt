@@ -1,0 +1,5 @@
+# E865_102 (0:12): the empty hospital room; the night-cleaning job.
+0:00.3 In the empty hospital room, {player} wipes the table at the foot of a bed with a cloth.
+0:04.4 Sayoko walks in with her clipboard and stops by the curtain.
+@what do you want to do => {player} straightens with a jolt and turns to her.
+0:10.9 The screen fades to black.

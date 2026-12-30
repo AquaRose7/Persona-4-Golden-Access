@@ -1,0 +1,10 @@
+# E885_507 (0:13): the road to school (Samegawa flood plain road), April 22 early morning, sunny; a boy storms off, then Yosuke joins {player}.
+0:00.3 Bright morning sun lights the road to school, beside the gray stone bank. A girl on a red bicycle rolls by.
+^Hey, don't rush => A woman in a pink dress walks with a small boy in blue.
+^Hey, don't rush => A girl with a white shoulder bag hurries after a boy in a black uniform; a blue drop of sweat pops up beside them.
+^Just leave me alone => The boy lengthens his stride and walks away from the girl, shoulders stiff.
+0:04.5 {player} walks on, bag in hand.
+^Morning => Yosuke comes up beside {player}, his orange bag at his hip, and looks back over his shoulder.
+^What was that about => Yosuke raises a hand to his chin, frowning in puzzlement.
+^Well, these murders => Yosuke looks off to the side, brow creased, as they walk.
+0:11.0 A student in a black uniform runs past behind them as they walk on.

@@ -1,0 +1,19 @@
+# E610_052: the central shopping district, Naoto's Social Link rank 5 (variant); the detective badge behind the mailbox.
+0:00.6 The central shopping district. A red mailbox stands at the roadside by a shop front; {player} and Naoto stand beside it.
+^This is... => Naoto's brow draws together, her eyes lowered in surprise.
+^Grampa had this => Naoto frowns and looks away, puzzled.
+^U-Umm => Naoto's lips press together; her eyes slide aside, flustered.
+^I made this => Naoto glances down at her hands, her voice small.
+^A... detective badge => Naoto's mouth tightens in an embarrassed half-smile.
+0:05.4 Naoto turns her head slowly toward {player} and stands still.
+^A petty challenge => Naoto's brow lowers, her gaze sharp.
+^This is an important case => Naoto looks straight at {player}.
+@Rather, I wouldn't => Naoto's gaze drops, her cheeks stiff with embarrassment.
+@...Thank you => Naoto's eyes close and she smiles, openly and warmly.
+^Normally, I'd think => Naoto's eyes lower; her fingers fidget at the front of the coat.
+^I, er... I think => Naoto raises her eyes shyly toward {player}, hesitating.
+^Are you sure => Naoto looks up with a small, glad smile.
+^You walked Naoto => Black fills the screen.
+^Oh... I'm sorry => Naoto bows her head.
+^The Social Link has become => The street dims and the red mailbox glows a deeper red.
+^Naoto ran off => The screen goes black.

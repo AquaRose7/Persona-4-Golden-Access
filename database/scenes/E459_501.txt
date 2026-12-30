@@ -1,0 +1,7 @@
+# E459_501 (0:26): the Dojima house in bright sun; nobody answers the door, {player} phones.
+0:00.4 The Dojima house in bright sun under a blue sky: dark brown boards and black tiled roofs.
+0:04.2 {player} stands at the latticed front door, a black bag by his feet.
+^There's no answer => A red mailbox and a low wall of pierced gray blocks stand beside the door.
+0:09.5 {player} raises a phone to his ear and waits, facing the door.
+0:18.6 Still holding the phone to his ear, {player} stands facing the closed door.
+0:24.0 {player} lowers the phone and stands alone before the locked door.

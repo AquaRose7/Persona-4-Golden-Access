@@ -1,0 +1,10 @@
+# E448_521 (0:23): a mountain road, 12 February; Yukiko and {player} are lost in the snow.
+0:01.0 A mountain road in dim blue-gray light: trampled snow among bare dark trees, a thin mist far off.
+0:02.3 Yukiko and {player} trudge along it, skis on their shoulders.
+0:07.5 They stand still in the falling snow; Yukiko turns her head from one side to the other, scanning the trees.
+^I hate to even think it => Yukiko bows her head, eyes lowered.
+^No, maybe I'm not => A gray scribble cloud appears over Yukiko's head, her cheeks flushed.
+0:14.8 Yukiko stands drooping beside {player}, skis resting on her shoulder.
+^Look! There's something => Ahead, a wooden cottage sits half buried in snow, its steep roof heavily capped, beside a black rock face streaked with white.
+^Isn't that a cottage => Orange flowers float up beside Yukiko's head.
+0:19.5 Yukiko and {player} start across the snow toward the cottage.

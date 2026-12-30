@@ -1,0 +1,21 @@
+# E570_050 (0:24): the empty hospital room; Sayoko tells {player} about the scene with the doctor's wife.
+0:00.3 {player} stands in the janitor's outfit, Sayoko just behind.
+^empty hospital room => The empty hospital room again. {player} wipes a bed table.
+^Oh... You're here => Sayoko appears at the cabinet, facing {player}, her eyes half-lidded.
+@Oh... You're here => Sayoko's head tilts down and her mouth tightens.
+0:08.0 Sayoko walks over toward {player}, then stops a few steps away.
+^Did you hear that commotion => Sayoko lifts one hand, then lowers it again.
+^That was the first time => Sayoko keeps her eyes on {player}, looking tense.
+^You didn't hear => Small marks flash beside Sayoko's head as she lets out a long breath.
+@You didn't hear => Sayoko lowers her eyes, mouth set in a thin line.
+^At the previous hospital => Sayoko holds the clipboard tighter, looking past {player}.
+^She found out => Sayoko's eyes close for a moment.
+^I don't know what happened => Sayoko's brows knit; her free hand clenches.
+^The other nurses => Sayoko tilts her head back, a bitter look on her face.
+^Haha... You're right => Sayoko gives a small, wry smile, eyes closed.
+0:13.2 Sayoko walks slowly across the room toward the black TV.
+0:15.8 She stops there, back to {player}.
+^What am I working for => Sayoko turns her head toward {player}, eyes heavy and tired.
+^You're pretty bold => Sayoko turns to face {player}, clipboard against her chest, and tilts her head with a small smile.
+^I'd better go => Sayoko gives a brisk nod and keeps her eyes on {player}.
+0:23.0 Black closes in a shrinking circle round the bed.

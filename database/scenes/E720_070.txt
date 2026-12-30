@@ -1,0 +1,7 @@
+# E720_070 (0:07): the day care's play yard; rank 7; Yuuta plays Featherman with a boy.
+0:00.3 The day care's play yard.
+^You helped out at the day care => Children run about the yard; the supervisor stands on the deck in her yellow apron.
+^Here I gooo => Yuuta thrusts one arm forward and spins it like a drill, facing another boy.
+^Argh... Y-You can't be that legendary => The boy staggers back, clutching his chest.
+^Hahaha! There's nothing => Yuuta laughs, his arm still stretched out; small yellow sparkles flicker above him.
+^Once again, the children tug => Children pull at {player}'s apron from every side.

@@ -1,0 +1,15 @@
+# E610_090: the Samegawa flood plain, Naoto's Social Link rank 9; Yakushiji apologises, the last card (a riddle of the hill).
+^Samegawa flood plain => The Samegawa flood plain. By the stone steps of the rain shelter, Naoto stands beside a tall, slim man; {player} faces them.
+^Samegawa flood plain => The man has short pale hair, black sunglasses, a black suit, a white shirt and a black tie.
+^I must also apologize => Naoto turns toward the man, brow furrowed.
+^My master has been => The man stands straight and still, hands at the sides.
+0:05.6 The man bows low and holds the bow.
+0:07.6 {player} and Naoto sit at the shelter table.
+^A place I'd be fond of => Naoto's eyes rise from the card, puzzled.
+^Hmmm... I don't especially => Naoto tilts her head, brow creased.
+^The hill. => Naoto's gaze lifts, certain.
+^I-I'm not bad at that => Naoto's cheeks puff and her eyes narrow, sulky.
+^Considering what's at the hill => Naoto's eyes close as the thought comes together.
+^Let's go, Senpai => Naoto looks straight at {player}, resolved.
+0:13.7 Black closes in a shrinking circle round {player} and Naoto.
+^You remembered => Naoto closes her eyes and nods.

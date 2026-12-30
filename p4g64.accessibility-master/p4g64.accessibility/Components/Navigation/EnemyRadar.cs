@@ -6,17 +6,16 @@ using static p4g64.accessibility.Utils;
 namespace p4g64.accessibility.Components.Navigation;
 
 /// <summary>
-/// Toggle an audible Shadow radar with <b>M</b> (off by default). While on:
+/// The audible Shadow radar (F1, Sounds: on / off — no key since 2026-12-25; off by default). While on:
 ///
 /// - Each Shadow is a continuous, localizable tone: <b>volume = closeness</b>,
 ///   <b>stereo pan = left/right</b>, <b>low throbbing growl = facing you</b>
 ///   (danger), <b>soft higher tone = facing away</b> (back-attack chance).
-/// - <b>Strike cue</b> when a Shadow is within striking range: a loud rising
-///   tone + speech "Strike" if it faces away (swing now for the advantage), or
-///   a falling tone + "It sees you" if it faces you (ambush risk).
-/// - <b>Chase events</b> (speech): "Shadow chasing you" when one starts coming
-///   at you, "Shadow stopped" when a chaser gives up / loses you, "Dodge" on a
-///   sudden lunge.
+/// - Its pitch rises while the Shadow FACES HIS WAY or the GAME says it hunts him (Haru 2026-12-26: "let's make the faceing and
+///   chaseing the same sound since they shouldn't confleg"): facing = he is not in its out-of-sight zone, the sneak ticks' own
+///   (`Native/AmbushZone.In`, with its hold, per slot), so the pitch drops exactly where the ticks may start; hunting = its AI state
+///   (`Native/ShadowAlerts.Hunting`, step 3). The old strike / danger tones, the chase guesses and the spoken "Dodge." are gone:
+///   AmbushCue plays the game's truth — noticed, charging, lost you — radar on or off.
 ///
 /// All audio goes through ONE <see cref="WaveOutEvent"/> + one
 /// <see cref="MixingSampleProvider"/> with a FIXED voice set (no inputs added/
@@ -26,13 +25,8 @@ namespace p4g64.accessibility.Components.Navigation;
 /// </summary>
 internal class EnemyRadar
 {
-    // Spoken Dodge/Strike rate limit (2026-09-29: "Dodge." x7 in a row during an auto-walk).
-    private const long CueRepeatMs = 4000;
-    private static long _lastDodgeMs;
-
     private const int PollMs = 40;
     private const int UpdateMs = 80;
-    private const int VK_M = 0xBE;   // . (period) — Shadow radar toggle (rebound from M, 2026-06-11)
 
     private const int Voices = 16;
     private const float MaxRange = 4000f;
@@ -47,7 +41,6 @@ internal class EnemyRadar
     // (defaults stay 140/300); these constants remain the shipped defaults.
     private const float FreqFacingYou = 140f;   // low growl (sine + tremolo)
     private const float FreqFacingAway = 300f;  // soft higher steady sine
-    private const float StrikeRange = 500f;      // back-attack / ambush window
     // ── Sound map v2 (player feedback 2026-08-22): ONE sound for every Shadow (type/facing
     // pitch split parked until the positional cue is proven), FRONT/BACK in the pitch
     // (ahead higher, behind lower — the old pan-only cue made a Shadow straight ahead and
@@ -66,32 +59,16 @@ internal class EnemyRadar
     private const string GoldWav = "goldhand-001.wav";   // golden hands (spawn type 3) get their own sound (2026-08-27)
     private const float SeesYouRate = 1.35f;      // pitch-up factor while it sees / chases you
     private const float WavBoost = 2.5f;          // wav-mode gain boost (the synth's amplitude IS vol; a wav's content is far below full scale)
-    // View-cone detection (replicates FUN_14031DCF0): cos of the angle between a
-    // Shadow's forward and the direction to you. >ConeSeeCos ⇒ you're in its
-    // ~63° frontal cone (it sees you); <ConeBackCos ⇒ you're clearly behind it.
-    private const float ConeSeeCos = 0.45f;
-    private const float ConeBackCos = -0.45f;
-
-    // Chase detection (per-update, UpdateMs cadence).
-    private const float ChaseMatchRadius = 800f; // match a Shadow to its prior track
-    private const float ApproachPerUpdate = 6f;  // dist must shrink by this to count as "approaching"
-    private const float RecedePerUpdate = 6f;    // dist must GROW by this to count as receding
-    private const float StationaryMove = 8f;     // moved less than this = stood still (gave up)
-    private const int   ApproachStreakOn = 3;    // ~240 ms of approach → "chasing"
-    private const int   RecedeStreakOff  = 8;    // ~640 ms of recede/stationary → "stopped"
-    private const float ChaseAwareRange  = 2800f;// only announce chase within this
-    private const float LungePerUpdate   = 110f; // sudden move this big = a lunge
-    private const float MaxMatchStep     = 600f; // moved more than this between updates = a track mismatch, ignore
 
     private readonly Thread _thread;
     private volatile bool _stopped;
-    private bool _mWas;
     private int _pauseGrace;
 
     private volatile bool _active;
     private readonly ShadowVoice[] _voices = new ShadowVoice[Voices];
     private readonly BeaconVoice[] _wavVoices = new BeaconVoice[Voices];
     private readonly BeaconVoice[] _goldVoices = new BeaconVoice[Voices];
+    private readonly bool[] _outOfSight = new bool[Voices];   // per Shadow SLOT: he is in its out-of-sight zone (AmbushZone's hold)
     private readonly bool _wavMode, _goldMode;
     private float[] _goldMono = Array.Empty<float>();
 
@@ -108,11 +85,8 @@ internal class EnemyRadar
             Log($"[EnemyRadar] {name} normalized: rms {rms:F3} -> {rms * scale:F3}, peak {peak:F3} -> {peak * scale:F3} (x{scale:F2})");
         }
     }
-    private readonly CueVoice _cue;
     private int _updateAccum;
 
-    private bool _oppArmed, _dangerArmed;
-    private readonly List<Track> _tracks = new();
 
     public EnemyRadar()
     {
@@ -127,25 +101,23 @@ internal class EnemyRadar
             DungeonAudio.AddInput(_voices[i]);
             if (_wavMode)
             {
-                _wavVoices[i] = new BeaconVoice(fmt, shadowMono);
+                _wavVoices[i] = new BeaconVoice(fmt, shadowMono) { CueModel = true, PanWidth = NavBeacon.PanWidthU };
                 DungeonAudio.AddInput(_wavVoices[i]);
                 if (_goldMode)
                 {
-                    _goldVoices[i] = new BeaconVoice(fmt, _goldMono);
+                    _goldVoices[i] = new BeaconVoice(fmt, _goldMono) { CueModel = true, PanWidth = NavBeacon.PanWidthU };
                     DungeonAudio.AddInput(_goldVoices[i]);
                 }
             }
         }
         if (_wavMode) Log($"[EnemyRadar] WAV mode: {ShadowWav} drives the shadow voices");
-        _cue = new CueVoice(fmt);
-        DungeonAudio.AddInput(_cue);
 
         _inst = this;
         // Restore last session's state; the old "shadow_radar_default_on" (08-22) seeds it once.
         _active = ModSettings.GetBool("shadow_radar_on", ModSettings.GetBool("shadow_radar_default_on", Defaults.RadarDefaultOn));
         _thread = new Thread(PollLoop) { IsBackground = true, Name = "EnemyRadar" };
         _thread.Start();
-        Log("[EnemyRadar] ready (M to toggle Shadow audio radar)");
+        Log("[EnemyRadar] ready (F1 Sounds: Shadow radar)");
     }
 
     public void Stop() { _stopped = true; _active = false; DungeonAudio.SetWant(this, false); }
@@ -162,21 +134,17 @@ internal class EnemyRadar
 
     private void Tick()
     {
-        // Alt-tabbed away: don't read the toggle key and silence any active radar
+        // Alt-tabbed away: silence any active radar
         // audio (the intent in _active is preserved, so it resumes on refocus).
         if (!Utils.GameHasFocus())
         {
-            foreach (var v in _voices) v.TargetVolume = 0f;
+            SilenceAll();   // the WAV + gold loops too (review 3, #6)
             DungeonAudio.SetWant(this, false);
             return;
         }
-        // Shift-up so Shift+. (the radar's period key) is reserved for the
-        // movie-description toggle and never fires the radar.
-        bool m = !SettingsMenu.IsOpen && IsKeyDown(VK_M) && !IsKeyDown(0x10 /*VK_SHIFT*/);
-        if (m && !_mWas) Toggle();
-        _mWas = m;
+        // NO KEY since 2026-12-25 (Haru: remove the radars' shortcuts, keyboard and controller): on / off in F1 (Sounds) only.
 
-        // M is a persistent intent. Audio plays only while a dungeon floor is
+        // The radar's on / off is a persistent intent. Audio plays only while a dungeon floor is
         // loaded (InDungeon excludes battle 240) — so a battle PAUSES the radar
         // and it auto-resumes after, instead of toggling the intent off.
         // (… and silent behind the camp menu — Haru 2026-10-18; the intent stays, it resumes when the menu closes)
@@ -190,7 +158,7 @@ internal class EnemyRadar
         }
         else
         {
-            foreach (var v in _voices) v.TargetVolume = 0f;
+            SilenceAll();   // battle / camp menu / transition: the WAV + gold loops too (review 3, #6)
             if (_active) { _pauseGrace += PollMs; if (_pauseGrace > 400) DungeonAudio.SetWant(this, false); }
             else DungeonAudio.SetWant(this, false);
         }
@@ -207,7 +175,11 @@ internal class EnemyRadar
     internal static bool ActiveLive
     {
         get => _inst?._active ?? false;
-        set { var i = _inst; if (i == null) return; i._active = value; if (!value) { i.SilenceAll(); DungeonAudio.SetWant(i, false); } ModSettings.SetBool("shadow_radar_on", value); }
+        set
+        {
+            var i = _inst; if (i == null) return;
+            i._active = value; if (!value) { i.SilenceAll(); DungeonAudio.SetWant(i, false); } ModSettings.SetBool("shadow_radar_on", value);
+        }
     }
 
     private void SilenceAll()
@@ -217,41 +189,15 @@ internal class EnemyRadar
         if (_goldMode) foreach (var v in _goldVoices) v.Set(0f, 0f);
     }
 
-    private void Toggle()
-    {
-        if (_active)
-        {
-            _active = false;
-            ModSettings.SetBool("shadow_radar_on", false);
-            SilenceAll();
-            DungeonAudio.SetWant(this, false);
-            Speech.Say("Shadow radar off.", true);
-            Log("[EnemyRadar] OFF");
-            return;
-        }
-        // Allow turning on anywhere on the dungeon side (incl. right after a
-        // fight); reject only from town/overworld. Intent then persists.
-        if (FieldTracker.CurrentMajor < 20)
-        {
-            Speech.Say("Shadow radar only works in dungeons.", true);
-            return;
-        }
-        _active = true;
-        ModSettings.SetBool("shadow_radar_on", true);
-        _tracks.Clear(); _oppArmed = false; _dangerArmed = false;
-        Speech.Say("Shadow radar on.", true);
-        Log("[EnemyRadar] ON");
-    }
-
     private void Update()
     {
         float px = FieldTracker.LivePlayerX, pz = FieldTracker.LivePlayerZ;
 
         var shadows = float.IsNaN(px) || float.IsNaN(pz)
-            ? new List<(float x, float z, float fx, float fz, int type)>()
-            : DungeonNav.ShadowsWithType();
+            ? new List<(int slot, float x, float z, float fx, float fz, int type)>()
+            : DungeonNav.ShadowSlotsOnFloor();
 
-        // ── continuous tones + nearest-for-strike ──
+        // ── continuous tones ──
         // CAMERA-relative pan (2026-07-11, user request — one model for all dungeon
         // beacons; the old world-axis pan was also mirrored vs the fixed spoken
         // compass, +X = WEST). Same math + sign as NavBeacon. The PITCH channel is
@@ -260,7 +206,6 @@ internal class EnemyRadar
         var (camFx, camFz) = FieldTracker.CameraForward3D();
         bool hasCam = camFx != 0f || camFz != 0f;
 
-        float nearest = float.MaxValue; float nearX = 0, nearZ = 0, nearCos = -1f; bool nearHasFwd = false;
         for (int i = 0; i < Voices; i++)
         {
             if (i >= shadows.Count) { _voices[i].TargetVolume = 0f; if (_wavMode) _wavVoices[i].Set(0f, 0f); if (_goldMode) _goldVoices[i].Set(0f, 0f); continue; }
@@ -271,6 +216,9 @@ internal class EnemyRadar
 
             float vol = MasterGain * SoundSettings.RadarVol / (1f + dist / DistanceScale);
             float pan = 0f, openness = 1f;   // openness: 1 = dead ahead, 0 = dead behind
+            // FROM WHERE IT IS (Haru 2026-12-25: "how a real ear will work"); behind a wall or a closed door: muffled and quieter
+            // (the minimap shows Shadows through walls — the 12-25 sighted rule)
+            bool heard = Hearing.Clear(s.x, s.z, px, pz);
             if (dist > 1f)
             {
                 float ux = dx / dist, uz = dz / dist;
@@ -288,157 +236,50 @@ internal class EnemyRadar
             float rate = BehindRate + (AheadRate - BehindRate) * openness;
             float pulseHz = near > 0f ? PulseMaxHz * (0.25f + 0.75f * near) : 0f;
 
-            // cos angle between the Shadow's forward and the direction to you
-            // (view-cone detection, FUN_14031DCF0). >ConeSeeCos = it sees you.
+            // HIGHER while it faces his way or hunts him (Haru 2026-12-26: one sound for both): facing = outside the sneak ticks'
+            // zone (the same rule, the same hold, by its slot); hunting = its own AI state (step 3)
             bool hasFwd = s.fx != 0 || s.fz != 0;
-            float cos = (hasFwd && dist > 1f) ? (s.fx * (-dx) + s.fz * (-dz)) / dist : -1f;
-            bool seesYou = hasFwd && cos > ConeSeeCos;
-            if (dist < nearest) { nearest = dist; nearX = s.x; nearZ = s.z; nearCos = cos; nearHasFwd = hasFwd; }
+            float its = hasFwd && dist > 1f ? (s.fx * -dx + s.fz * -dz) / dist : -1f;   // its facing · the way to him: +1 = at him
+            bool outOfSight = false;
+            if (s.slot >= 0 && s.slot < _outOfSight.Length)
+            {
+                outOfSight = hasFwd && Native.AmbushZone.In(its, _outOfSight[s.slot], AmbushCue.Wide);
+                _outOfSight[s.slot] = outOfSight;
+            }
+            bool seesYou = (hasFwd && !outOfSight) || Native.ShadowAlerts.Hunting(StillHidden.StateOf(s.slot));
             if (_wavMode)
             {
                 bool gold = _goldMode && s.type == 3;
                 var use = gold ? _goldVoices[i] : _wavVoices[i];
                 var other = gold ? _wavVoices[i] : (_goldMode ? _goldVoices[i] : null);
                 use.Playing = true;
-                float g = vol * WavBoost;
+                // THE TOWN'S SOUND MODEL (Haru 2026-12-23, "the sound panning etc same with what we did in the overworld"):
+                // placed by the real offset, behind = the rear muffle only — no lower pitch or quieter sound behind; the pitch
+                // now says only that it SEES you (the danger), not where it is.
+                float wavVol = vol / (BehindGain + (1f - BehindGain) * openness);   // undo the old behind cut
+                float g = wavVol * WavBoost;
                 if (gold && SoundSettings.RadarVol > 0.01f) g = g / SoundSettings.RadarVol * SoundSettings.GoldVol;
-                use.Aim(BeaconVoice.Azimuth(pan, 2f * openness - 1f));   // 3D sound: the same direction, behind included
-                use.Set(g, pan, rate * (seesYou ? SeesYouRate : 1f));
+                float right = 0f, ahead = MathF.Max(1f, dist);
+                if (hasCam && dist > 1f)
+                {
+                    float cl = MathF.Sqrt(camFx * camFx + camFz * camFz), nfx = camFx / cl, nfz = camFz / cl;
+                    right = -dx * nfz + dz * nfx; ahead = dx * nfx + dz * nfz;
+                }
+                // P5R's loudness (HearRules): 30 dB down at the radar's edge, ×0.6 behind; behind a wall muffled and halved
+                float near0 = dist < NearRange ? 1f - dist / NearRange : 0f;
+                g = MasterGain * SoundSettings.RadarVol * WavBoost * Native.HearRules.Loudness(dist, MaxRange) * Native.HearRules.Side(ahead / MathF.Max(1f, dist))
+                    * (1f + NearBoost * near0) * (heard ? 1f : 0.5f);
+                if (gold && SoundSettings.RadarVol > 0.01f) g = g / SoundSettings.RadarVol * SoundSettings.GoldVol;
+                use.Openness = ahead >= 0f && heard ? 1f : 0.12f;
+                use.SetPlacement(right, ahead);
+                use.Aim(Native.SpatialModel.HeadAzimuth(right, ahead, NavBeacon.PanWidthU));
+                use.Set(g, pan, seesYou ? SeesYouRate : 1f);
                 if (!gold && _goldMode) _goldVoices[i].Set(0f, 0f);
                 else if (gold) _wavVoices[i].Set(0f, 0f);
             }
             else _voices[i].Set(vol, pan, BaseFreq * rate, pulseHz);
         }
-
-        // ── strike one-shots: view-cone + range + line-of-sight ──
-        // LOS gate: a wall between you and the Shadow means it can't see/reach
-        // you (and you can't strike it). Cone: it must actually be looking at
-        // you (danger) or you clearly behind it (opportunity), not just "front
-        // hemisphere".
-        bool clear = nearest <= StrikeRange && ClearPath(px, pz, nearX, nearZ);
-        bool danger = clear && nearHasFwd && nearCos > ConeSeeCos;
-        bool opp = clear && nearHasFwd && nearCos < ConeBackCos;
-        if (opp && !_oppArmed) { _oppArmed = true; FireCue(true); }
-        if (!opp) _oppArmed = false;
-        if (danger && !_dangerArmed) { _dangerArmed = true; FireCue(false); }
-        if (!danger) _dangerArmed = false;
-
-        // ── chase events ──
-        if (!float.IsNaN(px) && !float.IsNaN(pz)) UpdateChase(shadows, px, pz);
     }
-
-    private void FireCue(bool opportunity)
-    {
-        Log($"[EnemyRadar] strike cue: {(opportunity ? "OPPORTUNITY (behind it — strike)" : "DANGER (it faces you)")}");
-        // 2026-10-02: the "behind it" opportunity no longer sounds — "Strike." fired at 500u whatever your
-        // facing or reach, so players swung and whiffed. AmbushCue chimes only when a swing would land.
-        if (opportunity) { }
-        else { _cue.Trigger(700f, 340f, 0.45f * SoundSettings.RadarVol, 240f); }   // ("It sees you." speech removed per user 2026-06-24; danger tone kept)
-    }
-
-    /// <summary>
-    /// Track each Shadow across updates (matched by nearest prior position) and
-    /// fire speech when one starts chasing, stops/loses you, or lunges.
-    /// </summary>
-    private void UpdateChase(List<(float x, float z, float fx, float fz, int type)> shadows, float px, float pz)
-    {
-        var used = new bool[_tracks.Count];
-        var next = new List<Track>(shadows.Count);
-
-        foreach (var s in shadows)
-        {
-            float dist = MathF.Sqrt((s.x - px) * (s.x - px) + (s.z - pz) * (s.z - pz));
-
-            int idx = -1; float bestD = ChaseMatchRadius;
-            for (int t = 0; t < _tracks.Count; t++)
-            {
-                if (used[t]) continue;
-                float d = MathF.Sqrt((s.x - _tracks[t].X) * (s.x - _tracks[t].X) + (s.z - _tracks[t].Z) * (s.z - _tracks[t].Z));
-                if (d < bestD) { bestD = d; idx = t; }
-            }
-
-            if (idx < 0)
-            {
-                next.Add(new Track { X = s.x, Z = s.z, Dist = dist });
-                continue;
-            }
-
-            used[idx] = true;
-            var tr = _tracks[idx];
-            float moved = bestD;
-            float ddist = dist - tr.Dist;   // <0 = getting closer
-            bool reliable = moved < MaxMatchStep;   // else it's a track mismatch, ignore this frame
-
-            // Chasers turn to FACE you; wanderers that randomly drift closer do
-            // not. Requiring the Shadow to be looking at you filters out the
-            // false "chasing" that produced spurious "Shadow stopped".
-            float cos = (s.fx != 0 || s.fz != 0) && dist > 1f
-                ? (s.fx * (px - s.x) + s.fz * (pz - s.z)) / dist : -1f;
-            bool facingPlayer = cos > ConeSeeCos;
-
-            if (reliable && moved > LungePerUpdate && ddist < -ApproachPerUpdate && facingPlayer && dist < ChaseAwareRange
-                && Environment.TickCount64 - _lastDodgeMs > CueRepeatMs)
-            {
-                _lastDodgeMs = Environment.TickCount64;
-                Speech.Say("Dodge.", true);
-            }
-
-            // Constant-distance pursuit (circling/keeping pace) is NOT "stopped";
-            // only an actual recede or going stationary is.
-            if (reliable)
-            {
-                if (ddist < -ApproachPerUpdate) { tr.ApproachStreak++; tr.RecedeStreak = 0; }
-                else if (ddist > RecedePerUpdate || moved < StationaryMove) { tr.RecedeStreak++; tr.ApproachStreak = 0; }
-                // else: moving but constant distance — leave both streaks unchanged.
-            }
-
-            // Chasing tracked silently (the game has its own chase sound); we only
-            // announce the STOP. Must be approaching AND facing you to count.
-            if (!tr.Chasing && tr.ApproachStreak >= ApproachStreakOn && dist < ChaseAwareRange && facingPlayer)
-                tr.Chasing = true;
-            else if (tr.Chasing && tr.RecedeStreak >= RecedeStreakOff)
-                tr.Chasing = false;   // (was: "Shadow stopped." — removed per user, 2026-06-24)
-
-            tr.X = s.x; tr.Z = s.z; tr.Dist = dist;
-            next.Add(tr);
-        }
-
-        _tracks.Clear();
-        _tracks.AddRange(next);
-    }
-
-    private sealed class Track
-    {
-        public float X, Z, Dist;
-        public bool Chasing;
-        public int ApproachStreak, RecedeStreak;
-    }
-
-    /// <summary>
-    /// True if the straight line from (ax,az) to (bx,bz) crosses no minimap wall
-    /// cell (flag 2). Doors are walkable cells (flag 1) so a clear doorway counts
-    /// as clear; a wall in between blocks it. Partial fix — the minimap can't
-    /// tell a closed door from an open one, so the Ghidra aggro-state read is the
-    /// authoritative follow-up.
-    /// </summary>
-    private static bool ClearPath(float ax, float az, float bx, float bz)
-    {
-        float dx = bx - ax, dz = bz - az;
-        float len = MathF.Sqrt(dx * dx + dz * dz);
-        if (len < 1f) return true;
-        float nx = dx / len, nz = dz / len;
-        const float step = 120f;
-        for (float t = step; t < len; t += step)
-        {
-            if (MinimapTracker.WorldToCell(ax + nx * t, az + nz * t, out int r, out int c)
-                && MinimapTracker.ReadCell(r, c, out var cell) && cell.Flag == 2)
-                return false;
-        }
-        return true;
-    }
-
-    [DllImport("user32.dll")] private static extern short GetAsyncKeyState(int vKey);
-    private static bool IsKeyDown(int vKey) => (GetAsyncKeyState(vKey) & 0x8000) != 0;
 
     /// <summary>Continuous Shadow voice (volume/pan/pitch + facing-you tremolo).</summary>
     private sealed class ShadowVoice : ISampleProvider
@@ -460,11 +301,19 @@ internal class EnemyRadar
 
         public int Read(float[] buffer, int offset, int count)
         {
+            // silent and settled: nothing to compute (BeaconVoice.Read, perf 2026-12-26) — in the WAV mode these 16 never sound
+            if (TargetVolume == 0f && _vol == 0f)
+            {
+                Array.Clear(buffer, offset, count);
+                _pan = _targetPan; _freq = _targetFreq; _phase = 0; _tremPhase = 0;
+                return count;
+            }
             int frames = count / 2;
             const float smooth = 0.0008f;
             for (int n = 0; n < frames; n++)
             {
                 _vol += (TargetVolume - _vol) * smooth;
+                if (TargetVolume == 0f && _vol < 1e-5f) _vol = 0f;   // a fade must END (denormals; review 3, #15)
                 _pan += (_targetPan - _pan) * smooth;
                 _freq += (_targetFreq - _freq) * smooth;
 
@@ -493,51 +342,4 @@ internal class EnemyRadar
         }
     }
 
-    /// <summary>One-shot loud cue: a short pitch sweep (f0→f1) with a smooth
-    /// envelope, centred. Triggered for the strike / danger cues.</summary>
-    private sealed class CueVoice : ISampleProvider
-    {
-        public WaveFormat WaveFormat { get; }
-        private readonly float _sr;
-        private readonly object _lock = new();
-        private int _remaining, _total;
-        private float _f0, _f1, _gain;
-        private double _phase;
-
-        public CueVoice(WaveFormat fmt) { WaveFormat = fmt; _sr = fmt.SampleRate; }
-
-        public void Trigger(float f0, float f1, float gain, float durMs)
-        {
-            lock (_lock)
-            {
-                _total = _remaining = (int)(_sr * durMs / 1000f);
-                _f0 = f0; _f1 = f1; _gain = gain; _phase = 0;
-            }
-        }
-
-        public int Read(float[] buffer, int offset, int count)
-        {
-            int frames = count / 2;
-            for (int n = 0; n < frames; n++)
-            {
-                float s = 0f;
-                lock (_lock)
-                {
-                    if (_remaining > 0 && _total > 0)
-                    {
-                        float t = 1f - _remaining / (float)_total;   // 0..1
-                        float f = _f0 + (_f1 - _f0) * t;
-                        _phase += f / _sr;
-                        if (_phase >= 1.0) _phase -= 1.0;
-                        float env = MathF.Sin(t * MathF.PI);          // smooth attack+decay
-                        s = MathF.Sin((float)_phase * MathF.Tau) * env * _gain;
-                        _remaining--;
-                    }
-                }
-                buffer[offset + n * 2] = s;
-                buffer[offset + n * 2 + 1] = s;
-            }
-            return count;
-        }
-    }
 }

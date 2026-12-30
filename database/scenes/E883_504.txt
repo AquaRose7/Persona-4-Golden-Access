@@ -1,0 +1,4 @@
+# E883_504 (0:06): a dark road; {player} rides the scooter.
+0:00.6 {player} rides down a dark road, his headlight a pale circle on the asphalt.
+0:02.6 He rides close past, goggles on his white helmet.
+0:04.9 The screen fades to black.

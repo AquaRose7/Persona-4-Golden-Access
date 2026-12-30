@@ -1,0 +1,4 @@
+# E840_510 (0:03): the Junes grocery department, any day; shopping with Adachi.
+0:00.3 The Junes grocery department.
+@shopping with Adachi => Adachi walks beside {player}, who carries a teal shopping basket.
+0:01.7 They stroll on between the shelves as the screen fades to black.

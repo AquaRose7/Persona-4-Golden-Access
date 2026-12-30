@@ -1,0 +1,14 @@
+# E218_002 (0:32): {player}'s room, June 4 evening; Yukiko phones with terrible news.
+0:00.3 {player}'s room, dim, with the checkered carpet and low table: {player} stands near the low table, barefoot in his night wear.
+^It's getting late => {player} walks slowly across the checkered carpet toward the orange door, hands loose at his sides.
+0:03.0 He stops by the door and turns to the curtained window, one arm lifted a little.
+0:07.8 {player} stands at the dark curtains, one hand raised to them, then turns and steps back toward the sofa.
+0:11.0 He lifts a hand to his forehead and rubs it, head slightly bowed.
+@Did something happen => Small ringing marks appear above {player}'s head as his phone rings.
+^It's Yukiko => {player} takes the phone out and lifts it to his ear.
+^Did... Did you hear already => On the screen, Yukiko's portrait fills the right side: her head bowed, eyes lowered, her red hairband and red scarf bright against the dark.
+@They found a dead body => Yukiko keeps her head bowed, her eyes lowered.
+@it's Kanji-kun => {player} stands frozen, the phone still at his ear, his face turned down.
+0:22.0 He slowly lowers the phone and stands silent in the middle of the room.
+^You suddenly feel extremely dizzy => {player} presses a hand over his face and sways.
+@dizzy => {player} bends over, crouching with his head in his hand, in a hazy glow that spreads across the room, then the screen turns white.

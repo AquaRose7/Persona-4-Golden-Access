@@ -1,0 +1,5 @@
+# E890_071 (0:04): the Dojima living room, 23 August evening; Nanako does her summer homework with {player}.
+0:00.1 The dim Dojima living room in the evening: green tatami, the low wooden table, an electric fan at the left.
+^The end of summer break => {player} sits cross-legged at the low table in his white shirt; Nanako beside him bends over an open notebook, pencil in hand.
+@Really => Nanako beams at {player}, eyes shut in a delighted smile.
+^doing her best to practice => Nanako writes slowly, head bent over the notebook, while {player} watches the page from across the table.

@@ -1,0 +1,16 @@
+# E165_001 (0:24): the police station, April 17 daytime; Dojima scolds the boys, then Adachi lets slip news about Yukiko.
+0:00.2 A police station corridor: gray-green walls, a plain gray door, a vending machine, a green notice board.
+^You didn't seem the type => {player} and Yosuke stand heads low as Dojima faces them, arms crossed, scowling.
+^We're sorry => Yosuke bows his head, shoulders hunched, hands clasped.
+^Hey... => Yosuke lifts his head sharply, eyes wide, mouth hanging open.
+^Hm? Who's what now => Dojima turns to Yosuke, one eyebrow raised.
+0:08.8 Dojima walks off along the corridor.
+0:10.4 {player} and Yosuke turn and walk slowly away from the door.
+0:12.6 A young man in a navy suit nears.
+^Whoa... Pardon me => Adachi steps back with a start, eyes wide, one hand half raised.
+^It's about Yukiko-san => Yosuke leans toward Adachi, his face anxious.
+^Huh? Oh, umm => Adachi rubs the back of his neck and shifts uneasily.
+^Crap, I think I've gone too far => Adachi's eyes go wide and he claps a hand to his mouth.
+^Adachi, what the hell => Dojima, off to the side, glares and snarls.
+@Psst! Forget => Adachi hurries off; {player} and Yosuke stand side by side, Yosuke with arms folded, lost in thought.
+0:22.0 {player} and Yosuke walk away down the corridor.

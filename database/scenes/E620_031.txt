@@ -1,0 +1,11 @@
+# E620_031: Chinese Diner Aiya, Kou's Social Link rank 3; Daisuke talks about Kou's strict family and asks for help.
+0:00.2 Chinese Diner Aiya. {player} and Daisuke sit at the counter.
+^About Kou => Daisuke turns to {player}, his face grave.
+^I don't really like talking => Daisuke lowers his eyes, brows drawn together.
+^It's about Kou's family => Daisuke speaks low, one hand resting on his chest.
+^The head of the Ichijo family => Daisuke's brows draw down.
+^But not basketball => Daisuke's eyes narrow, firm and earnest.
+^I'm glad I can rely on you => Daisuke smiles, and his shoulders drop in relief.
+^This one's on me => Daisuke grins, eyes warm.
+^I-I used up my allowance => Daisuke's eyes go wide.
+^H-Hey, how 'bout some zha cai => Daisuke tries a nervous smile.

@@ -1,0 +1,18 @@
+# E700_081 (0:23): Inaba Municipal Hospital, Yumi's father's room; Yumi's father speaks to her; Social Link rank 8 (second part).
+^Yumi's father's room => Inaba Municipal Hospital, a patient's room.
+^The door was open => Yumi, her mother and a doctor stand in the room; Yumi's mother has her hands folded.
+^Now, try speaking to him => A doctor with short gray hair, in a long white coat, stands at the right of a bed, looking down at it.
+^Now, try speaking to him => A thin man lies on his back in the bed, his dark hair on the pillow and a white sheet pulled to his chin.
+0:04.5 Yumi stands at the left of the bed, her hands at her sides, her eyes on the man.
+^...Can you hear me => Yumi's mother has stepped beside Yumi and bends toward the bed, her hands together at her chest.
+^...Dad. => Yumi steps closer to the bed, her brows drawn and her lips trembling.
+^Yu...mi => The man on the bed lies still beneath the sheet.
+^I-I'm not kind => Yumi's eyes are wide and her brows knitted.
+^You are a kind girl => Yumi's mother turns to Yumi and puts a hand to her own chest.
+^...... => Yumi stands with her head bowed, her shoulders shaking.
+^*sob* *sob* *sob* => Yumi covers her mouth with one hand, tears on her cheeks.
+^What good things have I ever had => Yumi lifts her face, tears in her eyes, her mouth open.
+^Mom... => Yumi turns toward her mother, close beside her.
+^No... => The doctor stands at the bedside, looking down.
+^Dad... Dad! => Yumi's eyes are wide, her face crumpling.
+^...You never gave me the chance => Black fills the screen.

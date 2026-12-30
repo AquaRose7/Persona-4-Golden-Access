@@ -1,0 +1,20 @@
+# E595_100: the Samegawa riverbank, a variant of Chie's Social Link rank 10; her Persona is reborn and she says they will always be friends.
+^Samegawa riverbank => The Samegawa riverbank. {player} and Chie stand by the bench under the tree on the grassy slope.
+^Okay! I think that's enough => Chie stretches her arms and grins.
+^Yeah... I feel like I haven't => Chie rolls her shoulders, pleased with herself.
+^there's something I want to tell you => Chie turns to {player}, a little shy.
+^I still don't have a clue => Chie lowers her eyes.
+^But... I thought I could just keep => Chie lifts her head, her face hopeful.
+^I just want to protect people => Chie clenches a fist in front of her.
+^I'm going to fight alongside you => Chie looks straight at {player}, her face earnest.
+@Chie is smiling gently => Chie gives a small, warm smile.
+0:08.3 Chie holds out a gift to {player}.
+^Oh, and it's new => Chie sets a hand on her hip, laughing.
+0:12.8 Chie's smile turns earnest and her gaze steady.
+0:14.5 The slope fades away: Chie's Persona hangs in a night of stars.
+^Chie's strong will => The Persona is a tall figure in yellow, a pale mask rising to a long spike, white boots and a long pole with flame-orange blades across her body.
+^Chie's Persona has been reborn => White light flares; the figure stands changed: white-and-silver plates over a dark bodysuit, a tall pointed hat, a long pole with a glowing red blade raised overhead.
+0:22.2 The stars melt away and the riverbank returns.
+^My... new power => Chie looks at {player}, her smile soft.
+^No matter how far apart => Chie holds {player}'s gaze, calm and sure.
+^Alright then, my body and mind => Chie pumps a fist, grinning widely.

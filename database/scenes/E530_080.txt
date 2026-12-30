@@ -1,0 +1,19 @@
+# E530_080 (0:37): the Souzai Daigaku deli stall, any day; Rise's rank 8 scene, the deputy mayor and Inoue bring news of Kanami and Rise cries.
+^Souzai Daigaku => Souzai Daigaku. {player} and Rise stand at the glass case, looking over the food.
+^ganmo kebab => Rise grins, her eyes bright.
+0:04.4 A man with short gray hair swept back, in a tan suit and tie, walks up from the right.
+^Well, if it isn't Rise-chan => He stops beside the folding table and smiles. Rise looks round at him, startled.
+^I heard the news => The deputy mayor leans toward Rise, beaming.
+^anything to do with them anymore => Rise's smile stiffens and her eyes drop.
+0:13.4 The deputy mayor hurries off down the street to the right.
+0:17.0 A man in a dark suit walks up to them from the street.
+^Oh, Rise-chan. Nice to see you => Inoue stops in front of Rise and {player}.
+^I'm not going back => Rise stands still, her eyes lowered.
+^I signed up as Kanami => Rise's face tightens as she listens.
+^Well, then... goodbye => Inoue gives a small bow.
+0:26.0 Inoue turns and walks away to the right.
+^What the heck... That's not fair => Rise stands alone with her fists tight, her face crumpling.
+@It seems Rise is crying => Rise's eyes are shut and her mouth trembles.
+^S-Senpai => {player} steps to Rise and takes her in his arms; she is hidden against him, and a yellow exclamation mark flashes over her head.
+^I didn't lose everything => Rise lifts her tearful face toward {player}.
+^I'm going home now => Rise wipes her eyes with her hand.

@@ -1,0 +1,10 @@
+# E187_001 (0:19): the Dojima living room, 30 April evening; Dojima and Nanako plan a trip.
+0:01.5 The Dojima living room, dim in the evening: {player} kneels at the low table, Nanako across from him, Dojima behind, a newspaper open before his face.
+^I think I might be able => Dojima lowers the newspaper and looks over it, one eyebrow raised.
+^Really!? => Nanako turns to Dojima with wide eyes and parted lips.
+^Uhh... Well, it might be okay => Nanako stands up beside the table, hands clasped in front of her.
+^Then we need to think => Nanako smiles with her eyes shut; Dojima gives a crooked grin.
+^Yeah! Let's all go together => Nanako beams, eyes closed in a wide smile.
+^But I can't cook => A scribble swirls above Dojima's head and he frowns.
+0:13.0 Dojima lays the paper down and rises from the table, a yellow exclamation mark flashing above him.
+^Yaaay, boxed lunches =>  Music notes float above Nanako as she beams, eyes closed, then bounces on the spot.

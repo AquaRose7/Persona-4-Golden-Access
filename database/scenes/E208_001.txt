@@ -1,0 +1,20 @@
+# E208_001 (0:33): {player}'s room, May 17 at midnight; the Midnight Channel shows Kanji; Yosuke phones.
+0:00.2 {player}'s room at midnight, the checkered carpet gleaming; {player} stands barefoot by the low table.
+^It's still raining => The orange door, the black metal shelf and the dark curtains show in the dim light as {player} gazes toward the window.
+0:03.8 {player} turns from the window and walks slowly across the carpet toward the old TV.
+0:08.2 {player} stops in the gloom before the dark TV and stands waiting.
+0:12 He stands still, hands at his sides, his eyes on the blank screen.
+^You see something on the screen => A green glow lights the TV screen, a small LIVE tag in its corner.
+^Hel-LO, dear viewers => A bare-chested young man leans in, blond hair tinted green, cheeks flushed, a coy smirk on his face.
+@Kanji Tatsumi => Behind the young man, a tiled corridor of old wooden walls glows with pale steam.
+^Well then, let's get this show => The young man smirks as the screen fills with white light.
+0:20.0 A pale figure walks down a glowing green corridor; yellow captions crowd the screen.
+0:22.4 The screen goes dark, and {player} stands alone before it.
+^That was unmistakably Kanji => {player} stands very still, arms at his sides, gazing at the screen.
+0:25.5 {player} takes a phone from his pocket and lifts it to his ear.
+^H-H-Hey => Yosuke looks alarmed, mouth open, stumbling over his words.
+^But that was completely over the top => Yosuke screws his eyes shut and grimaces.
+^Though... It really was Kanji => Yosuke's brow furrows, his eyes cast down.
+^If only we'd held our ground => Yosuke squeezes his eyes shut with a sigh.
+@Anyways => {player} lowers the phone, and the room falls quiet around him.
+^You decided to go to bed => {player} stands motionless with his head slightly bowed, hands at his sides.

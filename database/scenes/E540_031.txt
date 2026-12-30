@@ -1,0 +1,9 @@
+# E540_031 (0:15): Tatsuhime Shrine, any day; Yukiko's rank 3 scene, she is down and then prays for everyone.
+0:00.4 Tatsuhime Shrine.
+^It looks like Yukiko is very depressed => {player} stands at the left near the stone steps, Yukiko a few paces from him on the right, her head bowed.
+^I'm sorry... I can't do anything right => Yukiko keeps her eyes on the ground, her arms hanging at her sides.
+^No, I'm causing trouble => Her shoulders sink further.
+^At this rate => Yukiko turns a little away from {player}, her gaze on the stone paving.
+^I know. At the least => Yukiko lifts her head and looks toward the shrine hall.
+^What should you wish for => {player} and Yukiko stand side by side at the foot of the steps, facing the shrine hall.
+^You made a wish => Black fills the screen.

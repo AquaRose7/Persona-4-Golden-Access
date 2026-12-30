@@ -1,0 +1,14 @@
+# E116_001 (0:17): Class 2-2, April 13 after school; Yosuke, Chie and Yukiko talk with {player} about dinner.
+0:00.3 Class 2-2, after school: {player} and Yukiko sit at their desks, Chie and Yosuke stand nearby.
+0:03 Yosuke stretches both arms high overhead and strolls toward {player}, grinning.
+^So, you getting used => Yosuke stops beside {player}'s desk, one hand on his hip, and leans toward him with a friendly look.
+@Wow, that was fast => Yosuke winks and flicks a hand through the air, smiling.
+^grilled steak => Yosuke tilts his head, eyebrows raised, with a teasing half-smile.
+^What about me => Chie crosses the room toward them, hands on her hips and her chin lifted, eyes narrowed in mock offence.
+^Urgh => Yosuke flinches, drops his shoulders and turns his face away, looking sheepish.
+^How about it, Yukiko => Chie looks over her shoulder at Yukiko, who sits quietly at her desk near the window.
+^I'll pass => Yukiko answers with her head slightly bowed, a polite, apologetic smile on her face.
+^You started training => Yosuke points an open hand at Yukiko, eyes wide and impressed.
+^It's not like that => Yukiko shuts her eyes and shakes her head, a little flustered.
+0:12.6 Yukiko takes her bag and walks away toward the door.
+^Huh? Do I seriously => A drop of sweat runs down Yosuke's temple; he stares at Chie, mouth hanging open.

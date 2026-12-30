@@ -1,0 +1,14 @@
+# E448_510 (0:19): the ski slope, 12 February; time alone with Chie.
+0:00.5 Chie stands on an orange snowboard.
+0:01.6 {player} glides up on skis.
+^Whew, that was fun => On a wide white slope, {player} stops on skis in front of Chie; she grins and flings one arm out, face flushed.
+^I usually don't like snow => Chie tilts her head and winks, one hand raised.
+^Ugh... My brain's doing => Chie clutches her head, her mouth twisted.
+^Still... I had a lot of fun => Chie smiles warmly, eyes bright.
+^Wait, seriously => Chie spreads one hand out and looks around, an orange mark above her head.
+^You don't sound too sure => A blue sweat drop slides down beside Chie's head.
+0:14.8 Snow blows thick over a ridge.
+^Huh...? O-Okay => Chie's eyes widen and her mouth opens a little, taken aback.
+^Ugh, why'd you have to => Chie holds both hands out from her sides, mouth open in protest.
+^Lalalalala => Chie stands stiffly with her arms at her sides, her eyes shut tight.
+^I'll start trying harder => A gray scribbled cloud hangs above Chie's head as she winks, weary.

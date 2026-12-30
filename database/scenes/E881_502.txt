@@ -1,0 +1,14 @@
+# E881_502 (0:18): 27 September early morning, the Samegawa flood plain road; Rise shares {player}'s umbrella. Sky left out (calendar rain, picture shows hard shadows).
+0:00.6 On the Samegawa flood plain road, {player} walks under a clear umbrella.
+^Just what I needed => Rise hurries up beside {player}, a black bag in hand, and ducks under the umbrella.
+^Sheesh, this wind => A clear umbrella with bent ribs, blown inside out, flutters at Rise's side.
+^Hey, Senpai. If you don't huddle => Rise tilts the head with a coy smile, the bag held before the knees.
+^Come on, you don't have => Rise leans in, eyebrows raised.
+^Oh, wait... Maybe you're trying => A girl with a white shoulder bag passes behind them under a clear umbrella.
+^Aww, thanks => A pink heart pops up above the two.
+0:11.0 {player} and Rise walk close under one umbrella beside the stone bank.
+0:14.0 Red paint streaks smear the gray stone bank behind them.
+^Ugh, this humidity => Rise's brow creases, lips pursed.
+^So what if they do => Rise looks at {player}, her head tilted, her eyes steady.
+^Significant Look => Yellow sparkles flutter above the umbrella.
+^Whoa... I can't believe you actually said that => A blue sweat drop slides down above the umbrella.

@@ -1,0 +1,18 @@
+# E246_001 (0:28): inside the TV, the studio stage, June 24 after school; the group comforts Teddie.
+0:00.3 The yellow-hazed studio stage again; five small figures cross the pale circle.
+0:01.6 They walk toward Teddie, his round blue back turned.
+^forgot about me => Teddie's round form is bowed low, curled over toward the floor.
+^Were you lonely => Yukiko and Chie stand close beside Teddie, faces soft with worry.
+^Well, you are hollow inside => Yosuke looks aside with a flat, teasing frown.
+^Don't snap at me => Yosuke lunges a step forward with arms swinging, while Teddie sways to one side.
+^C'mon, I'm sure => Chie turns to Teddie with a coaxing, lopsided smile.
+0:10.6 Chie and Yukiko stand close beside Teddie; Yosuke, {player} and Kanji wait behind.
+0:13.4 The three boys watch with their hands at their sides.
+^Anyways, we wanted to ask => Yosuke turns to Teddie with a serious frown, one hand raised.
+^Rise Kujikawa? Hm => Teddie's round white face tilts up, eyes wide and blank.
+^can't tell...? Your nose => Yosuke gives Teddie a sideways, teasing look.
+^shabby bear => Teddie hangs his heavy head, eyes drooping.
+^stay with you all => Short yellow flash lines burst above {player}'s head.
+^Okay. Then we'll go look => Chie smiles firmly, eyes bright.
+0:21.6 The others walk off, leaving only {player} and Teddie.
+^try even harder => Teddie's eyes close in a wide, happy smile.

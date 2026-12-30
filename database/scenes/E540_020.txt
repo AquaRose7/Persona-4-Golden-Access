@@ -1,0 +1,14 @@
+# E540_020 (0:18): in front of Yomenaido Bookstore, any day; Yukiko's rank 2 scene, she says she will leave town and plans a job license.
+^In front of Yomenaido => A narrow shopping street. The bookstore's front is a dark wooden frame under a broad, bright yellow awning, with a signboard of large Japanese characters above it.
+^In front of Yomenaido => Behind a glass window, posters of colorful covers and shelves of books show. Two slanted racks of magazines and a low table of stacked books stand on the gray paving outside.
+^In front of Yomenaido => {player} and Yukiko stand together before the racks, {player} on the left, Yukiko on the right.
+?2778 ^In front of Yomenaido => {player} holds a clear umbrella, Yukiko a red one.
+^Thank goodness => Yukiko faces {player} with a relieved smile.
+^Inside the TV => Yukiko lowers her eyes, her face serious.
+^I refuse to inherit => She lifts her head; small white marks flare above her head.
+@I said it! => Yukiko stands very still, breathing out.
+^Haha => A spray of small yellow and orange flowers bursts round Yukiko as she laughs softly.
+^So in order to live on my own => She looks at {player} with bright eyes, her head tilted a little.
+^But it's hard => Her smile fades and she glances down at the paving.
+^Thank you for keeping me company => Yukiko stands straight in front of {player}, smiling warmly.
+^You parted with Yukiko => Black fills the screen.

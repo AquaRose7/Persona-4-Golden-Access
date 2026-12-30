@@ -1,0 +1,6 @@
+# E124_003 (0:10): inside the TV, April 14 after school; the three walk along a narrow walkway in thick yellow fog.
+0:00.3 A narrow walkway runs through bright yellow fog, a railing on one side, brick wall on the other.
+0:03.2 {player} and Yosuke walk along it. A red banner hangs far ahead.
+^What is this place => Chie follows behind them. The three stop and look around, Chie with a hand on her hip, Yosuke peering into the haze.
+@I know, but => Chie sighs and rests a fist on her hip.
+0:06.6 They walk on along the railing, side by side, and slowly vanish into the haze.

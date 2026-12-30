@@ -1,0 +1,37 @@
+# E271_001 (0:39): the Junes Food Court, July 23 after school; the friends talk about the case, Teddie is the store mascot, Rise asks {player} to show her around.
+^kinda bummed => The Junes Food Court again: Kanji, Rise and Chie sit at one round white table, Yosuke, Yukiko and {player} at the next.
+@kinda bummed => Chie drops her chin on one hand and stares glumly at the tabletop.
+^still don't know => Yosuke sits with his arms crossed and gives a small shrug.
+^sit on our thumbs => Kanji slouches back in his chair, scowling at nothing.
+0:04.5 Behind the tables, Adachi comes walking up the court with his shoulders slumped, talking to himself.
+^Y-You guys => Adachi freezes, eyes wide, as he spots the group.
+^Ahahaha => He forces a stiff grin and tips his head to one side.
+^kidnapping people => A blue sweat drop slides down beside his head.
+0:10.5 Adachi hurries off between the tables. The friends watch him go in silence.
+^Now I'm REALLY worried => Yosuke frowns, eyes narrowed, glancing after him.
+^Yeah... => Kanji gives a slow, grim nod.
+0:14.0 Rise turns to the others, brow furrowed.
+^I chose acetic acid => Rise gives a sheepish smile and turns to Kanji.
+^Shut up => Kanji snaps back at her, glaring.
+^nosebleed => Rise tilts her head, teasing, a sly grin on her lips.
+^blabbed about that => Kanji jerks upright, eyes wide.
+^A-Anyways => Chie waves her hands and forces a bright smile.
+^not a nuisance => Rise looks up at {player} with big, wide eyes, head tilted.
+0:20.4 Blue sweat drops pop up over the table where Yosuke, Yukiko and {player} sit.
+^any idea how Teddie => Chie lets out a nervous laugh.
+^Check this out => Yosuke grins and jerks his thumb across the court.
+0:23.2 Everyone turns toward a small stage under a green-and-white striped awning.
+^It's Teddie => Teddie, in his bear costume, stands beside the stage with a bunch of colorful balloons, two small children at his side.
+0:26.4 Teddie bobs among the children, balloons rising over his head.
+^I let him stay => Yosuke winks and taps a thumb against his chest.
+^hiding in plain sight => Kanji nods, a smirk on his face.
+^one happy bear => Kanji's scowl softens into a shy smile.
+^I wanna go too => Chie leans forward, eyes sparkling.
+^feel his soft fur => Kanji glances aside, his scowl gone.
+0:28.6 The friends push back their chairs and leave the table; the screen fades to black.
+^Hey, Senpai => The others are gone. Rise stands facing {player} among the empty white tables.
+^getting the hang of school => Rise glances away, then back at {player} with a hopeful look.
+^...... => Rise waits, head tilted, her eyes fixed on {player}.
+^Really? Woohoo => Rise beams, eyes bright.
+^some time to kill => Rise tilts her head with a sweet smile.
+@Teddieeee => Rise skips off across the court, {player} walking at her side.

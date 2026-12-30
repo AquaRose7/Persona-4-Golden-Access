@@ -77,7 +77,7 @@ internal sealed unsafe class BattleLog
         // Only a shown message has flag==0; reset de-dup when it hides so the
         // same thing shown again later re-announces.
         ushort flag = *(ushort*)(win + OFF_WIN_FLAG);
-        if (flag != 0) { _lastActor = 0; _lastSpoken = null; _recent.Clear(); Battle.LastTargetedEnemy = 0; return; }
+        if (flag != 0) { _lastActor = 0; _lastSpoken = null; _recent.Clear(); Battle.LastTargetedEnemy = 0; Battle.AimedUnit = 0; return; }
 
         nint subA = *(nint*)(win + OFF_WIN_SUB);
         if (!IsReadable(subA, 0x50)) return;
@@ -91,6 +91,8 @@ internal sealed unsafe class BattleLog
         if (string.IsNullOrWhiteSpace(text)) return;
 
         nint actor = IsReadable(s + OFF_S_ACTOR, 8) ? *(nint*)(s + OFF_S_ACTOR) : 0;
+        // still aiming at the same unit (its name still shown): keep the aim fresh for BattleParty's target rows
+        if (actor != 0 && actor == Battle.AimedUnit && text == Battle.AimedText) Interlocked.Exchange(ref Battle.AimedTick, Environment.TickCount64);
 
         // Attribution source: ANY banner event about an enemy-side unit marks it
         // as the most recent enemy actor — enemy attack banners flow through here
@@ -128,6 +130,7 @@ internal sealed unsafe class BattleLog
         if (isThisActorsName)
         {
             bool isEnemy = IsReadable(actor + 0xA2, 1) && *(byte*)(actor + 0xA2) == 1;
+            Battle.AimedText = text; Battle.AimedUnit = actor; Interlocked.Exchange(ref Battle.AimedTick, Environment.TickCount64);
             // Remember this enemy so ProfileNav knows which to read.
             if (isEnemy) Battle.LastTargetedEnemy = actor;
 
@@ -152,16 +155,16 @@ internal sealed unsafe class BattleLog
 
                 var sb = new System.Text.StringBuilder(Battle.UnitDisplayName(actor) ?? text);
                 if (pct >= 0) sb.Append($", {pct}%");
-                if (down) sb.Append(", down");
+                if (down) sb.Append(", ").Append(ModWords.Get("bm.status.down", "down"));
                 string ail = Battle.AilmentText(Battle.UnitStatusOf(actor));
                 if (ail != null) sb.Append($", {ail}");
                 // Affinity to the chosen Attack/Skill element — only if discovered (matches the
                 // game's mark; hidden until you've hit it with that element).
                 string wk = Battle.TargetWeaknessNote(actor);
                 if (wk != null) sb.Append($", {wk}");
-                string buffs = Battle.BuffText(actor);
+                string buffs = Native.BattleWords.BuffSaid(Battle.BuffText(actor));   // the buff tokens stay English (BuffChanges parses them)
                 if (buffs != null) sb.Append($", {buffs}");
-                if (cnt > 1 && idx > 0) sb.Append($", {idx} of {cnt}");
+                if (cnt > 1 && idx > 0) sb.Append(", ").Append(ModWords.Of(idx, cnt));
                 speak = sb.ToString();
             }
             else
@@ -175,10 +178,15 @@ internal sealed unsafe class BattleLog
                 {
                     int curHp = *(ushort*)(stat + 0x08);
                     int curSp = *(ushort*)(stat + 0x0A);
-                    int maxHp = Battle.TryUnitHp(actor, out _, out int mh) ? mh : 0;
-                    int maxSp = Battle.TryUnitSp(actor, out _, out int ms) ? ms : 0;
-                    sb.Append(maxHp > 0 ? $", {curHp} of {maxHp} HP" : $", {curHp} HP");
-                    sb.Append(maxSp > 0 ? $", {curSp} of {maxSp} SP" : $", {curSp} SP");
+                    // the TRUE max (passives, boosts — the Status page's; 2026-12-26: the level table said "520 of 470 SP")
+                    int maxHp = 0, maxSp = 0;
+                    if (!Battle.PartyTrueMax(stat, out maxHp, out maxSp))
+                    {
+                        maxHp = Battle.TryUnitHp(actor, out _, out int mh) ? mh : 0;
+                        maxSp = Battle.TryUnitSp(actor, out _, out int ms) ? ms : 0;
+                    }
+                    sb.Append(", ").Append(maxHp > 0 ? ModWords.Fill("bm.hp_of", "{hp} of {max} HP", ("hp", curHp.ToString()), ("max", maxHp.ToString())) : $"{curHp} HP");
+                    sb.Append(", ").Append(maxSp > 0 ? ModWords.Fill("bm.sp_of", "{sp} of {max} SP", ("sp", curSp.ToString()), ("max", maxSp.ToString())) : $"{curSp} SP");
                     string ailA = Battle.AilmentText(*(uint*)(stat + 0x0C));
                     if (ailA != null) sb.Append($", {ailA}");
                     Log($"[BattleLog] ally stat=0x{stat:X} cur={curHp}/{curSp} max={maxHp}/{maxSp}");
@@ -212,14 +220,12 @@ internal sealed unsafe class BattleLog
             foreach (var k in new List<string>(_recent.Keys))
                 if (now - _recent[k] >= RepeatMs) _recent.Remove(k);
 
-        Log($"[BattleLog] actor=0x{actor:X} text=\"{text}\" -> \"{speak}\"");
         Speech.Say(speak, true);
+        Log($"[BattleLog] actor=0x{actor:X} text=\"{text}\" -> \"{speak}\"");
     }
 
     private delegate void InfoWindowProcDelegate(nint win);
 
-    [DllImport("kernel32.dll")]
-    private static extern nint VirtualQuery(nint lpAddress, byte* lpBuffer, nint dwLength);
 
     private static bool IsReadable(nint addr, int size)
         => Utils.ProbeReadable(addr, size);   // RPM probe (2026-08-31) — was a VirtualQuery copy; see Utils.ProbeReadable

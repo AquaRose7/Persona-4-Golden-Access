@@ -1,0 +1,12 @@
+# E520_070 (0:11): the Dojima living room, any day; Nanako's rank 7 scene, the parent-teacher survey paper.
+0:00.4 The Dojima living room.
+^Don't tell Dad => {player} and Nanako sit across the low table from each other, Nanako with her hands in her lap.
+?1690 ^Don't tell Dad => The low table wears a thick dark-gray quilt: a kotatsu.
+^about to cry => Nanako shifts on her cushion, her eyes lowered.
+^They handed this out => Nanako sits up and slides a sheet of paper across the table to {player}.
+^They said to have our parents => Nanako looks at the paper on the table, her shoulders drooping.
+^He can't come, huh => Nanako drops her gaze to her lap.
+^I'll give this to Dad => Nanako picks the paper up and holds it close.
+^glad I asked you => Nanako smiles with her eyes closed.
+^He'll come, right => Nanako looks up at {player}, her face brighter.
+^It's getting late, so you put => Black fills the screen.

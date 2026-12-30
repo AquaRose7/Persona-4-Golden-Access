@@ -1,0 +1,32 @@
+# E900_011 (0:21): Chinese Diner Aiya; Kou and Daisuke, the last farewell (version two).
+^Whoa! => Chinese Diner Aiya. Kou and Daisuke stand at the counter as {player} walks in; Kou turns, his mouth open in surprise.
+^Haha, what a coincidence => Daisuke grins at {player}, his eyes bright.
+^We were just talking about you => Kou smiles at {player}, easy and welcoming.
+@You should chill with us => The screen fades to black, then returns on {player}, Daisuke and Kou sitting in a row on the counter stools.
+^W-Well... => Kou looks away from {player}, uneasy.
+^We were consoling each other => Daisuke speaks with a small, rueful smile.
+^Why you gotta blurt => Kou's face scrunches up, flustered.
+^You shared a joyful moment => Kou and Daisuke sit beside {player} at the counter.
+^Oh yeah, at this rate => Daisuke's face lights up, his chin lifted.
+^For real? You're talking about => Kou's eyes widen in surprise.
+^If we keep our pace up => Daisuke gives a small, sure nod.
+^That's still a huge improvement => Kou grins, relaxed and pleased.
+^Yeah, they don't take it seriously => Daisuke frowns, his brows drawn together.
+^Hahaha! See? => Kou laughs, his eyes crinkling.
+^Trying hard is tough => Daisuke's face softens into a half smile.
+^Oh well, nothing we can do => Kou's grin turns wry.
+^Bahh! Enough of this sad crap => Kou shakes off the mood and grins at {player}.
+^Huh? I thought you liked => Daisuke turns, startled, his brows pinched.
+^Ahhh! Shut up => Kou's face flushes as he turns on Daisuke.
+^Speaking of which => Daisuke smiles slyly at Kou.
+^You mean you were serious => An orange question mark pops up over Kou's head.
+^Of course => Daisuke nods, his smile steady.
+^Then I got one thing to say => Kou talks on, grinning.
+^Hey, I've got more clothes => Daisuke frowns in protest.
+^Yeah, I bet they're all sportswear => Kou grins, pleased with himself.
+^You better come visit => Kou turns to {player}, his eyes eager.
+0:16.5 Kou and Daisuke sit quietly at the counter beside {player}.
+^Well I'm sure you've got more goodbyes => Daisuke smiles at {player}.
+^Yeah, don't waste your time => Kou grins, his eyes warm.
+^We'll always be friends => Daisuke looks at {player}, calm and sure.
+^Why do you always get to say => A gray cloud of gloom hangs over Kou's head as he pouts.

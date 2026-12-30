@@ -1,0 +1,16 @@
+# E270_001 (0:15): Class 2-2, July 23 after school; the friends talk about the English test, Rise and Kanji arrive.
+0:00.3 Class 2-2 after school: rows of wooden desks on dark parquet, most of them empty, a few students lingering at the back.
+^allll over => Yosuke stands beside {player}'s desk and stretches both arms high over his head, mouth wide in a yawn.
+@sooo sleepy => Chie leans away from him, wrinkling her nose and waving a hand in front of her face.
+^third question => Yukiko sits at her desk, schoolbag open before her, and looks up at Chie, speaking quietly.
+^Wrong again => Chie slumps a little, then glares at Yosuke as he grins at her.
+@going abroad => Chie clenches a fist at her side and scowls at Yosuke, cheeks puffed out.
+0:05.6 Kanji and Rise cross the room toward {player}'s desk.
+^No more encores => Rise comes up beside Kanji, her pigtails swinging, and gives {player} a bright look.
+@Hi everyone => Rise droops, shoulders sagging, then gives a weak little wave.
+^Whoa, more losers => Yosuke points a thumb at the two of them, grinning, and Kanji frowns back at him.
+^What do I need => Rise throws her hands up, eyes wide, and pouts.
+^Wow, you're amazing => A small pink heart floats up beside Rise as she clasps her hands and gazes at {player}.
+^Enough about the exams => Kanji scowls and jerks his chin, arms folded.
+^special headquarters => Yosuke grins and winks at the others.
+0:14.4 The room fades to black.

@@ -1,0 +1,4 @@
+# E890_034 (0:05): a classroom during summer school; Ms. Kashiwagi ends the biology lesson.
+0:00.4 A classroom: dark chalkboard, rows of wooden desks.
+^Hmm... Sweaty => Ms. Kashiwagi tilts her head, her gaze drifting upward.
+0:04.0 Black closes in a shrinking circle round a boy at his desk.

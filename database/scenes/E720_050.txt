@@ -1,0 +1,11 @@
+# E720_050 (0:14): the day care's play yard; rank 5; Yuuta will not go home with Eri and she leaves without him.
+0:00.3 The day care's play yard.
+^Let's wrestle, Mister => Yuuta, in the dark blue top, stands at the edge of the deck, looking up at {player}.
+^Once again, the children tug => Children dart around {player}'s legs and pull at his apron.
+^Yuu-kun, let's go home => Eri stands at the left of the deck, a hand raised to her chest; Yuuta stands beside {player}.
+^I don't wanna go home yet => Yuuta stamps his foot and scowls up at her.
+^But doesn't that bother him => Eri's eyelids droop and she tilts her head.
+^Okay... fine => Her mouth opens in a weak smile; her shoulders sag.
+0:10.0 Eri turns and walks away across the deck toward the left, leaving Yuuta and {player} by the shelter.
+@Yuuta: ...... => Yuuta stands with his head lowered beside {player}.
+0:13.6 Black fills the screen.

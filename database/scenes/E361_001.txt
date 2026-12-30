@@ -1,0 +1,24 @@
+# E361_001 (0:28): a hazy street corner in the early morning of 21 November; the friends read a newspaper and Adachi brings news of Nanako.
+0:00.2 A narrow street corner lies under a pale green-gray haze of fog, beside old dark wooden buildings.
+^The fog from yesterday => A long, dark wooden wall with lattice-barred windows runs along the road, old signboards with Japanese lettering above it.
+^The fog from yesterday => Opposite stands a low dark building under a ridged tiled roof, in front of it a gray bulletin board pinned with posters.
+^The fog from yesterday => A blue street sign, a satellite dish and a utility pole with a yellow-and-black band rise beside it.
+0:04.0 {player} turns from the wall and walks along the road toward the bulletin board.
+^Oh, there he is => Chie, Yosuke and Yukiko wait by the bulletin board; Yukiko holds a folded newspaper before her. {player} walks up to them.
+0:07.3 Yosuke gestures at the newspaper in Yukiko's hands.
+^Today before dawn => Yukiko holds the paper open; {player} steps close beside her to read the front page, Chie leaning in too.
+^So it's finally over => Yosuke looks aside, his mouth drawn tight.
+^I wish we could've => Chie's brows draw together and her eyes drop.
+^Isn't the fog kinda => Chie rubs her arms and shivers.
+^It rarely gets this cold => Yukiko glances up at the haze, calm and thoughtful.
+0:15.0 Adachi strolls in from the right.
+^So she's getting => Chie smiles with relief, her whole face brightening.
+^Oh, is that today's paper => An orange question mark floats above Adachi's head as he tilts his head toward the newspaper.
+@So you already know => A white burst mark flashes above {player}'s head.
+^You know that diary => Adachi lowers his voice and holds up one hand, glancing at the friends.
+^That son of a bitch => Yosuke scowls, his brows pressed hard together.
+^I'm gonna head to the hospital => Adachi holds out a hand, flustered, his brow creased.
+0:22.8 Adachi hurries off down the street.
+^Yosuke... => Chie turns to Yosuke with a worried look.
+^Sorry... I'm all right => Yosuke gives a crooked smile and a wink.
+^Of course! => Chie nods, smiling brightly.

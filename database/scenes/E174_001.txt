@@ -1,0 +1,15 @@
+# E174_001 (0:28): inside the TV, the studio stage, April 17 evening; Chie gets glasses and {player} is made leader.
+0:00.3 The yellow-hazed studio stage again, its pale circle and checkered floor lit gold.
+0:02.0 {player}, Yosuke, Chie and Teddie cross the circle, Chie looking tired.
+^not wearing the glasses => Yosuke, in his glasses, stands with his arms folded and looks toward Chie.
+^What's with those glasses => Chie squints at Yosuke's glasses with her head tilted.
+^Tum de dummm => Teddie's round white face beams, his eyes wide.
+0:09.5 Teddie shuffles up to Chie and hands her something. She slips on a pair of yellow-framed glasses.
+^What the =>  Chie's eyes go wide behind the new yellow-framed glasses as she looks around.
+^Fo' sho => Teddie closes his eyes in a happy, pleased grin.
+^stop here today => Chie grins, her eyes bright behind the yellow glasses.
+^Would you mind being our leader => Yosuke looks straight at {player}, his face serious.
+^I had a feeling => Yosuke grins and winks.
+^I'm with Yosuke too => Teddie's big face fills the screen, his eyes shut in a smug smile.
+^stop talking => Chie glances at Teddie with a strained frown.
+^Let's get some rest => Yosuke relaxes and offers a small, tired smile.

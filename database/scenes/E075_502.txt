@@ -1,0 +1,13 @@
+# E075_502 (0:17): Mr. Edogawa's TV classroom, lecture 3 (TV Listings bonus lecture, no date).
+0:01.0 Red and orange shapes sweep across a dark screen.
+0:04.0 The tall title card appears: "Mr. Edogawa's TV Classroom. Everyone Loves Jungian Psychology!"
+^Hello there, everyone => Mr. Edogawa's TV classroom. He stands behind the lectern.
+^We've already learned that the mind => The board is now a white slide. A triangle sits in a blue block, split in three bands.
+^We've already learned that the mind => A yellow tip above a dashed line is labelled "Conscious".
+^We've already learned that the mind => Below the line, the orange band is "Personal Unconscious" and the red band "Collective Unconscious".
+@very strange thought => The slide stays up.
+^Okay, everybody leaning => The class is back; Mr. Edogawa speaks from behind the lectern.
+@Hit "Play" => He talks on, one hand out.
+0:13.8 Mr. Edogawa tilts his head up.
+^Now then, it looks like our time => A small mark flashes above his head and he holds one hand out.
+0:15.8 The screen fades to black.

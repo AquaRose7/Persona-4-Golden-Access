@@ -1,0 +1,11 @@
+# E158_001 (0:23): the dark crime street, April 16 evening in the rain; Dojima and Adachi talk it over.
+0:00.3 The cordoned street again, black and wet in evening rain, lit only by a patrol car's red light.
+0:03.0 A white police car stands at the left; at the right a policeman in a navy cap waits by a pole.
+@Looks like we've found all => Dojima stands under a black umbrella, jaw set, eyes narrowed, while {player} waits nearby under a clear one.
+^I thought at first => Adachi lifts his brows and glances sideways, eager, as if offering a clever idea.
+^Yeah, I agree => Dojima shakes his head slowly and scowls at the wet street.
+^What!? Is the story => Dojima whips round toward Adachi, eyes wide, mouth tight.
+^Okay, I got it => Adachi snaps his fingers, a bright, pleased smile on his face.
+^Either way, all we can do => Dojima exhales and turns away, his face grim.
+^Ooh, is your detective's intuition => Adachi grins and tilts his head, teasing.
+0:21.1 Blue drops of sweat trickle off the clear umbrella; the officers stand still in the rain.

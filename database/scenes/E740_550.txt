@@ -1,0 +1,13 @@
+# E740_550 (0:17): the Samegawa riverbank, a Social Link outing; Marie asks for help with her memories.
+^Samegawa riverbank => The Samegawa riverbank. {player} and Marie stand facing each other on the stony ground below a flight of wide steps.
+^So, about my memories => Marie looks up at {player}, her hands loose at her sides.
+^No, nothing => Marie shakes her head slightly.
+0:05.5 Marie slips a hand into the blue bag at her hip and rummages inside.
+^Marie shows you the bamboo comb => Marie holds out her open hand toward {player}.
+^Bamboo? What, is that rare => A question mark pops up above Marie's head.
+^Marie looks very interested => Marie leans in a little, studying the comb in her palm.
+^That old-timer's place => Marie tilts her head, surprised.
+^Well, let's go => Marie smiles faintly, her eyes bright.
+0:14.0 Black closes in a shrinking circle round {player} and Marie.
+
+^Mededititate => White marks burst above {player}'s head.

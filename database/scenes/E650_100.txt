@@ -1,0 +1,21 @@
+# E650_100 (0:16): Hisano's Social Link, rank 10; on the Samegawa riverbank Hisano says she is moving away and gives {player} a gift.
+0:00.1 The Samegawa riverbank, {player} by the water.
+^I suppose that today is the last day => Hisano stands stooped beside {player}, both hands on her cane, and gazes out toward the river.
+0:02.0 She turns her face up to {player} with a small, settled smile.
+^I've decided to move => Hisano looks down at the ground, her voice gentle.
+^At first, I turned them down => She shakes her head slowly, her eyes soft.
+^Oh, no. If I stay here => A burst of marks flashes above {player}'s head; Hisano smiles at him and shakes her head.
+^If I stay here and mope around => She lifts her face a little, almost laughing.
+^Will you accept this => Hisano lifts her head to {player}, one hand drawing something small toward him.
+0:05.7 Hisano holds out something small; {player} takes it from her hand.
+^I saved up my money => She watches his hands, her eyes warm.
+^I'd feel that... our story => Hisano's gaze lifts to his face, tender and a little shy.
+^Well, I don't have anyone => She smiles wryly and shakes her head.
+^I'm sure I don't have very long left => Hisano straightens on her cane and speaks lightly.
+^You're carrying on my story => She nods slowly at {player}, her smile deepening.
+^I've had a good life => Hisano's eyes close for a moment and her smile fills with warmth.
+^Do you have someone you love => She tilts her head toward {player}, curious and kind.
+^Then remember this => Hisano raises one finger, her smile bright.
+^Live a long and full life => She holds his gaze, gentle and sure.
+0:12.9 Hisano and {player} stand together, talking quietly, until the screen fades to black.
+^You spent a while talking => The screen is black.

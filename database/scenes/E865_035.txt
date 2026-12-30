@@ -1,0 +1,5 @@
+# E865_035 (0:03): {player}'s room; the paper-crane job.
+0:00.3 In {player}'s room, {player} sits at the low orange table, bright sheets of colored paper piled in front of him.
+@carefully and precisely => His fingers fold a small square of paper.
+@slowing down your crane => A gray scribble cloud floats above his head.
+@continue next time => The screen is black.

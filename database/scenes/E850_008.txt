@@ -1,0 +1,9 @@
+# E850_008 (0:16): Okina Station, a Sunday outing with Ai, who meets Rise.
+^Okina Station => A wide staircase between two escalators, with yellow guide strips along the paving.
+@You came here with Ai => Ai stands with a hand on her hip beside {player} before the stairs.
+0:03.4 Rise walks in from the right.
+@Shut up => Ai scowls at Rise.
+0:05.9 Ai strides up to Rise.
+0:08.6 Rise turns and walks off to the right.
+0:10.8 Ai steps back to {player}'s side.
+^You spent some precious => The screen fades to black.

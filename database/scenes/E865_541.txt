@@ -1,0 +1,19 @@
+# E865_541 (0:11): Shichiri Beach; an outing, then a talk about the future.
+0:00.3 Shichiri Beach. {player} stands on the sand before the sea wall.
+0:04.3 The screen fades to black.
+!1650 !1651 !1654 ^You had fun at the beach => {player} sits on the sand beside a branch of driftwood, looking out to sea.
+!1650 !1651 !1654 @Talk about the future => He sits quietly, waiting.
+@spent time with => The screen fades to black.
+^You came here with Rise => Rise stands beside {player} on the sand.
+^You had fun at the beach with Rise => Rise sits on the sand beside {player}, nearer the water.
+^You came here with Yukiko => Yukiko stands beside {player} on the sand.
+^You had fun at the beach with Yukiko => Yukiko sits on the sand beside {player}, nearer the water.
+^You came here with Yosuke => Yosuke stands beside {player} on the sand.
+^You had fun at the beach with Yosuke => {player} and Yosuke stand side by side at a low wooden fence above the sand, looking out toward the water.
+^You came here with Kanji => Kanji stands beside {player} on the sand.
+^You had fun at the beach with Kanji => {player} and Kanji stand side by side at a low wooden fence above the sand, looking out toward the water.
+^You came here with Chie => Chie stands beside {player} on the sand, a hand on her hip.
+^You had fun at the beach with Chie => Chie sits on the sand beside {player}, nearer the water.
+^You came here with Teddie => Teddie stands beside {player} on the sand.
+^You had fun at the beach with Teddie => {player} and Teddie stand side by side at a low wooden fence above the sand, looking out toward the water.
+^Future? Few-churr => A yellow question mark floats above Teddie's head.

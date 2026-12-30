@@ -1,0 +1,13 @@
+# E455_503 (0:34): a snowy mountain track by a cabin; Marie tells {player} of a voice, then the friends start a snowball fight.
+0:00.4 A snowy mountain track: deep white drifts, bare dark trees, a weathered wooden cabin with a snow-heavy roof and wooden steps, a blue sky.
+@...... => {player} and Marie stand side by side on the trampled snow, facing each other.
+^Um, what did it say => Marie lowers her eyes, thinking.
+^Wait... Maybe not => Marie's gaze drifts away, her head tilted.
+0:10.4 In a snowy clearing, the friends stand in a line facing {player} and Marie.
+0:14.8 Yellow exclamation marks flash over the friends. Yosuke stands alone in the snow, his back turned.
+^Whoa, what the-- => Yosuke jumps and spins round, feet apart.
+^Hold on! You have => Yosuke flinches back, wincing.
+^Oh, come on! => Yosuke stands alone in the snow, the others spread round him.
+^Kanji, Teddie => Yosuke throws his hands up at Kanji and Teddie.
+0:28.2 A snow-roofed cabin stands under a blue sky, bare branches in front of it.
+0:31.4 The screen goes black.

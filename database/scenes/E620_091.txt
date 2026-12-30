@@ -1,0 +1,35 @@
+# E620_091: the Samegawa riverbank, Kou's Social Link rank 9 (variant); Kou talks about his roots, a letter and its odd look, and the friends splash in the river.
+0:00.2 The Samegawa riverbank, by the water.
+0:01.4 {player}, Kou and Daisuke walk up and stop, Kou in the middle, facing the water.
+^This place brings back => Kou lifts his chin and looks out at the river.
+^I thought, "From now on => Kou puts a hand to his chest.
+^But you were just a kid then => Daisuke tilts his head toward Kou, brows drawn.
+^Yeah. Isn't that crazy => Kou gives a short laugh and rubs his neck.
+^Funny thing is => Kou's smile fades and he looks down at the stones.
+@step off the stage => Kou's shoulders drop and his head tilts down.
+@It's not entirely my decision => Kou's gaze drifts across the water and stays there.
+^It just makes me feel kinda empty => Kou's hands hang limp at his sides.
+^We should go visit their graves => Daisuke steps closer to Kou, face serious.
+^I wouldn't even know where => Kou shakes his head slowly.
+^Whoever handed you over => Daisuke spreads one hand as he talks, brows creased.
+^Kou: Ten years ago => Kou looks down, thoughtful.
+^You're still carrying that thing => Kou reaches into his pocket and draws out a folded envelope.
+^Huh? => Kou holds the envelope up, eyes narrowing at it.
+^Maybe they just wrote it in a hurry => Daisuke shrugs, one palm up.
+^Plus... the corner of the envelope => Kou runs a thumb along the envelope's corner.
+^...What do you think => Kou looks at {player}, waiting.
+@No, ten-year-old letters => Kou's face turns grave as he studies the envelope.
+^What does this mean => Daisuke leans in, frowning.
+^When I visited => Kou lowers the envelope; his eyes go dim.
+^H-Hey, cheer up => Daisuke waves both hands, flustered.
+^No, you've got it all wrong => Kou shakes his head and his face lifts into a smile.
+^Maybe the letter is true => Kou closes his eyes, holding the envelope to his chest.
+^Took you long enough => Daisuke grins crookedly and jabs a finger toward Kou.
+^Stupid? I know you are => Kou grins back and points at Daisuke.
+^W-Well... I'm rubber => Kou fumbles for the words, laughing, his eyes red.
+@Kou's eyes are red => Kou wipes his eyes with the back of his hand, still laughing.
+^Man, you've got a really ugly mug => Daisuke smirks and pokes a finger at Kou.
+^Ha, yeah... Come to think of it => Kou laughs, lifting his face to the water.
+^How 'bout you? Wanna go for a dip => Kou turns to {player}, grinning.
+^What!? Like you have a choice => Daisuke throws up his arms; Kou and Daisuke start toward the water.
+0:29.7 Black closes in a shrinking circle over the river.

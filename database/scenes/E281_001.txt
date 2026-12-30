@@ -1,0 +1,33 @@
+# E281_001 (0:33): the Junes grocery department, July 27 daytime; a phone call to Nanako, shopping for the cooking battle, Teddie at the sample tray.
+^Junes, Grocery department => The Junes grocery department again, under the green vegetable sign, a wooden bin of lettuce at the left.
+^Junes, Grocery department => New: a yellow banner of colorful Japanese lettering hangs above the shelves at the right, stacked with pink, green and orange boxes.
+^Junes, Grocery department => The friends stand in a loose row round a shopping cart with a teal basket: Rise, Yukiko, Chie, {player}, and Yosuke with his arms crossed.
+^Hello, Dojima residence => Nanako's face fills the corner of the screen, a small, surprised smile on her lips.
+^Ask Nanako-chan what she wants => Chie's face appears, bright and eager.
+^Well, umm => Nanako looks down shyly, her bangs over her eyes.
+^I wanna eat omelette with fried rice => Nanako smiles, her eyes squeezed shut with delight.
+^Okay, I'll be waiting => Nanako beams again, eyes closed.
+0:09.6 Yukiko turns and wanders a few steps from the cart across the blue-and-white floor.
+^...Huh? What's wrong => Yosuke turns with a puzzled, open-mouthed look.
+^...N-Nothing. Alright => Chie speaks quickly, her gaze slipping away to one side.
+0:12.6 The group breaks up; Yukiko and Rise walk off between the shelves.
+0:15.8 Only {player} and Yosuke are left beside the cart.
+^Uh... If they're all making => Kanji stands at the left of the cart, looking toward the others.
+^Hey, what kind of omelette => Yosuke raises his eyebrows, wide-eyed and eager.
+0:18.2 Yosuke hurries off down the aisle in his red trousers, crossing the checkered floor.
+^Everyone brought their basic ingredients => The friends stand round the cart again, now heaped with food: Rise, Yukiko, Chie, {player}, Yosuke.
+^Quite an eye you got there => Rise smiles slyly, her head tilted.
+^Rise-san? This is going to be => A red anger mark pops up over Chie's head as she scowls.
+^I'll crush you with one strike => Yukiko narrows her dark eyes, her chin lowered.
+^Whoa... You guys look like => Kanji smirks, one brow raised.
+^Kanji-kun! That's alcohol => Yukiko frowns sharply at Kanji.
+^Huh...? Oh, uh... Hahaha => Kanji looks away, laughing nervously.
+^By the way, where's Teddie => An orange question mark floats over the group as Chie glances around.
+^Of course you can, dear => A meat and snack corner of the store: chilled cases of wrapped meat trays along the back wall, tall shelves of bright boxes at the right, a blue-and-white checkered floor.
+^Of course you can, dear => A table covered in a red-and-white gingham cloth holds a pan of food; a woman with short brown hair in a pale apron stands behind it, handing out samples.
+^Of course you can, dear => Teddie, in his white shirt with the red rose, stands at her table. {player} and Yosuke watch from the left, backs turned.
+^You're such a nice lady => Teddie smiles at her, blue eyes bright.
+^You're so beautiful => Teddie gazes at the lady with a dreamy look.
+^Oh my, no! No, I mustn't => The lady smiles back, flustered, her eyes wide.
+^Ohhh, I couldn't possibly => The lady keeps smiling, her head lowered a little.
+^I'm gonna knock the stuffing => Yosuke scowls, his mouth twisted.

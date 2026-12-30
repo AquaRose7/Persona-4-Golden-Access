@@ -1,0 +1,21 @@
+# E401_001 (0:50): the Dojima living room, 21 March, just before the train; Dojima and {player} get ready to leave.
+^follow-up report => The Dojima living room: green tatami, a low table under a thick dark quilt, and tall windows with dark blue curtains over a bright garden.
+^follow-up report => A small TV stands on a wooden stand in the corner and shows a newsreader before a blue-green backdrop. {player} kneels at the table, facing it.
+^Fog is still covering => The small TV now shows a presenter before a bright blue backdrop.
+^almost time for your train => Dojima stands by the kitchen doorway, watching {player}, who kneels at the table and looks up.
+^Feel free to come visit => Dojima raises one hand and smiles a crooked, tired smile.
+^no doubt he's the one => Dojima's smile fades; his brow knits and his gaze drops to the floor.
+^Well, we should get going => Dojima nods toward the door, a small tight smile on his face.
+!2070 0:39.0 Dojima stands by the kitchen doorway, looking down at {player}, who kneels at the low table.
+!2070 0:41.5 {player} rises and picks up a black bag from the floor.
+!2070 0:44.0 Bag in hand, {player} walks away across the tatami toward the kitchen.
+0:48.9 The screen fades to black.
+^You received a phone call => {player} stands at the kitchen table, away from the low table, his hands at his sides.
+^The caller ID => {player} holds a phone to his ear.
+^actually got transferred => Adachi's face shows at the right, smiling broadly.
+^Well, I wish you luck => Adachi's smile is gone; his eyes look worried, his lips pressed.
+^What's the matter => Dojima walks over to the kitchen table, his brow drawn.
+^That was Adachi => White burst marks flash over {player}'s head as Dojima stops in front of him.
+^You must have been pretty close => Dojima holds out one open hand.
+^Adachi, huh => Dojima's face is troubled, his eyes cast aside.
+?2070 0:39.5 Dojima stands at the left with his back turned; {player} stays at the kitchen table.

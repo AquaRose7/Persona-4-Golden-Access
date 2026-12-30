@@ -34,7 +34,8 @@ internal sealed unsafe class PersonaNav
 {
     private const int PollMs = 40;
     private const int VK_I = 0x49, VK_K = 0x4B, VK_J = 0x4A, VK_L = 0x4C;
-    private const int Rows = 5;          // info · Elements · Stats · Skills · Experience
+    private const int Rows = 6;          // info · Elements · Stats · Skills · Experience · Description (2026-12-20)
+    private const int ExpRow = 4, DescRow = 5;
     private const int SkillRow = 3;
 
     private readonly Thread _thread;
@@ -92,8 +93,8 @@ internal sealed unsafe class PersonaNav
         // PREVIOUS persona — mute the auto-readouts briefly so the swap is spoken
         // once, by this line only (user 2026-08-02: "2 spammy lines").
         _muteAutoUntil = MuteListReadsUntil = Environment.TickCount64 + 2000;
+        Speech.Say(ModWords.Fill("bm.equipped", "{name} equipped.", ("name", nm)), true);
         Log($"[PersonaNav] equipped -> {nm}");
-        Speech.Say($"{nm} equipped.", true);
     }
 
     private void Tick()
@@ -101,16 +102,35 @@ internal sealed unsafe class PersonaNav
         if (!Utils.GameHasFocus()) return;   // ignore I/K/J/L while alt-tabbed
         // ⚠ BATTLE ONLY. CurrentCommand is never cleared at battle end, so it can stay 5
         // outside battle — this component shares I/K/J/L with the dungeon cursor.
-        if (!FieldTracker.InBattle) { _eqId = int.MinValue; return; }
+        if (!FieldTracker.InBattle) { _eqId = int.MinValue; PanelUp = false; _allyPanelWas = false; _allyOpenAt = 0; return; }
+        // THE FIGHT IS OVER (the result task runs: results, Shuffle Time, level-ups, the skill-replace menu): CurrentCommand can still
+        // read a stale 5 there — the Persona's rows were read over the result rows (the merge review 12-27 #1)
+        if (GameTasks.Work(ResultTask) != 0)
+        {
+            PanelUp = false; _allyPanelWas = false; _allyOpenAt = 0; _fPanelWas = false;
+            _iW = IsKeyDown(VK_I); _kW = IsKeyDown(VK_K); _jW = IsKeyDown(VK_J); _lW = IsKeyDown(VK_L);
+            return;
+        }
         if (Battle.CurrentCommand == 5) _personaMenuSeen = Environment.TickCount64;
         WatchEquipChange();
+        // THE PERSONA PANEL IS UP: its own task (shdPersonaStatusDraw — found 12-26 by the task lists before / after) runs for the Persona
+        // command's panel AND the one F opens from the ring (Haru 12-26: "if you press F in the ring menu of an ally teammate the persona
+        // panel for them will open and it won't read, we need to get the state for it to know the menu")
+        // (its tasks also run under Shuffle Time's card panel — live 12-26 "Sraosha, Justice, level 79" among the cards: not then)
+        // … and only in a member's TURN (F and the Persona command open it from the ring — Haru 12-27: after a golden hand's results and
+        // level-ups "I weirdly heard my persona name": the task outlived the result task by a moment as the battle ended)
+        bool panelUp = TurnReader.PartyTurnUnit != 0 && GameTasks.Work(PanelTask) != 0 && GameTasks.Work(ResultTask) == 0;
+        PanelUp = panelUp;
+        // the panel down: its edge re-armed here (review 12-26 #1 — AllyTick runs only on the Persona command or with the panel up, so an
+        // F panel closed from another command left the edge set and the next F read nothing)
+        if (!panelUp) { _allyPanelWas = false; _allyOpenAt = 0; }
         // ALLY persona panel (2026-06-10): on an ally's turn the Persona command
         // opens their single persona's panel directly (no stock submenu). The
         // ally's persona id lives in the party record at stat+0x56 (mirror
         // +0x64) — found via the AllyPanelProbe (Yosuke → 192 "Jiraiya"). There
         // is no reliable "panel open" signal for allies, so rows are read on
         // I/K/J/L only (no auto-read; keyed reads can't leak).
-        if (Battle.CurrentCommand == 5)
+        if (Battle.CurrentCommand == 5 || panelUp)
         {
             nint acting = Battle.ActingUnit();
             if (acting != 0 && Battle.UnitSide(acting) == 0)
@@ -118,7 +138,7 @@ internal sealed unsafe class PersonaNav
                 nint stat = IsReadable(acting + 0xCF0, 8) ? *(nint*)(acting + 0xCF0) : 0;
                 if (stat != 0 && stat != PartyArrayBase)
                 {
-                    AllyTick(acting, stat);
+                    AllyTick(acting, stat, panelUp);
                     return;
                 }
             }
@@ -131,8 +151,11 @@ internal sealed unsafe class PersonaNav
         // is NOT rendering (LastPersonaTick stale = we're in the full panel), so there's
         // no double-speak. I/K/J/L works throughout (submenu and panel).
         var (_, id) = Battle.PersonaCursor();
-        if (Battle.CurrentCommand != 5 || id < 0)
+        // F from the ring on the hero's turn: the EQUIPPED Persona's panel (PersonaCursor gives the equipped one outside the menu)
+        bool fPanel = panelUp && Battle.CurrentCommand != 5;
+        if ((Battle.CurrentCommand != 5 && !fPanel) || id < 0)
         {
+            _fPanelWas = false;
             // Left the persona command: clear the "entered" latch so hovering the Persona
             // choice later (submenu not yet rendered) won't auto-read.
             Battle.PersonaEntered = false;
@@ -147,7 +170,16 @@ internal sealed unsafe class PersonaNav
         // once — PersonaSelect sets PersonaEntered). Just highlighting the Persona choice
         // in the ring never renders the submenu, so it stays silent. I/K/J/L works anytime
         // we're on the Persona command.
-        bool inPanel = Environment.TickCount64 - Battle.LastPersonaTick >= 200;
+        bool inPanel = fPanel || Environment.TickCount64 - Battle.LastPersonaTick >= 200;
+        if (fPanel && !_fPanelWas)
+        {
+            // opened by F: its first row (unless PersonaSelect just named this Persona)
+            _lastId = id; _row = 0; _item = -1;
+            Log("[PersonaNav] panel open (F)");
+            if (Battle.ClaimPersonaSpeech(id)) Announce();
+        }
+        _fPanelWas = fPanel;
+        Describe.BattleLooks.FocusPersona(id);   // Y says the highlighted Persona's look (2026-12-20)
         // ⚠ Auto-announce only while we are genuinely inside the menu. The reader
         // kept speaking as the menu CLOSED after a confirm and named a persona you
         // never picked (log: "Uriel" right after "Change Personas") — PersonaEntered
@@ -167,26 +199,67 @@ internal sealed unsafe class PersonaNav
         _panelWas = inPanel;
 
         bool i = IsKeyDown(VK_I), k = IsKeyDown(VK_K), j = IsKeyDown(VK_J), l = IsKeyDown(VK_L);
-        if (i && !_iW) { _row = Math.Max(0, _row - 1); _item = -1; Announce(); }
-        if (k && !_kW) { _row = Math.Min(Rows - 1, _row + 1); _item = -1; Announce(); }
+        if (!inPanel)
+        {
+            // THE LIST (Haru 2026-12-26: "in the persona menu … we only want to say name + level + count in one row of the IJKL, and when
+            // we press F to show the persona full panel everything there reads"): one row, its parts on J / L
+            string[] parts = ListRow(id);
+            if (parts.Length > 0)
+            {
+                if ((i && !_iW) || (k && !_kW)) { _listItem = -1; Speech.Say(string.Join(", ", parts), true); }
+                if ((j && !_jW) || (l && !_lW))
+                {
+                    _listItem = Math.Clamp((_listItem < 0 ? 0 : _listItem) + (l && !_lW ? 1 : -1), 0, parts.Length - 1);
+                    Speech.Say(parts[_listItem], true);
+                }
+            }
+            _iW = i; _kW = k; _jW = j; _lW = l;
+            return;
+        }
+        _listItem = -1;
+        if (i && !_iW) { int w = _row; _row = Math.Max(0, _row - 1); _item = -1; if (w == _row) BattleParty.EdgeSound(); Announce(); }
+        if (k && !_kW) { int w = _row; _row = Math.Min(Rows - 1, _row + 1); _item = -1; if (w == _row) BattleParty.EdgeSound(); Announce(); }
         if (j && !_jW) StepItem(-1);
         if (l && !_lW) StepItem(+1);
         _iW = i; _kW = k; _jW = j; _lW = l;
     }
 
+    private int _listItem = -1;
+    private bool _fPanelWas;
+    private static readonly byte[] PanelTask = System.Text.Encoding.ASCII.GetBytes("shdPersonaStatusDraw");
+    private static readonly byte[] ResultTask = System.Text.Encoding.ASCII.GetBytes("battle_result");
+    /// <summary>The Persona panel is up in battle (its task runs): the party rows step aside.</summary>
+    internal static volatile bool PanelUp;
+
+    /// <summary>The list's highlighted Persona as one row: its name, level, place in the stock.</summary>
+    private static string[] ListRow(int id)
+    {
+        if (id <= 0) return Array.Empty<string>();
+        string name = Persona.GetName(id);
+        if (string.IsNullOrEmpty(name)) return Array.Empty<string>();
+        nint e = Battle.LastPersonaEntry;
+        int lvl = e != 0 && IsReadable(e + 4, 2) ? *(short*)(e + 4) : 0;
+        var (at, count) = Battle.PersonaStockPosition(id);
+        var parts = new List<string> { name };
+        if (lvl > 0) parts.Add(ModWords.Fill("bm.level", "level {n}", ("n", lvl)));
+        if (at > 0) parts.Add(ModWords.Of(at, count));
+        return parts.ToArray();
+    }
+
     private void StepItem(int dir)
     {
-        var (_, items) = Battle.PersonaStockRow(_row);
+        var (_, items) = StockRow(_row);
         if (items.Length == 0) return;
-        _item = _item < 0 ? (dir > 0 ? 0 : items.Length - 1)
-                          : Math.Clamp(_item + dir, 0, items.Length - 1);
+        int wasItem = _item;
+        _item = _item < 0 ? 0 : Math.Clamp(_item + dir, 0, items.Length - 1);   // P5R: the first press, either key, reads the FIRST part
+        if (wasItem >= 0 && wasItem == _item) BattleParty.EdgeSound();
         // On the Skills row, stepping speaks element + cost + description like
         // the battle skill menu; other rows speak the item text directly.
         string text = (_row == SkillRow ? RichSkillDetail(Battle.PersonaStockSkillId(_item)) : null)
                       ?? items[_item];
         // Stepping onto the Experience row's "learns ..." item adds the skill's
         // description (the overview row stays short).
-        if (_row == Rows - 1 && text.StartsWith("learns "))
+        if (_row == ExpRow && Battle.IsLearnsItem(text))
         {
             var (e2, pid2) = Battle.PersonaCursor();
             text = Battle.PersonaNextLearnDetail(e2, pid2) ?? text;
@@ -203,44 +276,66 @@ internal sealed unsafe class PersonaNav
         if (sid <= 0) return null;
         string nm = Skill.GetName(sid);
         if (string.IsNullOrEmpty(nm)) return null;
-        var sb = new System.Text.StringBuilder(nm);
         try
         {
             if (Skill.GetSkillType(sid) == Skill.SkillType.Passive)
             {
-                sb.Append(": Passive skill.");
+                return WithDescription(ModWords.Fill("bm.skill.rich_passive", "{name}: Passive skill.", ("name", nm)), sid);
             }
             else
             {
                 var elem = Skill.GetSkillElement(sid);
-                string elemText = elem > Skill.ElementalType.Dark ? "Support" : elem.ToString();
-                sb.Append($": {elemText} skill");
+                string elemText = ElementWord(elem);
+                string said = ModWords.Fill("bm.skill.rich", "{name}: {element} skill.", ("name", nm), ("element", elemText));
                 nint unit = Battle.ActingUnit();
                 var costType = Skill.GetActiveSkillData(sid)->CostType;
                 if (unit != 0 && costType != Skill.SkillCostType.None && IsReadable(unit + 0xCF0, 8))
                 {
                     var member = *(PartyMember.PartyMemberInfo**)(unit + 0xCF0);
                     int cost = PartyMember.GetSkillCost(member, sid);
-                    if (cost > 0) sb.Append($" that costs {cost} {costType}");
+                    if (cost > 0) said = ModWords.Fill("bm.skill.rich_cost", "{name}: {element} skill that costs {cost} {kind}.",
+                        ("name", nm), ("element", elemText), ("cost", cost.ToString()), ("kind", costType.ToString()));
                 }
-                sb.Append('.');
+                return WithDescription(said, sid);
             }
         }
         catch { return nm; }
+    }
+
+    private static string WithDescription(string said, int sid)
+    {
         try
         {
             string d = Skill.GetDescription(sid);
-            if (!string.IsNullOrEmpty(d)) sb.Append(' ').Append(d);
+            if (!string.IsNullOrEmpty(d)) return $"{said} {d}";
         }
         catch { }
-        return sb.ToString();
+        return said;
     }
+
+    private static string ElementWord(Skill.ElementalType elem) => elem switch
+    {
+        Skill.ElementalType.Physical => ModWords.Get("bm.elem.physical", "Physical"),
+        Skill.ElementalType.Fire => ModWords.Get("bm.elem.fire", "Fire"),
+        Skill.ElementalType.Ice => ModWords.Get("bm.elem.ice", "Ice"),
+        Skill.ElementalType.Electric => ModWords.Get("bm.elem.electric", "Electric"),
+        Skill.ElementalType.Wind => ModWords.Get("bm.elem.wind", "Wind"),
+        Skill.ElementalType.Almighty => ModWords.Get("bm.elem.almighty", "Almighty"),
+        Skill.ElementalType.Light => ModWords.Get("bm.elem.light", "Light"),
+        Skill.ElementalType.Dark => ModWords.Get("bm.elem.dark", "Dark"),
+        _ => ModWords.Get("bm.elem.support", "Support"),
+    };
+
+    /// <summary>A row of the stock panel: the game's own rows, then the Persona's look (Description).</summary>
+    private static (string label, string[] items) StockRow(int row)
+        => row == DescRow ? Describe.BattleLooks.Row(Describe.BattleLooks.PersonaLook(Battle.PersonaCursor().id))
+                          : Battle.PersonaStockRow(row);
 
     private void Announce()
     {
-        var (label, items) = Battle.PersonaStockRow(_row);
-        string body = items.Length > 0 ? string.Join(", ", items) : "nothing";
-        string msg = label != null ? $"{label}. {body}" : body;
+        var (label, items) = StockRow(_row);
+        string body = items.Length > 0 ? string.Join(", ", items) : "nothing";   // lang: id (unused: RowText words the row)
+        string msg = AffinityWords.RowText(label, items);
         Speech.Say(msg, true);
         Log($"[PersonaNav] row {_row}: {msg}");
     }
@@ -248,7 +343,7 @@ internal sealed unsafe class PersonaNav
     // ---- ally persona panel -------------------------------------------------
 
     private static readonly nint PartyArrayBase = unchecked((nint)0x1451BD9E4L);
-    private const int AllyRows = 5;          // info · Elements · Stats · Skills · Experience
+    private const int AllyRows = 6;          // info · Elements · Stats · Skills · Experience · Description (2026-12-20)
     private const int AllySkillRow = 3;
 
     /// <summary>The ally's persona data is an EMBEDDED PersonaInfo at party
@@ -257,6 +352,9 @@ internal sealed unsafe class PersonaNav
     /// FUN_14019FC30/FUN_15ee84bc0 (2026-06-10).</summary>
     private static nint AllyPersonaEntry(nint stat) => stat + 0x54;
     private int _allyRow;
+    private bool _allyPanelWas;
+    private long _allyOpenAt;
+    private nint _allyUnitWas;
     private int _allyItem = -1;
 
     /// <summary>Ally persona id from the party record: stat+0x56 (mirror +0x64).
@@ -275,11 +373,22 @@ internal sealed unsafe class PersonaNav
         return -1;
     }
 
-    private void AllyTick(nint unit, nint stat)
+    private void AllyTick(nint unit, nint stat, bool panelUp)
     {
+        Describe.BattleLooks.FocusPersona(AllyPersonaId(stat));
         bool i = IsKeyDown(VK_I), k = IsKeyDown(VK_K), j = IsKeyDown(VK_J), l = IsKeyDown(VK_L);
-        if (i && !_iW) { _allyRow = Math.Max(0, _allyRow - 1); _allyItem = -1; AllyAnnounce(unit, stat); }
-        if (k && !_kW) { _allyRow = Math.Min(AllyRows - 1, _allyRow + 1); _allyItem = -1; AllyAnnounce(unit, stat); }
+        // THE PANEL OPENS → its first row at once, P5R's way (Haru 2026-12-26: "when we open a persona panel now it say nothing and we need
+        // to move with IJKL"): the ally's panel renderer drew it (Battle.FPanelOpen)
+        // — the ally's panel has no draw signal (its renderer hook never ran for it, live 12-26), so the game's CONFIRM on the Persona
+        // command (held word 0x15E3FD674 bit 0x2000, the keyboard's too) opens it: its first row 250 ms after
+        // (until 12-26 a CONFIRM on the Persona command was taken for "opened" — any confirm there re-read row 1; now the panel's own task)
+        long tnow = Environment.TickCount64;
+        if (unit != _allyUnitWas) { _allyUnitWas = unit; _allyOpenAt = 0; }
+        if (panelUp && !_allyPanelWas) _allyOpenAt = tnow + 150;
+        _allyPanelWas = panelUp;
+        if (_allyOpenAt != 0 && tnow >= _allyOpenAt) { _allyOpenAt = 0; _allyRow = 0; _allyItem = -1; AllyAnnounce(unit, stat); }
+        if (i && !_iW) { int w = _allyRow; _allyRow = Math.Max(0, _allyRow - 1); _allyItem = -1; if (w == _allyRow) BattleParty.EdgeSound(); AllyAnnounce(unit, stat); }
+        if (k && !_kW) { int w = _allyRow; _allyRow = Math.Min(AllyRows - 1, _allyRow + 1); _allyItem = -1; if (w == _allyRow) BattleParty.EdgeSound(); AllyAnnounce(unit, stat); }
         if (j && !_jW) AllyStepItem(unit, stat, -1);
         if (l && !_lW) AllyStepItem(unit, stat, +1);
         _iW = i; _kW = k; _jW = j; _lW = l;
@@ -288,8 +397,8 @@ internal sealed unsafe class PersonaNav
     private void AllyAnnounce(nint unit, nint stat)
     {
         var (label, items) = AllyRowItems(unit, stat, _allyRow);
-        string body = items.Length > 0 ? string.Join(", ", items) : "nothing";
-        string msg = label != null ? $"{label}. {body}" : body;
+        string body = items.Length > 0 ? string.Join(", ", items) : "nothing";   // lang: id (unused: RowText words the row)
+        string msg = AffinityWords.RowText(label, items);
         Speech.Say(msg, true);
         Log($"[PersonaNav] ally row {_allyRow}: {msg}");
     }
@@ -298,14 +407,15 @@ internal sealed unsafe class PersonaNav
     {
         var (_, items) = AllyRowItems(unit, stat, _allyRow);
         if (items.Length == 0) return;
-        _allyItem = _allyItem < 0 ? (dir > 0 ? 0 : items.Length - 1)
-                                  : Math.Clamp(_allyItem + dir, 0, items.Length - 1);
+        int wasAlly = _allyItem;
+        _allyItem = _allyItem < 0 ? 0 : Math.Clamp(_allyItem + dir, 0, items.Length - 1);   // P5R: the first press, either key, reads the FIRST part
+        if (wasAlly >= 0 && wasAlly == _allyItem) BattleParty.EdgeSound();
         // Skills row: J/L speaks element + cost + description like the MC panel.
         string text = items[_allyItem];
         if (_allyRow == AllySkillRow)
             text = RichSkillDetail(AllySkillId(_allyItem)) ?? text;
         // Experience row "learns ..." item: add the skill description.
-        if (_allyRow == AllyRows - 1 && text.StartsWith("learns "))
+        if (_allyRow == ExpRow && Battle.IsLearnsItem(text))
             text = Battle.PersonaNextLearnDetail(AllyPersonaEntry(stat), AllyPersonaId(stat)) ?? text;
         Speech.Say(text, true);
         Log($"[PersonaNav] ally row {_allyRow} item {_allyItem}: {text}");
@@ -331,20 +441,21 @@ internal sealed unsafe class PersonaNav
     private (string label, string[] items) AllyRowItems(nint unit, nint stat, int row)
     {
         int pid = AllyPersonaId(stat);
+        if (row == DescRow) return Describe.BattleLooks.Row(Describe.BattleLooks.PersonaLook(pid));
         switch (row)
         {
             case 0:
             {
                 var items = new List<string>();
                 string name = pid > 0 ? Persona.GetName(pid) : null;
-                items.Add(string.IsNullOrWhiteSpace(name) ? "persona unknown" : name);
+                items.Add(string.IsNullOrWhiteSpace(name) ? ModWords.Get("bm.persona_unknown", "persona unknown") : name);
                 string arcana = pid > 0 ? Battle.PersonaArcanaName(pid) : null;
                 if (!string.IsNullOrEmpty(arcana)) items.Add(arcana);
                 // Level from the EMBEDDED persona entry (+0x04) — record+0x06
                 // read 1 while the panel showed LV 5 (verified vs allypersona.jpeg).
                 nint e = AllyPersonaEntry(stat);
                 int lvl = IsReadable(e + 0x04, 1) ? *(byte*)(e + 0x04) : -1;
-                items.Add(lvl >= 1 ? $"level {lvl}" : "level unknown");
+                items.Add(lvl >= 1 ? ModWords.Fill("bm.level", "level {n}", ("n", lvl)) : ModWords.Get("bm.level_unknown", "level unknown"));
                 return (null, items.ToArray());
             }
             case 1:
@@ -354,17 +465,12 @@ internal sealed unsafe class PersonaNav
                     items.Add(pid > 0
                         ? Battle.PersonaElementAffinityText(pid, eid, nm)
                         : Battle.UnitAffinityText(stat, eid, nm));
-                return ("Elements", items.ToArray());
+                return (AffinityWords.Label, AffinityWords.Items(items));
             }
             case 2:
             {
                 var t = Battle.PersonaTotalStats(AllyPersonaEntry(stat));
-                if (t == null) return ("Stats", new[] { "unknown" });
-                return ("Stats", new[]
-                {
-                    $"Strength {t[0]}", $"Magic {t[1]}", $"Endurance {t[2]}",
-                    $"Agility {t[3]}", $"Luck {t[4]}"
-                });
+                return Battle.StatsRow(t);
             }
             case 3:
             {
@@ -378,8 +484,8 @@ internal sealed unsafe class PersonaNav
                         string snm = Skill.GetName(sid);
                         if (!string.IsNullOrEmpty(snm)) names.Add(snm);
                     }
-                if (names.Count == 0) names.Add("no skills");
-                return ("Skills", names.ToArray());
+                if (names.Count == 0) names.Add(ModWords.Get("bm.no_skills", "no skills"));
+                return (ModWords.Get("bm.row.skills", "Skills"), names.ToArray());
             }
             case 4:
                 return Battle.PersonaGrowthRow(AllyPersonaEntry(stat), pid);
@@ -388,10 +494,8 @@ internal sealed unsafe class PersonaNav
     }
 
     [DllImport("user32.dll")] private static extern short GetAsyncKeyState(int vKey);
-    private static bool IsKeyDown(int vKey) => (GetAsyncKeyState(vKey) & 0x8000) != 0;
+    private static bool IsKeyDown(int vKey) => Input.Keys.Down(vKey);
 
-    [DllImport("kernel32.dll")]
-    private static extern nint VirtualQuery(nint lpAddress, byte* lpBuffer, nint dwLength);
 
     private static bool IsReadable(nint addr, int size)
         => Utils.ProbeReadable(addr, size);   // RPM probe (2026-08-31) — was a VirtualQuery copy; see Utils.ProbeReadable

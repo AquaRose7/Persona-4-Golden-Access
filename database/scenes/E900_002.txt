@@ -1,0 +1,9 @@
+# E900_002 (0:10): Sayoko's Social Link, a later visit; {player} overhears two nurses at Inaba Municipal Hospital.
+0:00.1 The long hospital hall, with the nurses' counter on the right.
+^Have you heard about Uehara-san => {player} stands near the counter with his back turned, facing two nurses in dark tops and pale skirts.
+^Africa!? I never thought => The slim nurse puts her hand to her chin, her face turned toward the other nurse.
+^Oh, it must have been that kid => A small burst of lines flashes over one nurse's head.
+^I don't know the details => The young nurse looks down at the floor, her hands folded in front of her.
+^Let's get back to work => The slim nurse nods and straightens up.
+0:04.6 The nurses walk off down the hall; {player} stays.
+

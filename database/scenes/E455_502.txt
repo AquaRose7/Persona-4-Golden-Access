@@ -1,0 +1,16 @@
+# E455_502 (0:36): inside the cottage after the dungeon vanishes; Marie thanks the friends and learns about Valentine's Day.
+0:00.3 The cottage again, crowded with {player} and the friends.
+^I forgot how tiny => Kanji sits on the floor beside the blue tarp.
+^Are these really your friends => Marie glances round at the friends.
+^The TV...! => The old TV at the back flickers, its green screen glowing.
+^That was never a television => The TV's screen goes dark.
+^Um... Thank you => Marie looks aside, her eyes lowered.
+0:13.0 The friends turn and stare at Marie.
+^Huh!? Y-Y-You => Marie glares at Yosuke.
+^Valen...tine => A yellow question mark floats over Marie's head.
+^That was quick => A blue sweat drop appears over one of the friends.
+0:23.6 The friends turn toward the cottage window.
+0:28.0 The friends file out, Teddie rolling after them.
+0:31.0 Only Marie and {player} are left in the cottage.
+@Let's go => Marie and {player} walk toward the door.
+0:35.2 The screen fades to black.

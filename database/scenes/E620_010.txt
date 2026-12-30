@@ -1,0 +1,25 @@
+# E620_010: the school gym, Kou's Social Link rank 1; {player} is introduced to the basketball team and meets Kou and Daisuke.
+0:00.2 The gym. {player} faces three players in black-and-gold jerseys.
+^Alright guys, listen up => The P.E. teacher stands beside {player} and gestures toward {player} and then toward the team, arms swinging.
+@Sounds good to me => The three players stand with arms folded, one shrugging, bored.
+^They don't seem very enthusiastic => A gray puff of gloom floats above one player's head.
+@I'm taking off now => The P.E. teacher strides away across the floor.
+^The team practiced a little => {player} stands alone on the court under a hoop.
+0:06.0 One player in a black jersey stays behind and faces {player}.
+^Hey. => A slim player with short dark-blue hair swept across the forehead, thin eyes, a small earring and a crooked, easy smile.
+^Whadja think of your first day => A black sleeveless jersey with gold lettering and white trim, black-and-gold shorts; the player's arms are crossed, shoulders loose.
+@I'm Kou Ichijo => Kou grins and tips the head at {player}, friendly and relaxed.
+0:08.6 A boy in a blue track jacket walks onto the court from the side.
+^Is this the new guy => A boy of {player}'s age: short light-brown hair, heavy straight brows, narrow eyes and a plaster across the bridge of the nose.
+^Is this the new guy => A blue track jacket with white stripes over a white tee; his hands rest on his hips and a question mark pops above his head.
+^Yeah, too far back => Kou grins at Daisuke, a few sparks flashing beside the two.
+@Heh, did everyone take off early => Daisuke's brows lift, a wry smile on his face.
+^Hm, but I shouldn't scare => Kou's smile turns sheepish and his eyes slide away.
+^Seriously!? I can't wait => Kou's face lights up, eyes wide.
+^Oh yeah, do you know the practice schedule => Kou lifts a hand and counts off the days.
+^Are you stuck polishing the balls => Daisuke raises one hand, brows knit, scolding.
+^Yeah, while they go to their parties => Kou grins crookedly and shrugs a shoulder.
+^Man, I wanna go party => Kou's grin turns pleading.
+^I'll help you => Daisuke smiles, easy and warm.
+^You'd do that => Kou beams, eyes bright.
+^Cool, that takes care of that => Small orange flowers drift up above the two players at the right.

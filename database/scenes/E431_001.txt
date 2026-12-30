@@ -1,0 +1,17 @@
+# E431_001 (0:14): the TV studio stage, 20 March after school; the friends set off together.
+0:00.3 The yellow-hazed TV studio stage again: the friends stand in a loose ring on the gold circle, Teddie among them.
+0:02.0 Rise's pale Persona glows over the group.
+0:03.8 Behind Teddie's dark back, the friends form a half-circle.
+^Damn straight => Kanji grins, one hand tight at his side.
+^Let's do our best like always => Yukiko smiles and glances toward {player}.
+^It is kinda sad => Chie's smile is small, her eyes lowered.
+^That's because we all strove => Naoto looks levelly ahead, eyes steady.
+^It may have been easier => Yukiko's eyes are lowered.
+^Right! All for one => Chie grins broadly, eyes bright.
+^So long as someone's got your back => Kanji shouts, teeth bared.
+^This is for our future => Rise smiles, eyes bright.
+^So we can see him off => Yosuke winks with a quick grin.
+^Eeeewww => Teddie turns his big white face toward Yosuke.
+^Probably just fleas => Yosuke tilts his head with a smirk.
+^Well then, let's do this => Yosuke calls out, mouth wide open.
+0:12.7 Teddie and the others turn and move across the golden circle as the screen fades to black.

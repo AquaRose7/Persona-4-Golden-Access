@@ -1,0 +1,16 @@
+# E245_001 (0:41): {player}'s room, 23 June at midnight; the Midnight Channel shows Rise in a bikini; a call from Yosuke.
+0:01.0 {player}'s room at midnight, dim; the orange door and blue-cushioned sofa show faintly.
+0:03.9 {player} stands at the dark curtains, then turns and walks barefoot across the carpet.
+0:08.0 He crosses the dim room past the low table toward the old TV in the far corner.
+0:11.8 A faint pink glow stirs in the TV's screen; {player} stops before it, arms at his sides.
+@It's an extremely vivid image => On the old TV, a stage glitters: curved boards lit in rainbow stripes, pink hearts glowing on the walls, round spotlights, and a LIVE tag in the corner.
+^Good evening, good evening => A girl stands at the center of the stage, hands at her sides: green-tinted pigtails, a yellow bikini, hazy with static.
+@I'm Rise Kujikawa => Yellow speech bubbles with Japanese lettering and "XXX" sit at the right of the screen.
+0:19.0 Rise leans toward the screen, hands pressed together at her chest, smiling wide.
+^So today, I'm gonna celebrate => Rise turns side-on on the stage, one hand raised and curled.
+^Show what, huh => Rise leans in close to the screen, her arms crossed over her chest.
+^Heehee! Stay tuned => Rise stands at center stage again, a hand raised to her lips.
+0:28.4 The TV's glow shrinks to a dim purple as {player} stands before it.
+0:32.4 {player} takes out a phone and raises it to his ear.
+^Hey, d-did you see Risette => Yosuke's portrait appears, wide-eyed, talking fast.
+@A-Anyways, see you tomorrow => {player} lowers the phone and stands with his arms at his sides.

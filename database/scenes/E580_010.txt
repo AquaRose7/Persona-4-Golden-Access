@@ -1,0 +1,15 @@
+# E580_010 (0:15): the Samegawa flood plain road, any day after school; Kanji's rank 1 scene, he is asked about the bully gang rumors.
+0:00.5 Kanji and {player} walk along the Samegawa road and stop, facing each other beside the blue signboard.
+^Whaddaya want => Kanji scowls at {player}, shoulders squared, his chin lifted.
+^O-Okay => Kanji flinches and glances aside, his scowl wavering.
+^Eh? Bullies => A question mark pops up over Kanji's head; his eyes go wide and he stiffens.
+^For real => Kanji's face falls; his heavy brows sink.
+^I guess that's how it is => Kanji turns his eyes down and away.
+^But I swear => Kanji lifts his head, earnest, brows knotted.
+^my own fault => Kanji's gaze drops again, his mouth turned down.
+^Uhh... => Kanji looks back at {player}, his face easing.
+^Whenever you got time => Kanji shifts awkwardly, looking aside.
+0:11.0 A pale white glow washes over the road.
+^To make sure I don't cause => Kanji's brow clears and his eyes brighten.
+^smack that gang => Kanji grins, a fist closing at his side.
+0:14.4 Black closes in a shrinking circle round Kanji and {player}.

@@ -1,0 +1,10 @@
+# E302_001 (0:34): {player}'s room, September 15 midnight; the Midnight Channel shows Naoto in a white lab coat, then Kanji phones.
+0:00.2 {player}'s room, dim; he stands barefoot by the curtained window.
+0:04.5 {player} turns and walks across the checkered carpet toward the old TV in the far corner.
+0:09.0 He stops before it; a faint green glow flickers on its screen.
+^The Midnight Channel came on => The old TV flares bright white-green, a LIVE tag in its corner.
+^Good evening, everyone => A green-tinted figure in a white lab coat, blue shirt, yellow tie and cap stands among huge pale machines.
+@Do stay tuned => The screen fades, and {player} stands looking at the dark screen.
+0:26.2 {player} turns, takes out a phone and lifts it to his ear.
+^Hey! Izzat you => Kanji's portrait shows him wide-eyed and alarmed, teeth bared.
+^You decided to go to bed early => {player} lowers the phone and stands in the dim room.

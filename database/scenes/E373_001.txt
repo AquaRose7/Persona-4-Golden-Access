@@ -1,0 +1,13 @@
+# E373_001 (0:20): the hospital corridor, 3 December evening; the doctor and Dojima leave Nanako's room, Adachi walks in.
+0:01.0 The hospital corridor again. Naoto and Rise sit on the bench by the wall.
+^We did everything => Naoto sits bent forward, head down.
+^We did everything => Rise sits with her face buried in both hands. Kanji stands by the gray-green door.
+^We did everything => The doctor stands close by, with Dojima in a white gown and green slippers.
+0:05.0 The doctor walks away past the bench. Dojima shuffles off down the corridor in his green slippers, alone.
+0:09.7 Dojima is a small white figure far down the corridor.
+^AAAAAGHH => Kanji bends forward, one arm flung out toward the wall, teeth bared.
+^Rise: => Rise's eyes are lowered, her lips pressed tight.
+^Naoto: Nanako-chan => Naoto's eyes are lowered beneath her cap.
+0:12.7 Adachi walks in and stops by the bench.
+^Dojima-san...? What's => Adachi's eyes are wide, his mouth slightly open.
+^Huh? What's wrong => Adachi looks round at the friends, wide-eyed.

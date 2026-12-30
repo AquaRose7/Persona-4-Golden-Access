@@ -1,0 +1,9 @@
+# E412_001 (0:05): 7 December after school, inside the TV; Adachi talks to the friends about Mayumi and Saki.
+0:00.4 In the same dim bedroom-like place inside the TV, Adachi stands by the window, facing the friends.
+^Good thing for me => The friends stand in a half circle facing Adachi, seen from the back: Naoto, Rise, Kanji, Teddie in the bear suit, {player} and Chie; Yukiko and Yosuke stand further back.
+@Good thing for me => Adachi stands easy, arms at his sides, with a thin, loose smile.
+@That... happened in our lobby => Yukiko looks up at him, eyes wide behind her glasses.
+^So you tested it out => Yosuke thrusts an arm out toward Adachi, mouth open.
+@I'm a very sincere fellow => Adachi keeps smiling, head tilted a little, as if enjoying himself.
+^Then you were responsible => Yosuke's face twists in anger, brows pulled hard together, mouth wide.
+@and then that bitch => Adachi's smile narrows his eyes as the light fades.

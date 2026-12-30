@@ -1,0 +1,43 @@
+# E282_001 (2:00): 27 July, cloudy evening; the Dojima house; the friends bring their omelettes and Nanako tastes them.
+0:00.5 The Dojima living room at evening, dim; an electric fan stands by the low table, and plates of omelette sit on the parquet.
+^Rise-chan was right => In the kitchen Yosuke hurries across with a pan, white sparks of alarm at his head; Kanji slumps at the table, scowling.
+^Rise-chan was right => The friends in casual summer clothes stand along the kitchen end, Chie, Yukiko and Rise cooking at the sink while {player} stirs a bowl.
+^Rise-chan was right => In the living room, Nanako kneels on a purple cushion at the low wooden table.
+^Rise-chan was right => Across from her sits Teddie.
+0:07.8 A small question mark floats over Teddie as he looks down at the table.
+^Wow! It's really => Orange flowers bloom above Nanako, her face lit up.
+^Um... A promise that you'll => Nanako smiles with her eyes shut, leaning toward him.
+^Sensei... You kept => {player} walks in from the left and stops beside the table, listening.
+^S-Sensei... => Orange flowers burst above Teddie's head and he grins.
+^Yosuke... I have a new => Yosuke walks in from the left, arms crossed, and stops beside {player}.
+^Whoa! Ow! => Rise rushes in from the kitchen with plates in her hands. The screen fades to black.
+^Bon appetit => Everyone now kneels around the low table, crowded with plates of omelette topped with red sauce. Kanji sits in front with his back turned.
+^Don't look at us => A red anger mark flares beside Chie.
+^Ohhh... So it's our job => Kanji smirks, one eyebrow raised.
+^You don't mind me going first => Yosuke winks and grins at Rise.
+@Well then, chow time => Yosuke lifts a spoonful of omelette to his mouth.
+^I-I... can't give this =>  A blue sweat drop slides down beside Yosuke's face.
+^Ooh! It's so delicious => Orange flowers float above Rise, who beams.
+^What!? That's not a word => Yukiko's eyes narrow sharply.
+^...I think it tastes good => Nanako smiles with her eyes closed, the spoon at her lips.
+^I'll give it a whirl => Teddie leans in with a bright smile.
+^Yeah, thanks for the consolation => A blue sweat drop slides down beside Chie, who winks with a strained smile.
+^They're totally right => Yukiko laughs, eyes shut.
+1:23.0 Orange flowers drift above Rise as Yukiko, in black, leans over a plate and takes a bite.
+^U-Urhg => Yukiko bows her head, eyes lowered.
+^S-Senpai => A yellow exclamation and question mark pop up above Rise.
+^I-It's a taste too subtle => Rise protests, eyes wide, mouth open.
+^*sniff* => Rise screws up her eyes and wails.
+^Ngh...! => Nanako eats with a tight, wide-eyed face.
+^I knew it! => Orange flowers float above Rise.
+^C-Crocodile tears => A blue sweat drop slides down beside Chie.
+@You did!? Ooh => A yellow exclamation mark flashes over Nanako.
+^This is really good => Nanako shuts her eyes in a beaming smile.
+^It's a little salty => Nanako looks up with a hesitant, slightly troubled face.
+^But this tastes good too => Nanako smiles with her eyes closed.
+^Are you full => On the other side of the room, everyone kneels or sits around the low table; the fan stands at the left.
+^You guys know about the festival => Yosuke stands at the back, arms crossed, red trousers, and winks.
+^Oh, that sounds good => Yellow flowers burst beside Rise.
+^We'll bring Nanako-chan => Yosuke spreads one open hand toward her.
+^Whoa! Does that mean => Teddie gapes, blue eyes wide.
+1:56.5 Gray scribble clouds hang over three of the friends' heads. The scene closes to black.

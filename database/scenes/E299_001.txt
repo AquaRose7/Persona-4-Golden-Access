@@ -1,0 +1,18 @@
+# E299_001 (0:31): the Samegawa flood plain road, September 13 early morning, sunny; Naoto stops the friends on their way to school with a theory about the case.
+0:00.2 The flood plain road again in bright morning sun; {player} strides along it with a briefcase.
+0:02.4 A girl cycles past as Yosuke, Chie, Yukiko and Rise gather by {player}.
+@Hi, Senpai => Yosuke lifts a hand with a wink.
+^Hey, did you see the show => Chie turns to the others, eyes bright and eager.
+^That thing about the Detective Prince => Yosuke winks and flaps an open hand, half teasing.
+^But the police were the ones => Yukiko answers gently, her face calm.
+^I'm kinda surprised => Chie's eyes drop and her brow creases.
+^Good morning => Naoto strides in from the left, back in the short teal jacket with the yellow tie and the blue cap.
+^I've been waiting for you all => Naoto stands apart from the group, one hand at his hip, eyes steady under his cap.
+^Discuss? Dude => Yosuke leans forward with a puzzled look, a question mark over his head.
+^First, as regards commonalities => Naoto speaks evenly, hands loose, while the friends listen in a row.
+0:15.9 The five stand in the sun, eyes on Naoto.
+^You thought one of us was the killer => Chie's eyes widen and her mouth falls open.
+^Chie: Further action => Chie looks puzzled, eyes wide.
+0:23.2 Naoto turns and walks off toward the blue signboard.
+0:25.9 Naoto stops by the signboard, facing them.
+0:28.8 Naoto walks out of sight; the friends stand watching as the screen fades.

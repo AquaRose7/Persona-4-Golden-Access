@@ -1,0 +1,8 @@
+# E421_001 (0:14): the Junes electronics aisle, December 7 evening; a policeman comes for Adachi.
+0:00.3 In the Junes electronics aisle again, a policeman in a navy uniform and cap walks in, back turned.
+^Greetings, Shirogane-san => The policeman stops before the friends and stands straight.
+^Greetings, Shirogane-san => Adachi sits on the floor, head bowed, a hand over the face; Chie, Yosuke, Yukiko, {player}, Naoto, Rise, Kanji and Teddie stand round.
+^Detective Dojima assumed => Adachi stays bowed on the floor, silent.
+^They were partners => Chie's eyes drop; Yosuke stands with his arms folded.
+0:06.0 The policeman turns and walks off to the left, past Teddie.
+0:07.6 Black closes in a shrinking circle round the friends and Adachi.

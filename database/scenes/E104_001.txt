@@ -1,0 +1,22 @@
+# E104_001 (0:38): Yasoinaba Station, April 11 in the afternoon; {player} is met by his uncle, his cousin, and a girl who returns something he dropped.
+0:00.2 A small old wooden train station, with a low dark tiled roof, stands before green mountains.
+0:04.3 Cream plaster walls and dark beams frame the gates; vending machines and bicycles line the wall, and an old dark sedan waits in the forecourt.
+^Hey! Over here! => {player} walks out through the ticket gates, a black bag in hand.
+^Hey! Over here! => Across the forecourt, a tall man in a gray shirt and loose red tie waves, a jacket over one shoulder.
+@Hey! Over here! => Close on him: short black hair swept back, stubble along his jaw, dark eyes, a lopsided grin, collar open.
+0:09.0 {player} comes down the steps toward the man; a little girl in pink stands beside him.
+^Well, you're more => The man holds out a hand to {player}, smiling.
+@Welcome to Inaba => Dojima keeps his hand out, smiling.
+^This here's my daughter => The little girl beside him wears a pink vest over a white turtleneck, a dark red skirt and pink shoes.
+@Come on, Nanako => Nanako's brown hair, with short bangs, falls in two small pigtails tied with red ribbons; her brown eyes turn aside.
+@...'lo => Nanako ducks behind Dojima's back and peeks out at {player}.
+^Ow, hahaha => Dojima winces, a grin on his face.
+@Ow, hahaha => Nanako looks up without a word.
+0:22.3 Dojima and Nanako head for the dark car; {player} stays behind.
+0:24.4 A girl in a red plaid skirt hurries in.
+^...Hey => A girl stands before {player}: short black bob, blue-green eyes, a red collar with a tiny padlock, a sleeveless white shirt, a loose black tie.
+@...Hey => Red plaid sleeves cover her forearms; she wears a red plaid skirt, black-and-white striped stockings and laced boots.
+^You dropped this => She holds out her arm, a small slip of paper in her fingers.
+@It's the note you made => {player} takes the paper from her hand.
+0:33.5 The girl keeps her eyes on {player}, her mouth set.
+0:35.9 The screen fades to black.

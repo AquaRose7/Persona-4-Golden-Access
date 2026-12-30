@@ -1,0 +1,7 @@
+# E205 — the club's second Shadow fight (encounter 517). Written 2026-12-27 from the real fight (slot 12, test line "battle 517"),
+# a picture at each line; HP lines by tools/boss/boss_hp.py. Words as his look (boss_looks em105). His HP lines wait while he is
+# charging (Ultra Charge, then Nihil Hand); a friend's lines that play only when they are in the party add nothing on screen.
+start => The same round club stage, its middle broken open: a ragged pit sunk into the dance floor of glowing pink, blue and orange squares, red velvet booths around it in the dark.
+^I am a shadow => Close: Shadow Teddie, a huge, round bear-like head of dark navy fur with small round ears, its white face shell cracked and peeling to show black emptiness behind, two glowing blue-and-purple eyes staring out; two huge dark paws with long white claws grip the edge in front of it.
+^I shall give you the "truth" => Seen from the side, he rises out of the broken pit in the stage, a red-and-white suit on his body below the head, his paws on its rim, towering over the party.
+^Stop this futile struggling => Seen whole, his head and paws rise out of the ragged hole in the middle of the stage, the party spread out in front of him.

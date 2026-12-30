@@ -1,0 +1,29 @@
+# E610_100: {player}'s room, Naoto's Social Link rank 10; the gift of a badge, the Persona reborn, a confession (answer 1 recorded).
+0:00.4 {player}'s room. {player} sits in the armchair; Naoto stands nearby.
+^I see... So this is where => Naoto's eyes sweep the room.
+^Judging by the position => Naoto's gaze rests on the TV.
+^Well, of course => Naoto's eyes dart away and her cheeks redden.
+^Er, anyway... I'm sorry => Naoto's head bows, her face still red.
+0:06.0 Naoto steps close to {player}'s chair.
+^Please accept it => Naoto holds something out to {player} with both hands.
+^Oh, but it flashes => Naoto's face lights with a shy smile.
+^Don't laugh => Naoto's cheeks redden and her gaze slides aside.
+^The title of "detective" => Naoto's eyes lower, her face grave.
+^Senpai... Being with you => Naoto's eyes close for a moment.
+0:12.7 Small blue drops fly beside Naoto's cap.
+0:14.5 Naoto sits down close beside {player}.
+^D-Do you find the pitch => Naoto looks anxiously at {player}.
+^I-I see. Thank goodness => Naoto's face relaxes in relief.
+0:17.6 Two marks flash above Naoto's head.
+0:19.2 Blue flames swallow Naoto and the room.
+0:20.9 A small winged figure with a silver sword plunges through the stars.
+0:26.0 A blinding white flash fills the screen.
+^Naoto's Persona has been reborn => A tall winged figure hangs in the starry sky, two great wings spread, dark at the base and pale beyond, a white light blazing at its chest, a long blade raised.
+0:28.4 The light fades and the room returns, pale at first, its colors deepening.
+^This potential => Naoto's eyes are steady and serious.
+^I am... simply myself => Naoto lifts her chin, sure.
+^I'm glad to have met you => Naoto smiles, wide and open.
+^Y-You're quite close => Naoto's face flushes and her eyes widen.
+^Ummm => Naoto's gaze skitters away.
+^I love you => Naoto looks straight at {player}, face crimson.
+0:35.4 Black fills the screen.

@@ -1,0 +1,31 @@
+# E456_501 (0:35): the Samegawa riverbank, any day; Chie after her link is maxed, a training talk, her Persona reborn again.
+^Samegawa riverbank => The Samegawa riverbank, the grassy slope with the bench under the tree.
+^Samegawa riverbank => Chie bounces on her toes beside the bench; {player} stands by it, hands on his hips.
+^my moves are as sharp as always => A green music note floats up beside Chie as she grins.
+^I guess this is more my thing => A gray puff of cloud rises over Chie's head as she rolls her shoulder.
+^Actually, I was => Chie scratches the back of her head and looks away.
+^Hehehe => Chie sets her hands on her hips, flushed and embarrassed.
+^I started to think => Chie stands with her hands on her hips, speaking earnestly.
+^That's why during history class => Chie winks, one hand on her hip.
+^H-Hey => Chie's shoulders sag and her head droops.
+^Chie seems like she's feeling down => Chie hangs her head.
+^My way of thinking has changed => Chie lifts her chin, her face bright.
+0:17.5 Chie tips her face up, eyes wide.
+0:19.5 The riverbank gives way to a night of stars.
+^Chie's heart, having developed => A tall figure in white-and-silver plates, a tall pointed hat, white boots and a long pole with a glowing red blade hangs in the dark.
+0:23.2 White light fills the screen.
+^Chie's Persona has been reborn => The figure stands changed in the starry dark: layered gold plates over a black bodysuit, long silver-white hair streaming up and back, a dark green cape, a long pole weapon raised overhead.
+0:27.2 The glare fades; the grassy slope returns, Chie and {player} standing by the bench.
+^Is this power => Chie stares ahead, lips parted in wonder.
+^I wonder if this'll help me => Yellow flowers bloom over Chie's head.
+^No matter how far away you go => Chie smiles warmly at {player}.
+0:33.8 Black closes in a shrinking circle round Chie and {player}.
+@That includes you too => A white burst of lines flashes over {player}'s head.
+^proposing to you => Chie waves one open hand toward {player}, laughing.
+^Huh? No, that's okay => {player} reaches both hands out toward Chie, a white burst of lines flashing over his head; Chie turns her face away.
+@Huh? No, that's okay => Chie stands stiffly, her head turned aside, arms at her sides.
+^Hehehe... Thanks => Yellow flowers bloom over Chie's head as she smiles at {player}.
+^Sure! I know => A white burst of lines flashes over {player}'s head as he offers; Chie turns to him, smiling, one hand raised.
+^Chie is pouting => A gray puff of cloud rises over Chie's head as she stands with her hands on her hips.
+^Ahaha! This is me => Small yellow flowers bloom beside Chie's head as she laughs.
+^Ahhh... haha => Chie gives a quick wink.

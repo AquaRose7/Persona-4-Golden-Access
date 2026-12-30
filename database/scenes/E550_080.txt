@@ -1,0 +1,12 @@
+# E550_080 (0:23): the Samegawa riverbank, any day; Yosuke's rank 8 scene, the Print Club sticker and his tears.
+^Samegawa riverbank => The Samegawa riverbank. A wide, shallow river glints before a row of short, weathered tree stumps and tall reeds.
+^Samegawa riverbank => On the bank, a path of rounded pebbles runs through matted grass; a few round stumps stand at the left.
+^You wandered here with a pensive Yosuke => {player} stands with one hand on his hip, facing Yosuke, who stands with his head down.
+^Yosuke is holding something => Yosuke holds a small sticker in both hands at his waist.
+^But... when I met her => Yosuke raises his eyes and speaks quietly, his gaze on {player}.
+^Why...? => Yosuke's face twists and his fists tighten at his sides.
+0:11.0 Yosuke stands with his head bowed and his shoulders shaking.
+^I... didn't even take the first step => Yosuke's head sinks lower.
+0:16.0 The two stand facing each other in silence.
+^But I think I'm awake now => Yosuke lifts his head, his eyes red.
+^Quit treating me like a kid => {player} reaches out and pats Yosuke's head; Yosuke stands still under his hand.

@@ -1,0 +1,21 @@
+# E193_001 (0:18): Class 2-2, May 6 after school; Chie, Yosuke and Yukiko talk about the case and midterms.
+^Ugh... Why do the holidays => Chie sits slumped sideways at a desk beside {player}, chin low.
+^At least they were peaceful => Yosuke stands in the aisle with his arms folded; Yukiko waits near him.
+^Y'think Yukiko could've => Behind them, a few students sit scattered among the empty desks.
+^Hmm => Chie narrows her eyes and tilts her head, thinking.
+^I don't know => Yukiko lowers her eyes and shakes her head slightly.
+^I wonder... Will someone => Yosuke rubs his chin, then lifts both palms as he talks.
+^Eh, it's no good fretting => Chie waves a hand dismissively, her face turning gloomy at the word midterms.
+^Ugh, you had to go and bring => Yosuke groans, a blue drop of sweat beside his head, and hangs his head.
+^Hey Yosuke, why don't you => Chie points toward Yukiko with a sly smile.
+^Maybe I should ask her => Yosuke grins and nods, hands clasped hopefully.
+^P-Private lessons => Yukiko blushes, her eyes wide; a red exclamation mark and a question mark pop up beside her.
+@Huh? What's wrong => Yukiko swings her hand and smacks Yosuke hard on the head; he flinches and ducks.
+^Ow...! What was that for => Yosuke holds his head, wincing, a blue drop of sweat flying off him.
+^Sorry. My hand moved => Yukiko bows her head, eyes lowered, apologetic.
+^Geez => Yosuke glares sideways at Chie, annoyed.
+^Wha--Then it's mostly my fault => Yosuke flaps both hands in flustered protest; a red anger mark appears above his head.
+@mostly my fault => Chie and {player} watch quietly, and Yosuke stands with hands out, speechless.
+^Oh... I should start heading home => Yukiko picks up her bag and turns toward the door.
+0:12.4 Yukiko walks away between the desks toward the back, Yosuke staying in the aisle.
+0:15.6 Yosuke crosses his arms, orange anger zigzags above his head, as the screen fades.

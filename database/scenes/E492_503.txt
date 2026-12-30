@@ -1,0 +1,6 @@
+# E492_503 (0:17): 3 January evening, a dark empty place inside the TV; Marie says goodbye in a dream.
+0:02.2 A black void with a faint dark-red glow far behind and rough dark stone underfoot.
+0:04.6 Marie stands alone in the middle, arms at her sides.
+^It looks like you are having => Far behind her, a wide flight of low steps glows dull red, and a few pale flecks drift through the dark.
+@don't make that face => Marie turns away, her back turned, a blue bag at her hip.
+0:13.0 The black closes in, and Marie's figure grows faint.

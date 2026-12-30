@@ -1,0 +1,8 @@
+# E481_002 (0:09): Nanako's hospital room, a day in late November; the friends visit.
+^Inaba Municipal Hospital => Nanako's hospital room again. {player} and his friends crowd round the bed.
+0:01.0 The friends stand close and quiet, their eyes on the bed.
+^Nanako seems to have noticed => Nanako's eyes open and drift slowly toward {player}.
+^Nanako is smiling weakly => A faint smile crosses Nanako's lips.
+^H-Hang in there => Chie leans toward the bed, her fists clenched.
+^Teddie: => Teddie bows his head, his blond hair falling over his eyes.
+0:07.0 The screen fades to black.

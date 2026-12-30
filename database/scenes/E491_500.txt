@@ -1,0 +1,12 @@
+# E491_500 (0:07): the Junes food court, any day; a fox shows up beside {player} and the friends.
+0:00.1 The Junes food court. {player} sits at a round table with Yosuke, Yukiko and Chie.
+^The mysterious fox you encountered => The fox sits on the tiles beside {player}'s chair.
+^Dude, it looks scary too => Chie shrinks back in her seat, a blue drop beside her head.
+^Oh... this apron => Yukiko leans in and looks closely at the fox's neck.
+^Are you serious => Yosuke stares, mouth open, a blue drop at his temple.
+^The fox gave out a cry => Yellow exclamation marks flash above the friends' heads.
+^It yipped again => Yukiko clasps her hands, eyes wide.
+^But when you think about it => Chie crosses her arms and frowns at the fox.
+^Well... I'd feel bad => Yukiko looks at {player}, her head tilted.
+^Huh!? Are you suggesting => Yosuke jerks upright, eyes wide.
+^Hrmm => White lines burst over {player}'s head.

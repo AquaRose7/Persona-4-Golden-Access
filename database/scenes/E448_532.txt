@@ -1,0 +1,33 @@
+# E448_532 (1:19): the cottage, 12 February; the end of Rise's path, the friends burst in.
+0:02.7 Inside a wooden cottage, dim and blue-black: worn dark floorboards, pale light slanting through slatted shutters on the left.
+0:06.4 {player} steps in and stops at the left; Rise follows and stands beside the crates.
+^The door was unlocked => An oil lamp hangs from the beams, and a shovel leans against the left wall beside the slatted window.
+^The door was unlocked => At the back stand stacked cardboard boxes and low wooden chests; a small wooden doll sits on one, and a blue mat lies in front.
+^The door was unlocked => On the right stands a green barrel with a lid; in the middle of the floor, a square wooden frame is set into the boards.
+^It's dark in here => Rise looks about the dark room.
+^Do you have your phone => Rise raises one hand toward {player}.
+@If there's a signal => {player} turns aside, head bowed.
+^I wonder when this blizzard => Rise lowers her gaze and her eyes close for a moment.
+^We could try something => A blush spreads across Rise's cheeks; she looks away, one hand held out toward {player}.
+^What in the world am I saying => Rise ducks her head, cheeks red.
+0:30.2 Rise looks down at the square frame in the floor.
+^what's this thing => Rise points down at the square wooden frame.
+0:34.0 Rise and {player} search among the crates.
+^It's so warm => A fire now burns in the frame, a hearth. {player} and Rise sit side by side before it, knees drawn up; orange flowers float above Rise.
+^How's that => Rise scoots against {player}'s side, cheeks pink, smiling.
+^giggle => Rise's cheeks flush and her eyes half close.
+^Did that turn on just now => Rise and {player} look up sharply; a white burst mark flares over {player}'s head.
+0:48.5 {player} stands and walks off to the left; Rise watches from the floor, hugging her knees.
+0:50.5 Rise jumps up and runs after {player}.
+0:55.6 The hearth fire flickers on the dark floorboards.
+^Wh-Wh-What're you guys doing => Yosuke and Teddie burst in beside the crates.
+0:59.1 Chie, Yukiko, Kanji and Naoto crowd in round the hearth.
+1:01.1 At the back, Rise and {player} have orange question marks over their heads.
+^They're still dressed => Chie peers at Rise and {player}.
+^Why would they take off => Kanji glares, brows lowered.
+^D-Do I really have to spell => A blue sweat drop appears over Naoto's head.
+^But, okay => Teddie's cheeks flush pink and his lips pucker.
+^I can't believe this => A red anger mark pops up over Rise's head.
+^Everyone is staring => The friends all stare at Rise and {player}.
+1:10.4 The friends ring the hearth; a small old TV on a back shelf shows a dull green screen.
+1:17.8 Chie and the others head toward the TV at the back wall.

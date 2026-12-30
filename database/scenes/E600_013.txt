@@ -1,0 +1,23 @@
+# E600_013: Tatsuhime Shrine, the Fox's Social Link rank 1; the fox brings {player} a wish plaque and an old man's legs are healed.
+0:00.3 Tatsuhime Shrine. {player} stands on the paving by the hall steps.
+^You sense someone watching you => A "!?" mark pops up over {player}'s head; he stands rigid.
+0:05.2 Far off at the left, a fox stands on a high ledge.
+^A mysterious fox suddenly appears => The fox is slim and orange-brown, with a white chest, a bushy white-tipped tail and a red bib with white hearts.
+^The fox is staring at you => The fox trots along the paving toward {player}, a flat wooden plaque in its mouth.
+0:09.6 {player} crouches in front of the fox, close to it, his eyes on the plaque.
+@The mysterious fox nudges the ema => {player} stays crouched with the plaque in his hand, the fox close at his side.
+0:14.5 An old man shuffles in from the left: bald with a rim of white hair, stooped, in a green sweater and dark trousers.
+^Oh, not every day you see young'uns => The old man bends toward {player}, hunched at the waist.
+^What's that you got in your hand => The old man leans closer, his eyes on the leaf in {player}'s hand.
+^P-Please, young man => The old man reaches a hand out toward {player}.
+@You gave the old man the leaf => {player} holds the leaf out and the old man takes it.
+^Oooh, I can feel it => A "!?" mark pops up over the old man's head.
+^The pain I've been feeling => The old man stands up straight, grinning, his hunch gone.
+0:25.2 The old man hurries off, leaving {player} alone.
+0:29.0 The fox slips up beside {player}; small yellow stars flash above it.
+^The fox is peering into the offertory box => The fox has climbed the steps and stretches its head toward the red-railed box.
+^It has a mouthful of the same leaves => The fox trots back to {player} and stops at his feet.
+^The fox is looking up mirthfully => Yellow stars pop up over the fox as it looks up at {player}.
+^Does it understand your thoughts => The fox bounces about on the paving, yellow stars over its head.
+0:41.0 The fox trots to the hall's steps and climbs them.
+^The fox gestures toward the offertory box => The fox stands on the top step, its nose pointing at the box.

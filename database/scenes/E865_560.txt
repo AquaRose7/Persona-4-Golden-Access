@@ -1,0 +1,3 @@
+# E865_560 (0:05): {player}'s room; watching a borrowed DVD (the last lines are in Japanese).
+0:00.3 In {player}'s room, {player} sits back on the dark sofa under the window.
+^watch the DVD => His hands rest on his knees as he looks across the room.

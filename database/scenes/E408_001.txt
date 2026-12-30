@@ -1,0 +1,14 @@
+# E408_001 (0:24): the Junes Food Court, 6 December after school; Teddie comes back and tells the friends what he is.
+0:00.2 The Junes Food Court again, in dim evening light; the round white tables stand empty.
+^Dammit => {player}, Yosuke, Chie, Rise, Yukiko, Kanji and Naoto gather at a long dark table under the striped awning.
+0:02.0 Some sit on the bench, some stand around the table's end.
+^Y-Y-You little => Teddie stands at the far end of the table beside the rubbish bins, his round white head hanging low.
+0:08.0 Rise rushes at Teddie, her twin tails swinging, while the others stand close and watch.
+^sob => Rise squeezes her eyes shut and cries, her mouth open.
+^S-Sorry => Teddie squeezes his eyes shut and his big round head droops.
+^You know how much trouble => Kanji scowls hard at Teddie, brows drawn down.
+0:13.0 Seen from behind, Rise, Yosuke, Chie and Naoto sit on the near bench.
+^You listened => Teddie stands behind the table with Yukiko, {player} and Kanji.
+^Raaaaaaaawr => Blue drops spray from Teddie's head and his eyes sag.
+^Huh!? => A yellow exclamation mark and question mark pops up over Teddie's head.
+^Alright, now that the band's back => Yosuke winks at Teddie.

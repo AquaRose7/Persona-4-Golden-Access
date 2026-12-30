@@ -1,0 +1,12 @@
+# E202 — the castle's second Shadow fight (encounter 514). Written 2026-12-27 from the real fight (slot 12, test line "battle 514"),
+# a picture at each line; the HP lines reached by setting the boss's HP (tools/boss/boss_hp.py; flag 5577 set for the last ones).
+# Words as the looks (boss_looks em102, the prince em10D). A friend's lines that play only when she is in the party add nothing on screen.
+start => A dark hall of stone columns and red-lit girders: a wide red carpet with a gold-patterned border over checked marble, a broad white stairway rising behind, and a chandelier ringed with lit white candles hanging low on a long chain, an open golden birdcage at its heart.
+^I am a shadow => Shadow Yukiko, a great bird with crimson feathers and a woman's head, spreads her wings in front of the cage, a golden heart on her breast, red feathers drifting down around her.
+^Now, my Prince => Seen from above, the cage hangs low over the red carpet, and she beats her crimson wings around it.
+^What, are you trying to make me mad => Seen from behind, she leans out from the cage with her wings drawn in, her long black hair tied with a red headband.
+^We're not done yet => Seen from below, she spreads her wings wide above the cage, her yellow clawed feet gripping its rim, candles flaring around her.
+^Come, my Prince => She glides out from the cage, wings spread low, in front of the broad white stairway with a red carpet up its middle.
+^Charming Prince => A shaft of golden light falls on the checked floor beside the chandelier, and the Charming Prince stands in it: small and round, with a smooth gray face like a visor and a small gold crown.
+^My prince! My dear prince => She flares her wings wide atop the cage, and sparks of fire whirl around the chandelier's candles.
+^Hmph, looks like I had the wrong idea => She draws her wings in close around herself on the cage, flames flickering beneath it.

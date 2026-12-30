@@ -1,0 +1,4 @@
+# E458_500 (0:08): 14 February early morning; {player}'s room; Valentine's Day begins and he makes no plans.
+^February 14th => {player}'s room again, in pale morning daylight at the window beside the orange door.
+0:01.6 {player} stands alone, head bowed, arms at his sides.
+0:04.2 He slides both hands into his pockets.

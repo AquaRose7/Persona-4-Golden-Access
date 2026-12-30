@@ -1,0 +1,22 @@
+# E307_001 (0:35): 16 September, inside the TV, deeper in the machine-filled place; Naoto faces the other Naoto.
+^Naoto-kun was a girl => The machine hall again, in sickly yellow-green light: the friends stand on its raised platform, floored with olive-green riveted panels and edged by a carved border.
+^Naoto-kun was a girl => At the platform's back rises a long console with a perforated yellow top, beside the huge dark-blue saw blade.
+^Naoto-kun was a girl => Chie, Yukiko, Kanji and Rise stand around Naoto, who sits slumped on the floor.
+^Ngh => Naoto lowers her head, leaning on one hand, and starts to stir.
+0:02.3 Yukiko bends over Naoto, who sits on the floor with one hand pressed to the ground.
+^Where am I => Naoto is back on both feet now, arms hanging, looking around at the others.
+0:06.9 The other Naoto, ringed in blue glow, faces Naoto.
+^When I grow up => The other Naoto speaks, face calm.
+^What was that you said => Yukiko tilts the head, brow furrowed.
+^Do you not like being a girl => Yukiko lowers the eyes, gentle and worried.
+0:10.8 Rise stands still, hands clasped behind the back.
+^You don't know that => Kanji looks straight at Naoto, steady, a faint frown.
+^Hey... => Yukiko turns to Naoto with a soft, earnest look.
+0:16.3 Under four big round lamps, Naoto faces the other Naoto.
+^I'm sorry => A dark red curtain with an orange emblem hangs behind them. Naoto's eyes drop, then rise.
+@accept myself => Naoto lifts her chin, calm and resolved. {player} and Yosuke watch, Yosuke's arms folded.
+0:21.0 Blue light flares around the other Naoto.
+0:22.3 A winged figure in blue and white armor drops from above, blade raised.
+0:25.6 The other Naoto is gone; a pink-white flash bursts above Naoto.
+0:31.0 Naoto kneels on the floor; the friends rush in.
+^And you proved it => Yosuke winks, one corner of the mouth lifted.

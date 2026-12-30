@@ -1,0 +1,19 @@
+# E290_001 (0:19): a street corner, 7 September early morning, sunny; Kanji and Yosuke talk about the trip, Naoto walks up, Kanji hurries off.
+0:00.4 A quiet street corner in bright morning sun, under a blue sky streaked with white cloud.
+^mornin' => Two lanes cross on dark gray asphalt marked with white painted lines and lettering.
+^mornin' => A tall pole at the corner carries two round, orange-rimmed traffic mirrors and a black-and-yellow striped plate.
+^mornin' => Behind it stand a plank fence, a green hedge with white rubbish bags and low gray houses with tiled roofs; hills rise far off.
+^mornin' => {player} and Yosuke wait at the corner in white summer shirts, Yosuke with an orange bag at his hip; Kanji strides up, smirking.
+0:04.6 {player} stands with a brown satchel at his hip, half turned; Yosuke folds his arms.
+^so are you ready => Yosuke winks and gestures toward Kanji.
+^yosuke-senpai hasn't => Kanji frowns at Yosuke.
+^you are way too excited => Yosuke tilts his head, plainly sceptical.
+^for serious => A yellow exclamation mark and question mark pop above Kanji, who stares wide-eyed.
+^huh... i wonder => Kanji's brow knits in a frown.
+^like that mitsuo => Kanji scowls, jaw set.
+^hey, it's naoto => Yosuke turns and looks down the street.
+0:11.0 Naoto walks up the street toward them, cap on, a briefcase in hand.
+^yo, how's it going => Yosuke winks and lifts a hand in greeting.
+^oh yeah, i-i'm on duty => Kanji's eyes go wide and he jerks back, flustered.
+0:15.4 Kanji hurries off the other way, stiff and awkward.
+^he's the messed up => Yosuke sighs, eyes lifted.

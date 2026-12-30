@@ -1,0 +1,16 @@
+# E630_101: Chinese Diner Aiya, Daisuke's Social Link rank 10 (part); Kou and Daisuke tease each other and the link reaches its max.
+0:00.2 Chinese Diner Aiya. Kou, {player} and Daisuke sit in a row at the counter, {player} in the middle.
+^I've been hearing people talk about ya => Kou grins, looking past {player} toward Daisuke.
+^Yeah, well, I quit pretending => Daisuke answers with a loose, easy smile.
+^Still, too bad about your ex => Kou's mouth curls into a sly smirk.
+^What? H-Hey => Daisuke jerks round, brows pinched, mouth open.
+^What, you want us to say it => Kou grins wickedly and leans back.
+^Don't give me that touchy-feely => Daisuke scowls, jaw tight.
+^But yeah, uhh => Daisuke's scowl melts into a sheepish look.
+^Don't worry, we'll always => Kou grins easily, arms folded on the counter.
+^...Gee, thanks => Daisuke gives a small, crooked smile.
+@You feel a deep bond has formed => A card with a blue figure turns in the air in a burst of gray shards, then hangs glowing with sparkles.
+^So, let's do another group date => Daisuke grins at Kou.
+^Huh!? Now you're gonna pull => Kou's eyes widen and his mouth falls open.
+^Oh. I guess you'll have to do some groveling => Daisuke grins slyly at Kou.
+@Oh. I guess you'll have to do some groveling => Kou's eyebrows shoot up and his mouth drops open.

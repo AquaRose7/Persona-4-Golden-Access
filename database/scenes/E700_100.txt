@@ -1,0 +1,25 @@
+# E700_100 (0:36): the drama club room after school; Yumi leaves the club and confesses; Social Link rank 10.
+^Yasogami High drama club => The drama club room.
+^You participated in the acting exercises => The members stand about the room in pairs, scripts in their hands, practising lines.
+^Yumi is just watching => Yumi stands to one side with her hands at her sides, watching them.
+0:03.2 Only Yumi and {player} remain among the desks.
+^It still makes me sad => Yumi's brows tilt up and her smile is thin.
+^I'm thinking about finding answers => Yumi lifts her head, her gaze steady.
+^To "bear good fruit => Yumi closes her eyes for a moment.
+^I hated him... I despised him => Yumi's brows draw together, her lips tight.
+^I think I was using acting => Yumi looks down at the floor.
+^I don't know what I can do => Yumi lifts her face, her eyes clear.
+^I'm sorry I didn't tell you => Yumi bows her head slightly toward {player}.
+^Um... Can you take this => Yumi holds out a script toward {player}.
+^Even if it was my escape => Yumi smiles with her eyes closed.
+^Thank you... For listening to me => Yumi smiles, a blush on her cheeks.
+^Y-Y'know => Yumi shifts her weight, her head low and her cheeks flushed.
+^I... I love you => Yumi's face is deeply red, her eyes lowered.
+0:22.0 Yumi shifts her feet, her head low and her face flushed.
+^I'll turn around => Yumi's cheeks are bright red, her brows pinched and her eyes shining.
+^Are you sure... you're okay with me => {player} steps up to Yumi and puts his arms around her.
+^Yumi's face is deeply red => Yumi is held close in {player}'s arms.
+@I-It looks like I wasn't that great an actress => They stay in the embrace as black closes in.
+^You decide not to respond => {player} turns from Yumi and walks away across the room between the desks.
+^...Goodbye => Yumi stands with her head low, her cheeks flushed and her eyes shining, as {player} passes her.
+@...Goodbye => Yumi stays alone among the empty desks, her head bowed.

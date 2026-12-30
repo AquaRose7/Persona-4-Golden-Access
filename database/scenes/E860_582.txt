@@ -1,0 +1,2 @@
+# E860_582 (0:19): Shichiri Beach — the start of fishing in the sea (then the fishing minigame; the mod's fishing reader speaks it — nothing is described during it). The opening narration changes with the weather, so the line is timed.
+0:00.3 Shichiri Beach. {player} stands on a rock out in the sea, his rod held out, its line in the water.

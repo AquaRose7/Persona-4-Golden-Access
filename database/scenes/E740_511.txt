@@ -1,0 +1,19 @@
+# E740_511 (0:47): Junes food court, a Social Link outing; Marie tells {player} about her memory.
+^Food court => Plates of steak sit on a round white table. {player} sits with his back turned; Marie sits across from him, and Chie stands at the right.
+^Whew, that was the good stuff => Chie grins with her eyes shut, small yellow flowers floating above her head.
+^I didn't need to hear that => An exclamation mark and a question mark pop up over Chie's head.
+0:05.2 Chie walks off between the tables toward the food stalls, leaving {player} and Marie alone.
+^There's a lot of people => A question mark floats up beside Marie.
+0:11.0 Small blue sweat marks pop out above {player}'s head.
+^Mommy, I'm thirsty => Beyond the table, a woman stands with a small child among the tables.
+^Hey... Do you think I was ever like that => Marie closes her eyes and lowers her head a little.
+^Marie seems depressed => Marie's shoulders sag and her gaze drops.
+^That's okay... It's not like => Marie lets her eyes drift half shut, looking down.
+0:31.5 Marie turns a little away from the table.
+^This doesn't help anything => Marie closes her eyes and her head dips.
+^You're searching for the => Marie lowers her eyes.
+^You should stop => Marie looks up at {player}.
+^This conversation's boring => Marie turns her face aside, her eyes half shut.
+0:39.4 Chie hurries back toward the table from the right.
+^Is it me, or is the mood => Chie stops beside the table; a blue sweat drop slides down beside her head.
+0:46.4 The screen fades to black.

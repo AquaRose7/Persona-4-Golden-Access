@@ -1,0 +1,33 @@
+# E428_001 (0:32): Yasoinaba Station, 21 March; the friends, Nanako and Dojima see {player} off.
+^Yo... Well, this is it => Yasoinaba Station in bright sunshine: the old wooden station with its low dark tiled roof, wide steps down to a gray forecourt, and an old dark sedan parked at the right.
+^Yo... Well, this is it => On the forecourt, Yosuke, Chie, Rise, Yukiko, Kanji, Naoto, Teddie and Nanako stand in a half circle facing {player}, who holds a black bag. Dojima stands by the sedan.
+@Yo... Well, this is it => Yosuke winks with a crooked smile.
+^You really are leaving => Chie looks at {player} with wide, wistful eyes.
+^Waaaaaaah => Rise shuts her eyes and wails, her mouth wide open; blue streams of tears spray from her eyes.
+^quit crying => Kanji scowls and glances sideways at Rise.
+^It will be all right => Naoto's eyes are closed, her face calm.
+^I've already reserved => Yukiko smiles warmly at {player}.
+^surprise sneak attack => Teddie grins widely, his blond hair blowing.
+^Is it me, or is that guy => Chie frowns sideways while gray scribble clouds puff above the group.
+^Big bro => Nanako looks up at {player} with wide, wet eyes.
+^I don't want you to go => Nanako shuts her eyes tight.
+0:10.0 The friends stand in a hush, still facing {player}, the station steps rising behind him.
+^Building a case against => Dojima turns his head toward {player} and speaks evenly.
+^And Nanako's better now => Dojima smiles, the corners of his eyes creasing.
+^To me, you're just as much => Dojima smiles gently at {player}.
+^I'll be at Junes too => Teddie beams, his blue eyes bright and his chin high.
+^Reigning over the store => Teddie poses with a flourish, golden sparkles flashing around him.
+^That world still exists => Naoto looks gravely at {player}.
+^Don't even joke about that => Chie cringes, one eye squeezed shut.
+0:22.0 The friends shift and glance toward Dojima and the sedan.
+^get on the train => Dojima nods toward the station.
+0:25.5 Everyone stands still in the sunlight, faces turned toward {player}.
+^We can eat ramen again => By two blue vending machines under a red-and-white striped awning, Daisuke, Kou, Ai, Naoki and Yumi stand with {player} at the foot of the steps.
+^We can eat ramen again => Daisuke grins, a plaster on his cheek, one hand held to his chest.
+^Me and Daisuke'll definitely => Kou smiles a little, one arm folded across his chest.
+^If anything happens => Ai smiles brightly, her head tilted.
+^Please take care => Naoki looks straight ahead, serious and calm.
+^As soon as I can look out => Yumi shuts her eyes in a gentle smile.
+^It's going to be lonely => Beside the vending machines at the foot of the steps, Ayane stands in front of {player}, who holds the black bag.
+^we'll meet again soon => Ayane shuts her eyes in a wide smile, her cheeks pink.
+0:30.3 The screen fades to black.

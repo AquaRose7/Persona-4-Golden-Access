@@ -1,0 +1,24 @@
+# E610_081: Tatsuhime Shrine, Naoto's Social Link rank 8 (variant); a man with a toy knife, then a confession (answer 1 recorded).
+^Tatsuhime Shrine => The Tatsuhime Shrine. A man in a dark suit stands by the wooden railing at the back.
+0:02.8 {player} walks in along the stone paving from the left.
+0:03.6 Naoto stands among the stepping stones.
+^You're... => Naoto stares at the man, eyes wide.
+0:06.3 A question mark flashes above Naoto's head.
+^Th-There's no need for alarm => Naoto's hands fly up and her eyes go wide.
+^This knife... I knew it => Naoto's eyes narrow at the knife, then lift to {player}.
+^But... Even so, what you did => Naoto's brows draw together, her voice rising.
+^Rrrgh => Naoto's face tightens in anger.
+^I can't imagine becoming => Naoto's glare wavers and her cheeks redden.
+^And yet... you always => Naoto's gaze falls to the ground.
+^Why...!? => Naoto looks up, eyes wide, pleading.
+^Wha... => Naoto goes rigid, eyes huge.
+^Huh...? => The cheeks flame red.
+^Er, u-ummmm => Naoto's eyes dart away, her face still red.
+^Now that you've said => Naoto turns her face aside, red to her ears.
+^I can't even look => Naoto's eyes squeeze shut.
+^I-I'm going home => Naoto's eyes flit about, flustered.
+@G-Goodbye => Naoto turns and dashes away as the screen fades to black.
+^san... => {player} runs to Naoto's side and stops close beside her, facing the man.
+^Wait! => {player} runs at the man and stops in front of Naoto, facing him.
+^smiling helplessly => Naoto's lips curve in a small, helpless smile.
+@calms down => Naoto turns away and leaves; black closes in a shrinking circle round {player}.

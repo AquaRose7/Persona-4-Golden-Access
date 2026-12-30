@@ -1,0 +1,43 @@
+# E285_001 (0:50): Tatsuhime Shrine, 20 August evening, the Summer Festival; the girls arrive in yukata and the group squabbles over pairing off.
+0:00.3 Tatsuhime Shrine on a festival evening, its wide stone path lit by an orange dusk glow.
+^Funny, I remember this festival => Along the far side of the path stands a row of festival stalls, hung with round red paper lanterns that glow orange.
+^Funny, I remember this festival => Above them stretches a long banner of large lettering, and white price boards stand beside each stall.
+^Funny, I remember this festival => One stall sells candy apples, rows of shiny red apples on sticks; a food stall beside it has grills and small tables.
+^Funny, I remember this festival => At the right edge, a pale stone pool holds orange goldfish. Dark hedges and old wooden eaves close in behind, and few people are about.
+^Funny, I remember this festival => Yosuke stands at the front, headphones round his neck, glancing about the thin crowd.
+@Funny, I remember this festival => {player} stands among them while Kanji, in his black sleeveless top, folds his arms.
+^Ooh, I wanna get some too => Teddie thrusts one hand up eagerly.
+0:05.5 The friends stroll toward the stalls, Teddie bouncing ahead.
+0:09.5 A small boy in an orange top runs across the path.
+^Whoa, isn't that them => Teddie's eyes go wide and he points off to the left.
+0:14.3 Four girls in yukata walk up from the left.
+^Sorry we took so long => Chie wears a pale yellow yukata printed with green and orange flowers, tied with an orange sash.
+^It took us some time to get dressed => Yukiko wears a deep indigo yukata with pale patterns and a pink sash, her long black hair hanging.
+^You have to wrap towels inside => Rise wears a crimson yukata with white flowers and an orange sash, her auburn hair in two high pigtails.
+^kinda hard to walk => Nanako wears a pink-and-white checked yukata with small yellow flowers, and carries a round pink-and-white toy.
+@Nanako seems happy => Nanako beams, her eyes shut tight and her cheeks flushed.
+^you look so cute! I'm head over heels => A pink heart pops up beside Teddie as he clasps his hands to his chest.
+^How do we look, Senpai => Rise tilts her head with a teasing smile and strikes a little pose.
+^What're you looking away for => Kanji has turned his face aside, scowling, eyes fixed on the ground.
+@a monk => Kanji's eyes are wide as he stammers, still not looking at the girls.
+0:22.6 Dojima steps in from the left edge of the path and walks over to the group.
+^Hey... Thanks for looking after her => Dojima stands with a gentle, tired smile.
+0:25.5 Nanako trots off down the path, the pink toy bobbing, and Dojima follows.
+^Hrrrmmm => Teddie stands with his eyes shining, gazing dreamily ahead.
+^We gotta go two-by-two => He throws both arms out wide with a happy roar.
+^Wh-What the hell are you babblin => Kanji recoils, eyes wide and mouth hanging open.
+^C'mon, Senpai => Rise beams and leans toward the group, pigtails swinging.
+^What a terrifying girl => Chie shoots a nervous sidelong look at Rise.
+^I-I'm fine too => Yukiko lowers her eyes shyly, one hand at her chest.
+^Huh? Seriously => Yosuke's eyebrows shoot up and his mouth falls open.
+^Three guys? Aren't you missing => Teddie turns to Yosuke with wide blue eyes.
+^Should I really do this => Kanji glances nervously at the girls, then away.
+^Nah... You should bail => Yosuke shakes his head, wincing.
+^A true man wouldn't be prancing => A yellow exclamation and question mark flash above Kanji's head.
+^How much more can you butter => A blue drop of sweat runs down beside Yosuke's face.
+0:39.8 Teddie scampers over and wedges himself between the girls in yukata.
+^We fail, huh => Yosuke hangs his head, eyes shut, his face twisted in pain.
+0:43.6 Rise, Chie and Yukiko stroll away along the path with Teddie dancing at their side.
+^Hey! Teddie => Rise whirls toward him in her crimson yukata, wide-eyed and indignant.
+^Hands off my corn => Chie reaches out, flustered, her sleeves flapping.
+0:48.6 Everyone bunches up around the stall as the view fades to black.

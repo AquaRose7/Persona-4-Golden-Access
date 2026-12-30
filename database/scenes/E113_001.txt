@@ -1,0 +1,20 @@
+# E113_001 (0:46): a cordoned-off street in Inaba, April 12 after school; Chie, Yukiko and {player} come upon the police.
+0:00.2 Cones and a striped pole block a narrow street under gray clouds.
+0:01.6 A policeman in a navy cap and a young man with messy black hair, navy suit and red tie stand guard.
+@Ah... so you came => Chie, Yukiko and {player} stroll a country road beside flooded rice fields, low green hills and heavy gray clouds behind.
+^Oh wait, and there's the Amagi => Chie lifts one hand and gestures toward Yukiko, grinning.
+@Huh? It's... just an old inn => Yukiko glances aside, a little embarrassed.
+^So, tell me => Chie turns to {player} with a teasing grin.
+@I knew it => Chie beams, eyes bright.
+^Come on... Don't start => Yukiko shuts her eyes and frowns.
+@She's really popular => Yukiko flaps one hand at Chie, flustered.
+@Geez... Chie => A little gray cloud puffs above Yukiko, who sighs with her eyes closed.
+0:10.6 The three walk toward onlookers gathered before blue tarps.
+0:12.4 Beyond them a white police car waits; two women and a boy talk.
+^So that high schooler => Chie, Yukiko and {player} stop behind the onlookers.
+0:17.0 Chie and Yukiko stand stiff, wide-eyed, staring at the two women.
+0:20.4 Dojima walks toward them around the police car.
+^Ngh... Uuuurrghhh => The young man in the navy suit stumbles up, bent over, face pinched and pale.
+@Go wash your face => Dojima strides off. The young man hurries away past Chie, bent double.
+0:41.2 Chie waves cheerfully and she and Yukiko walk off down the road.
+0:44.0 {player} stands alone on the road at dusk.

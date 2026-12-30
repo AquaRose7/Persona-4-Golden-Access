@@ -1,0 +1,4 @@
+# E670_004 (0:07): the Classroom Building, 2F; Ai invites {player} to skip class.
+0:00.3 The second-floor hallway. By the stairs stands a girl with long wavy golden-brown hair, in the black school jacket with a yellow neckerchief and a dark green plaid skirt.
+where ^Oh, it's you => The second-floor hallway. By the stairs stands Ai, in the black school jacket with a yellow neckerchief and a dark green plaid skirt.
+^Oh, it's you => Ai waits on the stair landing as {player} climbs toward her.

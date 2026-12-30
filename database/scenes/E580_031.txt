@@ -1,0 +1,29 @@
+# E580_031 (0:41): Inaba Municipal Hospital, any day after school; a variant of Kanji's rank 3 scene, he finds his mother unharmed.
+0:01.5 The hospital hall again. {player} and Kanji stand side by side.
+0:04.5 Far off by the counter stands an elderly woman in a green checked kimono.
+^Ma!! => A small boy with short brown hair, in a dark green jacket and trousers, stands at her side.
+^Ma!! => Kanji strides up the hall toward them, shoulders hunched.
+^Goodness, but you look pale => The mother, gray hair in a bun and a kind lined face, looks at Kanji, small marks flaring beside her head.
+^Never mind me => Kanji flings an arm out, leaning at her.
+^I wasn't taken to the hospital => The mother stays calm, hands folded at her waist.
+@I took someone => Kanji's eyes go wide and his arm sinks.
+0:12.4 Kanji stands stunned in front of her, {player} behind him.
+^Cut the crap => Kanji jerks forward, glaring at her, one arm flung out.
+^Shut up, you old cow => Kanji throws his arm out again, snarling.
+0:18.2 Kanji storms off down the hall, leaving {player} standing.
+^Sorry. Looks like => On a bench beneath tall windows, Kanji sits hunched, head low, {player} standing beside him.
+^Well, yeah, but => Kanji's head stays low; he fidgets.
+^I thought I faced alla => Kanji sits up a little, his brow knit.
+0:24.5 Kanji pushes himself up off the bench.
+^Sorry for draggin' => Kanji stands at the windows, half turned from {player}.
+^Hope I can repay => Kanji looks back at {player}.
+^I'm goin' home => Kanji's gaze lowers and he turns away.
+0:30.2 Kanji walks off, leaving {player} by the windows.
+0:32.0 {player} turns and walks up a long hospital corridor toward the mother and the boy.
+^That boy... => The mother faces {player} with her hands folded at her waist, the small boy at her side.
+^Yuki-chan, right => The mother's face softens as she speaks to {player}.
+^His father... my husband => The mother's gaze lowers.
+^Haha, but it's good to see you => She gives a small smile.
+^Oh, he told you => The mother's brows lift.
+^Please take care of him => The mother inclines her head to {player}.
+0:39.4 Black closes in a shrinking circle round the mother.

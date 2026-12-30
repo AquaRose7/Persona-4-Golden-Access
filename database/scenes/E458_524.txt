@@ -1,0 +1,12 @@
+# E458_524 (0:41): the beach, 14 February after school; a date with Ai (alternative to E458_520-523, 525).
+0:00.4 A winter beach in low golden light: pale sand, and white foam sliding up the shore from small waves.
+0:03.0 Behind the sand runs a long, weathered stone sea wall, its face a row of square sunken panels.
+^You came to the shore => A wide flight of concrete steps climbs the wall to a railing along the road, where red banners with white lettering stand on posts.
+^You came to the shore => Spiky gray concrete wave-breakers sit at the foot of the wall; an old boat, driftwood and scraps of litter lie on the sand.
+^You came to the shore => {player} stands on the sand beside a girl with long wavy golden-brown hair, in a black school jacket with a yellow neckerchief and a dark green plaid skirt.
+^Here you go => Ai holds out a small red box with both hands.
+0:15.4 {player} takes the red box and holds it in both hands.
+^Wasn't I right => {player} and Ai sit side by side on the wide stone steps, Ai smiling.
+0:31.0 Seen from behind, {player} and Ai sit close together, facing the glinting sea.
+^When I'm with you => Ai's cheeks are pink.
+0:38.0 Foam slides up the sand in front of them as the screen darkens.

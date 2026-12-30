@@ -1,0 +1,11 @@
+# E155_001 (0:22): the Samegawa Flood Plain road, April 16 early morning; Yosuke meets {player} on the way to school.
+0:00.3 Thin rain falls from heavy dark cloud over the Samegawa flood plain; a pylon rises behind the green trees on the bank.
+0:04.8 {player} walks along the wet road, bag in hand, as a girl in a black uniform passes him.
+^Yo! => Yosuke wheels a yellow bicycle up beside {player}, an orange bag on his back, and winks.
+^I couldn't tell who it was => Yosuke leans on the handlebars, chin lifted, his face serious.
+^If someone's using that world => His jaw sets and his eyes narrow in anger.
+^Hehe... Cool => Yosuke winks, grinning, pleased.
+^A promise is a promise => Yosuke winks, grinning, pleased.
+^Then again, you managed => Yosuke gives {player} a warm, lopsided smile.
+^Well, let's do our best => He winks at {player}, grinning.
+0:17.2 Yosuke pushes his bicycle on down the road, and {player} falls in beside him.

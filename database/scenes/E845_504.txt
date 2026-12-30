@@ -1,0 +1,6 @@
+# E845_504 (0:07): the shopping district, any day; a talk with Rise.
+0:00.4 A low stone step beside a hedge and a dark wooden gate.
+@Hey, Senpai => Rise sits on the step beside {player}, leaning toward {player} with a bright smile.
+@couldn't help but smile => Rise's cheeks flush pink.
+@Rise is looking at you teasingly => Rise tilts her head and grins at {player}.
+@Well, goodnight => The screen fades to black.

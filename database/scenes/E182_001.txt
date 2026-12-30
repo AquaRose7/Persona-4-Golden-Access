@@ -1,0 +1,17 @@
+# E182_001 (0:12): the Dojima living room, April 29 evening; the weather forecast, a Junes ad, and Nanako wants to go out for Golden Week.
+0:00.2 The Dojima living room at night again; {player} and Nanako sit at the low table, the small TV glowing.
+^Due to the weekend rainfall => A weather map shines on the TV; Dojima, in the foreground, tilts his head toward it.
+^More fog, huh => Dojima turns his face toward the screen with a worried frown, a hand at his chin.
+0:03.0 Nanako stretches an arm toward the TV, and the channel flips.
+^Ah-ah-ah => Dojima turns toward her, eyebrows raised, a hand lifted in mock scolding.
+^Have a great day even during => The TV now shows a Junes advertisement with the red JUNES lettering.
+^Dad! They're going to be open => Nanako sits up straight, beaming, eyes shut in delight, musical notes floating around her.
+^Haha, I heard => Dojima sits back and laughs, a bead of sweat at his temple, one hand open toward her.
+^We can go somewhere => Nanako stares at him wide-eyed, hands clasped before her chest.
+^How about it => Dojima holds out a hand to {player} with a raised eyebrow, as Nanako gets up and stands by the table.
+^Then let's all go somewhere together => Nanako bounces on her toes, eyes closed, in a wide smile.
+^Junes! Junes Junes Junes => She hops in place, fists clenched at her chest, a happy tune ringing around her.
+^You're sure you want to go to Junes => Dojima lets out a tired sigh, sweat at his brow, a hand drifting to the side.
+^Come on, girl => He nods to her, a patient smile on his face.
+^Alright => Nanako's shoulders droop and she looks down, then lifts her face with a grin.
+@Every day's great at your Junes => Nanako stands clapping her hands together at the table as the room goes dark.

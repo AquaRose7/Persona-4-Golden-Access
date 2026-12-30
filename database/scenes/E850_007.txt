@@ -1,0 +1,9 @@
+# E850_007 (0:16): the Junes food court, a Sunday outing with Kou and Daisuke, who meet Chie and Yukiko.
+@Junes, Food court => Daisuke, {player} and Kou sit side by side along a long wooden table.
+@I borrowed Daisuke =>  Kou sits with his arms folded as he talks.
+@Forget math => Daisuke folds his arms across his chest.
+0:05.8 Two girls walk toward the table from the right.
+0:07.9 Chie stops beside the table, a second girl behind her.
+@Thank you so much => Yukiko smiles at the group.
+^Today will surely => Yellow music notes bounce above the group.
+^You spent some precious => The screen fades to black.

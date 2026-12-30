@@ -1,0 +1,7 @@
+# E640_003 (0:08): the school hallway, Classroom Building 1st floor, after school; Saki Konishi's brother and a student.
+0:00.3 A school hallway. {player} and Saki Konishi's brother stand a few steps apart by the tall windows.
+^*sigh* => Saki Konishi's brother lets his shoulders sag, eyes lowered.
+@No thanks => He stands with his arms at his sides, looking away.
+^kun, right? => A male student rushes up to them and stops close, startled.
+@A teacher said => The student jabs a finger toward {player} as he talks.
+^Haha => Saki Konishi's brother gives a faint, tired smile.

@@ -1,0 +1,26 @@
+# E680_010 (0:21): the Nakajima home study; {player} meets Shu Nakajima and his mother, tutors him; Social Link rank 1.
+0:00.3 A study room: a dark wooden door with a map of Japan pinned to it, walls of striped wallpaper, a dark floor of wooden boards under a deep blue carpet.
+0:00.9 A low wooden table holds two teacups and a small teapot; gray floor cushions lie round it.
+^I'm Shu Nakajima => Along the far wall stand a dark desk with a globe, a lamp and an open book, and a black office chair; a tall bookcase packed with books fills the right-hand wall.
+^I'm Shu Nakajima => A boy of middle-school age stands by the table: thin, with brown hair parted and swept across his forehead, thin-framed glasses, and a blue plaid shirt over dark trousers.
+^I'm Shu Nakajima => A slim woman stands by the door in a red skirt suit and glasses, her brown hair tied back, barefoot, a black briefcase on the floor. {player} stands to the right.
+^he's just a shy boy => The woman gestures toward the boy with one hand, smiling.
+^Mom! => The boy's face is stern and his cheeks pink as he turns to the woman.
+^Oh, of course, dear => The woman lowers her hand and steps back, her head tilted.
+^Mom! That's enough => A red anger mark flashes at the boy's head; he scowls with his eyes narrowed.
+^Study hard => The woman turns and starts toward the door.
+0:03.6 The boy watches her go, shoulders stiff.
+0:05.6 The woman crosses to the door and steps out, closing it.
+^Let me tell you up front => The boy walks to the desk and faces {player}, hands at his sides, chin raised.
+^If I think you're inadequate => He narrows his eyes behind his glasses and points at {player}.
+@Same here => Shu nods once and turns his gaze away.
+@That will be fine => Shu sits on the black chair at the desk and opens a notebook.
+0:12.4 {player} stands beside the chair while Shu bends over his notes.
+^You tutored Shu => Shu works at the desk, pencil moving fast; {player} stands at his side, hands behind his back.
+@He grasps concepts quickly => Shu writes his answers without pause.
+0:15.2 Shu looks up from the desk, then stands up again by the chair.
+^We'll continue next time => Shu faces {player} with his arms at his sides.
+^natural intelligence => Shu lifts his chin, then looks aside.
+^Please come teach me again => Shu glances at {player}, his cheeks a little pink.
+^faint bond forming => The screen floods with white, then fades to dark.
+^Goodbye => Shu stands stiffly by the desk.

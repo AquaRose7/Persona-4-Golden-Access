@@ -1,0 +1,10 @@
+# E700_082 (0:14): Inaba Municipal Hospital, hallway; Yumi's father has died; Social Link rank 8 (third part).
+0:01.0 Inaba Municipal Hospital, the hallway.
+0:02.5 {player} and Yumi stand by a pale door, Yumi's head low.
+^You came... => Yumi's eyes are red and swollen, her mouth trembling.
+^*sniff* *sniff* => Yumi presses a hand to her eyes.
+^Dad... died. => Yumi's face crumples, her brows slanting up.
+^Th-Thank... you... => Yumi stands close to {player}, her head bowed, her breath unsteady.
+^Please, stay here a little longer => Yumi lifts her face, flushed, her wet eyes fixed on {player}.
+^Oh... I'm supposed to talk to the doctor => Yumi gives a small, strained smile.
+^You said goodbye to Yumi => Black fills the screen.

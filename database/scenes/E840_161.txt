@@ -1,0 +1,4 @@
+# E840_161 (0:03): the shopping district, any day; {player} and Naoto.
+0:00.4 A shopfront in the shopping district, a rack of red posters by its door.
+@conversing with Naoto => {player} and Naoto stand side by side before the shop, talking.
+?2778 @conversing with Naoto => {player} and Naoto each hold a pale umbrella.

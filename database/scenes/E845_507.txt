@@ -1,0 +1,6 @@
+# E845_507 (0:07): the shopping district, any day; a talk with Kou.
+0:00.2 A street stall with an orange awning and a vending machine.
+0:01.6 Kou sits across a folding table from {player}.
+0:03.4 Kou raises one hand, and a white burst flashes above him.
+@Sorry for taking your time => Kou smiles at {player}.
+@Take care on your way home => The screen fades to black.

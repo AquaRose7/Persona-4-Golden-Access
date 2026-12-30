@@ -1,0 +1,604 @@
+# PLACES — what each area looks like (plan database/plans/2026-12-15-places.md; rules database/DESCRIPTION_RULES.md).
+# The English source: [major_minor] name · "area:" the main description (any day: no weather, season or time — rule 26) ·
+# "obj n:" a sentence said when the game shows its object n TODAY (the map's locator P3FieldPos_n, MODEL_FORMAT.md) ·
+# "check proc:" the thing at the check box with that procedure (overworld_catalog.json). Directions by landmarks, never compass
+# words (the compass question is open). Every line is spoken through DescWords: a fixed English line gets a new fingerprint.
+# Written from the model reader's pictures, checked against the running game (the ledger lists what was verified live).
+
+[008_002] Shopping District, South
+sky: yes
+area: A long, straight shopping street of old two-story shops with tiled roofs. Wooden utility poles carry wires overhead, and old-fashioned street lamps hung with red banners line both pavements.
+area: Along one side stand the shop fronts: Yomenaido Bookstore under a pale green awning, Daidara Metalworks with a suit of samurai armor by its door and a red mailbox beside it, Marukyu Tofu, and the Shiroku Store with capsule machines, an ice cream freezer and a blue vending machine outside.
+area: At one end, by a T-junction, a bus stop stands in front of a low stone wall topped with hedges, and the word tomare is painted in white on the road. The other end leads on into the Shopping District, North.
+obj 3: A tall blue door with ornate white patterns stands on the pavement beside the bookstore, glowing softly.
+obj 7: A small butterfly of light hovers over the pavement across the street from the bookstore.
+obj 19: Racks of magazines stand outside the bookstore.
+obj 5: The street lamps are lit, and lights glow in the upstairs windows.
+obj 16: The hedges are a deep, leafy green.
+obj 17: The hedges have turned yellow and brown.
+obj 18: The hedges have faded to a dull gray-green.
+obj 31: Stars are out above the rooftops.
+obj 42: A thick fog hangs over the street.
+obj 2: The road is wet and shining with rain.
+obj 13: Neon signs glow on the shop fronts.
+obj 14: A small bar's green neon sign glows near the Shiroku Store.
+obj 6: At the far end of the street, the sign of Chinese Diner Aiya is lit.
+check equip_shop: A wooden shop front with sliding doors, a suit of red and white samurai armor standing by the entrance, and a red mailbox to one side.
+check item_shop: A small general store with wooden shutters, red capsule machines and a white ice cream freezer out front, and a blue vending machine at its side.
+check velvet_room: A tall, narrow blue door covered in ornate white patterns, glowing softly against a gray wall.
+check basutei: A white bus stop sign with a rounded top and a red mark, standing on a heavy gray base.
+check bookstore: An old bookstore under a pale green awning, its windows covered in posters.
+check post: A red mailbox on a short post, beside a suit of samurai armor.
+check jihan2: A tall blue vending machine with ATLUS written down its side and rows of drinks behind its glass.
+check gatyagatya: A pair of red capsule toy machines beside a white ice cream freezer.
+check touhuya: An open shop front under a dark blue awning with white lettering and a round logo, its wooden doors set with glass, a pink mat at the step.
+check bookstore_poster: Two bright red posters in the bookstore's display windows.
+check save_point: A small butterfly of light, hovering just above the ground.
+
+[008_001] Shopping District, North
+sky: yes
+area: A quiet shopping street that bends in a long curve, with a tangle of overhead wires strung between wooden utility poles. Many of its shops have their metal shutters pulled down, and a speed limit of 30 is painted on the road.
+area: Along the straight stretch stand Chinese Diner Aiya in a brick building with a green awning, the Town Bulletin Board under a small roof, Souzai Daigaku and the Marutake Hobby Shop, with a pharmacy across the road.
+area: The road curves on around a large, empty car park, past an electronics store, Konishi Liquors with red crates and vending machines outside, Tatsumi Textiles, a barbershop and a red mailbox. At the bend, a large torii gate marks the way up to Tatsuhime Shrine; the other end of the street leads back to the Shopping District, South.
+obj 22: A thick fog hangs over the street.
+obj 4: Now and then a car drives past along the road.
+obj 5: A few crows hop about on the road.
+obj 9: The trees and hedges are green and leafy.
+obj 10: The trees and hedges have turned yellow and brown.
+obj 14: The trees stand bare, and the hedges have faded to a dull gray-green.
+obj 7: The street lamps are lit, and lights glow in the windows.
+obj 6: Neon signs glow on the shop fronts.
+obj 17: The sign of Chinese Diner Aiya is lit.
+obj 19: More shops have pulled their shutters down for the night.
+obj 32: Stars are out above the rooftops.
+check keijiban: A green notice board covered in posters, sheltered by a small roof on red posts.
+check tatumiya: A row of old wooden sliding doors hung with white paper notices.
+check post: A red mailbox standing beside the white wall of a house.
+check sakaya: A small liquor shop with stacks of red crates and a green mat out front, a red sign on its wall, and blue vending machines beside it.
+check jihan: Two blue vending machines with a green bin beside them.
+check tokoya: A small barbershop with a handwritten paper notice taped inside its window.
+check sigemi2: A row of low green hedges at the edge of a field of leafy crops, beside a tree.
+check souzai: A small deli stall under a gray awning: a yellow sign with green lettering above glass cases of prepared food, and a blue vending machine beside it.
+check jiten: A shop front with a pulled-down metal shutter and a paper notice, under a dark awning and a white sign reading BIGSTONE beside a drawing of a bicycle.
+check mokei: A gray shop front with big black lettering above a pulled-down metal shutter, a paper flyer stuck to it.
+check yakuten: A shop front with a pulled-down metal shutter under a long green sign with a white cross.
+check simatta: A pulled-down, rusty metal shutter under a small awning, a faded paper notice stuck to it.
+check denki: A pulled-down metal shutter with paper notices on it, under a white sign with red and black lettering.
+check tyuuka: A restaurant front under a pale teal awning: short red curtains over sliding doors painted with bright figures, a green sign with red lettering above, and a board of food pictures beside the door.
+
+[007_002] Living Room
+area: The ground floor of an old wooden family house. A narrow kitchen runs along one wall, with pink tiles, a gas stove, a sink, a microwave on a cream cupboard and a gray fridge covered in notes and papers.
+area: Beside it, a wooden-floored dining area holds a cluttered table and a tall cabinet. A step up, the tatami sitting room has a low dark table with flat cushions, a black sofa under a shelf of boxes, and an old television on a small stand in the corner.
+area: Tall glass doors with blue curtains open onto a wooden veranda and the garden. A hallway leads to the front door and the stairs to the upper floor.
+obj 10: Rain streams down outside the glass doors.
+obj 16: Snow lies on the ground outside.
+obj 12: The television is on.
+obj 8: A bowl of mandarin oranges sits on the table.
+obj 13: A bamboo branch hung with paper wish strips stands in the room.
+obj 14: A New Year decoration of stacked round rice cakes sits on the cabinet.
+obj 1: An electric fan stands in the room.
+obj 3: The low table on the tatami is a kotatsu, draped with a thick quilt.
+obj 18: The low table on the tatami is a kotatsu, draped with a thick quilt.
+obj 7: A cardboard parcel sits on the floor.
+check check_livingroom_tv: An old television set with a video player beneath it, on a small wooden stand by the window.
+check check_reizou: A gray fridge covered in notes, papers and magnets, with a yellow towel hanging from its handle.
+check check_kitchen: A kitchen counter against pink tiles, with a sink, a yellow kettle on a gas stove and a water heater on the wall, and a microwave on a cream cupboard beside it.
+check zabuton: Flat pink cushions around a low, dark wooden table on the tatami.
+check door_entrance: A narrow wooden hallway leading to the front door, a sliding lattice door with frosted glass.
+check upstair_myroom: Steep wooden stairs climbing to the upper floor between plain walls.
+check save_point: A low wooden cabinet with a plaid lamp, a vase of red flowers, a letter rack and a cordless phone on top, and a calendar on the wall above it.
+check tanabata: A leafy green bamboo branch hung with red, blue and yellow paper strips.
+check check_farmtools: A blue bucket on the floor by the dining table, holding small garden tools and a packet of seeds.
+
+[007_003] Your Room
+area: A plain tatami room with a large gray and black checked rug in the middle. A futon with blue covers lies along one wall, a low table stands on the rug, and a dark sofa with blue cushions sits beneath the windows.
+area: A small television on a black stand stands beside a tall wooden wardrobe and a chest of drawers, a wooden desk with a white chair faces the window, and a metal wire rack holds a few boxes. A square paper lamp hangs from the ceiling, and the door leads down to the living room.
+obj 8: Rain streams down the windows.
+obj 13: Cardboard boxes are stacked on the floor.
+obj 6: An electric fan stands in the room.
+obj 15: Snow covers the town outside the windows.
+obj 3: The television is on, showing the news.
+obj 7: A small ornament of metal rings on a stand sits in the room.
+obj 33: A figurine of a small dark imp in a purple hood stands on display.
+obj 35: A figurine of a pumpkin-headed figure in a witch's hat, holding a lantern, stands on display.
+obj 18: A trophy stands on the chest of drawers: a small golden bear on a base shaped like a television.
+obj 26: Model robots stand on display.
+obj 27: Model robots stand on display.
+obj 28: Model robots stand on display.
+obj 29: Model robots stand on display.
+obj 30: Model robots stand on display.
+obj 31: Model robots stand on display.
+obj 32: A Jack Frost figurine stands on display.
+obj 34: A King Frost figurine stands on display.
+obj 36: A figurine of a cat warrior holding two red banners stands on display.
+obj 37: A Mokoi figurine stands on display.
+obj 38: Model scooters stand on display.
+obj 39: Model scooters stand on display.
+obj 40: Model scooters stand on display.
+obj 41: Model scooters stand on display.
+obj 42: Model scooters stand on display.
+obj 43: Model scooters stand on display.
+check check_desk: A wooden desk with shelves built over it and a white office chair, by the window.
+check check_myroom_tv: A small television on a black stand with books on its shelf, beside a tall wooden wardrobe.
+check check_sofa_p4p: A dark sofa patterned in blue, with two blue cushions, beneath the windows.
+check check_roomrack: A metal wire shelf rack holding a small black safe, a stack of books and a red cloth.
+check check_bedclothes: A futon spread on the floor, with blue covers.
+check door_living_room: A brown wooden door with a round metal knob.
+check check_mini_desk: A low, light wooden table on the gray checkered rug in the middle of the room.
+check check_diary: A wall calendar topped by a picture headed PERSONA3, its dates printed below in black and red.
+check check_trophy: A small golden bear on a base shaped like a television, standing on the chest of drawers.
+
+[007_001] Outside the house
+sky: yes
+area: A quiet residential road with crossing markings painted on the asphalt and wooden utility poles along its edge. A round traffic mirror on an orange pole watches the corner.
+area: The house stands behind a low wall of concrete blocks with decorative openings; its front door is a pair of sliding lattice doors. Beside it, behind a white railing, lies a patch of open ground.
+obj 4: A thick fog hangs over the road.
+obj 2: The road is wet and shining with rain.
+obj 3: Light glows in the house's windows.
+obj 9: A car is parked in front of the house.
+obj 6: Now and then a car drives past.
+obj 7: Flowers bloom in the flower bed by the house.
+obj 8: The plants in the flower bed have wilted.
+obj 32: The open ground has been dug into a small vegetable garden.
+obj 10: A small wooden sign with a painted tomato marks the vegetable garden.
+check myhouse_entrance: A pair of sliding lattice doors in the old wooden house front, behind a low wall of patterned concrete blocks.
+check check_farmfield: A small plot of open ground beside the house, behind a low wall of concrete blocks.
+check check_bike: A small white scooter with a black seat, parked by the low wall in front of the house.
+
+[008_009] Tatsuhime Shrine
+sky: yes
+area: A quiet shrine on wooded ground. A long stone path runs from the entrance, between pairs of stone lanterns, to the main hall: a wooden building raised on stone steps, with a red railing, an offering box and a thick sacred rope hung with zigzag paper streamers.
+area: A small roofed water basin stands near the entrance. Among the trees to one side are a small side shrine behind a little wooden torii, guarded by stone fox statues, wooden racks hung with ema plaques, a rack for paper fortunes, and a huge old tree bound with a sacred rope.
+obj 8: A thick fog hangs over the shrine grounds.
+obj 5: The trees are green and leafy.
+obj 6: The trees have turned yellow and red, and fallen leaves lie scattered across the grounds.
+obj 18: The trees stand bare.
+obj 3: Festival stalls with striped awnings line the grounds under strings of paper lanterns, one with a tank of goldfish.
+check jinjya: Stone steps lead up to the wooden main hall, where an offering box stands beneath a thick sacred rope hung with zigzag paper streamers.
+check jinjya_yashiro: A small side shrine behind red wooden fences, guarded by stone fox statues.
+check jinjya_ema: Wooden racks hung with rows of small wooden ema plaques.
+check jinjya_mikuzikake: A rack where paper fortunes are tied, near a stone fox statue.
+check musi_ap_shrine: Leafy trees and low bushes on dark, bare earth.
+
+[010_001] Samegawa Flood Plain
+sky: yes
+area: A road runs along the top of a grassy river embankment, curving gently. On the far side stands a long stone retaining wall topped with trees, and a rusty notice board, a blue sign and a green fence line the road. Concrete steps lead down the grassy slope to the riverside.
+check down_embankment: Concrete steps leading down the grassy embankment toward the river.
+
+[010_002] Samegawa Flood Plain, riverbank
+sky: yes
+area: A grassy riverbank below the embankment, thick with tall grass and low bushes, with a few short tree stumps standing in the grass. Concrete steps climb the embankment, and a path leads to a broad, cracked concrete platform that juts out into the wide river.
+check up_embankment: Concrete steps climbing the grassy embankment.
+check block: A broad, cracked concrete platform jutting out into the river, with the water flowing around it.
+check sigemi: A clump of low bushes in the tall grass, beside a yellow and black striped warning sign.
+
+[009_001] Junes food court
+sky: yes
+area: An open-air food court on the roof of Junes, with a wooden deck floor and a railing around the edge. White round tables and white metal chairs stand among long wooden benches, and food stalls shelter under green and white striped awnings.
+area: A big JUNES sign stands on the building beside the deck, and a blue elephant ride for children waits near the stalls.
+
+[009_004] Junes entrance
+sky: yes
+area: The entrance hall of Junes, floored in pink and gray marble tiles and lit by warm lamps on orange walls. Glass doors lead outside, and a pair of lifts with ornate red doors stand in marble frames.
+area: Rows of shopping trolleys and stacks of green shopping baskets wait by the way into the food floor, under big pictures of meat, cabbages, fish, tomatoes and oranges.
+check go_foodcourt: Two elevators with deep red patterned doors in gray-green marble frames, floor indicators above them, shopping carts and stacks of green baskets beside them.
+
+[009_002] Junes electronics department
+area: The electronics department of Junes: rows of flat-screen televisions on display stands, red price banners hanging from the ceiling, and a black and white checked floor. Counters run around the floor, and a row of black massage chairs stands in one corner.
+
+[009_003] Junes grocery department
+area: The grocery department of Junes: wooden crates of vegetables and shelves stacked with snacks and drinks, under a green sign reading vegetable and big pictures of fresh produce. Refrigerated cases line the walls, and the floor is checked in blue-green and white.
+
+[011_001] Okina City
+sky: yes
+area: The paved plaza in front of Okina Station, crossed by lines of yellow tactile paving. Wide stairs and escalators climb to the station under a big sign reading Okina Station in Japanese and English, and a road runs past a long bus shelter on a traffic island. Planters of low hedges line the walkways, and city buildings rise beyond a railing.
+area: Around the plaza stand the Okina Station Bookstore, the cinema 30 frame, its sign framed with light bulbs above film posters, a red carpet up its steps and stars set in the pavement, a crane game, the clothes shop Croco Fur, Cafe Chagall and the white-tiled Okina Station Police Box.
+check city_station: Stairs and an escalator with blue handrails climb up to the station.
+check city_bookstore: A bookstore's glass door, with a red mat in front of it.
+check city_police: A small police box of white tiles, with a barred window.
+check ufo_catcher: A crane game machine with a glass case full of prizes.
+check city_theater: Red carpets printed with the cinema's name lie on a walkway set with gold stars, between posts strung with red rope.
+check city_cafe: A café front under a big round gold sign, its wooden doors and windows framed by a border of yellow lights, a small menu board standing outside.
+check city_clothshop: A boutique under a cream sign reading CROCO FUR in dark script, racks of clothes behind its glass front and a red mat at the door.
+check city_board: A glass-fronted notice case on short legs, holding papers, beside the white-tiled police box.
+
+[006_001] Classroom Building, 1F
+area: A long school corridor with a polished wooden floor, running the length of the building. Doors to the first-year classrooms, the Faculty Office, the Nurse's Office, the Counselor's Office and the bathrooms open off one side; on the other, windows look out over a row of trees in the courtyard.
+area: Near the middle, two staircases rise beside the entrance hall, where the rows of shoe lockers stand. At the far end, another staircase and a passage lead on to the Practice Building.
+check door_entrance: Tall glass doors at the end of the entrance hall, a green mat before them and rows of gray metal shoe lockers to each side.
+check upstair_1f_entrance: Concrete stairs climb between walls topped with a brown handrail, their gray steps edged in yellow.
+check upstair_1f_passage: Concrete stairs climb between walls topped with a brown handrail, their gray steps edged in yellow.
+check passage_1f_b: A pair of pale gray metal doors with frosted windows, opening onto a covered walkway to the next building.
+check syokuin_l_side: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check syokuin_r_side: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check undoubu: A pair of pale gray metal doors with frosted windows, opening onto a covered walkway outside.
+check getabako: Rows of tall gray metal shoe lockers in the entrance hall, by the glass front doors.
+check hoken: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check seitosidou_oku: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check seitosidou_temae: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check jyosi_toire: An open doorway into a white-tiled washroom, with a small sign of a red figure above it.
+check dansi_toire_6_1: An open doorway into a white-tiled washroom, with a small sign of a black figure above it.
+check iti_iti_temae: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check iti_iti_oku: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check iti_ni_temae: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check iti_ni_oku: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check iti_san_temae: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check iti_san_oku: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check keiji: A green board in a brown wooden frame, covered with printed notices, a timetable and a few colorful posters.
+
+[006_002] Classroom Building, 2F
+area: A long school corridor with a polished wooden floor, running the length of the building. Doors to the second-year classrooms, the Library, the Student Council Room, the Calligraphy Room and the bathrooms open off one side; on the other, windows look out over the courtyard.
+area: Two staircases rise near the middle, and at the far end another staircase and a passage lead on to the Practice Building.
+check upstair_2f_entrance: Concrete stairs climb between walls topped with a brown handrail, their gray steps edged in yellow.
+check upstair_2f_passage: Concrete stairs climb between walls topped with a brown handrail, their gray steps edged in yellow.
+check downstair_2f_entrance: Concrete stairs lead down between walls topped with a brown handrail, their gray steps edged in yellow.
+check downstair_2f_passage: Concrete stairs lead down between walls topped with a brown handrail, their gray steps edged in yellow.
+check into_classroom_left: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check into_classroom_right: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check passage_2f_b: A pair of pale gray metal doors with frosted windows, opening onto a covered walkway to the next building.
+check tosyositu_temae: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check tosyositu_oku: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check seitokai_oku: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check seitokai_temae: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check syodou_oku: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check syodou_temae: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check jyosi_toire: An open doorway into a white-tiled washroom, with a small sign of a red figure above it.
+check dansi_toire_6_2: An open doorway into a white-tiled washroom, with a small sign of a black figure above it.
+check ni_iti_temae: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check ni_iti_oku: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check ni_san_temae: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check ni_san_oku: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+
+[006_006] Class 2-2
+area: A classroom with rows of desks, their wooden tops on metal frames, facing a green chalkboard and the teacher's desk at the front. A clock hangs above the chalkboard, with a television mounted beside it.
+area: Tall windows with green curtains run along one side. At the back stand a cork notice board pinned with papers and a shelf of cubbyholes.
+check out_classroom_over: The classroom's white sliding doors with frosted glass panes, out to the corridor.
+check out_classroom_under: The classroom's white sliding doors with frosted glass panes, out to the corridor.
+check save_point: A small butterfly of light, hovering just above the floor.
+
+[008_003] Velvet Room
+area: The inside of a long limousine, all in deep blue velvet. Quilted blue seats curve along the sides, and the ceiling swirls with blue and gold. A small bar holds rows of glasses and bottles, a little round table stands between the seats, and curtained windows line the walls.
+
+[008_004] Daidara Metalworks
+area: A dim wooden workshop crowded with metalwork. Axes and swords hang on the walls with price tags beneath them, and tools cover a wire mesh wall behind a heavy workbench. A mannequin in a work jacket stands near the counter, and wooden beams cross the low ceiling.
+
+[008_005] Chinese Diner Aiya
+area: A small Chinese diner. A long counter with red-cushioned stools runs in front of the kitchen under a red banner, with a beckoning cat figurine on it. White tables with red chairs fill the rest of the room, lamps hang from the ceiling, posters cover the walls, and a television sits high on a wall.
+
+[006_003] Classroom Building, 3F
+area: A long school corridor with a polished wooden floor, running the length of the building. Doors to the third-year classrooms, the A/V Room, the Announcement Room, the Computer Lab and the bathrooms open off one side; on the other, windows look out over the courtyard.
+area: The stairs lead down to the lower floors, and up to the Roof.
+check upstair_3f_4f: Concrete stairs climb between walls topped with a brown handrail, their gray steps edged in yellow.
+check downstair_3f_entrance: Concrete stairs lead down between walls topped with a brown handrail, their gray steps edged in yellow.
+check downstair_3f_passage: Concrete stairs lead down between walls topped with a brown handrail, their gray steps edged in yellow.
+check dansi_toire_6_3: An open doorway into a white-tiled washroom, with a small sign of a black figure above it.
+check jyosi_toire: An open doorway into a white-tiled washroom, with a small sign of a red figure above it.
+check sityoukaku_temae: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check sityoukaku_oku: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check konpyu_oku: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check konpyu_temae: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check housou_oku: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check housou_temae: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check san_iti_temae: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check san_iti_oku: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check san_ni_temae: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check san_ni_oku: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check san_san_temae: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check san_san_oku: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+
+[006_004] Practice Building, 1F
+area: A long corridor with a polished wooden floor in the Practice Building. Doors to the Music Room, the Science Lab, the Home Ec Room, the Sewing Room, the Meeting Room, a storage room and the bathrooms open off it, and a passage leads back to the Classroom Building.
+check passage_1f: A pair of pale gray metal doors with frosted windows, opening onto a covered walkway to the next building.
+check upstair_2f_b_r: Concrete stairs climb between walls topped with a brown handrail, their gray steps edged in yellow.
+check upstair_2f_b_l: Concrete stairs climb between walls topped with a brown handrail, their gray steps edged in yellow.
+check ongaku_mes: A pair of heavy brown wooden doors with long dark handles.
+check enngeki: A pair of white sliding doors with frosted glass panes, a handwritten paper notice taped to them.
+check kaigisitu: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check ongakujyunbi: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check tyouri_oku: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check tyouri_temae: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check hihuku_oku: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check hihuku_temae: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check kagaku_temae: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check kagaku_oku: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check dansi_toire_6_4: An open doorway into a white-tiled washroom, with a small sign of a black figure above it.
+check jyosi_toire: An open doorway into a white-tiled washroom, with a small sign of a red figure above it.
+
+[006_005] Practice Building, 2F
+area: A long corridor with a polished wooden floor in the Practice Building. Doors to the Art Room, the Biology Lab, the English Classroom, the Sociology Classroom, the Workshop and the bathrooms open off it, and a passage leads back to the Classroom Building.
+check passage_2f: A pair of pale gray metal doors with frosted windows, opening onto a covered walkway to the next building.
+check downstair_1f_b_r: Concrete stairs lead down between walls topped with a brown handrail, their gray steps edged in yellow.
+check downstair_1f_b_l: Concrete stairs lead down between walls topped with a brown handrail, their gray steps edged in yellow.
+check gijyutu_temae: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check gijyutu_oku: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check syakai_temae: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check syakai_oku: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check eigo_oku: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check eigo_temae: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check bijyutu_temae: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check bijyutu_oku: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check seibutu_temae: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check seibutu_oku: A pair of white sliding doors with frosted glass panes, under a small black name plate.
+check dansi_toire_6_5: An open doorway into a white-tiled washroom, with a small sign of a black figure above it.
+check jyosi_toire: An open doorway into a white-tiled washroom, with a small sign of a red figure above it.
+
+[006_007] Music Room
+area: A music room built in tiers, its steps covered in pink checked carpet and lined with chairs and music stands. An upright piano stands at the front below portraits of composers, a black grand piano stands to one side, and tall windows with green curtains run along the wall.
+
+[006_013] Library
+area: A school library with tall wooden bookshelves standing in rows, and reading tables with maroon chairs by the windows. A counter with computers sits near the door, potted plants stand about, and green curtains frame the tall windows.
+
+[006_009] Yasogami High field
+sky: yes
+area: The school's dirt sports field, marked out in white lines, with a football goal at one end and orange cones scattered about. A tall green net fence runs along one side, and the school buildings rise beyond the trees.
+
+[006_015] Yasogami Front Gate
+sky: yes
+area: The school's front gate: two stone gateposts with a metal sliding gate between them, set in stone walls topped with hedges. Trees grow along the walls, and a roofed bicycle shed stands inside, in front of the school building.
+
+[008_006] Shiroku Store
+area: A small, crowded old general store. Shelves are packed with snacks, jars and household goods, baskets and boxes are heaped on low tables, and lamps hang from the ceiling. A big frog statue sits among the goods, and a counter stands at the back.
+
+[020_001] Entrance
+area: A television studio stage, lit a hazy yellow. A round platform painted with a large circular emblem stands on a floor checked in red and blue, and a stack of old television sets rises from its center.
+area: Studio spotlights stand on tripods and hang from a steel truss overhead, and metal stairs and scaffolding surround the stage.
+obj 3: A tall, ornate blue door stands to one side.
+check return_point: A stack of old television sets with red cabinets.
+check velvet_room: A tall, narrow blue door covered in ornate white patterns, glowing softly.
+check save_point: A small butterfly of light, hovering just above the floor.
+
+[021_001] Desolate Bedroom
+area: A dim room with a wooden floor, its walls covered in posters and splashed with red paint. A rope hangs from the ceiling, and a cabinet and wardrobe doors stand against the walls.
+check enter_overthecity: A tall window between cream curtains, glowing with bright white light.
+
+[023_001] Yukiko's Castle, Gate
+area: A red castle courtyard. A cobbled path runs between hedges and statues of rearing horses on tall pedestals up to the castle's huge doors, which bear a red swirling rose.
+check enter_castle: A swirl of red and black spirals filling the castle's entrance, between brick walls.
+
+[024_001] Bathhouse, Changing Area
+area: A long changing room in warm red light, with tall wooden lockers along both walls, low stools on a tiled floor, steam in the air, and a bright doorway at the far end.
+check enter_sauna: A dark wooden door with a long orange handle, behind a blue rope strung between silver posts.
+
+[025_001] Marukyu Striptease Seats
+area: A cabaret hall glowing pink and purple. Rows of plush red booth seats fill the floor under sparkling chandeliers, and a stage with heavy curtains waits at the far end.
+check enter_playhouse: An opening framed by magenta curtains and strings of colored light bulbs.
+
+[026_001] Void Quest Title Screen
+area: A world drawn like an old video game, all square pixels. A giant title menu reading GAME START and CONTINUE floats above a brick path, with blocky red and black shapes overhead, pixel flowers and bright green grass around it.
+check enter_gameworld: A red square with a blocky black spiral, at the end of a brick path.
+
+[027_001] Secret Laboratory Entrance
+area: A dark clearing in a forest, under a red sky streaked with black, ringed by a low wire fence.
+check enter_base: A red and black spiral panel set between gray concrete walls, an orange traffic cone before it.
+
+[028_001] Heaven, Pearly Gates
+area: A bright place in white and pastel colors. A path of pale tiles leads to a gate in a white wall, crowned by an arch of flowers with a rainbow above it. Urns overflow with flowers, and blue shapes float in the sky.
+check enter_heaven: A ring of puffy white clouds.
+
+[022_001] Twisted Shopping District
+area: A shopping street twisted out of shape and washed in yellow, under a sky striped red and black. The front of the Konishi liquor shop stands under a green awning, with a red swirl painted on the ground before its door.
+check return_entrance: A wall-sized screen filled with colored static.
+check into_shop: A shop doorway swirled over with red and black spirals, red crates stacked beside it and blue vending machines nearby.
+
+[022_002] Former Konishi Liquors
+area: The inside of a liquor shop in cold blue light. Shelves of bottles, crates and refrigerated cases line the walls, barrels stand about, a counter holds a cash register, and a big banner with red writing hangs from the ceiling.
+check liquor_item: A cluttered corner of sake barrels, silver beer kegs and red and blue cloth banners with white lettering, around a wooden counter.
+check quest_item: Silver beer kegs, cardboard boxes and green sake bottles on the patterned floor, under red and blue cloth banners.
+check out_shop: A pair of frosted glass sliding doors with an orange band, the word irasshaimase written across them in orange.
+
+[023_002] Castle hall
+area: A long hall with a red carpet running over a black and white checked floor, between dark wooden walls and tall, narrow windows.
+check bossroom_return: Wide marble stairs with gold railings and a red carpet.
+check castle_item: A red carpet with gold edges leading up white marble steps to a throne under a red banner with a gold crest.
+check bossroom_door: A pair of tall dark wooden doors covered in ornate gold scrollwork.
+check save_point: A small butterfly of light, hovering just above the floor.
+
+[024_002] Steamy Bathhouse
+area: A wooden bath hall glowing orange through thick steam, with rows of wooden benches, lanterns along the walls, and a bright doorway ahead.
+check sauna_item: A golden folding screen painted with blossoms, on a wooden floor between hanging cloth banners.
+check door_bossfloor: A pair of weathered gray wooden doors with small square windows and long orange handles.
+check save_point: A small butterfly of light, hovering just above the floor.
+check downstair_bossfloor: A doorway glowing with bright yellow light, at the end of the wooden hall.
+
+[025_002] Cabaret corridor
+area: A pink corridor with a heart-patterned carpet, curtained walls showing the silhouette of a dancer, and a heart-shaped arch framed in light bulbs at the far end.
+check bossroom_downstair: Stairs with red handrails leading down onto a pink patterned carpet, between magenta curtains.
+check playhouse_item: Rows of red tufted sofas around a pink patterned carpet, under strings of colored lights.
+check bossroom_door: A magenta curtain printed with a big glowing pink heart and smaller pink hearts.
+check save_point: A small butterfly of light, hovering just above the floor.
+
+[026_002] Void Quest Endgame
+area: A pixel-art bridge of stone blocks between brick walls lined with flickering pixel torches, leading to a heavy portcullis.
+check bone_object: A pile of blocky white bones against the arena's sandy brick wall.
+check bossroom_door: A blocky door of tall wooden planks bound with blue iron bands, its top stepped like a castle wall.
+check save_point: A small butterfly of light, hovering just above the floor.
+check bossroom_downstair: A blocky stone corridor lit by pixel-art torches, leading to a raised iron portcullis with orange light beyond.
+
+[027_002] Laboratory catwalk
+area: A metal catwalk of green grating with yellow and black striped railings, leading through a dark industrial space to a round metal door marked with an orange emblem.
+check bossroom_downstair: Diamond-plate steel steps edged with yellow and black hazard stripes, leading down between concrete walls.
+check base_item: A machine with a big round saw blade and gears, standing on a metal platform.
+check bossroom_door: A rusty red metal door with riveted edges, painted with a yellow emblem of a bird inside a circle.
+check save_point: A small butterfly of light, hovering just above the floor.
+
+[028_002] Floating island
+area: A small floating island of grass and flowers among the clouds. Stone steps lead up to a gateway with ornate green and gold doors.
+check bossroom_downstair: A pair of tall doors divided into ornate panels, with two gold knockers, under an arch of carved stone and gold, on a grassy island of flowers among the clouds.
+check bossroom_door: A narrow wooden bridge stretching across the clouds to a small round platform ringed with statues.
+check boot_margaret: A wide stone walkway of purple and gold tiles between winged angel statues on pillars.
+check heaven_item: Ivy-wrapped stone columns and beds of pink and purple flowers below terraced steps lined with angel statues.
+check save_point: A small butterfly of light, hovering just above the floor.
+
+[006_014] Roof
+sky: yes
+area: The school's flat concrete roof, ringed by a tall chain-link fence. The small concrete stairwell housing stands at one end with the door back down to the third floor, and a few blue benches sit near the fence.
+check downstair_4f_3f: A doorway with a blue frame in the wall of the rooftop stairwell, leading back inside.
+
+[010_003] Road to school
+sky: yes
+area: A quiet road running beside a high stone retaining wall, with trees along the top of the wall and a grass verge on the other side. A street lamp stands by the road.
+
+[017_003] Yasoinaba Station
+sky: yes
+area: A small country railway station with a tiled roof. Steps lead up to its lit entrance, two vending machines stand to one side, and a car park marked out in white lines lies in front. Power lines run overhead.
+
+[011_002] Croco Fur
+area: A small clothing boutique bathed in pink light, with chandeliers hanging from the ceiling. Shelves of shoes and handbags line the walls, racks of dresses and mannequins fill the floor, and a heart-shaped sofa sits on the pink carpet. A counter stands near the back.
+
+[017_001] School Zone
+sky: yes
+area: A quiet rural crossroads with a zebra crossing, a round traffic mirror on an orange pole, and wooden utility poles carrying wires. Fields stretch away beyond the low walls and houses, and a vegetable stand sits by the road.
+check farmshop: A small weathered wooden stand behind a slatted wooden fence, a red barrel and buckets beside it.
+
+[017_004] Shichiri Beach
+sky: yes
+area: A sandy beach below a concrete sea wall, with wide steps climbing to a promenade lined with banners. Driftwood lies scattered across the sand down to the water's edge.
+
+[018_001] Mountain Road
+sky: yes
+area: A mountain path deep in snow, winding between bare trees and snow-covered rocks. A small cabin stands among the trees.
+check entrance_lodge: A weathered wooden cabin door with a small window, boarded planks beside it and icicles hanging from the roof.
+check save_point: A small butterfly of light, hovering just above the snow.
+
+[018_003] Cottage
+area: The inside of a cramped wooden cabin, with bare plank walls and a small window. Cushions surround a low table in the middle, an old television sits against the wall, and boxes, tools and other junk are piled about.
+
+[017_007] Hot springs
+sky: yes
+area: An open-air hot spring: a pool of milky water ringed by large rocks, behind a bamboo lattice fence, with a stone lantern and shrubs around it.
+
+[029_002] Heap of signs
+area: A jagged mound of broken road signs and parking signs, tangled in yellow tape printed DANGER and CAUTION, rising from dark ground.
+check save_point: A small butterfly of light, hovering just above the floor.
+
+[030_001] Red gateway
+area: A frozen, icy blue land where huge curved red walls rise like fins on both sides. A red walkway leads to a red gateway.
+check save_point: A small butterfly of light, hovering just above the floor.
+check bossroom_door: A circle of pale blue light glowing on the floor.
+
+[030_002] Ashihara Nakatsu
+area: A long causeway running through rows of red torii gates over a red, patterned path, with red and blue cubes floating in a pale sky.
+check return_entrance: A long red walkway passing under a row of red gates, red blocks floating in the air around it.
+check enter_last: A red gate at the end of a red walkway, between dark stone pillars.
+
+[031_001] Grave of Hollow Memories
+area: A snowy clearing among tall bamboo, crowded with stone statues. Stone steps climb to a gate at the far side, and a tall, glowing blue door stands nearby.
+
+# THE SKY (Haru 2026-12-16): one sentence per sky KIND = the lighting file the game loaded (field object +0x16) minus the
+# area's own number — chosen by the game from the time and the weather (0x1402E4F50). Said with an outdoor area ("sky: yes")
+# and the first time a kind comes up in a session. Each written from live pictures (riverbank + house front). The game's
+# calendar (F9 weathertable) has codes 0 sunny, 1 rain, 2 cloudy, 3 snow, 7 thunderstorm; 4-6 never occur (no 450).
+# 250 (thunderstorm Evening) has no sentence: four thunderstorm evenings all loaded the cloudy night (500) instead.
+check enter_tomb: A square stone doorway leading into a mound, among snow-dusted clay figures and stalks of bamboo.
+check velvet_room: A tall, narrow blue door covered in ornate white patterns, glowing softly.
+check save_point: A small butterfly of light, hovering just above the floor.
+[sky] The sky
+sky 0: Bright sunlight lights everything, casting sharp shadows.
+sky 100: Low golden sunlight washes everything in orange, with long beams of light.
+sky 150: Storm clouds make the day almost as dark as night, and heavy rain pours down.
+sky 200: It is night: the sky is dark, and the only light comes from lamps and windows.
+sky 400: The sky is overcast, and the daylight is soft and gray, without shadows.
+sky 500: It is night under a heavy, overcast sky, lit only by lamps and windows.
+sky 600: Rain falls from a low gray sky, and the light is dim.
+sky 650: A pale, cold white light hangs over everything.
+sky 700: It is a dark, rainy night.
+sky 750: It is night, and snowflakes drift down through the dark.
+sky 800: A yellowish haze tints everything, and the distance fades into it.
+sky 810: It is a dark, murky night, and the fog swallows the lamplight.
+
+# DUNGEON FLOORS (phase 3): [dungeon N] = the dungeon's index (1 Yukiko's Castle … 9 Hollow Forest, FieldTracker.TryDungeonFloor);
+# area: = what its floors share, said once when its floors are first reached; floor F: / floors A-B: = a floor's own look.
+
+[023_003] 023_003
+check dressroom_return: Wide marble stairs with gold railings and a red carpet.
+check dressroom_go: A long hall of tall windows and gold pillars, a red carpet running to a doorway at the far end.
+check dressroom_door_1: A pair of tall dark wooden doors covered in ornate gold scrollwork.
+
+[031_002] 031_002
+check bossroom_downstair: A path of cracked stone slabs leading past a huge fallen clay figure with round holes for eyes, toward an opening under a great dome of stone.
+
+[dungeon 1] Yukiko's Castle
+area: Long castle corridors with a red carpet edged in gold running over a black and white checked marble floor, between dark wooden walls hung with red curtains and tall stained-glass windows.
+
+# the objects Y describes (plan 2026-12-28-dungeon-objects), from pictures in the test game
+check chest: A small red treasure chest with a rounded lid, bound and trimmed in gold.
+check door: A tall doorway with two dark wooden doors trimmed in gold; opened, they stand back to either side and the red carpet runs on through.
+check stairs: A wide flight of pale stone steps, their edges glowing white, climbs between dark purple walls up into the shadows.
+check locked chest: A large golden chest with a rounded lid and a gold diamond-shaped lock on its front, a glint of light above it.
+
+[dungeon 2] Steamy Bathhouse
+area: Wooden bath halls glowing orange through the steam, with plank floors, rows of wooden benches and raised platforms, lanterns along the walls, and bright doorways ahead.
+
+check chest: A small treasure chest with a rounded lid and gold bands, washed orange-gold by the bath hall's light.
+check door: A plain dark wooden door set in the plank wall, a tall narrow window glowing in it, a handle at its side and a mat laid before it.
+check stairs: A wooden staircase with a plank handrail climbs beside a wooden wall into bright white steam at the top.
+check locked chest: A large chest with a gleaming pale gold lid, glints of light sparkling around it in the warm light.
+
+[dungeon 3] Marukyu Striptease
+area: A cabaret of long catwalks: a carpet patterned with hearts runs over a checked floor set with round lights, between heavy velvet curtains, with neon rings and hearts glowing on the ceiling.
+floors 1-2: Here the carpet is a deep red, under hot pink light.
+floors 3-6: Here the carpet is pink, and the checked floor a pale lavender.
+floors 7-10: Here violet and blue light floods the floor, and the carpet glows purple.
+
+check locked chest: A larger chest with a gleaming golden lid and a gold diamond-shaped lock on its front, light glinting around it.
+check door: An arched doorway framed in a ring of round marquee bulbs, heavy pink curtains drawn back on either side.
+check stairs: A flight of steps striped pink and black climbs away into darkness beneath heavy pink curtains.
+check chest: A treasure chest of bright pink with a rounded lid and gold bands.
+
+[dungeon 4] Void Quest
+area: Corridors built like an old video game, out of chunky pixel blocks: walls of square stone blocks, and paths of square floor tiles edged with pixel moss.
+floors 1-3: Here the light is warm, and the floor tiles a pale tan.
+floors 4-6: Here the light is green, and the floor tiles glow bright green.
+floors 7-10: Here everything is blue, and the floor tiles glow like neon.
+
+check chest: A treasure chest painted bright blue, with a rounded lid and gold bands, set on a glowing green pixel tile.
+check door: A tall door of dark red wood striped with thin gold lines, standing against the block walls.
+check stairs: A flight of flat gray steps, blocky like an old video game's, climbs away into the dark.
+check locked chest: A large chest with a glowing pale gold lid, glints of light sparkling around it.
+
+[dungeon 5] Secret Laboratory
+area: An industrial laboratory of steel catwalks: mesh floors with painted guide lines, rails striped yellow and black, pipes and machinery all around, and round lamps glowing on the walls.
+floors 1-3: Here a yellow-green light hangs over everything.
+floors 4-6: Here the light is magenta and pink.
+floors 7-9: Here a cold teal light fills the halls, and red banners hang beside a great round door marked with a bird emblem.
+
+check locked chest: A large chest gleaming gold under the lab's yellow light, glints sparkling around it.
+check stairs: An eight-sided opening in the metal wall, framed in yellow and black stripes, a column of green arrow lights pointing down into its dark and a round red lamp glowing on either side.
+check chest: A bright green treasure chest with gold bands, set on a mesh platform.
+check door: A heavy eight-sided metal door painted red with a phoenix emblem, a round pink lamp glowing on either side.
+
+[dungeon 6] Heaven
+area: Walkways of pale stone tiles inlaid with gold, open to the sky, pass between white arches, with blocks of stone floating in the air around them.
+floors 1-3: Here the sky is a clear blue.
+floors 4-6: Here the sky is a paler, greener blue.
+floors 7-10: Here the sky is pink, with dark shards floating in it and a huge rainbow arching overhead.
+
+check locked chest: A large chest with a gleaming golden lid, standing among the flowers with glints of light around it.
+check door: A tall double door of dark green metal in a gilded frame, each half bearing a golden winged crest.
+check stairs: A wide flight of golden steps climbs up around the trunk of a huge, twisting green vine.
+check chest: A pale sky-blue treasure chest with a rounded lid and gold bands.
+
+[dungeon 7] Magatsu Inaba
+area: A broken road of cracked asphalt runs through a twisting tunnel of debris and torn warning tape, under a dark red sky lined with the shapes of power lines and poles.
+floors 1-2: Here the warning tape glows yellow.
+floors 3-5: Here an orange glow lies over the road.
+floors 6-8: Here everything is bathed in red.
+
+check stairs: Where the way up begins, a huge red spiral of rings around a red diamond glares from a wall of heaped road signs and warning tape.
+check locked chest: A large golden chest glowing bright in a tunnel of heaped road signs and warning tape.
+
+[dungeon 8] Yomotsu Hirasaka
+area: Paths of glowing red floor tiles divided by black lines run between tall walls of red panels, toward a pale blue light far ahead.
+
+check chest: A black treasure chest with a rounded lid, edged and banded in gold.
+check stairs: A square gateway in the dark red frames, filled with a glowing cyan light.
+check locked chest: A large golden chest gleaming in the dark red ribbed corridor.
+
+[dungeon 9] Hollow Forest
+area: Paths of cracked stone slabs strewn with fallen leaves float in a white mist. Along them, heaps of broken things stand in the mist: wooden classroom desks and chairs, red Junes banners and pennants, and pieces of a street with its road markings, street lamps and signs.
+floor 7: Here tall black blades hung with chains ring the path.
+floor 10: Here something huge and rusted fills the space ahead.
+check locked chest: A dark chest with a rounded lid and a gold diamond-shaped lock on its front.
+check door: A fan of great stone slabs leaning out from the path, bound with thick twisted ropes.
+check stairs: A huge cracked stone ring stands upright on the broken slabs, small rings drifting in the air around it.
+check chest: A treasure chest with pale turquoise sides framed and banded in brown and gold, under a pale rounded lid.

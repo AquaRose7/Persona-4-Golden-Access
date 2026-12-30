@@ -1,0 +1,9 @@
+# E710_060 (0:09): the music room after school; Ayane says she practises by the river; Social Link rank 6.
+^Yasogami High music room => The music room. The band plays in rows behind their stands, the band captain conducting, {player} among the players with a trumpet.
+^Ayane is sounding good => Small yellow flowers burst above one of the players.
+^Senpai! => The room is empty. Ayane stands facing {player} among the scattered chairs, her eyes shut in a bright smile.
+^It's so peaceful there => Ayane's brows lift, her eyes wide and earnest.
+^It may be a lost cause => Ayane's eyes open, soft and a little sad. Small yellow flowers float over {player}.
+^Senpai... I... => Ayane's eyes close in a shy, rosy smile.
+^Uh... well... I'll be on my way => Ayane smiles with her eyes shut, her cheeks glowing red.
+^You parted with an enthusiastic Ayane => Black fills the screen.

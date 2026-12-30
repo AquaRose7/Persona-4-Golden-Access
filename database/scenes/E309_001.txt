@@ -1,0 +1,23 @@
+# E309_001 (0:42): 16 September evening, the Dojima living room; Adachi, Dojima and Nanako after the news of Naoto.
+0:02.3 The Dojima living room at night: cans and dishes crowd the low table.
+^Heyyy, welcome => Yellow stars spin by Adachi's head as Adachi grins at the table, cheeks flushed. Dojima sprawls on a pink cushion at the left.
+0:05.0 {player} sits down on a purple cushion at the low table.
+^Know what? That he's => White burst marks flash over {player}.
+0:09.3 Nanako stands apart at the left edge of the room, watching.
+^Awww, you really oughtta => Adachi waves a loose hand, a sheepish smile on the flushed face.
+^If there'd been a fourth => Adachi's smile slips, brows drawn together.
+^Adachi... => A gray cloud swirls above Dojima, who frowns at Adachi.
+^Adachi! How many times => Dojima snarls, teeth bared, glaring at Adachi.
+^Whoa! S-Sorry => Adachi flinches, eyes wide, cheeks flushed.
+^Don't worry about the case => Dojima rises from the cushion.
+^I'm going to bed => Dojima lets out a sigh, eyes half closed.
+0:17.3 Dojima crosses the dim room and leaves, passing Nanako.
+^Sorry... I killed the mood => Adachi's flushed face droops, brows tilted in worry.
+^Are more scary things => Nanako looks up with wide, troubled eyes.
+^N-No way, Nanako-chan => Adachi waves a hand, wide-eyed, forcing a smile.
+^Okay... => Nanako lowers the eyes, face downcast.
+^Leave it to me => Adachi beams, one hand raised.
+0:27.6 Adachi rises from the table.
+0:29.4 Adachi walks round the table and out of the room.
+^What does "got brains" mean => Nanako stands by the pink cushion, head tilted.
+^Nanako has fallen silent => Nanako stands with the head bowed, quiet at the pink cushion.

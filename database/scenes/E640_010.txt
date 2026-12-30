@@ -1,0 +1,13 @@
+# E640_010 (0:09): Naoki's Social Link, rank 1: a school hallway, Classroom Building 1st floor, after school; he returns {player}'s kindness and gives his name.
+0:00.3 A school hallway. {player} and Saki Konishi's brother stand facing each other by the tall windows.
+^You could've just => Saki Konishi's brother keeps his eyes on the floorboards and speaks quietly.
+^This was my sister's => He glances up at {player} for a moment, then away.
+^Thanks => He ducks his head in a small, shy nod.
+^Oh, I'm Naoki => He straightens a little and meets {player}'s eyes, stiff and nervous.
+@Naoki Konishi => He bows his head slightly, hands at his sides.
+@Thank god => Naoki lets out a long breath, his shoulders loosening.
+^You have established the COMMUNITY => The screen floods with white light, then dims; {player} and Naoki stand still in the hallway.
+^Last time, when I came => Naoki looks down at the floor, his voice flat.
+^Well, it's my own fault => He lifts his gaze to the windows, then lowers it again.
+^If it's okay with you => He turns to {player} and shifts his weight, hopeful and uncertain.
+@I'll be going => Naoki gives a small, awkward nod and turns away.

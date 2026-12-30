@@ -1,0 +1,13 @@
+# E458_550 (0:48): the Dojima living room, 14 February evening; Nanako gives {player} chocolate (possibly an alternative).
+^Dojima Residence => The dim end of the room by the kitchen: a table with a blue flask, a fridge covered in notes.
+^Dojima Residence => {player} and Nanako stand facing each other on the dark parquet floor.
+0:04.0 Nanako holds out a small red package, and {player} takes it.
+^my teacher said => {player} and Nanako now sit at the low table under its thick dark quilt, Nanako on the left, {player} on a purple cushion at the right.
+^my teacher said => The small TV glows on its stand at the back, before the dark blue curtains.
+^after I said it => Nanako lifts a hand toward her chest, smiling shyly.
+^I had one more chocolate => A yellow exclamation mark flashes above Nanako's head.
+0:23.0 Nanako jumps up and runs off to the right.
+^A strange object sits => Nanako is back at the table, and a white plate holds a lumpy blue heap with small sparkles.
+^I love you => Nanako's cheeks flush pink as she smiles.
+0:37.0 {player} bends forward over the low table.
+^Big bro!? => {player} lies stretched out on the tatami beside the low table, small purple wisps drifting over him; Nanako stands over him, mouth open.

@@ -1,0 +1,22 @@
+# E390_001 (0:38): Namatame's hospital room, 4 December, daytime; the friends question him.
+0:01.8 Namatame's hospital room again, from high above its wooden floor; a drip stand and a framed picture stand by the bed.
+0:05.2 Namatame sits up in bed; Chie, Rise, Yosuke, Yukiko, Kanji, Naoto and {player} walk in and stop round it.
+0:08.2 Naoto and {player} stand side by side at the left, Rise and Yukiko at the bed's foot, Kanji at the right.
+^Namatame-san => Naoto looks straight at the man in the bed, calm and composed.
+@something we'd like => Namatame turns his thin face toward them, eyes uneasy, brows drawn together.
+@answer our questions => Namatame lowers his gaze and says nothing.
+^Huh...? Me? => Yukiko flinches and looks round at the others, eyes wide.
+^They were killed => Namatame bows his head, his face full of sorrow.
+^No... If nobody saves => Namatame looks up at them, pleading.
+@kidnapped Yukiko => Naoto waits, eyes steady on Namatame.
+^Yeah, but if the stuff => Yosuke glances at Namatame, frowning, unsure.
+^There's another killer => Rise's eyes widen and her lips part.
+^What are you talking about => Namatame frowns, bewildered, and shakes his head slightly.
+^I didn't know => Namatame stares at the blanket, his face pained.
+^D-Did they find him => Namatame jerks forward in the bed, eyes wide; a yellow "!?" mark flashes over his head.
+^M-Mayumi => His shoulders sag and his voice breaks; he looks down again.
+^Only... you => Namatame stares at them, mouth slightly open.
+^We did blame you => Yosuke looks at Namatame with a softer, steady face.
+0:31.5 The friends wait quietly in their half circle round the bed; nobody moves.
+0:33.5 Namatame sits very still, gazing down.
+@All right => The screen fades to black.

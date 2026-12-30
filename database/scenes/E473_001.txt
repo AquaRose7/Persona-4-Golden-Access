@@ -1,0 +1,14 @@
+# E473_001 (0:04): the Yasogami High schoolyard, April 25 morning; a gym lesson, a quiz question from the teacher.
+^Good morning => A dusty brown schoolyard with white chalk lines, bordered by a tall green wire fence, with a football goal of gray posts and white netting.
+^Good morning => Orange cones stand in a row on the sand, and behind the fence rise clipped bushes, leafy trees and the school's flat gray building.
+^Good morning => Seven students in matching dark teal tracksuits, white-striped, a round crest on the chest, stand in a ragged line before the goal.
+^Good morning => {player} is one of them, in the same teal jacket; beside the group stands the teacher.
+^Good morning => A lean man with short black hair, in a bright red tracksuit, stands with one hand raised and a broad grin, eyes on the class.
+^Don't look so sad => He laughs with his head thrown back and both arms spread wide.
+^Why am I going => He bends toward the students and taps his own chest, then wags a finger at them.
+^Hey, KUKU => He points straight at {player}; a boy with light-brown hair next to the teacher glances sideways.
+@Answer this one => Three answers appear in a list; {player} stands still, hands at his sides, looking up at the teacher.
+!30 ^Oh, KUKU => The teacher shakes his head and sighs, shoulders sagging, then jabs a finger at the sky.
+^Now! Enough jibber jabber => He pumps a fist in the air, grinning.
+@Forget about your other classes => The students sag and glance at one another and the yard goes dark.
+?30 ^You must be working out => Mr. Kondo grins, one arm raised toward {player}.

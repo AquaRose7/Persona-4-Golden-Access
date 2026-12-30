@@ -18,7 +18,8 @@
      "name": "door_entrance",
      "kind": 1,
      "labelId": 0,
-     "gameLabel": null
+     "gameLabel": null,
+     "door": true
     },
     {
      "box": 1,
@@ -103,7 +104,8 @@
      "name": "syokuin_l_side",
      "kind": 1,
      "labelId": 11,
-     "gameLabel": "Faculty Office"
+     "gameLabel": "Faculty Office",
+     "door": true
     },
     {
      "box": 6,
@@ -120,7 +122,8 @@
      "name": "syokuin_r_side",
      "kind": 1,
      "labelId": 11,
-     "gameLabel": "Faculty Office"
+     "gameLabel": "Faculty Office",
+     "door": true
     },
     {
      "box": 7,
@@ -137,7 +140,8 @@
      "name": "undoubu",
      "kind": 2,
      "labelId": 16,
-     "gameLabel": "Emergency Exit"
+     "gameLabel": "Emergency Exit",
+     "door": true
     },
     {
      "box": 8,
@@ -244,7 +248,8 @@
      "name": "dansi_toire_6_1",
      "kind": 3,
      "labelId": 14,
-     "gameLabel": "Men's Bathroom"
+     "gameLabel": "Men's Bathroom",
+     "door": true
     },
     {
      "box": 14,
@@ -363,7 +368,8 @@
      "name": "keiji",
      "kind": 3,
      "labelId": 88,
-     "gameLabel": "Notice Board"
+     "gameLabel": "Notice Board",
+     "door": true
     }
    ],
    "followPoints": [
@@ -1378,7 +1384,8 @@
      "name": "into_classroom_left",
      "kind": 1,
      "labelId": 18,
-     "gameLabel": "Class 2-2"
+     "gameLabel": "Class 2-2",
+     "door": true
     },
     {
      "box": 6,
@@ -1395,7 +1402,8 @@
      "name": "into_classroom_right",
      "kind": 1,
      "labelId": 18,
-     "gameLabel": "Class 2-2"
+     "gameLabel": "Class 2-2",
+     "door": true
     },
     {
      "box": 7,
@@ -1429,7 +1437,8 @@
      "name": "tosyositu_temae",
      "kind": 3,
      "labelId": 24,
-     "gameLabel": "Library"
+     "gameLabel": "Library",
+     "door": true
     },
     {
      "box": 9,
@@ -1446,7 +1455,8 @@
      "name": "tosyositu_oku",
      "kind": 3,
      "labelId": 24,
-     "gameLabel": "Library"
+     "gameLabel": "Library",
+     "door": true
     },
     {
      "box": 10,
@@ -1548,7 +1558,8 @@
      "name": "dansi_toire_6_2",
      "kind": 1,
      "labelId": 14,
-     "gameLabel": "Men's Bathroom"
+     "gameLabel": "Men's Bathroom",
+     "door": true
     },
     {
      "box": 16,
@@ -2134,7 +2145,8 @@
      "name": "upstair_3f_4f",
      "kind": 3,
      "labelId": 33,
-     "gameLabel": "Roof"
+     "gameLabel": "Roof",
+     "door": true
     },
     {
      "box": 1,
@@ -2168,7 +2180,8 @@
      "name": "upstair_3f_4f",
      "kind": 3,
      "labelId": 33,
-     "gameLabel": "Roof"
+     "gameLabel": "Roof",
+     "door": true
     },
     {
      "box": 3,
@@ -2202,7 +2215,8 @@
      "name": "dansi_toire_6_3",
      "kind": 1,
      "labelId": 14,
-     "gameLabel": "Men's Bathroom"
+     "gameLabel": "Men's Bathroom",
+     "door": true
     },
     {
      "box": 5,
@@ -2596,7 +2610,8 @@
      "name": "ongaku_mes",
      "kind": 2,
      "labelId": 39,
-     "gameLabel": "Music Room"
+     "gameLabel": "Music Room",
+     "door": true
     },
     {
      "box": 4,
@@ -2613,7 +2628,8 @@
      "name": "enngeki",
      "kind": 3,
      "labelId": 34,
-     "gameLabel": "Meeting Room"
+     "gameLabel": "Meeting Room",
+     "door": true
     },
     {
      "box": 5,
@@ -2766,7 +2782,8 @@
      "name": "dansi_toire_6_4",
      "kind": 3,
      "labelId": 14,
-     "gameLabel": "Men's Bathroom"
+     "gameLabel": "Men's Bathroom",
+     "door": true
     },
     {
      "box": 14,
@@ -3121,7 +3138,8 @@
      "name": "dansi_toire_6_5",
      "kind": 3,
      "labelId": 14,
-     "gameLabel": "Men's Bathroom"
+     "gameLabel": "Men's Bathroom",
+     "door": true
     },
     {
      "box": 14,
@@ -3246,7 +3264,8 @@
      "name": "out_classroom_over",
      "kind": 4,
      "labelId": 2,
-     "gameLabel": "Classroom Building, 2F"
+     "gameLabel": "Classroom Building, 2F",
+     "door": true
     },
     {
      "box": 1,
@@ -3263,7 +3282,8 @@
      "name": "out_classroom_under",
      "kind": 4,
      "labelId": 2,
-     "gameLabel": "Classroom Building, 2F"
+     "gameLabel": "Classroom Building, 2F",
+     "door": true
     },
     {
      "box": 2,
@@ -9955,7 +9975,8 @@
      "name": "downstair_4f_3f",
      "kind": 1,
      "labelId": 3,
-     "gameLabel": "Classroom Building, 3F"
+     "gameLabel": "Classroom Building, 3F",
+     "door": true
     }
    ],
    "followPoints": [

@@ -1,0 +1,21 @@
+# E720_090 (0:20): the day care's play yard; rank 9; Eri speaks of seeing Yuuta for himself at last.
+0:00.3 The day care's play yard.
+^You helped out at the day care => Children run about the yard; the supervisor stands on the deck in her yellow apron.
+^Mister, you're the bad guy => A boy points at {player}, white burst marks over his head.
+^No, he's playing house with me => A girl in a pink top tugs at {player}'s apron.
+^Once again, the children tug => Children pull at {player}'s apron from every side.
+0:04.2 Eri and Yuuta stand on the grass nearby.
+^I'm sorry about the other day => Eri faces {player}, her hands together at her waist; blue sweat drops fly from Yuuta's head.
+^Really? That's good to know => Her eyes close in a relieved smile.
+^Yuuta was worried, too => She turns her smile down toward Yuuta.
+^...Sor...ry => Yuuta looks up at {player}, then back at the ground.
+0:10.0 Yuuta runs off across the yard, leaving Eri and {player} by the deck.
+^Isn't he a good boy => Eri smiles with her eyes closed, a hand at her chest.
+^People call him a troublemaker => Her eyes open and her gaze falls away.
+^He gets angry and defends people => Her eyes close in a warm smile.
+^*chuckle* Isn't he => She nods, one eye winking shut.
+^I was labeling him => Her eyelids droop as she looks down.
+^...What took me so long => She lifts her chin and looks toward {player}.
+^You really don't sugarcoat => Eri laughs, her eyes closed, her cheeks glowing.
+^Yuuta! Let's go home => White burst marks flash above Eri's head; she smiles, her eyes closed.
+^Goodbye... And thanks for today => Yellow sparkles drift above Eri as she smiles, her eyes closed.

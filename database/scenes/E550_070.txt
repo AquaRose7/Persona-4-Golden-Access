@@ -1,0 +1,13 @@
+# E550_070 (0:22): the Junes Food Court, any day; Yosuke's rank 7 scene, the two girls badmouth Saki and he snaps.
+^Junes food court => The Junes Food Court. Yosuke sits sideways in a chair at a round table; {player} sits across from him.
+^Hey, Hanamura => The two girls from before come up to the table, one with her hands on her hips.
+^Hey, I talked to the manager => Yosuke twists in his chair toward them, arms crossed.
+^Don't try to hide it => The girl in yellow jabs a finger at Yosuke; the girl in the red dress glares.
+^I don't think Saki-senpai => Yosuke's face is stiff, his eyes hard.
+^What do you know about Saki-senpai => Yosuke is on his feet now, shouting, one fist clenched.
+^Wh-What the heck => The two girls step back, startled.
+^Let's go => The two girls turn and walk off.
+^I just blurted out => Yosuke stands with his head lowered, wincing.
+^Damn... Another pathetic display => Yosuke gives a crooked smile, one eye shut.
+0:19.5 Yosuke turns away from the table and walks off, shoulders low.
+^I don't know... What do I want => Yosuke looks down at the paving, his hands hanging at his sides.

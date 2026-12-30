@@ -1,0 +1,11 @@
+# E458_520 (0:34): 14 February after school; Chie gives {player} her chocolate on the beach, then they sit together on the steps.
+0:00.5 A sandy beach in low golden light, backed by a weathered stone sea wall of square sunken panels.
+0:02.8 Wide concrete steps climb the wall; above it, a railing, red banners with white lettering and a vending machine.
+0:04.2 Foam-edged waves slide up the sand. Spiky concrete wave-breakers line the wall, and an old boat rests beside the steps.
+^Sorry about what happened => {player} and Chie stand facing each other. Chie wears her green coat with the fur collar, a green skirt and white leg warmers.
+^Chie hands you chocolate => Chie holds out a small package wrapped in green; {player} takes it in both hands.
+^I'm glad you ate it all => Evening light slants over the wide stone steps, where the two now sit side by side; small orange flowers float above Chie's head.
+0:18.6 Chie sits beside {player}, boots on a lower step.
+0:24.2 Seen from behind, they sit on the steps and look out over the sand toward the sea.
+^This close to you => Chie sits very close to {player}, her face turned toward him.
+0:31.0 The two sit small against the water as the screen fades to black.

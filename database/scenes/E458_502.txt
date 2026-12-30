@@ -1,0 +1,31 @@
+# E458_502 (1:02): Class 2-2, 14 February after school; the friends hand out and refuse chocolate while Rise and Naoto meet at the back.
+0:00.1 Class 2-2 again, bright light in the tall windows. Yosuke stands at the left, Yukiko stands near Chie's desk, {player} sits at his.
+0:01.4 Three boys in black uniforms huddle at the back; the heavier middle one wears his jacket open over a white shirt.
+^Well... What should I do now => Small white lines flick above the boy at the left.
+0:06.5 Now Yukiko and Chie sit at the left; Yosuke stands at the right.
+^Most of the girls are already gone => A blue sweat drop pops up above Yosuke's head.
+^Hey... Man, all these guys => Kanji stands tall behind a desk, scowling.
+0:10.4 Kanji stands in the middle, hands at his sides, while Yosuke faces him.
+@Yeah? => A gray scribble cloud swirls above Kanji.
+0:14.5 Yosuke spreads one hand toward the girls, chin up.
+^I see you've got some big bags => He waves a hand toward the girls' desks.
+0:18.4 Yukiko stands holding a red shopping bag.
+^Oh, are you guys handing out chocolate => Rise walks up between the desks from the back, a white paper bag held in front of her.
+0:22.8 Rise comes down the aisle, pigtails bouncing, and stops near Chie's desk.
+^Here you go, Chie-senpai => Rise holds a small packet of chocolate out to Chie.
+0:26.3 Rise stands at the back, Yukiko beside her.
+^Hey, what about him => An orange question mark floats above Yosuke.
+^So... see you later => Rise blushes and smiles, looking toward {player}.
+0:31.2 Rise walks off up the room toward the back door, her bag swinging.
+^Oh, hey, Naoto-kun => Naoto stands in front of Rise, blue cap low.
+0:36.0 Rise and Naoto stand face to face at the back of the room. Rise smiles; Naoto holds very still.
+0:42.4 Naoto stays rooted to the spot, eyes on Rise.
+0:45.0 Blue sweat drops pop up over the group at the front.
+^What was all that => An orange question mark hangs above Kanji.
+^Attention, everyone => Yukiko faces the room, red bag at her side.
+^Okay... => A blue sweat drop slides beside Kanji's head.
+0:50.0 Yukiko steps up to Chie's desk.
+0:51.4 Chie sits at her desk, a red bag in front of her.
+^Ugh... => A gray scribble cloud swirls above Chie.
+0:56.0 Chie gets up and hurries off to the left, blue drops over her head.
+^What the hell, man => Yosuke turns on {player}, eyes wide.

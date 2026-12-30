@@ -1,0 +1,19 @@
+# E234_001 (0:19): Class 2-2, June 20 early morning; Kanji comes to school and the friends talk about Rise.
+0:00.5 Class 2-2 in summer: classmates in white short sleeves mill about.
+0:03.0 Yosuke talks with Chie and Yukiko.
+^Hey, there he is => Chie smiles and turns toward him.
+^It's this annoying thing => Kanji shrugs with a scowl.
+^But man, seeing you => Yosuke raises a hand, glancing at Kanji.
+@Oh... Sorry => Yosuke lowers his eyes, abashed.
+^News...? => A question mark floats above the girls.
+^To be honest, I'm a fan => Yosuke grins and winks.
+^What are you, 80 => A blue sweat drop appears beside Chie, who gives him a flat stare.
+^Oh, that place in the shopping district => Yosuke leans forward, eyes bright.
+^Did you forget about the murders => Chie scowls at Yosuke.
+^C'mon, it's not like Rise => Yosuke spreads his hands.
+^I wondered the same thing => Yukiko speaks calmly, her gaze level.
+^So, if our assumptions => Yosuke's face grows grave, brows drawn.
+^What's that supposed to mean => Kanji's brows knit in a frown.
+^Huh. Ohhh => Kanji gives a slow nod.
+^Alright, now we have => Yosuke winks, his arms flung wide.
+^Sheesh, he's all pumped => A blue sweat drop slides down beside Chie's head.

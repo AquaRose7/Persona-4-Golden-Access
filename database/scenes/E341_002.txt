@@ -1,0 +1,11 @@
+# E341_002 (0:29): {player}'s room, 4 November night; the Midnight Channel shows only static, then Yosuke phones.
+0:01.0 {player}'s room again, dim; he stands barefoot at the window.
+0:05.0 He turns and walks across the checkered carpet.
+0:08.0 He crosses to the old TV by the shelf of colored discs and stops before it, hands at his sides.
+0:11.0 The old TV flickers and glows green.
+^Someone appeared => Close on the old TV: its screen is filled with green static.
+0:17.0 {player} stands before the glowing TV.
+0:19.3 Its glow breaks into gray blocks.
+0:20.8 He turns, phone to his ear.
+^Dammit => Yosuke's brows draw together, his mouth tight.
+^You decide to go to bed => {player} lowers the phone and stands in the dark room.

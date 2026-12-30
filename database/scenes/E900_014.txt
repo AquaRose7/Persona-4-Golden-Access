@@ -1,0 +1,20 @@
+# E900_014 (0:23): the Junes Food Court; Yosuke and Teddie's Social Links, the last farewell.
+0:00.4 The Junes Food Court. Yosuke stands among the tables with {player}, his arms folded.
+0:02.0 Teddie ambles across the floor toward them, yellow flowers floating above his head.
+^Going around saying goodbye => The screen fades out and back in; Yosuke now sits at a table.
+^Going around saying goodbye => Yosuke gives a relaxed wink.
+^I remember that first time => Teddie turns toward {player}, wistful.
+@Yeah. Ever since then => Yosuke looks away, his face thoughtful.
+^That's right, we were right in the middle => Yosuke winks again, a rueful smile on his face.
+^Y-Yosuke, did you smack Sensei => A small !? mark flicks above Teddie.
+^Why didn't you say so earlier => Teddie scowls, his face puffed with mock fury.
+^Don't hurt him, man => Yosuke closes his eyes and shakes his head.
+^Sensei... You're really leaving => Teddie's eyes droop and his mouth turns down.
+^You two completely changed my life => Teddie's eyes close, his face soft.
+^Life...? Come on, man => Yosuke's brows lift, his mouth a little open.
+^Thank you so much, Sensei and Yosuke => Teddie shuts his eyes in a wide smile.
+^"Love" is kinda strong => Yosuke closes his eyes and winces.
+^I'll take off my outfit => A pink heart floats above Teddie, his cheeks blushing.
+^L-Let's not => Yosuke's mouth tightens, flustered.
+^Do you want Teddie to come with you => Teddie brightens, his eyes wide and eager.
+^No, I think Teddie has to work => A blue sweat drop slides by Teddie's head.

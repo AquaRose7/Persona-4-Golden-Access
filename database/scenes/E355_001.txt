@@ -1,0 +1,18 @@
+# E355_001 (0:17): deeper inside the TV, November 6; the friends hear Nanako's voice and Rise senses another presence.
+0:00.4 Deeper in, a wide terrace of glossy tiles spreads under a pale blue sky, patterned in gold, white and deep blue.
+^Mom... => Square blue stone blocks carved with pale scrollwork line both sides. At the left rises a tall dark gate frame trimmed in gold; far off, a green crystal hangs in the haze.
+^Mom... => Eight friends stand in a row with their backs turned, all in glasses, facing the open sky: Teddie in the bear suit, Chie, Rise, {player}, Naoto, Yosuke, Kanji, Yukiko.
+^That's Nana-chan's voice => Teddie turns his big white face toward the sound, eyes wide and round.
+^Are these => Chie's eyes widen and her brows pinch together.
+0:08.2 No one moves; the friends stand in silence, facing the sky.
+^A little kid => Kanji glances aside, his jaw tight and his brows low.
+0:10.5 The friends turn toward one another; Teddie swings round.
+^You idiot => Yosuke looks up and to the side, brows drawn, as if shaking off a gloom.
+^Nana-chan... => Teddie's white face droops, his eyes half closed and his mouth a flat line.
+0:13.0 The friends stand in a loose cluster, Teddie's round back at the left.
+^What's the matter => Naoto turns with a sharp, questioning look under her cap.
+^Something's not right => Rise's lips part and her eyes search the air, her head tilted.
+^gasp => A yellow exclamation mark and question mark pop up over Yosuke as he spins around, startled.
+^Perhaps so => Naoto lowers her face, her cap's shadow falling over her eyes.
+^But why => Yukiko frowns, lips parted, her dark eyes wide.
+@We must hurry => The friends stiffen and turn together toward the far end of the terrace.

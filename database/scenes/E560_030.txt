@@ -1,0 +1,20 @@
+# E560_030 (0:28): the Dojima living room, any day in the evening; Dojima's rank 3 scene, Nanako asks for her father's time and he speaks of her mother.
+0:00.4 The Dojima living room.
+^Nothing wrong with that => Dojima sits at the low table across from {player}, one hand raised as he talks.
+^Daaaad => Nanako walks up and stops near the table, looking at her father.
+^this isn't what you think => Dojima turns to her, startled, his hand lifted in front of him.
+^It's not fair => Nanako's brow furrows as she looks up at Dojima.
+^What...? => Dojima stares at her, taken aback.
+^always talk with you => Dojima looks down, his face uneasy.
+^When is always? => A red anger mark flares beside Nanako's head.
+^I wanna... talk => Nanako's eyelids droop and her face goes soft and sleepy.
+^It's bedtime for you => Dojima exhales and sets his shoulders, speaking gently.
+^You promised => Nanako's eyes are lowered, her voice small.
+^reluctantly returned => Black fills the screen.
+^When is always," huh => The living room again: Dojima sits across from {player}, his gaze lowered.
+^I'm busy => Dojima's mouth twists in a grimace and he looks aside.
+^Truth is, I mostly left => Dojima lifts one hand a little as he speaks, his eyes distant.
+^Plus... I'm not fit => Dojima's face tightens and he turns his eyes away.
+^related by blood => Dojima closes his eyes and shakes his head slowly.
+^Oh... sorry => Dojima straightens and looks back at {player} with an apologetic frown.
+^You said goodnight => Black fills the screen.

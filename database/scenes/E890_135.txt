@@ -1,0 +1,20 @@
+# E890_135 (0:15): {player}'s room, 24 December evening; Ai spends a romantic Christmas Eve with {player}.
+0:00.1 {player}'s room; Ai kneels on the carpet.
+^You invited Ai => {player} sits on the left of the low orange table, Ai kneels opposite him, a cake between them.
+^I had to sneak away => Ai smiles with her head tilted back, brows lifted.
+^If you could even call it that => Ai talks on, her mouth open in an easy grin.
+^Besides, I wanted to see you => Ai smiles at {player}, her eyes warm.
+^I already ate back => Ai's smile turns playful as she looks at the cake.
+0:04.6 The screen fades to black.
+^Handsome guys need fancy stuff => Ai grins with a cocky tilt of her head.
+^Ahaha, I never thought => Ai laughs, her eyes squeezed half shut.
+^But to be honest => Ai's cheeks flush pink and her mouth opens, flustered.
+^Maybe... I'm looking for some kind => Ai's brows draw together, her cheeks pink.
+^So, umm... Will you promise => Ai looks at {player} with an anxious, hopeful frown.
+^Really!? => Ai's lips part in surprise.
+0:11.2 The screen fades to black, then back in.
+^Wow, it's getting late => Ai's eyes drift aside, her brows tilted.
+^Wait! Don't look at the clock => Ai's cheeks are pink, her lips pressed together.
+^H-Hey => Ai glances at {player}, uneasy.
+^I wanna be... next to you => Ai's eyes shut half in a bashful wince, her mouth open.
+0:15.0 The screen fades to black.

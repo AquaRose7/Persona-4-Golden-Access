@@ -1,0 +1,11 @@
+# E550_061 (0:27): the Junes Food Court, any day; a variant of Yosuke's rank 6, tired after work, the girls' gossip.
+^Junes food court => The Junes Food Court. Yosuke slumps in a chair at a round table; {player} sits across from him.
+^Phew, I'm dead tired => Yosuke sighs, shoulders slumped, a gray cloud over his head.
+^But hey, I'm glad you were there => Yosuke winks and smiles.
+0:03.0 Two girls walk across the far side of the food court toward the table.
+0:06.5 The two girls stop beside the table, one with her hands on her hips; Yosuke rises to face them.
+^Please don't => Yosuke holds up both hands with an uneasy smile.
+^Well... I don't think I can help => Yosuke looks away, a gray cloud over his head.
+^talking nearby => Yosuke sits slumped at the table again; the two girls stand some way off, heads together.
+^biting his lip => Yosuke sits very still, his eyes lowered and his jaw tight.
+^I think it's good you came => Yosuke turns to {player} with a small, steady smile.

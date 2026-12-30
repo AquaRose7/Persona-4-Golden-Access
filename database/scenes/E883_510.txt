@@ -1,0 +1,4 @@
+# E883_510 (0:08): a road along a stone embankment; {player} rides the scooter.
+0:00.6 {player} rides along a road beside a stone embankment, a fenced green field and mountains beyond.
+0:03.2 He rides on past a wall with a board of red and blue lettering.
+0:07.5 The screen fades to black.

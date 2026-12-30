@@ -1,0 +1,13 @@
+# E630_051: Chinese Diner Aiya, Daisuke's Social Link rank 5 (part); the three celebrate over food.
+0:00.2 Chinese Diner Aiya. {player}, Daisuke and Kou sit in a row at the counter, bowls before them.
+^That's awesome => Kou turns toward {player}, eyes bright, mouth open in a grin.
+^You should've seen the looks => Daisuke lays a hand on his chest, beaming.
+^Nice. So am I free now => Kou leans back and shrugs.
+^Yeah, thanks for helping out => Daisuke glances at Kou with a small grin.
+^It's not like I did it for you => Kou looks away, smiling.
+@No worries => Daisuke nods at {player}.
+^Well, I say we celebrate => Kou lifts a hand and calls toward the kitchen.
+@You feel your relationship has grown => A card with a blue-green figure turns in the air in a burst of yellow shards.
+^I'll have the pepper steak => Daisuke taps the counter as he orders.
+^Hold the peppers => Kou stares at Daisuke, brows raised, then smirks.
+@If that's all you want => Daisuke and Kou lean toward each other, chatting, while {player} listens between them.

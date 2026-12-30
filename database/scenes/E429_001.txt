@@ -1,0 +1,29 @@
+# E429_001 (1:10): the Junes food court, 20 March after school; the friends gather, talk over the case and hear Adachi's letter.
+0:00.5 The Junes food court again: round white tables and metal chairs on the reddish tiles, {player} walking among them.
+0:03.5 {player} wanders between the empty tables, looking around the court.
+0:07.0 {player} sits down alone at a round table, hands on his knees, and waits.
+^Huh!? => Yosuke and Teddie walk up to {player}'s table from the back of the court, Yosuke with his arms crossed.
+^Ah, so you guys came here too => Chie and Yukiko walk up and join them, smiling.
+^Yo there, Senpai => Kanji strides in from the back, one hand raised.
+^We had a feeling => Rise and Naoto arrive last; the friends stand bunched around {player}'s table.
+^Ooh, let's have steak => Chie grins and shoots a hand up in the air.
+^Will you shut up about your steaks => A blue sweat drop appears over Yosuke's head as he pulls a face.
+0:24.0 Everyone sits along the benches of a long dark wooden table, plates of food and tall cups before them.
+^You reminisced with the others => {player} sits between Yosuke and Chie; Yukiko and Naoto sit opposite, Kanji beyond, Teddie at the far end.
+^I really had fun => Teddie leans forward with a bright, wide-eyed smile.
+^Dude, your whole existence => Yosuke winks at him.
+^Even if we wanted => Yukiko turns her face aside, speaking gently.
+^Huh. I wonder => Kanji glances sideways, brow furrowed.
+^Hey, that reminds me => Chie turns toward {player}, eyes wide.
+0:38.5 Everyone turns to look at {player}, who sits without moving.
+^Huh...? This is => A yellow exclamation and question mark pop up over Yosuke as he leans in, startled.
+0:46.5 The friends sit very still and listen, none of them eating.
+^kinda know the feeling => Yosuke gazes upward, eyes narrowed.
+^Uhhh... Did I strike gold => Chie looks around, flustered, her eyes wide.
+^Senpai, is there anything => Naoto turns to look at {player}.
+^We were involved in a murder case => A white burst mark pops over {player}'s head; Naoto speaks, eyes steady on {player}.
+^Hey, this "scheme" => Yosuke leans toward the table, mouth open and brow knitted.
+^Let's go out into town => Naoto looks straight at {player}.
+^We can't say our goodbyes => Yosuke winks and clenches a hand.
+1:08.4 Black closes in a shrinking circle over the table.
+^well-organized words => {player} holds a white sheet of paper in both hands, his eyes on it.

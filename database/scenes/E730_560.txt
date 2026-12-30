@@ -1,0 +1,14 @@
+# E730_560 (0:23): Dojima's hospital room, 6 November evening; Adachi keeps watch and sends {player} home.
+^Dojima's room => Dojima's hospital room again, blinds drawn; now a monitor machine with a colorful screen stands beside the bed.
+^didn't go home yet => Dojima lies on his back in the bed, in a white T-shirt, bandages round his forearms.
+^didn't go home yet => Adachi stands at the far side of the bed.
+^didn't go home yet => {player} stands at the left, beside the bed, back turned.
+0:06.0 Closer to the bed, Dojima lies motionless under the white sheet, Adachi at its far side, {player} at the near foot.
+^You tell Dojima => {player} rests a hand on the sheet beside Dojima and leans in.
+^I heard... Thanks => Dojima rolls his head toward {player}, eyes half open, a weary frown on his face.
+^Nanako... I'm so relieved => Dojima's face loosens, eyes sinking half shut.
+^Dojima-san? You awake => Adachi bends toward the bed, eyes wide.
+^I guess it's no surprise => Adachi's brows tilt up and his look softens.
+^I'll stay with him tonight => Adachi gives a faint smile and turns toward {player}.
+^Oh, please. You look terrible => A white burst mark flashes over {player}'s head.
+^Hurry and go => Adachi smiles, head tilted.

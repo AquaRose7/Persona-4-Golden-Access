@@ -29,6 +29,9 @@ namespace p4g64.accessibility.Components;
 /// </summary>
 internal unsafe class VelvetFusion : IDisposable
 {
+    /// <summary>The Velvet Room screen up now, by name (the screen keys: Components/KeyHelp); null outside the Velvet Room (2026-12-29).</summary>
+    internal static volatile string? CurrentScreen;
+
     private const nint DISPATCH_OFF = 0x236810;   // FUN_140236810 (fusion-facility dispatcher)
     private static readonly byte[] DispatchPro =
         { 0x48, 0x89, 0x5C, 0x24, 0x08, 0x57, 0x48, 0x83, 0xEC, 0x20 };
@@ -132,10 +135,10 @@ internal unsafe class VelvetFusion : IDisposable
     // rather than mislabelling.
     private readonly struct Panel
     {
-        public readonly uint Bit; public readonly int Count, Cursor, IdOff, Stride; public readonly string Tag;
-        public readonly int[] Ids; public readonly string[] Names;
-        public Panel(uint bit, int count, int cursor, int idOff, int stride, string tag, int[] ids, string[] names)
-        { Bit = bit; Count = count; Cursor = cursor; IdOff = idOff; Stride = stride; Tag = tag; Ids = ids; Names = names; }
+        public readonly uint Bit; public readonly int Count, Cursor, IdOff, Stride; public readonly string Tag, Screen;
+        public readonly int[] Ids; public readonly Func<string>[] Names;
+        public Panel(uint bit, int count, int cursor, int idOff, int stride, string tag, string screen, int[] ids, Func<string>[] names)
+        { Bit = bit; Count = count; Cursor = cursor; IdOff = idOff; Stride = stride; Tag = tag; Screen = screen; Ids = ids; Names = names; }
     }
     // The packed option's stable id sits at id[cursor] = *(short*)(obj + IdOff +
     // cursor*Stride). When a panel has Ids, names bind by ID (robust to options being
@@ -149,11 +152,16 @@ internal unsafe class VelvetFusion : IDisposable
         // spread fusions, unlocked 2026-07-03) = 2/3/4 by the glyph-id sequence —
         // an UNKNOWN id logs itself so a wrong guess is caught in one visit.
         // 5 = Dodecagon Spread (the 12-persona Izanagi-no-Okami fusion; live 2026-10-18).
-        new(0x001, 0x1F0, 0x1F2, 0x1D0, 4, "method-menu", new[] { 7, 0, 1, 2, 3, 4, 5, 6 },
-            new[] { "Search", "Normal", "Triangle", "Cross", "Pentagon", "Hexagon", "Dodecagon", "Back" }),
+        // 2026-12-29: the names are the cards' own pictures in the game's language (screen_words velvet.*).
+        new(0x001, 0x1F0, 0x1F2, 0x1D0, 4, "method-menu", "method", new[] { 7, 0, 1, 2, 3, 4, 5, 6 },   // lang: id
+            new Func<string>[] { () => ScreenWords.Get("velvet.search", "Search"), () => ScreenWords.Get("velvet.normal", "Normal"),
+                () => ScreenWords.Get("velvet.triangle", "Triangle"), () => ScreenWords.Get("velvet.cross", "Cross"),
+                () => ScreenWords.Get("velvet.pentagon", "Pentagon"), () => ScreenWords.Get("velvet.hexagon", "Hexagon"),
+                () => ScreenWords.Get("velvet.dodecagon", "Dodecagon"), () => ScreenWords.Get("velvet.back", "Back") }),
         // L2 fusion facility menu, id-based (ids confirmed live 6/56/61/63 @ +0xFA).
-        new(0x400, 0x188, 0x18A, 0x0FA, 0x18, "fuse-menu", new[] { 6, 56, 61, 63 },
-            new[] { "Fuse", "Fusion Forecast", "Talk", "Back" }),
+        new(0x400, 0x188, 0x18A, 0x0FA, 0x18, "fuse-menu", "fusemenu", new[] { 6, 56, 61, 63 },   // lang: id
+            new Func<string>[] { () => ScreenWords.Get("velvet.fuse", "Fuse"), () => ScreenWords.Get("velvet.forecast", "Fusion Forecast"),
+                () => ScreenWords.Get("velvet.talk", "Talk"), () => ScreenWords.Get("velvet.back", "Back") }),
     };
 
     private delegate void DispatchDelegate(nint param_1, nint param_2);
@@ -171,7 +179,8 @@ internal unsafe class VelvetFusion : IDisposable
         int c = *(ushort*)(obj + 0x145A);
         return (c >= 1 && c <= 8) ? c : 0;
     }
-    private static string InheritCapText(int cap) => $"Can inherit {cap} skill{(cap == 1 ? "" : "s")}";
+    private static string InheritCapText(int cap)
+        => ModWords.Plural("velvet.can_inherit", cap, "Can inherit {n} skill", "Can inherit {n} skills").Replace("{n}", ModWords.Number(cap));   // lang: id (a slot)
     private uint _lastPanelBit;
     private int  _lastCursor = -1;
     private int  _dumps;
@@ -179,6 +188,7 @@ internal unsafe class VelvetFusion : IDisposable
 
     internal VelvetFusion(IReloadedHooks hooks)
     {
+        new Thread(ScreenWatch) { IsBackground = true, Name = "VelvetScreens" }.Start();   // 2026-12-29: rows withdrawn when a screen goes
         nint addr = BaseAddress + DISPATCH_OFF;
         var got = new StringBuilder();
         bool ok = true;
@@ -254,8 +264,7 @@ internal unsafe class VelvetFusion : IDisposable
     {
         if (!_askMenuFired) { _askMenuFired = true; Log($"[VelvetFusion] Ask-menu handler FIRED (obj=0x{(ulong)obj:X})."); }
         _askMenuHook!.OriginalFunction(param_1, obj);
-        try { ReadAskMenu(obj); } catch { }
-        try { PollMoney(); } catch { }
+        try { ForgetIfAsked(); ReadAskMenu(obj); } catch { }
     }
 
     /// <summary>Ask tutorial-topic menu — walks the entry linked list to the highlighted
@@ -281,9 +290,10 @@ internal unsafe class VelvetFusion : IDisposable
         if (ls <= 0x10000) return;
         string label = ReadAscii(ls + 8, 64);
         if (string.IsNullOrEmpty(label)) return;
+        Alive("ask");   // lang: id
         if (abs == _askMenuLast) return;
         _askMenuLast = abs;
-        Speech.Say(label, interrupt: true);
+        Say("ask", ModWords.WithPlace(label, abs + 1, count));   // lang: id — its place at the end (Haru 12-30)
     }
 
     private void OnFacA(nint param_1, nint obj)
@@ -292,8 +302,8 @@ internal unsafe class VelvetFusion : IDisposable
         _facAHook!.OriginalFunction(param_1, obj);
         // When a Buy/Give skill-card LIST sub-screen is open, read it; otherwise the
         // top menu (Buy/Give/Ask/Cancel).
-        try { if (!ReadSkillCardList(obj)) ReadTextMenu(obj, 0xE8, 0xEA, 0xEC, 0x98, ref _facALast); } catch { }
-        try { PollMoney(); } catch { }
+        // review 5, R5-6: while a card LIST is up, forget the top row, so coming back to Buy / Give re-reads it.
+        try { ForgetIfAsked(); if (ReadSkillCardList(obj)) _facALast = -1; else ReadTextMenu(obj, 0xE8, 0xEA, 0xEC, 0x98, ref _facALast, "cards"); } catch { }   // lang: id
     }
 
     /// <summary>
@@ -316,13 +326,15 @@ internal unsafe class VelvetFusion : IDisposable
         bool give = (*(byte*)(obj + 0x1340) & 4) != 0;
         bool buy  = (*(byte*)(obj + 0x1328) & 4) != 0;
         if (!give && !buy) { _facASubRow = -1; return false; }
+        string screen = buy ? "cards.buy" : "cards.give";   // lang: id
         if (!IsReadable(obj + 0x2a4) || !IsReadable(obj + 0x2a6)) return true;
         int abs = *(short*)(obj + 0x2a4) + *(short*)(obj + 0x2a6);
         if (abs < 0 || abs > 255) return true;
         nint e = obj + 0x6fc + (nint)abs * 0xc;
-        if (!IsReadable(e)) return true;
+        if (!IsReadable(e) || !IsReadable(e + 8)) return true;
         ushort id = *(ushort*)e;
         if (id == 0) { _facASubRow = -1; return true; }
+        Alive(screen);
 
         int key = (id << 8) | (abs & 0xFF);
         if (key == _facASubRow) return true;
@@ -331,19 +343,25 @@ internal unsafe class VelvetFusion : IDisposable
         // Entry id 1536 (skill-card block base) is the bulk header — the "Register all"
         // row at the top of the list (the sell-screen "Sell all" analogue). GetName is
         // empty for it, so label it explicitly.
-        string name = id == 1536 ? "Register all" : Item.GetName(id);
+        string name = id == 1536 ? ModWords.Get("velvet.register_all", "Register all") : Item.GetName(id);
         if (string.IsNullOrEmpty(name)) return true;   // any other blank row — silent
-        string msg = name;
+        var parts = new List<string> { name };
         if (id != 1536)
         {
             // BUY shows each card's cost (entry+8, yen — live-verified Sonic Punch 10000 /
             // Rakunda 5000). GIVE (registering) is free, so no price there.
-            if (buy) { uint price = *(uint*)(e + 8); if (price > 0) msg += $". {price} yen"; }
+            if (buy) { uint price = *(uint*)(e + 8); if (price > 0) parts.Add(Yen(price)); }
             string desc = Item.GetDescription(id);
-            if (!string.IsNullOrEmpty(desc)) msg += ". " + desc;
+            if (!string.IsNullOrEmpty(desc)) parts.Add(Unended(desc));
         }
         Log($"[VelvetFusion] SkillCard sub[{abs}] {(buy ? "buy" : "give")} id={id} \"{name}\"");
-        Speech.Say(msg, interrupt: true);
+        // its place (night review 12-30 #4): the list's count = u32 obj+0x12FC (what the facility's list code passes its scroll helper
+        // FUN_1401825F0 and tests for an empty list)
+        int count = 0;
+        TryReadRaw(obj + 0x12FC, &count, 4);
+        if (count is < 1 or > 255) count = 0;
+        Say(screen, ModWords.WithPlace(AffinityWords.Sentence(AffinityWords.Sentences(parts)), abs + 1, count),
+            ModWords.RowsWithPlace(new List<RowCursor.Row> { Row(parts.ToArray()), PlayerRow() }, abs + 1, count));
         return true;
     }
 
@@ -351,14 +369,13 @@ internal unsafe class VelvetFusion : IDisposable
     {
         if (!_facBFired) { _facBFired = true; Log($"[VelvetFusion] velvet menu facility B FIRED (obj=0x{(ulong)obj:X})."); }
         _facBHook!.OriginalFunction(param_1, obj);
-        try { ReadTextMenu(obj, 0xE0, 0xE2, 0xE4, 0x90, ref _facBLast); } catch { }
-        try { PollMoney(); } catch { }
+        try { ForgetIfAsked(); ReadRescue(obj); } catch { }
     }
 
     /// <summary>Generic velvet text-menu reader: speaks the highlighted char* label
     /// (selected abs index = scroll + cursor) on change. Logs the option once per
     /// row so the menu can be identified.</summary>
-    private void ReadTextMenu(nint obj, int countOff, int curOff, int scrOff, int labelBase, ref int last)
+    private void ReadTextMenu(nint obj, int countOff, int curOff, int scrOff, int labelBase, ref int last, string screen)
     {
         if (obj == 0 || !IsReadable(obj + countOff) || !IsReadable(obj + curOff) || !IsReadable(obj + scrOff)) return;
         int count = *(short*)(obj + countOff);
@@ -369,17 +386,145 @@ internal unsafe class VelvetFusion : IDisposable
         if (!IsReadable(pe)) return;
         string label = ReadAscii(*(nint*)pe, 64);
         if (string.IsNullOrEmpty(label)) return;
-        if (abs == last) return;
+        Alive(screen);
+        if (abs == last) { FlushHeldBack(screen); return; }
         last = abs;
-        Speech.Say(label, interrupt: true);
+        // a row the game dims (Check Rescue Log without a log): the rescue menu's draw FUN_140299220 dims a row whose word 0xC before
+        // its label is 0 (2026-12-29, read from its code and checked on all four rows)
+        int on = 1;
+        if (screen == "rescue" && TryReadRaw(pe - 0xC, &on, 4) && on == 0)   // lang: id
+            label = Commas(new[] { label, ModWords.Get("velvet.not_available", "not available") });
+        label = ModWords.WithPlace(label, abs + 1, count);   // every menu's place at the end (Haru 12-30) — the room's own menu too
+        if (abs == count - 1 && HoldBack(screen, label)) return;
+        Say(screen, label);
+    }
+
+    // ── MANAGE RESCUE REQUESTS (2026-12-29, Haru: "Manage Rescue Requests has still unaccessible menus"). The facility's STATE = u16
+    // obj+0x78 (5 the menu, 10 the message editor, 11 its word picker, 15 Ask — read by the Ask hook; +0x7A the state before). THE EDITOR:
+    // cursor u16 obj+0x340 (cells 0-7: 2 lines × phrase, joining word, phrase, joining word; +0x342 turns 1 once F's preset is in), zone
+    // u16 obj+0x344 (bits: 1 the icon row, 8 Confirm, else the cells; 2 / 4 the icon's turn and "changed"), the message being edited = 8 bytes at
+    // obj+0x268 (the saved one at +0x2CC), its icon = u8 obj+0x2B8 (16: 0 the hero in glasses, 1 the hero, 2-8 the party in its order,
+    // 9 Marie, 10 Dojima, 11 Nanako, 12 a tarot card, 13 the Yasogami High emblem, 14 Margaret, 15 Igor). THE PICKER: its row u16 obj+0x348,
+    // the top of its view u16 obj+0x34A: the word's id = top + row (both lists start with id 0: the empty phrase, the blank). F in the
+    // editor puts a random preset in (no list). Words:
+    // Native/RescueMessage over the game's fclTable (FusionForecastLive). All found live 12-29 (snapshot zig-zags, slot 12).
+    private const int RS_STATE = 0x78, RS_CELLS = 0x268, RS_ICON = 0x2B8, RS_CURSOR = 0x340, RS_ZONE = 0x344, RS_ROW = 0x348, RS_TOP = 0x34A;
+    // the card's "Rescues N" = u16 obj+0x2BA, the record's +0x52 (12-30, live on slot 12: a test value written there was drawn on the card)
+    private const int RS_RESCUES = 0x2BA;
+    private const ushort RescueMenu = 5, RescueEdit = 10, RescuePick = 11;
+    private string _rescueRoute = "";
+    private long _rescueKey = -1;
+    private ulong _rescueCells = ulong.MaxValue;
+
+    private void ReadRescue(nint obj)
+    {
+        ushort state = 0;
+        if (!TryReadRaw(obj + RS_STATE, &state, 2)) return;
+        string route = state switch { RescueMenu => "rescue", RescueEdit => "rescue.edit", RescuePick => "rescue.pick", _ => "" };   // lang: id
+        if (route.Length == 0) return;   // a question, Ask, a transition: their own readers (the dialogue, the Ask hook) or the watchdog
+        if (route != _rescueRoute) { ForgetAll(); _rescueRoute = route; }
+        if (state == RescueEdit) ReadRescueEditor(obj);
+        else if (state == RescuePick) ReadRescuePicker(obj);
+        else ReadTextMenu(obj, 0xE0, 0xE2, 0xE4, 0x90, ref _facBLast, "rescue");   // lang: id
+    }
+
+    private void ReadRescueEditor(nint obj)
+    {
+        ulong cells = 0;
+        ushort cursor = 0, zone = 0;
+        byte icon = 0;
+        if (!TryReadRaw(obj + RS_CELLS, &cells, 8) || !TryReadRaw(obj + RS_CURSOR, &cursor, 2) || !TryReadRaw(obj + RS_ZONE, &zone, 2)
+            || !TryReadRaw(obj + RS_ICON, &icon, 1) || cursor > 7) return;
+        // the zone word is bits (live 12-29): 1 the icon row, 8 Confirm; 2 and 4 = the icon's turn animation and "changed" (3, 5, 7 are
+        // all the icon row) — a mask that kept them read a Left press as the cells
+        zone = (ushort)((zone & 8) != 0 ? 8 : (zone & 1) != 0 ? 1 : 0);
+        if (FusionForecastLive.Rescue() is not { } words) return;   // the game's tables are being read
+        string screen = zone == 1 ? "rescue.icon" : zone == 8 ? "rescue.confirm" : "rescue.edit";   // lang: id
+        Alive(screen);
+        long key = ((long)zone << 40) | ((long)icon << 32) | (uint)cursor;
+        if (key == _rescueKey && cells == _rescueCells) return;
+        bool fresh = _rescueCells != cells || CurrentScreen is not ("rescue.edit" or "rescue.icon" or "rescue.confirm");   // lang: id
+        _rescueKey = key;
+        _rescueCells = cells;
+
+        byte* c = (byte*)&cells;
+        string line1 = words.Line(new ReadOnlySpan<byte>(c, 4)), line2 = words.Line(new ReadOnlySpan<byte>(c + 4, 4));
+        string message = string.Join(" ", new[] { line1, line2 }.Where(l => l.Length > 0));
+        string here = zone switch
+        {
+            1 => ModWords.Fill("velvet.rescue.icon", "Icon: {name}", ("name", IconName(icon))),
+            8 => words.Label(RescueMessage.Confirm) is { Length: > 0 } confirm ? confirm : ModWords.Get("kh.ok", "OK"),
+            _ => ModWords.Fill("velvet.rescue.cell", "{text}, line {line}, {place}", ("text", CellWords(words, cursor, c[cursor])),
+                ("line", cursor / 4 + 1), ("place", ModWords.Of(cursor % 4 + 1, 4))),
+        };
+        // the message as it reads (when the editor opens or the message changes: a word picked, F's preset), then where the cursor is
+        string said = fresh && message.Length > 0 ? KeyBar.After(message, AffinityWords.Sentence(here)) : here;
+        var rows = new List<RowCursor.Row>
+        {
+            new(message.Length > 0 ? message : ModWords.Get("velvet.rescue.empty", "empty"), new[] { line1, line2 }.Where(l => l.Length > 0).ToArray()),
+            Row(ModWords.Fill("velvet.rescue.icon", "Icon: {name}", ("name", IconName(icon)))),
+        };
+        ushort rescues = 0;
+        if (TryReadRaw(obj + RS_RESCUES, &rescues, 2) && rescues <= 9999)
+            rows.Add(Row(words.Label(RescueMessage.Rescues) is { Length: > 0 } label ? $"{label} {ModWords.Number(rescues)}"   // the card's word
+                                                                                     : ModWords.Fill("velvet.rescue.count", "Rescues {n}", ("n", ModWords.Number(rescues)))));
+        Say(screen, said, rows, "rescue");   // lang: id
+    }
+
+    private int _rescuePickKey = -1;
+
+    private void ReadRescuePicker(nint obj)
+    {
+        ushort cursor = 0, row = 0, top = 0;
+        if (!TryReadRaw(obj + RS_CURSOR, &cursor, 2) || !TryReadRaw(obj + RS_ROW, &row, 2) || !TryReadRaw(obj + RS_TOP, &top, 2) || cursor > 7) return;
+        if (FusionForecastLive.Rescue() is not { } words) return;
+        bool phrase = RescueMessage.IsPhrase(cursor);
+        int id = top + row;
+        int count = phrase ? words.PhraseCount : words.JoinCount;
+        if (id >= count) return;
+        Alive("rescue.pick");   // lang: id
+        int key = (cursor << 16) | id;
+        if (key == _rescuePickKey) return;
+        _rescuePickKey = key;
+        Say("rescue.pick", Commas(new[] { CellWords(words, cursor, id), ModWords.Of(id + 1, count) }));   // lang: id
+    }
+
+    /// <summary>A cell's words; "empty" for no phrase (the dashes), "blank" for the space between words.</summary>
+    private static string CellWords(RescueMessage words, int cell, int id)
+        => words.CellText(cell, id) ?? (RescueMessage.IsPhrase(cell) ? ModWords.Get("velvet.rescue.empty", "empty") : ModWords.Get("velvet.rescue.blank", "blank"));
+
+    /// <summary>The message's icon by the game's own names: 0 the hero in glasses, 1 the hero, 2-8 the party (its name table), 9 Marie,
+    /// 10 Dojima, 11 Nanako, 14 Margaret (the character table 0x20, 0x10, 0x1D, 0x1E), 12 a tarot card, 13 the school's emblem, 15 Igor.</summary>
+    private static string IconName(int icon)
+    {
+        string name = icon switch
+        {
+            0 or 1 => Hero(),
+            >= 2 and <= 8 => Native.Text.GameText.PartyName(icon),
+            9 => Native.Text.GameText.CharacterName(0x20),
+            10 => Native.Text.GameText.CharacterName(0x10),
+            11 => Native.Text.GameText.CharacterName(0x1D),
+            12 => ModWords.Get("velvet.icon.card", "a tarot card"),
+            13 => ModWords.Get("velvet.icon.school", "the Yasogami High emblem"),
+            14 => Native.Text.GameText.CharacterName(0x1E),
+            15 => ModWords.Get("velvet.icon.igor", "Igor"),
+            _ => null,
+        };
+        if (string.IsNullOrWhiteSpace(name)) return ModWords.Fill("velvet.rescue.icon_n", "icon {n}", ("n", icon));
+        return icon == 0 ? ModWords.Fill("velvet.icon.glasses", "{name} in glasses", ("name", name)) : name;
+
+        static string Hero()
+        {
+            string n = null; try { n = Battle.PartyStatus.ProtagonistFirstName(); } catch { }
+            return string.IsNullOrWhiteSpace(n) ? Native.Text.GameText.PartyName(1) : n;
+        }
     }
 
     private void OnRootDispatch(nint param_1, nint obj)
     {
         if (!_rootFired) { _rootFired = true; Log($"[VelvetFusion] velvet root-menu dispatcher FIRED (obj=0x{(ulong)obj:X})."); }
         _rootHook!.OriginalFunction(param_1, obj);
-        try { ReadRootMenu(obj); } catch { }
-        try { PollMoney(); } catch { }
+        try { ForgetIfAsked(); ReadRootMenu(obj); } catch { }
     }
 
     /// <summary>Velvet ROOT/TOP menu (bit 0x01): reads the highlighted text option.</summary>
@@ -399,48 +544,25 @@ internal unsafe class VelvetFusion : IDisposable
         if (!IsReadable(pe)) return;
         string label = ReadAscii(*(nint*)pe, 64);
         if (string.IsNullOrEmpty(label)) return;
-        if (abs == _rootLast) return;
+        Alive("root");   // lang: id
+        if (abs == _rootLast) { FlushHeldBack("root"); return; }   // lang: id
         _rootLast = abs;
-        Speech.Say(label, interrupt: true);
+        label = ModWords.WithPlace(label, abs + 1, count);   // the room's own menu says its place too (Haru 12-30)
+        if (abs == count - 1 && HoldBack("root", label)) return;   // lang: id
+        Say("root", label);   // lang: id
     }
 
     private void OnCompDispatch(nint param_1, nint obj)
     {
         if (!_compFired) { _compFired = true; Log($"[VelvetFusion] compendium dispatcher FIRED (obj=0x{(ulong)obj:X})."); }
         _compHook!.OriginalFunction(param_1, obj);
-        try { ReadCompendium(obj); } catch { }
-        try { PollMoney(); } catch { }
+        try { ForgetIfAsked(); ReadCompendium(obj); } catch { }
     }
 
     // G key — announce the player's money (wallet @0x1451BCD70, same global the shop
     // reader uses), so you can check it against a persona's compendium summon cost.
-    // In the Velvet Room it ALSO speaks the PROTAGONIST LEVEL (user request 2026-07-20):
-    // the ceiling on which persona you can fuse, handy when you've forgotten it. MC
-    // level = byte at the party-member array +0x06 (PlayerMenu's StatusLevel offset).
-    private const int VK_G = 0x47;
-    private bool _gWas;
+    // The G money key was removed (Haru 2026-12-23); the wallet is still read by the fusion screens below.
     private static readonly nint WALLET = unchecked((nint)0x1451BCD70L);
-    private static readonly nint MC_LEVEL = unchecked((nint)(0x1451BD9E4L + 0x06));
-    /// <summary>TickCount64 stamped every frame the Velvet Room UI updates (PollMoney
-    /// runs from all its render hooks). PlayerMenu's camp-G defers to us while this is
-    /// fresh, so G isn't spoken twice in the Velvet Room (money+level here vs money there).</summary>
-    internal static long LastVelvetTick;
-
-    private void PollMoney()
-    {
-        LastVelvetTick = Environment.TickCount64;
-        if (!Utils.GameHasFocus()) return;   // ignore G while alt-tabbed
-        bool g = (GetAsyncKeyState(VK_G) & 0x8000) != 0;
-        if (g && !_gWas)
-        {
-            _gWas = true;
-            uint w = IsReadable(WALLET) ? *(uint*)WALLET : 0;
-            int lv = IsReadable(MC_LEVEL) ? *(byte*)MC_LEVEL : 0;
-            string money = $"You have {w} yen";
-            Speech.Say(lv > 0 ? $"{money}. You are level {lv}" : money, interrupt: true);
-        }
-        else if (!g) _gWas = false;
-    }
 
     /// <summary>TickCount64 of the last frame the compendium persona PROFILE (Info/
     /// Status tabs) was open — the gate for CompendiumInfoText's flavor-text capture.</summary>
@@ -457,8 +579,8 @@ internal unsafe class VelvetFusion : IDisposable
         // With the detail bit 0x08 also set (flag 0x2C) it's the persona PANEL.
         if ((flag & 0x04) != 0)
         {
-            if ((flag & 0x08) != 0) ReadCompendiumRegisterPanel(obj);
-            else ReadCompendiumRegister(obj);
+            if ((flag & 0x08) != 0) { CpdRoute("cpd.registerpanel"); ReadCompendiumRegisterPanel(obj); }   // lang: id
+            else { CpdRoute("cpd.register"); ReadCompendiumRegister(obj); }   // lang: id
             return;
         }
         _regLast = -1; _regPanelId = -1;
@@ -468,18 +590,19 @@ internal unsafe class VelvetFusion : IDisposable
         if ((flag & 0x08) != 0)
         {
             CompendiumProfileTick = Environment.TickCount64;   // gate for the Info-text capture
+            CpdRoute("cpd.profile");   // lang: id
             ReadCompendiumProfile(obj);
             return;
         }
         _compProfId = -1;
 
         // "All Personas" persona LIST (bit 0x02, FUN_14025E1D0) — the deeper screen.
-        if ((flag & 0x02) != 0) { ReadCompendiumList(obj); return; }
+        if ((flag & 0x02) != 0) { CpdRoute("cpd.list"); ReadCompendiumList(obj); return; }   // lang: id
         _compLast = -1;
 
         // L2 option menu "What will you do?" (bit 0x01, FUN_14025BC80): text rows
         // (char* @ *(obj+0x110+abs*0x18)), count @+0x160, cursor @+0x162, scroll @+0x164.
-        if ((flag & 0x01) != 0) { ReadCompendiumL2(obj); return; }
+        if ((flag & 0x01) != 0) { CpdRoute("cpd.menu"); ReadCompendiumL2(obj); return; }   // lang: id
         _compL2Last = -1;
     }
 
@@ -505,13 +628,13 @@ internal unsafe class VelvetFusion : IDisposable
         if (entry <= 0x10000 || !IsReadable(entry + 4)) return;
         int id = *(ushort*)(entry + 2);
         if (id < 1 || id > 400) return;
+        Alive("cpd.register");   // lang: id
         int key = (abs << 16) | id;
         if (key == _regLast) return;
         _regLast = key;
         int lvl = *(byte*)(entry + 4);
-        string name; try { name = Persona.GetName(id); } catch { name = $"persona {id}"; }
-        string arc = PanelArcana(id);
-        Speech.Say(string.IsNullOrEmpty(arc) ? $"{name}, level {lvl}" : $"{name}, {arc}, level {lvl}", interrupt: true);
+        var parts = PersonaParts(id, lvl);
+        Say("cpd.register", ModWords.WithPlace(Commas(parts), abs + 1, count), new List<RowCursor.Row> { Row(parts.Append(ModWords.Of(abs + 1, count)).ToArray()), PlayerRow() });   // lang: id
     }
 
     // Register-list persona PANEL (bit 0x04 + 0x08). The entry ptr is the persona's
@@ -532,15 +655,12 @@ internal unsafe class VelvetFusion : IDisposable
         int id = *(ushort*)(entry + 2);
         if (id < 1 || id > 400) return;
         int lvl = *(byte*)(entry + 4);
-
-        if (id != _regPanelId)
-        {
-            _regPanelId = id;
-            _panelSecs = BuildOwnedSections(entry, id, lvl);
-            _panelSec = 0; _panelItem = 0;
-            AnnounceSection();
-        }
-        PanelInput();
+        Alive("cpd.registerpanel");   // lang: id
+        Describe.BattleLooks.FocusPersona(id);
+        if (id == _regPanelId) return;
+        _regPanelId = id;
+        var rows = OwnedRows(entry, id, lvl);
+        Say("cpd.registerpanel", rows[0].Text, rows, $"cpd.registerpanel|{id}");   // lang: id
     }
 
     private int _compL2Last = -1;
@@ -555,9 +675,12 @@ internal unsafe class VelvetFusion : IDisposable
         if (!IsReadable(pe)) return;
         string label = ReadAscii(*(nint*)pe, 48);
         if (string.IsNullOrEmpty(label)) return;
-        if (abs == _compL2Last) return;
+        Alive("cpd.menu");   // lang: id
+        if (abs == _compL2Last) { FlushHeldBack("cpd.menu"); return; }   // lang: id
         _compL2Last = abs;
-        Speech.Say(label, interrupt: true);
+        label = ModWords.WithPlace(label, abs + 1, count);   // its place at the end (Haru 12-30)
+        if (abs == count - 1 && HoldBack("cpd.menu", label)) return;   // lang: id
+        Say("cpd.menu", label);   // lang: id
     }
 
     // 2026-09-07: decodes with the game's glyph table (was printable-ASCII only, which made
@@ -586,6 +709,7 @@ internal unsafe class VelvetFusion : IDisposable
         if (!IsReadable(e + 0x34)) return;
         int id = *(ushort*)(e + 2);
         if (id < 1 || id > 400) return;
+        Alive("cpd.list");   // lang: id
 
         int key = (abs << 16) | id;
         if (key == _compLast) return;
@@ -593,25 +717,37 @@ internal unsafe class VelvetFusion : IDisposable
 
         int lvl = *(byte*)(e + 4);
         bool registered = (*(byte*)(e + 0x34) & 1) == 0;
-        string arc = PanelArcana(id);
-        string spoken;
+        string of = ModWords.Of(abs + 1, count);
+        var rows = new List<RowCursor.Row>();
+        var said = new List<string>();
         if (registered)
         {
-            string name; try { name = Persona.GetName(id); } catch { name = $"persona {id}"; }
+            var parts = new List<string>(PersonaParts(id, lvl));
+            said.AddRange(parts);
             uint cost = *(uint*)(e + 0x30);   // summon cost (¥)
-            var sb = new StringBuilder(string.IsNullOrEmpty(arc) ? $"{name}, level {lvl}" : $"{name}, {arc}, level {lvl}");
             if (cost > 0)
             {
                 uint wallet = IsReadable(WALLET) ? *(uint*)WALLET : 0;
-                sb.Append($", {cost} yen, you have {wallet} yen");
+                said.Add(Yen(cost));
+                said.Add(HaveYen(wallet));
+                parts.Add(Yen(cost));
             }
-            spoken = sb.ToString();
+            rows.Add(Row(parts.Append(of).ToArray()));
         }
         else
         {
-            spoken = string.IsNullOrEmpty(arc) ? $"level {lvl}, not registered" : $"{arc}, level {lvl}, not registered";
+            // the game hides an unregistered Persona's name: its arcana and level only
+            if (PanelArcana(id) is { Length: > 0 } arc) said.Add(arc);
+            said.Add(Level(lvl));
+            said.Add(ModWords.Get("velvet.not_registered", "not registered"));
+            rows.Add(Row(said.Append(of).ToArray()));
         }
-        Speech.Say(spoken, interrupt: true);
+        // P5R's (Haru 12-29): the player's row, then "Personas registered 74%" (the screen's own words, velvet_01x2.spr "sic")
+        rows.Add(PlayerRow());
+        if (CompendiumRate(obj) is { } rate)
+            rows.Add(Row(ModWords.Fill("velvet.percent_row", "{label} {n}%", ("label", ScreenWords.Get("velvet.registered", "Personas registered")),
+                ("n", rate))));
+        Say("cpd.list", ModWords.WithPlace(Commas(said), abs + 1, count), rows);   // lang: id — its place at the end (12-30)
     }
 
     // Persona PROFILE in the compendium (bit 0x08): the selected list persona's full
@@ -632,100 +768,52 @@ internal unsafe class VelvetFusion : IDisposable
         if (id < 1 || id > 400) return;
         int lvl = *(byte*)(e + 4);
 
+        // an UNREGISTERED entry (+0x34 bit 0) is drawn with question marks: its name and look are not said (Haru 12-29: "the mod read the
+        // name while it's showing as question marks … read it and describe it when it appears and not if it didn't show")
+        bool registered = (*(byte*)(e + 0x34) & 1) == 0;
         CompendiumProfileId = id;   // keys the Info-tab flavor-text capture
-        if (id != _compProfId)
-        {
-            _compProfId = id;
-            _panelSecs = BuildCompendiumProfile(e, id, lvl);
-            _panelSec = 0; _panelItem = 0;
-            AnnounceSection();
-        }
+        Alive("cpd.profile");   // lang: id
+        if (registered) Describe.BattleLooks.FocusPersona(id);
+        int key = registered ? id : -id;
+        if (key == _compProfId) return;
+        _compProfId = key;
         // (The Info tab's flavor text is spoken by CompendiumInfoText itself, on every
         // render of the tab — the user preferred that over an I/K "Description" section.)
-        PanelInput();
+        var rows = CompendiumRows(e, id, lvl, registered);
+        Say("cpd.profile", rows[0].Text, rows, $"cpd.profile|{key}");   // lang: id
     }
 
     /// <summary>Persona id currently shown in the compendium profile (0 = none) —
     /// keys CompendiumInfoText's flavor-text capture.</summary>
     internal static volatile int CompendiumProfileId;
 
-    private List<(string, string, List<string>)> BuildCompendiumProfile(nint e, int id, int lvl)
+    /// <summary>The compendium profile's rows: the registered instance's own stats (entry +0x1C, 5 bytes) and skills (u16[8] @ entry+0x0C —
+    /// decoded 2026-07-04 against the Hua Po screen; the species learnset only when unreadable), its summon cost and your money.</summary>
+    private static List<RowCursor.Row> CompendiumRows(nint e, int id, int lvl, bool registered = true)
     {
-        var secs = new List<(string, string, List<string>)>();
-        string name; try { name = Persona.GetName(id); } catch { name = $"persona {id}"; }
-        string arcana = PanelArcana(id);
-        var overItems = new List<string> { name };
-        if (!string.IsNullOrEmpty(arcana)) overItems.Add(arcana);
-        overItems.Add($"level {lvl}");
-        uint cost = IsReadable(e + 0x30) ? *(uint*)(e + 0x30) : 0;
+        // an UNREGISTERED entry (live 12-29, a Hierophant at level 45): the game draws its name, next EXP and next skill as "??" and its
+        // picture as a silhouette, but shows its affinities, stats and skills — the rows say what is shown (Haru: "read it and describe it
+        // when it appears")
+        var extra = new List<string>();
+        uint cost = registered && IsReadable(e + 0x30) ? *(uint*)(e + 0x30) : 0;
         if (cost > 0)
         {
             uint wallet = IsReadable(WALLET) ? *(uint*)WALLET : 0;
-            overItems.Add($"{cost} yen");
-            overItems.Add($"you have {wallet} yen");
+            extra.Add(Yen(cost));
+            extra.Add(HaveYen(wallet));
         }
-        secs.Add((null, string.Join(", ", overItems), overItems));
-
-        var res = new List<string>();
-        foreach (var (eid, enm) in Battle.Battle.ProfileElements)
-            try { res.Add(Battle.Battle.PersonaElementAffinityText(id, eid, enm)); } catch { }
-        if (res.Count > 0) secs.Add(("Resistances", string.Join(", ", res), res));
-
-        // Stats: the registered instance's actual values (entry +0x1C, 5 bytes).
-        if (IsReadable(e + 0x20))
-        {
-            byte* b = (byte*)(e + 0x1C);
-            var stats = new List<string>
-            { $"Strength {b[0]}", $"Magic {b[1]}", $"Endurance {b[2]}", $"Agility {b[3]}", $"Luck {b[4]}" };
-            secs.Add(("Stats", string.Join(", ", stats), stats));
-        }
-
-        var skNames = new List<string>();
-        var skDetail = new List<string>();
-        // The REGISTERED instance's REAL skills: u16[8] @ entry+0x0C (decoded 2026-07-04
-        // from the CompDiag dump vs the Hua Po screenshot — [2,222,512,4,40,42,195,97] =
-        // Agilao, Rakukaja, Dodge Ice, Maragi, Zionga, Mazio, Media, Makajam, the exact
-        // on-screen order; exp u32 @+0x08). The old species-LEARNSET derivation spoke the
-        // wrong skills whenever the registered set differed (user report).
+        int[]? stats = IsReadable(e + 0x20) ? Bytes5(e + 0x1C) : null;
+        if (stats == null || stats.All(v => v == 0)) stats = SpeciesStats(id);
+        var skills = new List<int>();
         if (IsReadable(e + 0x1C))
-        {
             for (int s = 0; s < 8; s++)
             {
                 int sid = *(ushort*)(e + 0x0C + s * 2);
-                if (sid < 1 || sid > 2000) continue;
-                string n2; try { n2 = Skill.GetName(sid); } catch { n2 = null; }
-                if (string.IsNullOrEmpty(n2)) continue;
-                skNames.Add(n2);
-                skDetail.Add(SkillLine(sid));
+                if (sid >= 1 && sid <= 2000) skills.Add(sid);
             }
-        }
-        if (skNames.Count == 0)
-        {
-            // fallback (unreadable entry): the species learnset — better than silence
-            List<int> learned; try { learned = Battle.Battle.PersonaLearnedSkills(id, lvl); } catch { learned = new List<int>(); }
-            foreach (int sid in learned)
-            {
-                if (sid < 1 || sid > 900) continue;
-                string n2; try { n2 = Skill.GetName(sid); } catch { n2 = null; }
-                if (string.IsNullOrEmpty(n2)) continue;
-                skNames.Add(n2);
-                skDetail.Add(SkillLine(sid));
-            }
-        }
-        if (skNames.Count > 0) secs.Add(("Skills", string.Join(", ", skNames), skDetail));
-
-        try
-        {
-            if (Battle.Battle.PersonaNextLearn(id, lvl, out int lvlLearn, out int sid) && sid > 0)
-            {
-                string nm; try { nm = Skill.GetName(sid); } catch { nm = $"skill {sid}"; }
-                var nextItems = new List<string> { $"next skill at level {lvlLearn}, {SkillLine(sid)}" };
-                secs.Add((null, $"next skill at level {lvlLearn}, {nm}", nextItems));
-            }
-        }
-        catch { }
-
-        return secs;
+        if (skills.Count == 0)
+            try { skills = Battle.Battle.PersonaLearnedSkills(id, lvl).Where(s => s >= 1 && s <= 900).ToList(); } catch { }
+        return PanelRows(id, lvl, extra, stats, skills, 0, -1, look: registered, named: registered);
     }
 
     private void OnDispatch(nint param_1, nint obj)
@@ -733,8 +821,7 @@ internal unsafe class VelvetFusion : IDisposable
         if (!_fired) { _fired = true; Log($"[VelvetFusion] fusion dispatcher FIRED (obj=0x{(ulong)obj:X})."); }
         _hook!.OriginalFunction(param_1, obj);
         long t0 = PerfDiag.Begin();
-        try { Read(obj); } catch { }
-        try { PollMoney(); } catch { }
+        try { ForgetIfAsked(); Read(obj); } catch { }
         PerfDiag.End(PerfDiag.B.VelvetDispatch, t0);
     }
 
@@ -742,7 +829,7 @@ internal unsafe class VelvetFusion : IDisposable
     private void OnInhDraw(nint obj)
     {
         _inhHook!.OriginalFunction(obj);
-        try { ReadInheritance(obj); } catch { }
+        try { ForgetIfAsked(); ReadInheritance(obj); } catch { }
     }
 
     /// <summary>"Select skills to inherit" list. Reads the highlighted skill id from
@@ -761,6 +848,7 @@ internal unsafe class VelvetFusion : IDisposable
         if (!IsReadable(e)) return;
         int sid = *(ushort*)e;
         if (sid < 1 || sid > 900) return;
+        Alive("inherit");   // lang: id
 
         // Remaining inherit slots = capacity (+0x145A) - SELECTED. A skill row is
         // selected when bit 0x0001 of its flags (+0x12D8 + i*4 + 2) is set — live-
@@ -769,23 +857,42 @@ internal unsafe class VelvetFusion : IDisposable
         // may not move) re-announces with the updated count.
         int cap = InheritCap(obj);
         int selected = 0;
-        for (int i = 0; i < count; i++)
-        { nint fe = obj + INH_ARRAY + (nint)i * 4; if (IsReadable(fe + 2) && (*(ushort*)(fe + 2) & 1) != 0) selected++; }
+        bool chosen = false;
+        if (count > 0 && count <= 128)   // one RPM copy of the flag rows, not a probe per row per frame (review 5, R5-7)
+        {
+            ushort* rows = stackalloc ushort[count * 2];   // 4 bytes a row: the flags are its second u16
+            if (TryReadRaw(obj + INH_ARRAY, rows, count * 4))
+            {
+                for (int i = 0; i < count; i++) if ((rows[i * 2 + 1] & 1) != 0) selected++;
+                chosen = (rows[abs * 2 + 1] & 1) != 0;
+            }
+        }
         int rem = cap > 0 ? System.Math.Max(0, cap - selected) : -1;
 
-        int key = ((abs & 0xFF) << 20) | (((rem < 0 ? 0xF : rem) & 0xF) << 16) | (sid & 0xFFFF);
+        int key = ((abs & 0xFF) << 20) | (((rem < 0 ? 0xF : rem) & 0xF) << 16) | (sid & 0xFFFF) | (chosen ? 1 << 28 : 0);
         if (key == _inhLast) return;
         _inhLast = key;
 
-        string name; try { name = Skill.GetName(sid); } catch { name = $"skill {sid}"; }
-        if (string.IsNullOrEmpty(name)) name = $"skill {sid}";
+        string name = SkillName(sid);
         string cost = CostText(sid);
         string desc = null; try { desc = Skill.GetDescription(sid); } catch { }
-        var sb = new StringBuilder(name);
-        if (!string.IsNullOrEmpty(cost)) sb.Append(", ").Append(cost);
-        if (!string.IsNullOrEmpty(desc)) sb.Append(". ").Append(desc);
-        if (rem >= 0) sb.Append($". You can inherit {rem} more skill{(rem == 1 ? "" : "s")}");
-        Speech.Say(sb.ToString(), interrupt: true);
+        var head = new List<string> { name };
+        if (chosen) head.Add(ModWords.Get("velvet.selected", "selected"));
+        if (!string.IsNullOrEmpty(cost)) head.Add(cost);
+        var said = new List<string> { Commas(head) };
+        var parts = new List<string>(head);
+        if (!string.IsNullOrEmpty(desc)) { said.Add(Unended(desc)); parts.Add(desc); }
+        // the skill's place at the end of the skill's own words (Haru 12-30) — before the screen's "You can inherit N more" sentence
+        said[^1] = ModWords.WithPlace(said[^1], abs + 1, count);
+        var rowList = ModWords.RowsWithPlace(new List<RowCursor.Row> { Row(parts.ToArray()) }, abs + 1, count)!;
+        if (rem >= 0)
+        {
+            string more = ModWords.Plural("velvet.inherit_more", rem, "You can inherit {n} more skill", "You can inherit {n} more skills")
+                .Replace("{n}", ModWords.Number(rem));   // lang: id (a slot)
+            said.Add(more);
+            rowList.Add(Row(more));
+        }
+        Say("inherit", AffinityWords.Sentences(said), rowList);   // lang: id
     }
 
     // --- FUSION SEARCH (guided fusion). Panel bit 0x2000, drawn by FUN_14022CFB0.
@@ -834,38 +941,42 @@ internal unsafe class VelvetFusion : IDisposable
         int id = *(ushort*)(e + 0);
         int lvl = *(ushort*)(e + 2);
         if (id < 1 || id > 400 || lvl < 1 || lvl > 99) return;
+        Alive("spread");   // lang: id
         _spreadPanelId = -1;   // back on the list — reopening F re-reads the panel
         int key = (cursor << 16) | id;
         if (key == _spreadLast) return;
         _spreadLast = key;
 
-        string name; try { name = Persona.GetName(id); } catch { name = $"persona {id}"; }
-        string arc = PanelArcana(id);
-        var sb = new StringBuilder(name);
-        if (!string.IsNullOrEmpty(arc)) sb.Append(", ").Append(arc);
-        sb.Append($", level {lvl}.");
-
+        var parts = PersonaParts(id, lvl);
+        var mats = new List<int>();
         nint slot = obj + SP_PTR + (nint)cursor * SP_PTR_STRIDE;
         if (IsReadable(slot))
         {
             nint blk = *(nint*)slot;
             if (blk != 0 && IsReadable(blk + SP_MATS + SP_MAX_MATS * 2) && *(ushort*)blk == id)
-            {
-                var mats = new List<string>();
                 for (int i = 0; i < SP_MAX_MATS; i++)
                 {
                     int mid = *(ushort*)(blk + SP_MATS + i * 2);
                     if (mid < 1 || mid > 400) break;
-                    string mn; try { mn = Persona.GetName(mid); } catch { mn = $"persona {mid}"; }
-                    if (!string.IsNullOrEmpty(mn)) mats.Add(mn);
+                    mats.Add(mid);
                 }
-                if (mats.Count > 0) sb.Append(" From ").Append(string.Join(", ", mats)).Append('.');
-            }
         }
-        // Position LAST (user pref 2026-07-03: name/arcana/level, then materials, then "k of M").
-        sb.Append($" {cursor + 1} of {count}.");
-        Log($"[VelvetFusion] spread: {sb}");
-        Speech.Say(sb.ToString(), interrupt: true);
+        // Position LAST (user pref 2026-07-03: name/arcana/level, then materials, then "k of M"). Haru 12-29 ("it doesn't say if you have
+        // them or not … like p5r"): each material with whether you have it; the rows: the result, "From …" (J / L each material, numbered
+        // as the screen numbers them), the player.
+        var stock = Stock();
+        var said_ = mats.Select(m => Material(m, stock, 0)).ToList();
+        string of = ModWords.Of(cursor + 1, count);
+        var said = new List<string> { Commas(parts) };
+        if (said_.Count > 0) said.Add(From(said_));
+        said.Add(of);
+        var rows = new List<RowCursor.Row> { Row(parts.Append(of).ToArray()) };
+        if (said_.Count > 0)
+            rows.Add(FromRow(said_, said_.Select((m, i) => ModWords.Fill("velvet.numbered", "{n}. {name}", ("n", i + 1), ("name", m))).ToList()));
+        rows.Add(PlayerRow());
+        string line = AffinityWords.Sentence(AffinityWords.Sentences(said));
+        Log($"[VelvetFusion] spread: {line}");
+        Say("spread", line, rows);   // lang: id
     }
 
     private void ReadSearch(nint obj)
@@ -880,19 +991,19 @@ internal unsafe class VelvetFusion : IDisposable
         if (!IsReadable(e + 4)) return;
         int id = *(ushort*)(e + 2);
         if (id < 1 || id > 400) return;
+        Alive("search");   // lang: id
 
         int key = (abs << 16) | id;
         if (key == _searchLast) return;
         _searchLast = key;
 
         int lvl = *(byte*)(e + 4);
-        string name; try { name = Persona.GetName(id); } catch { name = $"persona {id}"; }
-        string arc = PanelArcana(id);
-        var sb = new StringBuilder(string.IsNullOrEmpty(arc)
-            ? $"{name}, level {lvl}" : $"{name}, {arc}, level {lvl}");
+        var parts = PersonaParts(id, lvl);
 
         // Materials (recipe): sub-entries at +0x30 stride; stop at the first invalid id.
         // The 0x278 entry holds the result + 12 sub-entries (a Dodecagon recipe).
+        // Haru 12-29 ("like p5r"): the result, then ONE row "From …" — each material with whether you have it — then the player's row.
+        var stock = Stock();
         var mats = new List<string>();
         for (int i = 0; i < 12; i++)
         {
@@ -900,13 +1011,14 @@ internal unsafe class VelvetFusion : IDisposable
             if (!IsReadable(sub + 4)) break;
             int mid = *(ushort*)(sub + 2);
             if (mid < 1 || mid > 400) break;
-            int mlvl = *(byte*)(sub + 4);
-            string mn; try { mn = Persona.GetName(mid); } catch { mn = $"persona {mid}"; }
-            if (string.IsNullOrEmpty(mn)) break;
-            mats.Add($"{mn} level {mlvl}");
+            mats.Add(Material(mid, stock, *(byte*)(sub + 4)));
         }
-        if (mats.Count > 0) sb.Append(". From ").Append(string.Join(", ", mats));
-        Speech.Say(sb.ToString(), interrupt: true);
+        var rows = new List<RowCursor.Row> { Row(parts.Append(ModWords.Of(abs + 1, count)).ToArray()) };
+        if (mats.Count > 0) rows.Add(FromRow(mats, mats));
+        rows.Add(PlayerRow());
+        var said = new List<string> { Commas(parts) };
+        if (mats.Count > 0) said.Add(From(mats));
+        Say("search", ModWords.WithPlace(AffinityWords.Sentences(said), abs + 1, count), rows);   // lang: id — its place at the end (12-30)
     }
 
     // --- SEARCH result persona PANEL (open a result's profile from the Search list:
@@ -917,59 +1029,175 @@ internal unsafe class VelvetFusion : IDisposable
     // Resistances / arcana / next-learn are all by id.
     private int _searchPanelId = -1;
 
-    // ── FUSION FORECAST (2026-07-03). The screen's VALUES are baked sprites (unreadable
-    // as text/data — RE'd: FUN_140233570 draws only fixed label sprites; the per-day
-    // content is pre-rendered textures at obj+0x34120..48 with no enum left behind).
-    // But the forecast is DATE-DETERMINISTIC, so we read the community-validated
-    // fusion_forecast.json by the in-game date instead — the weather_schedule.json
-    // precedent exactly. Golden table (GameFAQs FAQ 81937) incl. Jan/Feb epilogue days;
-    // a date absent from the sheet = no forecast. Day tab (Today=0 / Tomorrow=1)
-    // @obj+0x1748; FieldTracker.GameDate(tab) gives the calendar date.
+    // ── FUSION FORECAST (2026-12-29: the game's own data — Components/FusionForecastLive; the GameFAQs sheet is retired). Day tab
+    // (Today = 0 / Tomorrow = 1) @obj+0x1748, switched by Q / E (the camera-turn actions); FieldTracker.GameDate(tab) = its date. The
+    // labels are the screen's pictures (ScreenWords velvet.*), the words the game's tables'. Its rows on I J K L: the day, the trigger,
+    // the effects (each a part); its keys as it opens.
     private int _fcstLastTab = -1;
-    private static System.Collections.Generic.Dictionary<string, (string Trigger, string Effect)>? _fcst;
-    private static readonly string[] _monthNames =
-        { "", "January", "February", "March", "April", "May", "June", "July",
-          "August", "September", "October", "November", "December" };
-
-    private static void LoadForecast()
-    {
-        _fcst = new();
-        try
-        {
-            string p = DataPath("fusion_forecast.json");
-            if (!System.IO.File.Exists(p)) { Log("[VelvetFusion] fusion_forecast.json not found"); return; }
-            using var doc = System.Text.Json.JsonDocument.Parse(System.IO.File.ReadAllText(p));
-            if (doc.RootElement.TryGetProperty("schedule", out var s))
-                foreach (var kv in s.EnumerateObject())
-                    _fcst[kv.Name] = (kv.Value.GetProperty("trigger").GetString() ?? "None",
-                                      kv.Value.GetProperty("effect").GetString() ?? "");
-            Log($"[VelvetFusion] fusion forecast loaded ({_fcst.Count} days)");
-        }
-        catch (Exception e) { Log($"[VelvetFusion] fusion forecast load failed: {e.Message}"); }
-    }
+    private long _fcstWaitSince;
 
     private void ReadForecast(nint obj)
     {
+        Alive("forecast");   // lang: id
         if (!IsReadable(obj + 0x1748)) return;
         int tab = *(int*)(obj + 0x1748);
         if (tab != 0 && tab != 1) return;
         if (tab == _fcstLastTab) return;
-        _fcstLastTab = tab;
-        if (_fcst == null) LoadForecast();
+        // Haru 12-29: Margaret's line ("This is today's Fusion Forecast …") was cut by the forecast — it is said once her box is
+        // pressed away and only the screen is left (the tab stays unlatched while a message box draws)
+        if (Dialogue.OnScreen) { _fcstWaitSince = 0; return; }
 
         var (m, d) = FieldTracker.GameDate(tab);
-        string dayWord = tab == 0 ? "Today" : "Tomorrow";
+        string dayWord = tab == 0 ? ScreenWords.Get("velvet.today", "Today") : ScreenWords.Get("velvet.tomorrow", "Tomorrow");
+        string date = FieldTracker.DateSaid(tab);
+        FusionForecastLive.Said? said = m == 0 ? null : FusionForecastLive.For(m, d);
+        if (m != 0 && said == null)   // the game's tables are being read: said when ready (the tab is not latched yet); the day alone after 1.5 s
+        {
+            long now = Environment.TickCount64;
+            if (_fcstWaitSince == 0) _fcstWaitSince = now;
+            if (now - _fcstWaitSince < 1500) return;
+        }
+        _fcstWaitSince = 0;
+        _fcstLastTab = tab;
+
+        string dayRow = date.Length == 0 ? dayWord : ModWords.Fill("velvet.fc.day", "{day}, {date}", ("day", dayWord), ("date", date));
+        var rows = new List<RowCursor.Row> { new(dayRow, date.Length == 0 ? new[] { dayWord } : new[] { dayWord, date }) };
         string line;
-        if (m == 0)
-            line = $"{dayWord}: date not known yet.";
-        else if (_fcst != null && _fcst.TryGetValue($"{m}-{d}", out var f))
-            line = f.Trigger == "None"
-                ? $"{dayWord}, {_monthNames[m]} {d}: {f.Effect}."
-                : $"{dayWord}, {_monthNames[m]} {d}: {f.Trigger}: {f.Effect}.";
-        else
-            line = $"{dayWord}, {_monthNames[m]} {d}: no fusion forecast.";
+        if (said is { } f)
+        {
+            string trigger = Label(ScreenWords.Get("velvet.trigger", "Trigger"), f.Trigger);
+            string effects = Label(ScreenWords.Get("velvet.effect", "Effect"), Commas(f.Effects));
+            rows.Add(new(trigger, new[] { f.Trigger }));
+            rows.Add(new(effects, f.Effects.ToArray()));
+            line = AffinityWords.Sentence(AffinityWords.Sentences(new[] { dayRow, trigger, effects }));
+        }
+        else line = AffinityWords.Sentence(dayRow);
         Log($"[VelvetFusion] forecast: {line}");
+        Say("forecast", line, rows, $"forecast|{tab}");   // lang: id
+    }
+
+    // ── THE SCREEN UP NOW (2026-12-29: the screen keys and the shared I J K L rows, P5R's FusionScreens model). Each reader names its
+    // screen every frame it is drawn (Alive) and speaks through Say: a NEW screen withdraws the last one's rows and says its keys after its
+    // line; its rows are offered on I J K L. Only a reader that speaks changes the screen (a reader still valid behind another facility —
+    // the fusion menu behind Talk — never takes it back). A screen not drawn for 400 ms is gone: rows withdrawn, CurrentScreen null, and every
+    // reader forgets what it said (_forget), so the screen under it speaks again (a list after its panel, the menu after Talk).
+    private static readonly object RowsOwner = new();
+    private static long _screenTick;
+    private static volatile bool _forget;
+    private string _route = "", _cpdRoute = "";
+
+    /// <summary>The screen <paramref name="name"/> is drawn this frame (keeps it current; names nothing new).</summary>
+    private static void Alive(string name)
+    {
+        if (CurrentScreen == name) Interlocked.Exchange(ref _screenTick, Environment.TickCount64);
+    }
+
+    /// <summary>A screen's line, its rows (null = none) offered under <paramref name="panel"/> (a new panel key starts at row 1; the same key
+    /// keeps the row the player is on); a new screen's keys after the line.</summary>
+    private static void Say(string name, string line, List<RowCursor.Row>? rows = null, string? panel = null)
+    {
+        _heldBackLine = null;   // any line said drops a held-back "Back"
+        Interlocked.Exchange(ref _screenTick, Environment.TickCount64);
+        bool opened = CurrentScreen != name;
+        // the parts of ONE screen with their own keys (the rescue editor's cells, icon row and Confirm — the review 12-29, #4): moving
+        // between them keeps the rows where they are, and each part says its keys only the first time it is reached
+        bool sameScreen = opened && Family(name) is { } family && Family(CurrentScreen) == family;
+        if (opened && !sameScreen) { MenuPanel.Clear(RowsOwner); _keysSaid.Clear(); }
+        if (opened) CurrentScreen = name;
+        bool offered = rows is { Count: > 0 };
+        if (offered) MenuPanel.Set(RowsOwner, panel ?? name, rows!);
+        else MenuPanel.Clear(RowsOwner);
+        if (opened && _keysSaid.Add(name)) line = KeyHelp.WithKeys(line, "velvet." + name, offered);   // lang: id
         Speech.Say(line, interrupt: true);
+    }
+
+    private static readonly HashSet<string> _keysSaid = new();
+
+    /// <summary>The screen several screen names are parts of (the rescue editor), null for a screen of its own.</summary>
+    private static string? Family(string? name)
+        => name is "rescue.edit" or "rescue.icon" or "rescue.confirm" ? "rescue.editor" : null;   // lang: id
+
+    private static void ScreenGone()
+    {
+        if (CurrentScreen == null) return;
+        MenuPanel.Clear(RowsOwner);
+        CurrentScreen = null;
+        _forget = true;
+    }
+
+    /// <summary>The fusion facility's screen changed (its flag word routes elsewhere): every reader forgets what it said, so the screen shown
+    /// now speaks — a list when its panel closes, the menu after the forecast.</summary>
+    private void Route(string route)
+    {
+        if (route == _route) return;
+        ForgetAll();
+        _route = route;
+    }
+
+    /// <summary>The compendium facility's screen changed (as <see cref="Route"/>).</summary>
+    private void CpdRoute(string route)
+    {
+        if (route == _cpdRoute) return;
+        ForgetAll();
+        _cpdRoute = route;
+    }
+
+    // ── A MENU'S CANCEL (Haru's leftover 12-29): Cancel moves a menu's cursor onto its LAST option (Back / Cancel) and the menu closes
+    // ~300 ms later (sampled live) — "Back" was said before the menu underneath. The press = the game's held word 0x15E3FD674 bit 0x4000
+    // (Cancel; 0x2000 Confirm), noted on every hook frame: a landing on the last option within 400 ms of it is held back, dropped by the
+    // next line said, and said after 700 ms if the menu is still on it.
+    private static readonly nint HeldWord = unchecked((nint)0x15E3FD674L);
+    private static long _cancelTick, _heldBackSince;
+    private static string? _heldBackLine, _heldBackScreen;
+
+    private static void NoteCancel()
+    {
+        uint held = 0;
+        if (TryReadRaw(HeldWord, &held, 4) && (held & 0x4000) != 0) _cancelTick = Environment.TickCount64;
+    }
+
+    /// <summary>True when the landing on the last option came with a Cancel press: the line waits (<see cref="FlushHeldBack"/>).</summary>
+    private static bool HoldBack(string screen, string line)
+    {
+        if (Environment.TickCount64 - _cancelTick >= 400) return false;
+        (_heldBackLine, _heldBackScreen, _heldBackSince) = (line, screen, Environment.TickCount64);
+        return true;
+    }
+
+    /// <summary>A menu still on the held-back option 700 ms on says it (its cursor did not move this frame).</summary>
+    private static void FlushHeldBack(string screen)
+    {
+        if (_heldBackLine is not { } line || _heldBackScreen != screen || Environment.TickCount64 - _heldBackSince < 700) return;
+        _heldBackLine = null;
+        Say(screen, line);
+    }
+
+    private void ForgetIfAsked()
+    {
+        NoteCancel();
+        if (!_forget) return;
+        _forget = false;
+        ForgetAll();
+    }
+
+    private void ForgetAll()
+    {
+        _route = ""; _cpdRoute = "";
+        _lastPanelBit = 0; _lastCursor = -1; _plLastSel = -1; _searchLast = -1; _spreadLast = -1; _spreadPanelId = -1;
+        _panelResultId = -1; _searchPanelId = -1; _ownedPid = -1; _fcstLastTab = -1; _fcstWaitSince = 0; _inhLast = -1;
+        _compLast = -1; _compProfId = -1; _regLast = -1; _regPanelId = -1; _compL2Last = -1; _rootLast = -1;
+        _facALast = -1; _facBLast = -1; _facASubRow = -1; _askMenuLast = -1;
+        _rescueRoute = ""; _rescueKey = -1; _rescueCells = ulong.MaxValue; _rescuePickKey = -1;
+    }
+
+    private static void ScreenWatch()
+    {
+        while (true)
+        {
+            Thread.Sleep(200);
+            try { if (CurrentScreen != null && Environment.TickCount64 - Interlocked.Read(ref _screenTick) > 400) ScreenGone(); }
+            catch (Exception ex) { Log($"[VelvetFusion] screen watch: {ex.GetType().Name}: {ex.Message}"); }
+        }
     }
 
     /// <summary>Spread result's F "Persona Status" panel — same navigable sections as
@@ -978,7 +1206,7 @@ internal unsafe class VelvetFusion : IDisposable
     /// sees them).</summary>
     private int _spreadPanelId = -1;
 
-    private void ReadSpreadPersonaPanel(nint obj)
+    private void ReadSpreadPersonaPanel(nint obj, string screen)
     {
         if (!IsReadable(obj + SP_COUNT)) return;
         int count = *(ushort*)(obj + SP_COUNT);
@@ -989,14 +1217,12 @@ internal unsafe class VelvetFusion : IDisposable
         int id = *(ushort*)(e + 0);
         int lvl = *(ushort*)(e + 2);
         if (id < 1 || id > 400 || lvl < 1 || lvl > 99) return;
-        if (id != _spreadPanelId)
-        {
-            _spreadPanelId = id;
-            _panelSecs = BuildSearchSections(obj, id, lvl);
-            _panelSec = 0; _panelItem = 0;
-            AnnounceSection();
-        }
-        PanelInput();
+        Alive(screen);
+        Describe.BattleLooks.FocusPersona(id);
+        if (id == _spreadPanelId) return;
+        _spreadPanelId = id;
+        var rows = SearchRows(obj, id, lvl);
+        Say(screen, rows[0].Text, rows, $"{screen}|{id}");
     }
 
     private void ReadSearchPersonaPanel(nint obj)
@@ -1012,78 +1238,65 @@ internal unsafe class VelvetFusion : IDisposable
         int id = *(ushort*)(e + 2);
         if (id < 1 || id > 400) return;
         int lvl = *(byte*)(e + 4);
-
-        if (id != _searchPanelId)
+        Alive("searchpanel");   // lang: id
+        // the tabs (Q / E): the recipe's materials (sub-entries, stock Personas), then the result (live 12-29: 3 = the result of 3)
+        ushort tab = 0;
+        TryReadRaw(obj + RP_TAB, &tab, 2);
+        nint sub = e + (nint)(tab + 1) * SR_SUB;
+        if (tab < 12 && IsReadable(sub + 4) && *(ushort*)(sub + 2) is >= 1 and <= 400)
         {
-            _searchPanelId = id;
-            _panelSecs = BuildSearchSections(obj, id, lvl);
-            _panelSec = 0; _panelItem = 0;
-            AnnounceSection();
+            int mid = *(ushort*)(sub + 2), mlvl = *(byte*)(sub + 4);
+            Describe.BattleLooks.FocusPersona(mid);
+            int mkey = ((tab + 1) << 16) | mid;
+            if (mkey == _searchPanelId) return;
+            _searchPanelId = mkey;
+            nint se = StockEntryById(mid);
+            var mrows = MaterialRows(se != 0 ? OwnedRows(se, mid, *(byte*)(se + 4)) : SearchRows(obj, mid, mlvl, inherit: false), tab + 1);
+            Say("searchpanel", mrows[0].Text, mrows, $"searchpanel|m{tab}|{mid}");   // lang: id
+            return;
         }
-        PanelInput();
+        Describe.BattleLooks.FocusPersona(id);
+        if (id == _searchPanelId) return;
+        _searchPanelId = id;
+        var rows = SearchRows(obj, id, lvl);
+        Say("searchpanel", rows[0].Text, rows, $"searchpanel|{id}");   // lang: id
     }
 
-    private List<(string, string, List<string>)> BuildSearchSections(nint obj, int id, int lvl)
+    /// <summary>A potential result's rows (Search, the spreads): species base stats (table 0x140EC0958, stride 0xE, +0x04), the skills its
+    /// learnset has by this level (the +0x12D8 panel array is stale here), the inheritance a live fusion allows.</summary>
+    private static List<RowCursor.Row> SearchRows(nint obj, int id, int lvl, bool inherit = true)
     {
-        var secs = new List<(string, string, List<string>)>();
-        string name; try { name = Persona.GetName(id); } catch { name = $"persona {id}"; }
-        string arcana = PanelArcana(id);
-        var overItems = new List<string> { name };
-        if (!string.IsNullOrEmpty(arcana)) overItems.Add(arcana);
-        overItems.Add($"level {lvl}");
-        secs.Add((null, string.Join(", ", overItems), overItems));
-
-        var res = new List<string>();
-        foreach (var (eid, enm) in Battle.Battle.ProfileElements)
-            try { res.Add(Battle.Battle.PersonaElementAffinityText(id, eid, enm)); } catch { }
-        if (res.Count > 0) secs.Add(("Resistances", string.Join(", ", res), res));
-
-        // Stats: species base (St, Ma, En, Ag, Lu) — table 0x140EC0958, stride 0xE, +0x04.
-        nint sp = unchecked((nint)0x140EC0958L);
-        if (IsReadable(sp))
-        {
-            nint t = *(nint*)sp;
-            if (IsReadable(t + id * 0xE + 8))
-            {
-                byte* b = (byte*)(t + id * 0xE + 4);
-                var stats = new List<string>
-                { $"Strength {b[0]}", $"Magic {b[1]}", $"Endurance {b[2]}", $"Agility {b[3]}", $"Luck {b[4]}" };
-                secs.Add(("Stats", string.Join(", ", stats), stats));
-            }
-        }
-
-        // Default skills: the species' learnset skills known by this level (the
-        // +0x12D8 panel array is stale in the Search context, so derive by id).
-        var skNames = new List<string>();
-        var skDetail = new List<string>();
+        int[]? stats = SpeciesStats(id);
         List<int> learned; try { learned = Battle.Battle.PersonaLearnedSkills(id, lvl); } catch { learned = new List<int>(); }
-        foreach (int sid in learned)
+        return PanelRows(id, lvl, null, stats, learned.Where(s => s >= 1 && s <= 900).ToList(), inherit ? InheritCap(obj) : 0, -1);
+    }
+
+    /// <summary>A Persona species' base stats (St, Ma, En, Ag, Lu: table *(0x140EC0958) + id × 0xE + 4); null when unreadable.</summary>
+    private static int[]? SpeciesStats(int id)
+    {
+        nint sp = unchecked((nint)0x140EC0958L);
+        if (!IsReadable(sp)) return null;
+        nint t = *(nint*)sp;
+        return IsReadable(t + id * 0xE + 8) ? Bytes5(t + id * 0xE + 4) : null;
+    }
+
+    /// <summary>A material's tab: "Material 2" before its first row's words.</summary>
+    private static List<RowCursor.Row> MaterialRows(List<RowCursor.Row> rows, int n)
+    {
+        rows[0] = Row(new[] { ModWords.Fill("velvet.material_n", "Material {n}", ("n", n)) }.Concat(rows[0].Items).ToArray());
+        return rows;
+    }
+
+    /// <summary>The stock PersonaInfo entry holding Persona <paramref name="id"/>, 0 when none.</summary>
+    private static nint StockEntryById(int id)
+    {
+        for (int row = 0; row < 12; row++)
         {
-            if (sid < 1 || sid > 900) continue;
-            string n2; try { n2 = Skill.GetName(sid); } catch { n2 = null; }
-            if (string.IsNullOrEmpty(n2)) continue;
-            skNames.Add(n2);
-            skDetail.Add(SkillLine(sid));
+            nint e = StockEntryForRow(row, out int pid, out _);
+            if (e == 0) return 0;
+            if (pid == id) return e;
         }
-        if (skNames.Count > 0) secs.Add(("Skills", string.Join(", ", skNames), skDetail));
-
-        // Inheritance capacity — live fusion result only (field is 0 otherwise).
-        int cap = InheritCap(obj);
-        if (cap > 0) { string t = InheritCapText(cap); secs.Add(("Inheritance", t, new List<string> { t })); }
-
-        // Next-learned skill (by id + level).
-        try
-        {
-            if (Battle.Battle.PersonaNextLearn(id, lvl, out int lvlLearn, out int sid) && sid > 0)
-            {
-                string nm; try { nm = Skill.GetName(sid); } catch { nm = $"skill {sid}"; }
-                var nextItems = new List<string> { $"next skill at level {lvlLearn}, {SkillLine(sid)}" };
-                secs.Add((null, $"next skill at level {lvlLearn}, {nm}", nextItems));
-            }
-        }
-        catch { }
-
-        return secs;
+        return 0;
     }
 
     /// <summary>Base SP/HP cost of a skill, read straight from the skill-data entry
@@ -1099,7 +1312,7 @@ internal unsafe class VelvetFusion : IDisposable
         int type = a[6];
         int c8 = *(ushort*)(a + 8), cA = *(ushort*)(a + 0x0A);
         bool pct = (a[0] & 0x10) != 0;
-        if (type == 2) return pct ? $"{c8} percent SP" : $"{c8 + cA} SP";          // SP
+        if (type == 2) return pct ? ModWords.Fill("velvet.percent_sp", "{n} percent SP", ("n", c8)) : $"{c8 + cA} SP";          // SP
         if (type == 1)                                                              // HP (shown as flat HP in-game)
         {
             int hp = c8 + cA;
@@ -1115,6 +1328,9 @@ internal unsafe class VelvetFusion : IDisposable
     private const uint PLIST_BIT    = 0x002;
     private const int  PLIST_COUNT  = 0x740;  // ushort entry count (= non-empty stock)
     private const int  PLIST_SEL    = 0x744;  // ushort highlighted row (0..count-1)
+    private const int  PLIST_STAGE  = 0x742;  // ushort the list's stage: 0 the 1st Persona, 1 the 2nd (live 12-29)
+    private const int  PLIST_FIRST  = 0x728;  // ushort the 1st Persona's stock row once chosen (live 12-29: 0 / 2 / 1 as chosen)
+    private const int  RP_TAB       = 0x1466; // ushort a result panel's tab: the materials 0.., then the result (Q / E; live 12-29)
     // The list is shown in STOCK ORDER, so row N = the Nth non-empty stock slot.
     // MC persona stock: *(0x141165900)+0xA34 + slot*0x30; PersonaInfo {id@+0x02,
     // level@+0x04}, valid when +0x00 != 0. (Confirmed live: slots 0..4 = Nata
@@ -1132,15 +1348,13 @@ internal unsafe class VelvetFusion : IDisposable
         // Fusion INHERIT CAPACITY (+0x145A, u16) — how many skills you can give the
         // result persona. FIXED per fusion (NOT +0x1464/+0x1466, which are live
         // remaining-slot counters; live-verified 2026-07-09: +0x145A read 4 and the
-        // game capped selection at 4). It is NOT announced standalone (that stomped
-        // the persona panel) — it's folded into the result persona panel (BuildSections
-        // "Inheritance" section) and the skill-select screen (ReadInheritance). See
-        // InheritCap().
+        // game capped selection at 4). It is folded into the result persona panel
+        // (the "Inheritance" row) and the skill-select screen (ReadInheritance).
 
         // Skill-INHERITANCE screen (bit 0x4000) is drawn by FUN_140234B20 and read
         // by its own hook (OnInhDraw) — skip here so the profile reader below doesn't
         // talk over it (the inheritance flag also carries the profile bit 0x40).
-        if ((flag & INH_BIT) != 0) return;
+        if ((flag & INH_BIT) != 0) { Route("inherit"); return; }   // lang: id
         _inhLast = -1;   // left the inheritance screen -> re-announce on re-entry
 
         // SPREAD-fusion RESULT panel (Cross/Pentagon/Hexagon — press to MAKE the persona):
@@ -1149,15 +1363,15 @@ internal unsafe class VelvetFusion : IDisposable
         // NORMAL-fusion ReadPersonaPanel with stale data (silent — user 2026-07-09,
         // live flag 0x80040074). Route it to the spread reader first; the spread cursor
         // points at the result persona being confirmed.
-        if ((flag & 0xFFFF) == 0x0074) { ReadSpreadPersonaPanel(obj); return; }
+        if ((flag & 0xFFFF) == 0x0074) { Route("spreadresult"); ReadSpreadPersonaPanel(obj, "spreadresult"); return; }   // lang: id
 
         // Persona PROFILE (F / Skill Info) opens over the list — flag bit 0x40.
         // In the Search context (0x2000 also set) the shown persona is the highlighted
         // SEARCH result, not the fusion-result entry — read it from the Search entry.
         if ((flag & 0x40) != 0)
         {
-            if ((flag & SEARCH_BIT) != 0) ReadSearchPersonaPanel(obj);
-            else ReadPersonaPanel(obj);
+            if ((flag & SEARCH_BIT) != 0) { Route("searchpanel"); ReadSearchPersonaPanel(obj); }   // lang: id
+            else { Route("resultpanel"); ReadPersonaPanel(obj); }   // lang: id
             return;
         }
         _panelResultId = -1;   // profile closed -> re-opening (even same persona) re-reads
@@ -1168,28 +1382,29 @@ internal unsafe class VelvetFusion : IDisposable
         // list, so +0x744 is a valid row). Result/transition screens also set 0x20 but
         // WITHOUT 0x02, where +0x744 is stale — gating on 0x02 stops the wrong-persona
         // read on the result screen. Checked before the list so it isn't talked over.
-        if ((flag & OWNED_BIT) != 0 && (flag & PLIST_BIT) != 0) { ReadOwnedPersonaPanel(obj); return; }
+        if ((flag & OWNED_BIT) != 0 && (flag & PLIST_BIT) != 0) { Route("owned"); ReadOwnedPersonaPanel(obj); return; }   // lang: id
         _ownedPid = -1;        // detail closed -> re-opening re-reads
 
         // FUSION SEARCH (guided fusion) — bit 0x2000, drawn by FUN_14022CFB0.
-        if ((flag & SEARCH_BIT) != 0) { ReadSearch(obj); return; }
+        if ((flag & SEARCH_BIT) != 0) { Route("search"); ReadSearch(obj); return; }   // lang: id
         // SPREAD summon lists (Cross/Pentagon/Hexagon, 2026-07-03) — EXACT low-word
         // match on the two observed screen states (0x80040010 / 0x80040014) only.
         // ⚠ A loose "bit 0x10 set" test STOLE other fusion states that carry 0x10
         // alongside their own bits (persona-pick, transitions) and broke
         // Normal/Triangle reading entirely (regression, user 2026-07-03) — keep this
         // exact until the flag semantics are decoded.
-        if ((flag & 0xFFFF) is 0x0010 or 0x0014) { ReadSpread(obj); return; }
+        if ((flag & 0xFFFF) is 0x0010 or 0x0014) { Route("spread"); ReadSpread(obj); return; }   // lang: id
         // Spread result's F "Persona Status" panel (log-observed low words 0x34/0x134;
         // no 0x40 bit here, unlike every other velvet profile — exact match again).
-        if ((flag & 0xFFFF) is 0x0034 or 0x0134) { ReadSpreadPersonaPanel(obj); return; }
+        if ((flag & 0xFFFF) is 0x0034 or 0x0134) { Route("spreadpanel"); ReadSpreadPersonaPanel(obj, "spreadpanel"); return; }   // lang: id
         // FUSION FORECAST screen (low word 0x8200; the 0x8600/0x8400 transitions carry
         // the L2 bit 0x400 and stay with the menu panel).
-        if ((flag & 0xFFFF) == 0x8200) { ReadForecast(obj); return; }
+        if ((flag & 0xFFFF) == 0x8200) { Route("forecast"); ReadForecast(obj); return; }   // lang: id
         _searchLast = -1;
         _spreadLast = -1;
         _spreadPanelId = -1;
         _fcstLastTab = -1;
+        _fcstWaitSince = 0;
 
         // Persona list takes priority when active (it's the deepest/focused panel).
         if ((flag & PLIST_BIT) != 0 && ReadPersonaList(obj)) return;
@@ -1202,18 +1417,23 @@ internal unsafe class VelvetFusion : IDisposable
             short count  = *(short*)(obj + p.Count);
             short cursor = *(short*)(obj + p.Cursor);
             if (count < 1 || count > 64 || cursor < 0 || cursor >= count) return;
+            Route(p.Screen);
+            Alive(p.Screen);
 
             if (p.Bit != _lastPanelBit) { _lastPanelBit = p.Bit; _lastCursor = -1; }
-            if (cursor == _lastCursor) return;
+            if (cursor == _lastCursor) { FlushHeldBack(p.Screen); return; }
             _lastCursor = cursor;
+            bool back;
 
+            string option = ModWords.Fill("velvet.option", "Option {n}", ("n", cursor + 1));
             string spoken;
             if (p.Ids != null && IsReadable(obj + p.IdOff + cursor * p.Stride))
             {
                 // ID-based: robust to options being added/removed/reordered.
                 int id = *(short*)(obj + p.IdOff + (nint)cursor * p.Stride);
                 int idx = System.Array.IndexOf(p.Ids, id);
-                spoken = idx >= 0 ? p.Names[idx] : $"Option {cursor + 1} of {count}";
+                spoken = idx >= 0 ? p.Names[idx]() : option;
+                back = idx == p.Ids.Length - 1;
                 if (idx < 0 && _idLogs < 24)
                 {
                     _idLogs++;
@@ -1223,9 +1443,8 @@ internal unsafe class VelvetFusion : IDisposable
             else
             {
                 // Position-based, guarded on the full menu being present.
-                spoken = (count == p.Names.Length && cursor < p.Names.Length)
-                    ? p.Names[cursor]
-                    : $"Option {cursor + 1} of {count}";
+                spoken = (count == p.Names.Length && cursor < p.Names.Length) ? p.Names[cursor]() : option;
+                back = cursor == count - 1;
                 // Log the option id so this panel can be made id-based.
                 if (_idLogs < 24 && IsReadable(obj + p.IdOff + cursor * p.Stride))
                 {
@@ -1234,7 +1453,9 @@ internal unsafe class VelvetFusion : IDisposable
                         $"id@+0x{p.IdOff:X}+{cursor}*0x{p.Stride:X} = {*(short*)(obj + p.IdOff + (nint)cursor * p.Stride)}");
                 }
             }
-            Speech.Say(spoken, interrupt: true);
+            spoken = ModWords.WithPlace(spoken, cursor + 1, count);   // every menu's place at the end (Haru 12-30)
+            if (back && HoldBack(p.Screen, spoken)) return;
+            Say(p.Screen, spoken);
             return;
         }
 
@@ -1262,22 +1483,42 @@ internal unsafe class VelvetFusion : IDisposable
         int count = *(ushort*)(obj + PLIST_COUNT);
         int sel   = *(ushort*)(obj + PLIST_SEL);
         if (count < 1 || count > 1024 || sel < 0 || sel >= count) return false;
+        Route("pick");   // lang: id
+        Alive("pick");   // lang: id
 
         if (PLIST_BIT != _lastPanelBit) { _lastPanelBit = PLIST_BIT; _plLastSel = -1; }
-        // De-dupe on BOTH the cursor row AND the result id, so changing the fusion
-        // (result changes without the cursor moving) still re-announces.
-        int resId = IsReadable(obj + RESULT_BASE + sel * RESULT_STRIDE) ? *(ushort*)(obj + RESULT_BASE + sel * RESULT_STRIDE) : 0;
-        int key = (sel & 0xFFFF) | (resId << 16);
+        // De-dupe on the cursor row, the result id AND which list this is (the 2nd shows results — entering it on the same row as the 1st
+        // was silent, 2026-12-29), so changing the fusion (result changes without the cursor moving) still re-announces.
+        // the list's STAGE u16 obj+0x742 (0 the 1st Persona, 1 the 2nd — live 12-29): the result table keeps the last 2nd list's results
+        // when the player backs out to the 1st, so a result is real only from stage 1 ("Makes Ishtar" was said on the 1st list)
+        ushort stage = 0;
+        TryReadRaw(obj + PLIST_STAGE, &stage, 2);
+        var result = stage >= 1 ? ResultForRow(obj, sel) : null;
+        int key = (sel & 0xFFF) | (((result?.Id ?? 0) & 0x3FFF) << 12) | ((stage & 3) << 28);
         if (key == _plLastSel) return true;
         _plLastSel = key;
-        Log($"[VelvetFusion] plist sel={sel} resId={resId}");
+        Log($"[VelvetFusion] plist sel={sel} resId={result?.Id ?? 0}");
 
-        string candidate = StockPersonaForRow(sel);
-        string result = ResultForRow(obj, sel);
-        string spoken =
-            result != null && candidate != null ? $"{candidate}. Makes {result}"
-            : candidate ?? $"Persona {sel + 1} of {count}";
-        Speech.Say(spoken, interrupt: true);
+        string of = ModWords.Of(sel + 1, count);
+        var rows = new List<RowCursor.Row>();
+        string? spoken = null;
+        if (StockPersonaForRow(sel) is { } c)
+        {
+            var parts = PersonaParts(c.Id, c.Level);
+            spoken = Commas(parts);
+            rows.Add(Row(parts.Append(of).ToArray()));
+        }
+        bool placed = false;
+        if (spoken == null) { spoken = of; placed = true; rows.Add(Row(of)); }
+        if (result is { } r)
+        {
+            var rp = PersonaParts(r.Id, r.Level);
+            spoken = AffinityWords.Sentences(new[] { spoken, ModWords.Fill("velvet.makes", "Makes {result}", ("result", Commas(rp))) });
+            rp[0] = ModWords.Fill("velvet.makes", "Makes {result}", ("result", rp[0]));
+            rows.Add(Row(rp));
+        }
+        rows.Add(PlayerRow());
+        Say("pick", placed ? spoken : ModWords.WithPlace(spoken, sel + 1, count), rows);   // lang: id — its place at the end (12-30)
         return true;
     }
 
@@ -1286,54 +1527,28 @@ internal unsafe class VelvetFusion : IDisposable
     // Confirmed live vs screenshot (row1 Ukobach -> Andra Moon L20, etc.).
     private const int RESULT_BASE = 0x356, RESULT_STRIDE = 0x50;
 
-    /// <summary>The fusion result for the row-th candidate ("{name}, {arcana}, level
-    /// N"), or null on the 1st-persona screen / the chosen persona's own row.</summary>
-    private string ResultForRow(nint obj, int row)
+    /// <summary>The fusion result for the row-th candidate (its id and level), or null on the 1st-persona screen / the chosen persona's own
+    /// row.</summary>
+    private static (int Id, int Level)? ResultForRow(nint obj, int row)
     {
         nint e = obj + RESULT_BASE + row * RESULT_STRIDE;
         if (!IsReadable(e)) return null;
         int id = *(ushort*)e;
         if (id < 1 || id > 320) return null;
-        string name; try { name = Persona.GetName(id); } catch { return null; }
-        if (string.IsNullOrEmpty(name)) return null;
-        int lvl = *(ushort*)(e + 2);
-        string arcana = PanelArcana(id);
-        return string.IsNullOrEmpty(arcana) ? $"{name}, level {lvl}" : $"{name}, {arcana}, level {lvl}";
+        return (id, *(ushort*)(e + 2));
     }
 
-    /// <summary>Name + arcana + level of the row-th non-empty MC stock persona.</summary>
-    private string StockPersonaForRow(int row)
+    /// <summary>Id and level of the row-th non-empty MC stock persona.</summary>
+    private static (int Id, int Level)? StockPersonaForRow(int row)
     {
-        if (!IsReadable(STOCK_BASE_PTR)) return null;
-        nint baseObj = *(nint*)STOCK_BASE_PTR;
-        if (baseObj == 0) return null;
-        int n = 0;
-        for (int slot = 0; slot < 12; slot++)
-        {
-            nint e = baseObj + STOCK_ARRAY + slot * STOCK_STRIDE;
-            if (!IsReadable(e) || *(byte*)e == 0) continue;
-            if (n++ != row) continue;
-            int id = *(short*)(e + 2), lvl = *(byte*)(e + 4);
-            if (id < 1 || id > 320) return null;
-            string name; try { name = Persona.GetName(id); } catch { return null; }
-            if (string.IsNullOrEmpty(name)) return null;
-            string arcana = PanelArcana(id);
-            return string.IsNullOrEmpty(arcana) ? $"{name}, level {lvl}" : $"{name}, {arcana}, level {lvl}";
-        }
-        return null;
+        nint e = StockEntryForRow(row, out int id, out int lvl);
+        return e == 0 || id < 1 || id > 320 ? null : (id, lvl);
     }
 
-    // ---- Persona PROFILE panel (F), navigable like the battle panel. The shown
-    // result follows the highlighted 2nd persona (cursor +0x744) -> RESULT ENTRY
-    // +0x356 + cursor*0x50 {id @+0, level @+2}. I/K step the data lines (overview,
-    // the 7 resistances, the next-learned skill); each is reliable by persona id.
-    [DllImport("user32.dll")] private static extern short GetAsyncKeyState(int vKey);
-    private const int VK_I = 0x49, VK_J = 0x4A, VK_K = 0x4B, VK_L = 0x4C;
-    private bool _wasI, _wasJ, _wasK, _wasL;
-    private int  _panelResultId = -1, _panelSec, _panelItem;
-    // Sections like the battle panel: I/K reads the section SUMMARY (short — e.g.
-    // skill names only); J/L steps to an item for the full detail (name + desc).
-    private List<(string header, string summary, List<string> items)> _panelSecs = new();
+    // ---- Persona PROFILE panel (the fusion result). The shown result follows the highlighted 2nd persona (cursor +0x744) -> RESULT ENTRY
+    // +0x356 + cursor*0x50 {id @+0, level @+2}. Its rows (I J K L, MenuPanel since 2026-12-29): the overview, the affinities, the stats,
+    // the skills, the inheritance, the next level; each reliable by persona id.
+    private int  _panelResultId = -1;
 
     private void ReadPersonaPanel(nint obj)
     {
@@ -1345,39 +1560,46 @@ internal unsafe class VelvetFusion : IDisposable
         int id = *(ushort*)e;
         if (id < 1 || id > 320) return;
         int lvl = *(ushort*)(e + 2);
-
-        if (id != _panelResultId)
+        Alive("resultpanel");   // lang: id
+        // the tabs (Q / E): 1st, 2nd … the materials, then the result; on this panel the stage word = the Personas chosen (2 in a normal
+        // fusion, live 12-29), the result's tab = that number; a material = a stock Persona — the 1st from PLIST_FIRST, the last from the
+        // list's cursor (a Triangle's middle one assumed at PLIST_FIRST + 2, not seen live)
+        ushort tab = 0, stage = 0;
+        TryReadRaw(obj + RP_TAB, &tab, 2);
+        TryReadRaw(obj + PLIST_STAGE, &stage, 2);
+        if (stage >= 2 && stage <= 3 && tab < stage)
         {
-            _panelResultId = id;
-            _panelSecs = BuildSections(obj, e, id, lvl);
-            _panelSec = 0; _panelItem = 0;
-            AnnounceSection();
+            ushort first = 0;
+            int row = tab == stage - 1 ? cursor : TryReadRaw(obj + PLIST_FIRST + tab * 2, &first, 2) ? first : -1;
+            int mpid = 0, mlvl = 0;
+            nint se = row < 0 ? 0 : StockEntryForRow(row, out mpid, out mlvl);
+            if (se != 0 && mpid is >= 1 and <= 320)
+            {
+                Describe.BattleLooks.FocusPersona(mpid);
+                int mkey = ((tab + 1) << 16) | mpid;
+                if (mkey == _panelResultId) return;
+                _panelResultId = mkey;
+                var mrows = MaterialRows(OwnedRows(se, mpid, mlvl), tab + 1);
+                Say("resultpanel", mrows[0].Text, mrows, $"resultpanel|m{tab}|{mpid}");   // lang: id
+                return;
+            }
         }
+        Describe.BattleLooks.FocusPersona(id);
+        if (id == _panelResultId) return;
+        _panelResultId = id;
 
-        PanelInput();
+        int[]? stats = IsReadable(e + 0x1A) ? Bytes5(e + 0x1A) : null;   // result entry +0x1A: St, Ma, En, Ag, Lu
+        var skills = new List<int>();                                    // result entry +0x0A: u16[8], the innate skills
+        for (int i = 0; i < 8; i++)
+        {
+            int sid = IsReadable(e + 0x0A + i * 2) ? *(ushort*)(e + 0x0A + i * 2) : 0;
+            if (sid >= 1 && sid <= 900) skills.Add(sid);
+        }
+        int gap = -1; try { gap = Battle.Battle.PersonaExpGapForLevel(id, lvl); } catch { }
+        var rows = PanelRows(id, lvl, null, stats, skills, InheritCap(obj), gap);
+        Say("resultpanel", rows[0].Text, rows, $"resultpanel|{id}");   // lang: id
     }
 
-    /// <summary>I/K step the section, J/L step items within it. Shared by the result
-    /// panel and the owned-persona panel (only one is active at a time).</summary>
-    private void PanelInput()
-    {
-        if (!Utils.GameHasFocus()) return;   // ignore I/K/J/L while alt-tabbed
-        bool i = (GetAsyncKeyState(VK_I) & 0x8000) != 0, k = (GetAsyncKeyState(VK_K) & 0x8000) != 0;
-        bool j = (GetAsyncKeyState(VK_J) & 0x8000) != 0, l = (GetAsyncKeyState(VK_L) & 0x8000) != 0;
-        bool secPrev = i && !_wasI, secNext = k && !_wasK, itPrev = j && !_wasJ, itNext = l && !_wasL;
-        _wasI = i; _wasJ = j; _wasK = k; _wasL = l;
-        if (_panelSecs.Count == 0) return;
-        if (secPrev || secNext)
-        {
-            _panelSec = System.Math.Clamp(_panelSec + (secNext ? 1 : -1), 0, _panelSecs.Count - 1);
-            _panelItem = 0; AnnounceSection();
-        }
-        else if (itPrev || itNext)
-        {
-            var items = _panelSecs[_panelSec].items;
-            if (items.Count > 0) { _panelItem = System.Math.Clamp(_panelItem + (itNext ? 1 : -1), 0, items.Count - 1); Speech.Say(items[_panelItem], interrupt: true); }
-        }
-    }
 
     // ---- Owned-persona DETAIL panel (viewing one of YOUR personas from the fusion
     // select list). It's the +0xE8 flag bit 0x20 WITHOUT the result-profile bit 0x40
@@ -1396,20 +1618,17 @@ internal unsafe class VelvetFusion : IDisposable
         if (row < 0 || row > 32) return;
         nint e = StockEntryForRow(row, out int pid, out int lvl);
         if (e == 0 || pid < 1 || pid > 320) { _ownedPid = -1; return; }
-
-        if (pid != _ownedPid)
-        {
-            _ownedPid = pid;
-            _panelSecs = BuildOwnedSections(e, pid, lvl);
-            _panelSec = 0; _panelItem = 0;
-            AnnounceSection();
-        }
-        PanelInput();
+        Alive("owned");   // lang: id
+        Describe.BattleLooks.FocusPersona(pid);
+        if (pid == _ownedPid) return;
+        _ownedPid = pid;
+        var rows = OwnedRows(e, pid, lvl);
+        Say("owned", rows[0].Text, rows, $"owned|{pid}");   // lang: id
     }
 
     /// <summary>MC stock PersonaInfo entry for the row-th non-empty slot (matches the
     /// fusion list's stock-order indexing). Returns 0 if not found.</summary>
-    private nint StockEntryForRow(int row, out int pid, out int lvl)
+    private static nint StockEntryForRow(int row, out int pid, out int lvl)
     {
         pid = -1; lvl = 0;
         if (!IsReadable(STOCK_BASE_PTR)) return 0;
@@ -1428,141 +1647,221 @@ internal unsafe class VelvetFusion : IDisposable
         return 0;
     }
 
-    /// <summary>Owned-persona panel sections — mirrors BuildSections but sources stats
-    /// and current skills from the stock PersonaInfo entry (not a fusion result entry).</summary>
-    private List<(string, string, List<string>)> BuildOwnedSections(nint e, int id, int lvl)
+    /// <summary>An owned Persona's rows — the stock PersonaInfo entry's stats, current skills and EXP (also the compendium's Register panel).</summary>
+    /// <param name="player">false = without the player's row (the camp's Persona panels: Haru, the money on the main camp list only).</param>
+    internal static List<RowCursor.Row> OwnedRows(nint e, int id, int lvl, bool player = true)
     {
-        var secs = new List<(string, string, List<string>)>();
-        string name; try { name = Persona.GetName(id); } catch { name = $"persona {id}"; }
-        string arcana = PanelArcana(id);
-        var overItems = new List<string> { name };
-        if (!string.IsNullOrEmpty(arcana)) overItems.Add(arcana);
-        overItems.Add($"level {lvl}");
-        secs.Add((null, string.Join(", ", overItems), overItems));
-
-        var res = new List<string>();
-        foreach (var (eid, enm) in Battle.Battle.ProfileElements)
-            try { res.Add(Battle.Battle.PersonaElementAffinityText(id, eid, enm)); } catch { }
-        if (res.Count > 0) secs.Add(("Resistances", string.Join(", ", res), res));
-
-        // Stats: SUM of base+growth+bonus for an owned persona (PersonaTotalStats).
-        int[] t = null; try { t = Battle.Battle.PersonaTotalStats(e); } catch { }
-        if (t != null && t.Length >= 5)
-        {
-            var stats = new List<string>
-            { $"Strength {t[0]}", $"Magic {t[1]}", $"Endurance {t[2]}", $"Agility {t[3]}", $"Luck {t[4]}" };
-            secs.Add(("Stats", string.Join(", ", stats), stats));
-        }
-
-        // Current skills: PersonaInfo.Skills[8] @ entry+0x0C (short stride 2).
-        var skNames = new List<string>();
-        var skDetail = new List<string>();
+        int[]? t = null; try { t = Battle.Battle.PersonaTotalStats(e); } catch { }   // base + growth + bonus, as the screen draws them
+        var skills = new List<int>();                                                // PersonaInfo.Skills[8] @ entry+0x0C
         for (int s = 0; s < 8; s++)
         {
             int sid = IsReadable(e + 0x0C + s * 2) ? *(short*)(e + 0x0C + s * 2) : 0;
-            if (sid < 1 || sid > 900) continue;
-            string n2; try { n2 = Skill.GetName(sid); } catch { n2 = $"skill {sid}"; }
-            if (string.IsNullOrEmpty(n2)) continue;
-            skNames.Add(n2);
-            skDetail.Add(SkillLine(sid));
+            if (sid >= 1 && sid <= 900) skills.Add(sid);
         }
-        if (skNames.Count > 0) secs.Add(("Skills", string.Join(", ", skNames), skDetail));
+        int gap = -1; try { gap = Battle.Battle.PersonaNextExp(e); } catch { }   // the actual remaining EXP (entry +0x08)
+        return PanelRows(id, lvl, null, t is { Length: >= 5 } ? t : null, skills, 0, gap, player: player);
+    }
 
-        // Next experience (actual remaining, from entry+0x08) + next-learned skill.
-        try
+
+    // ── THE PANELS' ROWS AND WORDS (2026-12-29: every Velvet Room panel offers the same rows through MenuPanel, in the game's language) ──
+
+    /// <summary>A Persona panel's rows: name, arcana, level (+ <paramref name="extra"/>); the affinities (P5R's sentences, Haru 2026-12-26);
+    /// the stats; the skills (each with its description); the inheritance a live fusion allows; the next level and the next skill.</summary>
+    private static List<RowCursor.Row> PanelRows(int id, int lvl, IEnumerable<string>? extra, int[]? stats, IReadOnlyList<int> skills,
+        int inheritCap, int nextExp, bool look = true, bool named = true, bool player = true)
+    {
+        var rows = new List<RowCursor.Row>();
+        var head = new List<string>();
+        if (named) head.AddRange(PersonaParts(id, lvl));
+        else
         {
-            int gap = Battle.Battle.PersonaNextExp(e);
-            var parts = new List<string>();
-            var nextItems = new List<string>();
-            if (gap >= 0) { parts.Add($"next experience {gap}"); nextItems.Add($"next experience {gap}"); }
-            if (Battle.Battle.PersonaNextLearn(id, lvl, out int lvlLearn, out int sid) && sid > 0)
-            {
-                string nm; try { nm = Skill.GetName(sid); } catch { nm = $"skill {sid}"; }
-                parts.Add($"next skill at level {lvlLearn}, {nm}");
-                nextItems.Add($"next skill at level {lvlLearn}, {SkillLine(sid)}");
-            }
-            if (nextItems.Count > 0) secs.Add((null, string.Join(", ", parts), nextItems));
+            // drawn as "??": its arcana and level only, as the compendium list says it
+            if (PanelArcana(id) is { Length: > 0 } arc) head.Add(arc);
+            head.Add(Level(lvl));
+            head.Add(ModWords.Get("velvet.not_registered", "not registered"));
         }
-        catch { }
-
-        return secs;
-    }
-
-    /// <summary>Announce a whole section: "Header: item, item, ..." (J/L then re-steps
-    /// individual items). Header-less sections (overview, next-skill) just read.</summary>
-    private void AnnounceSection()
-    {
-        var (header, summary, _) = _panelSecs[_panelSec];
-        Speech.Say(string.IsNullOrEmpty(header) ? summary : $"{header}: {summary}", interrupt: true);
-    }
-
-    private List<(string, string, List<string>)> BuildSections(nint obj, nint e, int id, int lvl)
-    {
-        var secs = new List<(string, string, List<string>)>();
-        string name; try { name = Persona.GetName(id); } catch { name = $"persona {id}"; }
-        string arcana = PanelArcana(id);
-        // Overview: I/K reads the whole row; J/L steps name / arcana / level.
-        var overItems = new List<string> { name };
-        if (!string.IsNullOrEmpty(arcana)) overItems.Add(arcana);
-        overItems.Add($"level {lvl}");
-        secs.Add((null, string.Join(", ", overItems), overItems));
+        if (extra != null) head.AddRange(extra);
+        rows.Add(Row(head.ToArray()));
 
         var res = new List<string>();
         foreach (var (eid, enm) in Battle.Battle.ProfileElements)
             try { res.Add(Battle.Battle.PersonaElementAffinityText(id, eid, enm)); } catch { }
-        if (res.Count > 0) secs.Add(("Resistances", string.Join(", ", res), res));
+        if (res.Count > 0) rows.Add(new RowCursor.Row(AffinityWords.Row(res), AffinityWords.Items(res)));
 
-        // Stats: result entry +0x1A, 5 bytes = St, Ma, En, Ag, Lu.
-        if (IsReadable(e + 0x1A))
+        if (stats != null)
         {
-            byte* st = (byte*)(e + 0x1A);
-            var stats = new List<string>
-            { $"Strength {st[0]}", $"Magic {st[1]}", $"Endurance {st[2]}", $"Agility {st[3]}", $"Luck {st[4]}" };
-            secs.Add(("Stats", string.Join(", ", stats), stats));
+            var (label, items) = Battle.Battle.StatsRow(stats);
+            rows.Add(Labeled(label, items));
         }
 
-        // Skills: result entry +0x0A, u16 stride 2 (innate skills). Summary = names
-        // only (for I/K); J/L steps to the name + full description.
-        var skNames = new List<string>();
-        var skDetail = new List<string>();
-        for (int i = 0; i < 8; i++)
+        var names = new List<string>();
+        var details = new List<string>();
+        foreach (int sid in skills)
         {
-            int sid2 = IsReadable(e + 0x0A + i * 2) ? *(ushort*)(e + 0x0A + i * 2) : 0;
-            if (sid2 < 1 || sid2 > 900) continue;
-            string n2; try { n2 = Skill.GetName(sid2); } catch { n2 = $"skill {sid2}"; }
-            if (string.IsNullOrEmpty(n2)) continue;
-            skNames.Add(n2);
-            skDetail.Add(SkillLine(sid2));
+            string n = null; try { n = Skill.GetName(sid); } catch { }
+            if (string.IsNullOrEmpty(n)) continue;
+            names.Add(n);
+            details.Add(SkillLine(sid));
         }
-        if (skNames.Count > 0) secs.Add(("Skills", string.Join(", ", skNames), skDetail));
+        if (names.Count > 0) rows.Add(Labeled(ModWords.Get("bm.row.skills", "Skills"), details, Commas(names)));
 
-        // Inheritance capacity — only when this is a live fusion result (the field is
-        // 0 outside fusion), so it never shows on a plain compendium/owned view.
-        int cap = InheritCap(obj);
-        if (cap > 0) { string t = InheritCapText(cap); secs.Add(("Inheritance", t, new List<string> { t })); }
+        if (inheritCap > 0) rows.Add(Labeled(ModWords.Get("velvet.inheritance", "Inheritance"), new[] { InheritCapText(inheritCap) }));
 
-        // Next experience + next-learned skill — one row (matches the screen's
-        // "NEXT EXP" and "Next LV" boxes). I/K reads both; J/L steps through them
-        // separately (exp, then the skill with its full description).
+        // the next level and the next learned skill, one row (the screen's "NEXT EXP" and "Next LV" boxes)
+        var next = new List<string>();
+        var nextItems = new List<string>();
+        if (nextExp >= 0)
+        {
+            string t = ModWords.Fill("bm.next_level", "next level in {n}", ("n", nextExp.ToString()));
+            next.Add(t);
+            nextItems.Add(t);
+        }
         try
         {
-            int gap = Battle.Battle.PersonaExpGapForLevel(id, lvl);
-            var parts = new List<string>();
-            var nextItems = new List<string>();
-            if (gap >= 0) { parts.Add($"next experience {gap}"); nextItems.Add($"next experience {gap}"); }
-            if (Battle.Battle.PersonaNextLearn(id, lvl, out int lvlLearn, out int sid) && sid > 0)
+            if (named && Battle.Battle.PersonaNextLearn(id, lvl, out int lvlLearn, out int nsid) && nsid > 0)
             {
-                string nm; try { nm = Skill.GetName(sid); } catch { nm = $"skill {sid}"; }
-                parts.Add($"next skill at level {lvlLearn}, {nm}");
-                nextItems.Add($"next skill at level {lvlLearn}, {SkillLine(sid)}");
+                string learns = ModWords.Fill("bm.learns", "learns {skill} at level {level}", ("skill", SkillName(nsid)), ("level", lvlLearn));
+                next.Add(learns);
+                string desc = null; try { desc = Skill.GetDescription(nsid); } catch { }
+                nextItems.Add(string.IsNullOrEmpty(desc) ? learns : AffinityWords.Sentences(new[] { learns, Unended(desc) }));
             }
-            if (nextItems.Count > 0)
-                secs.Add((null, string.Join(", ", parts), nextItems));
         }
         catch { }
-
-        return secs;
+        if (next.Count > 0) rows.Add(new RowCursor.Row(Commas(next), nextItems.ToArray()));
+        // what it looks like (persona_looks.txt), as the camp and battle Persona panels say it (Haru 12-29: "the description for the
+        // personas isn't reading in the panels for compendium or fusion results")
+        if (look)
+        {
+            var (dl, di) = Describe.BattleLooks.Row(Describe.BattleLooks.PersonaLook(id));
+            rows.Add(Labeled(dl, di));
+        }
+        if (player) rows.Add(PlayerRow());
+        return rows;
     }
+
+    private static string Level(int lvl) => ModWords.Fill("bm.level", "level {n}", ("n", lvl));
+
+    // ── P5R'S ROWS (Haru 12-29: "like p5r"): the player's own row, the materials with whether you have them, the compendium's share ──
+
+    private static readonly nint McRecord = unchecked((nint)0x1451BD9E4L);   // the protagonist's party record: level u8 @ +0x06 (PlayerMenu)
+
+    /// <summary>The player's row every Velvet list and panel ends with (P5R's VelvetData.PlayerRow; the screen draws "Haru LV 80" and the
+    /// money): "Haru, level 80, 441,934 yen".</summary>
+    private static RowCursor.Row PlayerRow()
+    {
+        var parts = new List<string>();
+        string name = null; try { name = Battle.PartyStatus.ProtagonistFirstName(); } catch { }
+        // a name typed in kanji cannot be said by a European game's table (the scene describer's rule)
+        if (!string.IsNullOrWhiteSpace(name) && !(Native.Text.GameLanguage.ActiveTable.StartsWith("P4G_EFIGS", StringComparison.OrdinalIgnoreCase)   // lang: id
+            && name.Any(c => c >= '⺀')))
+            parts.Add(name);
+        byte lvl = 0;
+        if (TryReadRaw(McRecord + 6, &lvl, 1) && lvl is >= 1 and <= 99) parts.Add(Level(lvl));
+        uint money = 0;
+        if (TryReadRaw(WALLET, &money, 4) && money <= 99_999_999) parts.Add(Yen(money));
+        return Row(parts.ToArray());
+    }
+
+    /// <summary>The protagonist's stock: Persona id → its level (one copy of the 12 slots).</summary>
+    private static Dictionary<int, int> Stock()
+    {
+        var stock = new Dictionary<int, int>();
+        nint baseObj = 0;
+        if (!TryReadRaw(STOCK_BASE_PTR, &baseObj, 8) || baseObj == 0) return stock;
+        byte* buf = stackalloc byte[12 * STOCK_STRIDE];
+        if (!TryReadRaw(baseObj + STOCK_ARRAY, buf, 12 * STOCK_STRIDE)) return stock;
+        for (int slot = 0; slot < 12; slot++)
+        {
+            byte* e = buf + slot * STOCK_STRIDE;
+            int id = *(ushort*)(e + 2);
+            if (e[0] != 0 && id >= 1 && id <= 400) stock[id] = e[4];
+        }
+        return stock;
+    }
+
+    /// <summary>A Persona's base level (species table *(0x140EC0958) + id × 0xE + 3); 0 when unreadable.</summary>
+    private static int BaseLevel(int id)
+    {
+        nint table = 0;
+        byte lv = 0;
+        return TryReadRaw(unchecked((nint)0x140EC0958L), &table, 8) && table != 0 && TryReadRaw(table + id * 0xE + 3, &lv, 1) && lv is > 0 and < 100 ? lv : 0;
+    }
+
+    /// <summary>A fusion material as P5R says it: "Barong, Emperor, level 65, you have it" · "…, you don't have it" (the level you have,
+    /// else <paramref name="level"/>, else its base level).</summary>
+    private static string Material(int id, Dictionary<int, int> stock, int level)
+    {
+        bool have = stock.TryGetValue(id, out int own);
+        int lv = have ? own : level > 0 ? level : BaseLevel(id);
+        var parts = new List<string> { PersonaName(id) };
+        if (PanelArcana(id) is { Length: > 0 } a) parts.Add(a);
+        if (lv > 0) parts.Add(Level(lv));
+        parts.Add(have ? ModWords.Get("velvet.have_it", "you have it") : ModWords.Get("velvet.dont_have_it", "you don't have it"));
+        if (!have && Registered(id)) parts.Add(ModWords.Get("velvet.in_compendium", "in the compendium"));
+        return Commas(parts);
+    }
+
+    /// <summary>"From A; B; C" — the materials, each with its own commas.</summary>
+    private static string From(IReadOnlyList<string> mats)
+    {
+        string list = mats[0];
+        for (int i = 1; i < mats.Count; i++) list = ModWords.Fill("velvet.semi", "{a}; {b}", ("a", list), ("b", mats[i]));
+        return ModWords.Fill("velvet.from", "From {list}", ("list", list));
+    }
+
+    /// <summary>The materials' row: I / K read it whole, J / L one material at a time (<paramref name="items"/>).</summary>
+    private static RowCursor.Row FromRow(IReadOnlyList<string> mats, IReadOnlyList<string> items) => new(From(mats), items.ToArray());
+
+    /// <summary>The compendium's "Personas registered N%" — the game's own number: its rate code (0x14025C700) counts the registered records of
+    /// the compendium registry over the Personas the species table does not flag 0x28, × 100, and stores it at obj+0x3C5C (u16, at least
+    /// 1); 74 on slot 12 as drawn (the list's own entries gave 82: the game counts Personas the list does not show).</summary>
+    private static int? CompendiumRate(nint obj)
+    {
+        ushort rate = 0;
+        return TryReadRaw(obj + 0x3C5C, &rate, 2) && rate is >= 1 and <= 100 ? rate : null;
+    }
+
+    /// <summary>A Persona is registered in the compendium: the registry *(0x1411A7038), 0x30 bytes a Persona id, bit 0 of its first byte (the
+    /// rate code's own test; checked against all 185 compendium entries on slot 12).</summary>
+    private static bool Registered(int id)
+    {
+        nint registry = 0;
+        byte b = 0;
+        return id is >= 1 and < 256 && TryReadRaw(unchecked((nint)0x1411A7038L), &registry, 8) && registry != 0
+            && TryReadRaw(registry + id * 0x30, &b, 1) && (b & 1) != 0;
+    }
+
+    private static string PersonaName(int id)
+    {
+        string n = null; try { n = Persona.GetName(id); } catch { }
+        return string.IsNullOrEmpty(n) ? ModWords.Fill("velvet.persona_n", "Persona {n}", ("n", id)) : n;
+    }
+
+    private static string SkillName(int sid)
+    {
+        string n = null; try { n = Skill.GetName(sid); } catch { }
+        return string.IsNullOrEmpty(n) ? ModWords.Fill("velvet.skill_n", "skill {n}", ("n", sid)) : n;
+    }
+
+    /// <summary>A Persona as the lists show it: name, arcana, level.</summary>
+    private static string[] PersonaParts(int id, int lvl)
+    {
+        var parts = new List<string> { PersonaName(id) };
+        if (PanelArcana(id) is { Length: > 0 } a) parts.Add(a);
+        parts.Add(Level(lvl));
+        return parts.ToArray();
+    }
+
+    private static string Commas(IEnumerable<string> items) => AffinityWords.Commas(items);
+    private static RowCursor.Row Row(params string[] parts) => new(Commas(parts), parts);
+    private static string Label(string label, string text) => ModWords.Fill("velvet.label", "{label}: {text}", ("label", label), ("text", text));
+    private static RowCursor.Row Labeled(string label, IReadOnlyList<string> parts, string? summary = null)
+        => new(Label(label, summary ?? Commas(parts)), parts.ToArray());
+    private static string Yen(long n) => ModWords.Fill("velvet.yen", "{n} yen", ("n", ModWords.Number(n)));
+    private static string HaveYen(long n) => ModWords.Fill("velvet.have_yen", "you have {n} yen", ("n", ModWords.Number(n)));
+    private static int[] Bytes5(nint p) { byte* b = (byte*)p; return new int[] { b[0], b[1], b[2], b[3], b[4] }; }
+    /// <summary>A game sentence without its own last full stop (joined by the language's full stop after).</summary>
+    private static string Unended(string text) => text.TrimEnd().TrimEnd('.', '。');
 
     /// <summary>Arcana name, fixed for Golden/high-arcana personas the base table
     /// mislabels. PersonaArcanaName covers vanilla (byte 1..22); for an unmapped byte
@@ -1571,23 +1870,22 @@ internal unsafe class VelvetFusion : IDisposable
     private static string PanelArcana(int id)
     {
         string a = Battle.Battle.PersonaArcanaName(id);
-        if (!string.IsNullOrEmpty(a) && !a.StartsWith("arcana ")) return a;
+        if (!string.IsNullOrEmpty(a) && !a.StartsWith("arcana ")) return a;   // lang: mod text
         nint sp = unchecked((nint)0x140EC0958L);
         if (!IsReadable(sp)) return null;
         nint t = *(nint*)sp;
         if (!IsReadable(t + id * 0xE + 2)) return null;
         int b = *(byte*)(t + id * 0xE + 2);
-        string g = b switch { 27 => "Aeon", _ => null };
+        string g = b switch { 27 => ModWords.Get("velvet.aeon", "Aeon"), _ => null };
         if (g == null) Log($"[VelvetFusion] UNMAPPED arcana: persona id={id} speciesByte={b}");
         return g;
     }
 
     private static string SkillLine(int sid)
     {
-        string nm; try { nm = Skill.GetName(sid); } catch { return $"skill {sid}"; }
-        if (string.IsNullOrEmpty(nm)) return $"skill {sid}";
+        string nm = SkillName(sid);
         string desc = null; try { desc = Skill.GetDescription(sid); } catch { }
-        return string.IsNullOrEmpty(desc) ? nm : $"{nm}. {desc}";
+        return string.IsNullOrEmpty(desc) ? nm : AffinityWords.Sentences(new[] { nm, desc });
     }
 
     private static string HexAscii(nint addr, int len)

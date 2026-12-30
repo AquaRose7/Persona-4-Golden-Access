@@ -1,0 +1,31 @@
+# E367_001 (0:34): the Junes housewares department, December 3 after school; the friends plan a kotatsu, Teddie asks to stay, then a phone call from Adachi.
+0:00.4 The Junes housewares department: orange walls printed with white snowflakes, shelves of white and black heaters, a checkered floor.
+^If we're getting a kotatsu => Glowing orange electric heaters hang from the wall, with red sale signs marked 10% off and yellow price tags along the shelf.
+^If we're getting a kotatsu => At the right, white air conditioners line the wall above low wooden tables with thick folded quilts, one purple and one red.
+^If we're getting a kotatsu => In front, a patch of wooden boards, and a low wooden table at the left.
+^If we're getting a kotatsu => {player} stands at the back with Yosuke, Kanji and Naoto; Yukiko, Chie and Rise stand in front; Teddie waits a little apart at the left.
+^Can I still stay here => Teddie turns toward the others, his eyes wide and pleading.
+0:09.2 The friends all turn toward Teddie, gathering round him.
+^Of course you can stay => Yosuke answers with an open, earnest face.
+^Don't be silly => Rise scolds gently, a small frown on her face.
+^You guys => Teddie looks round at them, his eyes shining.
+^Sensei... I'm so touched => Yellow flowers bloom above Teddie's head, and he beams.
+^There's no one but you => Yosuke looks at Teddie with a worried frown.
+^Hey, why don't we pick out a Christmas => Chie perks up with a bright smile, one hand on her hip.
+^Oh, that's a great idea => Yukiko smiles warmly, her face lit up.
+^Alright, but none of this => Yosuke scolds, eyebrows raised, frowning.
+^Aw come on, why would we => Chie answers with an innocent, wide-eyed look.
+^Urgh => An orange question-and-exclamation mark pops up over Yosuke's head.
+^Wha--!? => Chie glares at Yosuke, her mouth open.
+^Snrk => Yukiko laughs with her eyes squeezed shut, and a blue sweat drop floats above Teddie's head.
+0:18.2 Chie plants her hands on her hips; Yosuke crosses his arms.
+^Let's leave them be => Rise glances sideways toward the bickering pair.
+^But what would a girl => Kanji frowns, eyes narrowed in thought.
+^What do you think Nanako-chan => Naoto looks toward {player}, serious and attentive.
+^Not a bad idea => Naoto looks down and aside, thoughtful.
+^All right, as soon as => Yosuke winks with a cheerful grin.
+^Yesss => Chie beams, her mouth wide in a grin.
+^Oh no you're not => Yosuke recoils, alarmed, his mouth open.
+0:26.0 Ringing marks flash beside {player}'s head: a phone is ringing.
+0:29.6 Nobody moves; the friends stand still and silent round {player}.
+^C'mon, let's go => Yosuke bursts out, his face tight with alarm.

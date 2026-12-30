@@ -1,0 +1,19 @@
+# E540_070 (0:22): Tatsuhime Shrine, any day; Yukiko's rank 7 scene, a waitress of the inn teases her about {player}.
+0:00.4 Tatsuhime Shrine, at the foot of its dark wooden hall.
+^Yukiko brought you here => {player} sits on the stone steps of the hall, Yukiko beside him.
+^I visit here with the waitresses => Yukiko speaks with her eyes lifted toward the hall and a calm smile.
+^Once I leave this town => Her smile fades and her gaze drops to the stone.
+^Oh, Yuki-chan => A slim woman comes up the stone path from the left, a pale gray kimono tied with a wide red sash.
+^Oh, Yuki-chan => Her dark hair is pinned up in a round bun at the back of her head and her face is soft and friendly.
+^Oh, Yuki-chan => A yellow exclamation mark flashes above Yukiko's head and she straightens.
+@What are you doing here => Kasai stops by the steps and folds her hands in front of her sash.
+^Hahaha, just kidding => Kasai grins and turns her face toward {player}.
+^Wow, your face is burning red => Kasai laughs; small yellow flowers sparkle above her head.
+0:10.8 Kasai turns and walks off to the lower left and out of sight. Yukiko stays standing, her face turned away.
+^Sh-Sheesh => Yukiko stands facing {player} again, her cheeks flushed and her shoulders raised.
+^Kasai-san is teaching me => Yukiko talks with her hands low at her sides, looking shyly at the ground.
+^Please let us teach you => She laughs softly, a smile on her face.
+^When I was halfway successful => Small orange flowers float above Yukiko's head.
+^You sensed the quiet passion => Yukiko smiles gently at {player}, her eyes warm.
+^But I'm trying to leave => Her smile slips and her head sinks, her eyes closed.
+^You hung out with Yukiko => The screen fades to black.

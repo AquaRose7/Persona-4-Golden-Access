@@ -1,0 +1,11 @@
+# E200 — the first Shadow fight in the shopping district (encounter 512). Written 2026-12-27 from the real fight (slot 12, test line
+# "battle 512"), a picture at each line (plan database/plans/2026-12-27-boss-fights-and-skills.md). The party's own clothes are never
+# described: they change by the player's costumes.
+start => Tall wooden barrels and purple metal scaffolding stand around an orange floor patterned with red flowers, glass display cases set into it in a cross.
+^I am a shadow => Shadow Yosuke: a giant frog in camouflage green crouches in the middle, a toothed yellow collar around its neck, and a slim black rider stands on its back.
+^I'll crush everything that bores me => Close on the rider: a black figure with a long red scarf and a spiked black head ringed with yellow points raises two huge yellow gloves above the frog, whose round eyes glow orange-red.
+^Starting with you! => The rider points down at the party over the frog's toothed yellow collar, banners brushed with Japanese characters hanging in the dark behind.
+^Heh, that's it => The frog rises high on its long camouflage legs and sinks down again, and the rider throws both yellow gloves up, palms open.
+^You're getting to be a real pain => Seen from behind the frog, the rider sweeps his huge yellow gloves down toward the party, small figures across the glass-cased floor.
+^What a frickin' pain => The frog slumps low across the floor, and the rider hunches over its neck, one yellow glove braced on it, his red scarf streaming.
+^How long can you survive this => Seen from above, the frog crouches low with its legs splayed across the glass cases, the rider's red scarf whipping straight up.

@@ -1,0 +1,16 @@
+# E448_513 (0:19): the ski slope, 12 February; time alone with Naoto.
+^You and Naoto enjoyed => The ski slope again, snow falling lightly past the orange net fence and the pines.
+0:00.9 Naoto slides to a stop on skis; {player} glides in beside her.
+^My legs are more tired => Naoto's gaze drops to the snow.
+^I'm sorry, you must hate => Naoto looks down, then up at {player}.
+^I wonder how long => Naoto's eyes lower, then lift in a small smile.
+^Haha... Though => Naoto laughs, eyes closing.
+^Yes, definitely => Naoto's eyes close in a warm smile.
+^Oh, but then again => Naoto's cheeks flush pink and her brows draw together, unsure.
+^Shall we start heading => The snow falls thicker around the two.
+0:07.4 {player} looks around the slope.
+^Oh, well... I thought => Naoto glances aside, brows drawn together.
+0:15.1 Naoto and {player} stand in deep snow, skis on their shoulders.
+0:16.9 They set off through the falling snow.
+^That's right... You'll be => Naoto's face turns grave, her eyes steady.
+^I need to get better => Naoto's eyes lower, her mouth set in firm resolve.

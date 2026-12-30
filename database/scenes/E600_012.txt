@@ -1,0 +1,4 @@
+# E600_012: the Junes grocery department, rank 1 of the Fox's Social Link; he looks along the shelves.
+0:00.5 The Junes grocery department. {player} stands by the vegetable shelves.
+0:02.5 A woman in a pink apron walks past along the shelves.
+^You decide to buy => {player} walks across the checkered floor to the table of boxed snacks and stops beside it.

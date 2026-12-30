@@ -1,0 +1,32 @@
+# E442_500 (0:38): the north shopping street, 31 December evening; the friends meet for the shrine visit.
+0:00.3 The north shopping street again, now dark night.
+0:02.3 {player} waits alone by the clipped hedge in a dark blue jacket over a striped top.
+^Sorry... Sorry to keep => Kanji hurries in from the left edge of the street.
+^Is it just you => An orange question mark pops up over Kanji's head as he looks around.
+^Seriously => Orange exclamation and question marks flash over his head.
+^Sorry we're late => Yosuke and Teddie walk up from the left. Yosuke wears a red padded jacket and gray trousers; Teddie a pink-and-white checked puffy vest, white earmuffs and tan boots.
+^Me!? It was => A red anger mark flares over Yosuke's head.
+^whistles => Purple music notes float over Teddie as he sways, looking away.
+^I'm talking about you => Yosuke jabs a hand toward Teddie, who hums on.
+^Well, then, where's everyone else => Teddie looks round, one hand held out.
+^D-Don't tell me => Exclamation and question marks pop over Teddie's head.
+^Hell no => A blue sweat drop slides down beside Yosuke's head.
+^Aww, you're such a good bear => Orange flowers float up over Teddie.
+^Aren't you getting worked up => Yosuke holds a hand out toward Teddie, brow raised.
+^Why are you turning this on me => Yosuke shuts his eyes and swings one hand out to the side, protesting.
+0:20.2 Yukiko, Chie, Rise and Naoto walk in from the left, bundled in winter coats.
+^We went to buy => Yukiko wears a white jacket with a red skirt, Chie a teal puffy jacket, Rise a pale green coat, Naoto a blue coat and cap.
+^What's with the non-reaction => Yosuke and Kanji stand rooted, staring.
+^See, that's what I thought => Yosuke thrusts a hand out toward the girls.
+^My heart just froze => A gray scribble cloud hangs over Kanji's head.
+^Oh no! We're going to miss => Yosuke waves the group on, hand out.
+^This is my first time => Orange flowers drift above Rise.
+^I'm glad we were all => Orange flowers float above Chie.
+^All right everyone => Yosuke winks, white marks flicking over his head.
+0:35.4 The group sets off together along the pavement, the girls in front.
+^C'mon, Yosuke => Teddie turns to Yosuke, one hand held out toward him, mouth open in protest.
+^might go into kodiak => Teddie's eyes go wide and his mouth hangs open, thrilled.
+^Ugh... This guy => A gray scribble cloud hangs over Yosuke's head as he frowns.
+^Right. You guys are getting => Yosuke swings one hand out toward {player} and Teddie, brows raised.
+^Hey, I wasn't => Kanji's cheeks flush and he scowls, protesting.
+^It's written all over => A blue sweat drop slides beside Yosuke's head as he shuts his eyes with a grimace.

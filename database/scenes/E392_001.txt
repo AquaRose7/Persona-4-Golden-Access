@@ -1,0 +1,10 @@
+# E392_001 (0:10): Namatame's hospital room, 4 December; he tells the friends what followed the night he first walked into the TV.
+0:00.2 Namatame's hospital room again, seen from high above; he sits at the right, beside a bed.
+^so scared => The friends stand in a half circle round the bed, seen from behind. Namatame sits up in it, facing them, his brows drawn together.
+@That wasn't what broke me => Namatame lowers his eyes, his mouth tight.
+0:04.5 Kanji stands at the right edge of the group. The friends wait in silence.
+^And eventually => Naoto turns a grave, level look on Namatame.
+^And that was Saki-senpai => Yosuke looks aside, his face tight.
+^It became sharper => An orange question mark pops up over Chie's head.
+^How did you find out => Yosuke turns back to Namatame, frowning.
+0:09.0 The room goes dark.

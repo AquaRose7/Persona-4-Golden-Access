@@ -1,0 +1,9 @@
+# E630_091: the school's shoe-locker hall, Daisuke's Social Link rank 9 (part); Daisuke speaks to his ex-girlfriend, who leaves with another boy.
+0:01.2 The school shoe-locker hall. {player} walks in toward a girl waiting by the lockers.
+^Daisuke is talking with => Daisuke stands facing the girl, whose brown hair is in a bun; she wears a dark sailor uniform, a pleated skirt and white knee socks. {player} waits a few steps off.
+^Oh, he's here => The girl glances past Daisuke toward the hall.
+0:07.0 A tall boy with short black hair, in the Yasogami uniform, walks across the hall toward them.
+^Senpai, you're late => The girl turns to the newcomer, who stops beside her.
+^Daisuke... Thank you => The girl looks back at Daisuke for a moment.
+0:11.2 The girl and the varsity player walk off together.
+0:13.4 Daisuke stays by the lockers, rubbing the back of his head.

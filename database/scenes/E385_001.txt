@@ -1,0 +1,10 @@
+# E385_001 (0:08): the lecture on September 8 daytime; a teacher tells the Yasogami students a story.
+0:00.3 A bright classroom: white desks with red chairs on a gray-and-white checkered floor, tall windows on the left.
+^Welcome... Nice to meet => On the back wall, a blackboard hung with red, yellow and green chalk sticks, a world map beside it.
+^Welcome... Nice to meet => Two wall screens hang from the ceiling, a round clock between them, a green notice board at the right.
+^Welcome... Nice to meet => {player} sits at a desk near the front among the other students, who all face the board.
+^Welcome... Nice to meet => A thin man in a white lab coat stands among the desks: black hair, black-framed glasses, a yellow T-shirt, khaki shorts and sandals.
+^Welcome... Nice to meet => He steps behind a gray lectern, one hand on his hip, his head tilted to one side.
+@Welcome... Nice to meet => Mr. Edogawa has untidy dark hair, stubble and a long weary face, his chin propped on one fist.
+0:03.2 Over the students' heads, Mr. Edogawa stands small at the lectern.
+0:06.0 The classroom fades to black.

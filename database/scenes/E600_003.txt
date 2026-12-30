@@ -1,0 +1,5 @@
+# E600_003: Tatsuhime Shrine, the Fox's Social Link; the fox will not come down.
+0:00.3 Tatsuhime Shrine. {player} stands on the paving, head tipped back, looking up.
+?2778 0:01.0 {player} holds an open pale umbrella over his head.
+0:01.9 Far above, a fox peers down: orange-brown, a white chest, a red bib with white hearts.
+^yip => The fox tilts its head, its narrow eyes fixed on {player}.

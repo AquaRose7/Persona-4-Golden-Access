@@ -1,0 +1,9 @@
+# E180_001 (0:18): the Junes Food Court, April 17 evening; Yukiko is safe and the friends part.
+^Yukiko...? Are you => The Junes Food Court again, under a green-and-white striped awning with a long wooden table beneath it.
+^Yukiko...? Are you => Yukiko sits at the table, Chie beside her, while {player} and Yosuke stand across from them, Yosuke with his arms folded.
+^I'm sorry, but => Yukiko lowers her eyes and shakes her head slowly.
+^But there's no mistake => Yosuke, arms still folded, stares at the floor as he thinks.
+^Awww => Yosuke screws up his face and tilts his head back in frustration.
+^Oh, that's right => Yosuke's brows lift, and he looks sheepish.
+0:09.2 Chie helps Yukiko up from the table and leads her away, as Yosuke and {player} watch them go.
+^We'll talk about all this => Yosuke and {player} stand by themselves at the other end of the food court, Yosuke's hand raised as he talks.

@@ -1,0 +1,16 @@
+# E372_001 (0:41): Nanako's hospital room, 3 December evening; {player} at her bedside, Dojima and the friends come in.
+^Nurse: Doctor => Nanako's hospital room again, dim, blinds shut. Nanako lies in the bed under a white sheet.
+^Nurse: Doctor => The doctor stands at the bedside, the nurse at its foot, {player} beyond them.
+^Big... bro => {player} stands at the bedside, head bowed toward her. Nanako's eyes are half open.
+0:06.0 {player} leans over the bed and reaches for her hand.
+0:11.0 {player} bows over the bed, his head lowered beside her.
+0:19.5 The doctor at the bedside, the nurse at its foot, both standing still.
+0:24.0 Dojima appears in the doorway, a nurse beside him.
+^Nanako! => A yellow exclamation mark flashes over Dojima's head. His face is tight.
+0:26.3 Dojima walks past the nurse toward the bed.
+^Nanako...? => Dojima's eyes are wide, his face stricken.
+0:30.2 Yosuke, Chie, Teddie and Yukiko come in and stop at the foot of the bed.
+^I'm sorry => Nanako lies still under the sheet. {player} is bent over her, head down beside her hand. The doctor looks down at her.
+^No...! => Chie's eyes widen, her mouth open.
+^Dammit... => Yukiko's eyes are shut, her head bowed. Yosuke's face twists, his eyes narrowed.
+^Nana-chan => Teddie's brows draw together, his mouth open.

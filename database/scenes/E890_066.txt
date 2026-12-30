@@ -1,0 +1,28 @@
+# E890_066 (0:55): 21 August evening, the festival at Tatsuhime Shrine; Yukiko and {player}, the candy apple stall and the lottery.
+^Tatsuhime Shrine => The shrine's stone path is lined with festival stalls under peach-orange canvas awnings, hung with round red paper lanterns lettered in white.
+^Tatsuhime Shrine => Grills smoke behind tall white price boards, a few villagers in summer clothes stand at the counters, and the lantern glow turns the gray paving red-gold.
+^Sorry for making you => Yukiko faces {player}, her gaze lowered, a shy, apologetic look on her face.
+^Aaaaanyway => Yukiko's cheeks turn pink as she flashes a quick, flustered smile.
+0:04.7 Yukiko and {player} turn from the stalls and walk away up the stone path.
+0:07.8 They stand before wide stone steps, in darkness.
+^Me too => Yukiko's eyes close and her cheeks flush pink as she smiles shyly.
+0:11.4 {player} claps and bows his head before the hall.
+0:15.0 Back on the lantern-lit path, they walk past stone lion-dog statues; a white burst mark flashes over Yukiko's head.
+^Hey, is that you => A stall with a red-striped front stands by the path, a banner of large Japanese characters across its top.
+^Hey, is that you => On its counter, a wooden rack holds rows of glossy red candy apples on sticks, beside a white box with a picture of an apple.
+^Hey, is that you => Behind it stands the stall keeper, a slim young man with short black hair in a white sleeveless shirt, calling out to them.
+^Why hello, sir => Yukiko gives a polite smile.
+^Hey! Stop saying that => Yukiko's cheeks flush red as she protests.
+^N-No! Fine => Yukiko, flushed and flustered, protests.
+^The okonomiyaki here => At another stall, a grill smokes under red lanterns beside tall white price boards; {player} stands before it, Yukiko at his side.
+^People think that the goldfish => At a goldfish stall, a long shallow tank glows pale blue with orange fish; Yukiko crouches at its edge while {player} stands behind her.
+^All right then, that's one draw => Under the shrine hall's wooden walkway, beside a big red lantern with white lettering, a lottery attendant waits with folded arms.
+^All right then, that's one draw => He is a young man with short dark hair, in a white T-shirt with a red and blue print across the chest and pale blue jeans.
+0:34.9 The attendant walks off into the dark.
+0:37.2 He returns with a small wooden box.
+^WHAT!? => Yukiko's brow furrows and her mouth drops open.
+^They aren't => Yukiko scowls, her eyes narrowed.
+^That was exhausting => A gray scribble cloud puffs beside Yukiko's head.
+0:46.5 They stroll back along the path past the goldfish tank.
+0:48.9 They stop, facing each other.
+^But... => Yukiko closes her eyes, her cheeks pink, a soft smile on her face.

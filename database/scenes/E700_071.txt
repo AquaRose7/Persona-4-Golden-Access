@@ -1,0 +1,14 @@
+# E700_071 (0:17): Inaba Municipal Hospital, hallway outside Yumi's father's room; Yumi is afraid; Social Link rank 7 (second part).
+^Inaba Municipal Hospital, in front of Yumi's father's room => Inaba Municipal Hospital, the hallway.
+^in front of Yumi's father's room => {player} stands in front of a pale door with a narrow window, the room of Yumi's father.
+^Oh! We had practice today => Yumi stands beside {player}, her eyes wide.
+^You came here because you were worried => Yumi looks at {player}, then lowers her gaze.
+^When I come to see him => Yumi's brows are knitted and her eyes shine.
+^...He's so stupid => Yumi's mouth is tight, her head tilted down.
+^Now...! => Yumi looks up, her brows slanting, her mouth open.
+^He waits until now to appear from nowhere => Yumi speaks quickly, her mouth trembling.
+^Like I'm his precious daughter => Yumi's eyes are lowered, her face pinched.
+^Thank you for coming => Yumi looks at {player}, her eyes red at the rims.
+^I'm glad that you came => Yumi smiles faintly, her cheeks flushed.
+^Oh... Visiting hours are almost over => Yumi looks toward the door of her father's room.
+^Yumi walked off, looking helpless => Black fills the screen.

@@ -1,0 +1,14 @@
+# E236_001 (0:21): Class 2-2, June 22 after school; the friends hear Rise may be in town and decide to go to a tofu shop.
+^Hey, did you hear => Class 2-2 after school, desks scattered across the dark parquet. Yosuke and Kanji stand at the left, Chie and Yukiko beside them, {player} seated at his desk.
+^Hey, did you hear => Two classmates stand near the bookcase: a boy with short black hair in a white short-sleeved shirt and black trousers, and a girl with a short dark bob in a sailor uniform, a bag in her hand.
+^I've been hearing => Yukiko turns toward the others, her red hairband bright against her black hair.
+^But was it really her => Chie frowns, her eyes lowered and doubtful.
+^It was her, no doubt => Yosuke leans forward, eyes shining, one hand raised as he talks.
+^What's that look => Chie eyes him sideways, her mouth flat.
+^Anyways, I'm positive => Yosuke winks and grins, looking around the group for backing.
+0:09.0 Kanji shifts his weight and scowls, his thick brows low.
+^Uhh, are we going => Kanji's face fills the screen, a deep scowl, his eyes cast off to one side.
+^Sorry, but me and Yukiko => Chie waves a hand apologetically.
+0:11.8 Chie and Yukiko walk off between the desks toward the door.
+^Well, shall we get going => Yosuke tilts his head and winks, a cocky grin on his face.
+@investigation, got it => Yosuke, Kanji and {player} stand among the empty desks as the screen fades to black.

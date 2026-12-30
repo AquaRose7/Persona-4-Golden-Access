@@ -1,0 +1,16 @@
+# E720_051 (0:19): the Samegawa flood plain road and its rain shelter; rank 5; Yuuta walks to Eri, who sits waiting.
+^On the way home, on the Samegawa => The Samegawa flood plain road. Yuuta and {player} walk along it.
+^Eri is sitting over there => {player} and Yuuta stand on the road, facing the rain shelter on its low rise.
+^...Is she mad at me => Yuuta looks up at {player}, his shoulders hunched.
+^Yuuta: ...... => White burst marks flash above {player}'s head.
+0:05.6 Yuuta and {player} walk on along the road.
+0:08.0 {player} climbs toward the rain shelter, where Eri sits alone on a bench.
+^Oh... Thank you => Eri turns toward {player}, her eyelids drooping.
+^He looks so happy when he's at day care => She gazes down, her eyes half closed, and gives a small laugh.
+^Poor thing => Her face sinks; she looks away.
+^I'm glad he's going to the day care => Eri lifts her head, her face brightening.
+^Of course, since we don't talk => She tilts her head, her lips pressed in a thin smile.
+^Please take care of him => She smiles with her eyes closed.
+@Your power to create Personas => Eri rises from the bench and stands facing {player}.
+^go home. Mister => Eri turns her head toward the road, one hand at her chest.
+0:18.6 Black closes in a shrinking circle round {player}.

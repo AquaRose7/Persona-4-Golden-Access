@@ -1,0 +1,9 @@
+# E146_001 (0:03): an unused alternate of Yosuke meeting his double inside the TV; only a black screen with the speakers' faces.
+^sniff => A face with Yosuke's hair grins wide at the right, yellow eyes glowing.
+^Two Yosukes => Teddie's round white face fills the right side, black eyes wide in surprise.
+^Who are you => Yosuke's face is tight, brows drawn, eyes fixed to one side.
+@Hahaha... Yeah, right => Yosuke's double leans in, a wide mocking grin on his face, yellow eyes burning.
+^S-Stop it => Yosuke's mouth is open, brows pinched, his face stricken.
+^Why's that => Yosuke's double laughs, eyes glowing, head thrown back a little.
+^A-Agh => Yosuke's eyes squeeze shut and his face twists in pain.
+^It's a Shadow => Teddie's eyes go wide, his round face tense.

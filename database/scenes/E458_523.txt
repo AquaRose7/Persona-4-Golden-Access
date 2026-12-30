@@ -1,0 +1,12 @@
+# E458_523 (0:41): the beach, 14 February after school; a date with Naoto (alternative to E458_520-522, 524, 525).
+0:00.4 A winter beach in low golden light: pale sand, and white foam sliding up the shore from small waves.
+0:03.0 Behind the sand runs a long, weathered stone sea wall, its face a row of square sunken panels.
+^You came to the shore => A wide flight of concrete steps climbs the wall to a railing along the road, where red banners with white lettering stand on posts.
+^You came to the shore => Spiky gray concrete wave-breakers sit at the foot of the wall; an old boat, driftwood and scraps of litter lie on the sand.
+^You came to the shore => {player} stands on the sand beside a slim figure in a navy plaid coat with a high collar, a dark blue cap and dark trousers.
+@A-Anyway, here => Naoto holds out a small box at arm's length.
+0:12.3 {player} takes the box in both hands.
+^I guess I did an okay job => {player} and Naoto sit side by side on the wide stone steps, orange flowers drifting above them.
+^If you're going to take part of me => Naoto's cheeks are flushed.
+0:31.0 Seen from behind, {player} and Naoto sit close together, facing the glinting sea.
+0:37.4 Foam slides up the sand in front of them, and the screen darkens.

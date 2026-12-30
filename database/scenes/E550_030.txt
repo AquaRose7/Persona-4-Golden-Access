@@ -1,0 +1,13 @@
+# E550_030 (0:24): Okina Station front, any day; Yosuke's rank 3 scene, city air, spam texts and his old address.
+0:02.0 Okina Station. Yosuke and {player} stand side by side at the foot of the wide stair.
+^Wait a minute => Yosuke frowns, one eyebrow raised, and turns his head toward {player}.
+^Well, that aside => Yosuke turns to {player}, ready to suggest something.
+0:10.0 Yosuke takes out his phone and looks down at it.
+0:12.3 He reads the message, his mouth turning down.
+0:14.5 Yosuke lowers the phone with a sigh and folds his arms.
+^Even when I do => Yosuke shakes his head, shoulders sagging.
+^I haven't changed addresses => Yosuke looks off to one side, arms still folded.
+^Oh but hey => Yosuke turns back to {player} with an awkward smile, then falls quiet.
+^I'm counting on ya => Yosuke winks and sweeps one hand out toward {player}.
+^Well, with that in mind => Yosuke winks and smiles, relaxed and easy.
+^You returned to Inaba => Black closes in a shrinking circle round the two of them.

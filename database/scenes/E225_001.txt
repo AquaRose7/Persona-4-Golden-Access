@@ -1,0 +1,11 @@
+# E225_001 (0:08): the Dojima living room, June 14 evening; {player} shows Nanako a rubber band trick.
+^Nanako is watching TV => The Dojima living room at night, dim, with dark blue curtains; two cups of tea steam on the low table.
+^Nanako is watching TV => Nanako sits on a purple cushion in a white sleeveless top with a ruffled edge and a pink skirt.
+^Nanako is watching TV => {player} sits across from her in a white short-sleeved shirt, seen from behind; the small TV shows a weather map.
+@When you open up => {player} thrusts out his open hand toward Nanako.
+^I saw it => Nanako leans forward, eyes wide and mouth open.
+@She seems delighted => Orange flowers float above Nanako's head.
+^Okay, my turn => Nanako grins, her eyes squeezed shut.
+@laughing cheerfully => Nanako sits laughing at the table as the screen fades to black.
+^How did you do that => Nanako's eyes go wide and her mouth falls open.
+@extremely delighted => Orange flowers float above Nanako's head.

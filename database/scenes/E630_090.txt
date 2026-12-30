@@ -1,0 +1,6 @@
+# E630_090: the school field, Daisuke's Social Link rank 9; Daisuke points out his ex-girlfriend watching practice.
+^You attended soccer practice => The school field. Players in orange and green bibs pass balls near the goal.
+^Hey, see that girl => Daisuke turns his head toward the far fence, where a girl in a dark school uniform stands apart, watching.
+^Thinking back on it => Daisuke's brows draw together and his gaze drops.
+^Well, I'll talk to her after practice => Daisuke lifts his head with a small, firm smile.
+@Thanks to your and Kou's efforts => A card with a blue-green figure turns in the air in a burst of yellow shards.

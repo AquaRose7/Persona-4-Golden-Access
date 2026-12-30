@@ -1,0 +1,5 @@
+# E182_002 (0:08): a shopping street in fog, April 29 evening; the silent street before the midnight.
+^fog-shrouded => A deserted shopping street lies sunk in thick yellow-gray fog; a dark pole with a black-and-yellow striped base stands on the left.
+^fog-shrouded => On the right a dark wooden shop with a tiled eave and a glass front fades into the haze.
+^fog-shrouded => Street lamps glow as soft yellow blurs along the empty road, their light swallowed by the mist.
+0:02.8 Far down the street, a faint dark shape stands still in the fog, barely more than a silhouette.

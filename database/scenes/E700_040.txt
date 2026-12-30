@@ -1,0 +1,17 @@
+# E700_040 (0:18): the drama club room after school; Yumi snaps at the club, then opens up to {player}; Social Link rank 4.
+^Yasogami High drama club => The drama club room.
+^You participated in the acting exercises => The members stand about the room in pairs, scripts in their hands, practising lines.
+^No! => Yumi's brows slant sharply and her mouth is wide open.
+^Y-Yumi, maybe you've been working too hard => The vice president turns toward Yumi.
+^Yumi! => Nagai turns sharply to her.
+^Oh... => Yumi's anger drains from her face: her brows lift and her lips part.
+^It is time to go home => The club members stand still, looking toward Yumi.
+0:07.2 Only Yumi and {player} stand among the desks.
+^But...! => Yumi presses her lips together, her brows pinched.
+^No... But thanks => Yumi gives a small smile.
+^There's nobody at my house => Yumi raises one hand to her mouth.
+^Thanks. I don't like to show off => Yumi smiles with a crooked twist of her lips.
+^I have my acting => Yumi lifts her head, her gaze steady.
+^Thank you => Yumi smiles broadly, eyes closed.
+^I'm going to stop somewhere => Yumi smiles, her eyes bright.
+^You left Yumi => Black fills the screen.

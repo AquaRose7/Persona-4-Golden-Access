@@ -1,0 +1,15 @@
+# E740_530 (0:24): the Samegawa flood plain, a Social Link outing; Marie and Yosuke on the way to the school.
+^You decided to take Marie => {player} and Marie walk along the road past a wooden signboard.
+0:03.0 {player} and Marie stop, facing each other.
+^You don't get tired of it => A question mark pops up above Marie's head.
+^Though she misunderstands => A green music note floats above Marie.
+^Whatcha do => Yosuke comes jogging in from the left, arms pumping.
+^What are you guys doing => Yosuke stands beside {player} with his arms folded, Marie at the right.
+^Huh? You are => A question mark pops up above Yosuke's head.
+^You tell Yosuke => White marks flash above {player}'s head.
+^All right, I'll join ya => White marks flash above Yosuke's head as he grins.
+^Can I go inside => Small marks flick above Marie's head as she looks up.
+0:18.5 Yosuke walks off along the road to the left; {player} and Marie turn and follow him.
+0:23.6 The screen fades to black.
+^Being in that room is so dull => Marie's eyes lower and her face goes flat.
+^But you still don't come to that room => White marks flash above {player}'s head and a gray puff rises above Marie's.

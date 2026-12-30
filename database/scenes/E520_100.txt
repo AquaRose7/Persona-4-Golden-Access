@@ -1,0 +1,25 @@
+# E520_100 (0:34): the Dojima kitchen, any day; Nanako's rank 10 scene, dinner made together and the family picture.
+0:00.4 The Dojima kitchen.
+^Let's make dinner together => Nanako stands in front of {player}, her hands pressed together, beaming; orange flowers float above her.
+^bought a bunch of dishes => Nanako stands smiling, her eyes closed.
+^can you make a salad => Nanako tilts her head and looks up at {player}.
+^cheerful than usual => Nanako stands with a bright face, rocking on her heels.
+^We have to start eating => Nanako lifts one finger, her face proud.
+^confidently repeats => Orange flowers float above Nanako, who nods firmly.
+^families help each other => Nanako looks at {player}, her expression earnest.
+^But I have Dad => Nanako smiles with her eyes closed, her cheeks pink.
+^You're my family, too => Nanako faces {player} and smiles at him.
+0:12.0 Nanako holds out her hand to {player}, offering him something.
+^Dad made extra copies => Nanako smiles wide, her eyes closed, orange flowers floating above her.
+^giggle => Nanako clasps her hands at her chest, blushing.
+^I love you, big bro => Nanako opens her eyes and looks straight up at {player}, her cheeks red.
+^We need to hurry => Nanako turns toward the kitchen table and waves an arm, hurrying.
+0:20.0 The kitchen stands empty and quiet.
+^I'm home => Dojima comes into the kitchen.
+^Welcome home => Nanako turns to him, beaming; {player} stands a little behind her.
+^Y-Yeah => Dojima smiles awkwardly, one hand lifted.
+^She's really cheerful => Dojima looks toward Nanako, his face softening.
+^thanks to you => Dojima gestures toward {player}.
+^Dad, big bro, hurry => Nanako waves them both to the table, her eyes closed in a smile.
+^I got it, I got it => Dojima gives a small, warm smile.
+0:32.4 Black closes in a shrinking circle round {player}, who stands in the kitchen.

@@ -1,0 +1,37 @@
+# E590_090: the central shopping district in front of Chinese Diner Aiya, then the back lane; Chie's Social Link rank 9; Chie stands up to bullies threatening a boy.
+^Central shopping district => The central shopping district, in front of Chinese Diner Aiya again, the pasted doll posters and the green notice board.
+^Today is steak bowl day => Chie turns to {player} with a bright, confident grin.
+^I-I don't have any more => Chie's grin vanishes and her head whips round toward the voice.
+^D-Don't tell me => Chie clenches her fists and glares down the street.
+0:03.0 The back lane again.
+^What are you up to => A small boy with short dark hair, in a striped top and teal trousers, stands before three youths: two in black school uniforms and one in a red hooded coat and brown knit cap.
+0:05.0 Chie and {player} step up at the right, facing the youths.
+^You look like you got something planned => Yellow flowers of glee burst above the youths.
+^H-Help => The boy shrinks between the youths.
+^How do you know my name => Chie stares at the youths, eyes wide.
+^We ran into the guy => The youths smirk at Chie.
+^What are you trying to pull => Chie clenches her fists, glaring.
+^Man, that's nasty => One of the youths lifts a hand, laughing.
+^Why, you => Chie's fists shake at her sides.
+^Alright, so it's okay => Chie takes a step forward, fists up.
+^You sure about that => The youths stand firm, smirking.
+^Rrrgh => Chie plants her feet before the youths, shoulders shaking.
+^You're pissed at me => Chie marches right up to the youths and stands chin first before them.
+^C'mon => Chie braces herself, fists clenched at her sides.
+^Freak => The youths stare at her, then back away.
+0:14.8 The youths slouch off to the left and out of sight.
+^M-Miss => The boy looks up at Chie.
+^Huh? Oh, no, don't worry => Chie waves a hand, flustered.
+^The child ran off => The boy turns and dashes away.
+^sigh => Chie lets out a long breath, a hand on her hip.
+^Was that stupid of me => Chie gives a crooked smile and winks.
+^I'm glad he's safe => Chie nods firmly, her jaw set.
+^It might've been stupid => Chie looks down at her feet, then up again.
+^How I feel about this => Chie lifts a fist to her chest, her eyes steady.
+^Um, well => Chie raises a hand to her head and glances at {player}, flushing.
+^But... I... => Chie's flush deepens and her eyes drop.
+^Wait... Leave this to me => {player} springs in beside Chie with a fist raised, and she turns to face him.
+^We can't let these guys => {player} dashes up beside Chie with a fist raised, and the two face the youths.
+^Yep. I'm counting on you => Chie looks up at {player} with a warm, easy smile.
+^let's have some steak => Chie lifts a hand a little as she smiles at {player}.
+^You ate with Chie => Black fills the screen; only the text box stays.

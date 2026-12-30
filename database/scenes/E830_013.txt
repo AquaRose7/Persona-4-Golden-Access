@@ -1,0 +1,2 @@
+# E830_013 (0:03): Class 2-2 at lunch break, any day; {player} chooses whom to invite to lunch.
+^Lunch break => Class 2-2. {player} sits at his desk among the rows; classmates stand about the room.

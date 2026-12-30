@@ -1,0 +1,3 @@
+# E880_032 (0:02): the Dojima kitchen; Nanako brings a delivery.
+0:00.4 The Dojima kitchen. {player} stands by the table, facing the stairs.
+^There's a delivery => Nanako speaks, her dark eyes bright and a small smile on her face.

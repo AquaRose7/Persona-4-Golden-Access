@@ -1,0 +1,20 @@
+# E730_520 (0:32): Adachi's Social Link, rank 3; Souzai Daigaku.
+0:00.8 Adachi walks in along the curving lane from the right.
+0:03.0 Adachi stops before a shop with its shutter pulled down.
+0:07.0 The old woman shuffles up beside the stall, bent forward.
+^Oh... H-Hi. Yeah => A blue sweat drop slides down Adachi's head.
+^Have you had dinner yet => A white burst mark flashes above the old woman's head.
+^Oh, uh, today => Adachi stammers, his eyes wide.
+^That's right! I promised => His face lights up with a forced smile.
+0:13.8 The old woman turns and shuffles away along the curving lane.
+^She really sucks away => Adachi sags and shakes his head.
+^But Dojima-san's still at work => His brows lift and his eyes turn uncertain.
+^Getting away with a good lie => Adachi closes his eyes, his brows tilting up.
+^give the lie some truth => Adachi opens his eyes, a relaxed smile on his face.
+^'cause there's seaweed in nimono => Adachi's brows lift and his mouth opens in surprise.
+^Maybe I really will come over => A small smile crosses Adachi's face.
+^You're such an older brother now => Adachi's eyes soften and a small smile crosses his face.
+^You're seriously inviting me => Adachi stares at {player}, brows raised.
+^I just studied, and studied => He looks off to one side, remembering.
+^But I guess lately => A faint, embarrassed smile crosses his face.
+0:29.8 Black closes in a shrinking circle round {player}.

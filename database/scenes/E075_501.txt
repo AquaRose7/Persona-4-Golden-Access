@@ -1,0 +1,13 @@
+# E075_501 (0:18): Mr. Edogawa's TV classroom, lecture 2 (TV Listings bonus lecture, no date).
+0:01.0 Red and orange shapes sweep across a dark screen.
+0:03.5 The tall title card appears: "Mr. Edogawa's TV Classroom. Everyone Loves Jungian Psychology!"
+0:05.5 The panel below reads "The Unconscious: It's Just There. Lesson 2."
+^Hello there, everyone => Mr. Edogawa's TV classroom. He stands behind the lectern.
+^You've heard me say => A small mark flashes above his head.
+^Through the use of hypnosis => He holds one hand out to the side as he talks.
+^Hearing it that way => A small mark flashes above his head.
+^Now then, so far we have learned => Little lines flash above his head.
+^The "you" of your conscious mind => The board is now a white slide. A triangle sits in a blue block, its small yellow tip above a dashed line.
+^The "you" of your conscious mind => The tip is labelled "Ego" and "Conscious"; the large orange part under the line is labelled "Unconscious."
+@This will be a key point => The slide goes and the class is back.
+0:17.3 The screen fades to black.

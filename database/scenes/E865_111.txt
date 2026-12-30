@@ -1,0 +1,4 @@
+# E865_111 (0:04): the Nakajima study; {player} helps Shu study.
+0:00.3 The Nakajima study. Shu and {player} stand by the low table, then Shu sits at his desk.
+^thoroughly explained => {player} stands beside Shu's chair, one hand on his hip, and points at the open book.
+@Expression => The screen fades to black.

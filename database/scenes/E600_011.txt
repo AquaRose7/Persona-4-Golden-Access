@@ -1,0 +1,3 @@
+# E600_011: Yasoinaba Station, rank 1 of the Fox's Social Link; he waits, then decides to go to the shrine.
+0:00.5 Yasoinaba Station. {player} stands alone at the top of a short flight of steps.
+^Obtained => {player} walks down the steps to two vending machines under a red-and-white striped awning and stands before them to buy a drink.

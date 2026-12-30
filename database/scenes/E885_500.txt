@@ -1,0 +1,9 @@
+# E885_500 (0:10): the Samegawa flood plain road, April 19 early morning; two students chat ahead of {player}.
+0:00.4 The Samegawa flood plain road again, in bright morning sun: the gray diamond-patterned wall, trees and grass beside the paved path.
+0:01.6 {player} walks along it, school bag in hand, as a boy in a dark green sweatsuit jogs in from the left.
+^Yo. => The boy in the sweatsuit has short brown hair and a round face; white stripes run down his sleeves and trouser legs, and he wears white sneakers.
+^Oh, what's up => He falls into step with a student in a black uniform, with dark blue hair swept over his forehead and a black bag in his hand.
+^You can hear the two talking => {player} walks a few steps behind them, bag in hand, listening as they stroll along the path.
+^Dude... => The blue-haired student turns his head toward his friend in the sweatsuit as they walk.
+@I hope our club gets some fresh blood => The boy in the sweatsuit swings his arms as he walks, looking ahead.
+@I wonder if it's true => The two students walk on along the path with {player} still behind them, and the screen fades to black.

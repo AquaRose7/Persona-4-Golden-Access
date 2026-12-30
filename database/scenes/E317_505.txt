@@ -1,0 +1,38 @@
+# E317_505 (0:32): behind the stage at the Junes Food Court, October 10 daytime; the friends wait, nervous, then step up to play.
+0:00.3 Behind a small stage at the Junes Food Court, the friends stand in a loose half-circle.
+0:02.4 Dark wooden planks rise behind them, with a Junes Festival poster.
+^a lot bigger => The floor is reddish-brown tiles, with a green strip along the foot of the planks.
+^a lot bigger => A yellow electric guitar and a black bass guitar lean against the planks; blue benches and two low pale stone blocks stand at the left.
+^a lot bigger => Everyone is in winter school uniform now: Rise in a black blazer with a yellow neckerchief, Naoto in a dark jacket under the blue cap.
+^a lot bigger => Teddie stands among them in his bear costume; Yosuke walks in from the right and joins the group, face tight.
+^D-Don't say => Chie winks one eye shut, her mouth pressed tight.
+^A-Are our costumes => Kanji scowls, brows low, looking down at his own uniform.
+^You'll be hittin => Teddie's big round face beams in a wide grin.
+^Y-You shut => Kanji bares his teeth and glares at Teddie.
+^You've been on TV => Yukiko turns toward Naoto with a gentle, curious face.
+^The last time I played => Naoto looks down, her cap's brim shading her eyes.
+^You're saying doing interviews => Yosuke grimaces, eyes turned upward.
+^Ugh, I can't take => Yosuke's mouth twists and his brow furrows as he glances aside.
+@You really are something => Yosuke's eyes open wide, his mouth hanging a little open.
+^big brass balls => Yellow sparkles dance above Teddie's head as he beams.
+^figure of speech => Yosuke shuts his eyes, scowling, and waves the idea away.
+0:10.2 The friends wait, backs turned; the guitars lean on the wall.
+^Everyone, can you gather => Rise lifts a hand and calls them in.
+^Y-Yeah, got it => Yosuke nods, eyes wide, and steps toward Rise.
+0:15.4 The group presses into a tight huddle, heads bent toward Rise, shoulders touching.
+^Your hearts are all racing => Rise looks around the huddle with a steady, gentle smile.
+^Don't think about doing => Rise closes her eyes and smiles.
+^Rise-chan => Chie looks at Rise, her face softened.
+@Now who's ready => White burst marks flash above the huddle as the friends cheer.
+0:22.9 Past the stage's steel scaffolding, {player} holds a black bass, Yosuke a yellow guitar, Chie a trumpet.
+^Fired up and ready => Rise stands at the front, hands at her face, Teddie behind her; she lowers them, eyes bright, and smiles.
+^Now listen up => Yosuke, guitar in hand, looks round at the others, eyes wide.
+0:27.2 The band waits in position, instruments in hand.
+^All right, let's do this => Chie smiles and nods.
+^Here goes => Rise's eyes narrow, her face set and eager.
+^Yeah, I hear that => Yosuke winces, brow tight, and answers quickly.
+^are you going to have another => A question mark pops up above Teddie's head as he leans in, round face wide-eyed.
+^What do you mean by => Yosuke snaps back at Teddie, mouth open, brows drawn down.
+^Wait, you are => Yosuke's brows lift and his mouth hangs open in surprise.
+^face is like a waterfall => Teddie stares up with wide eyes and a round open mouth.
+^what're we supposed => Yosuke shuts his eyes, face scrunched with worry.

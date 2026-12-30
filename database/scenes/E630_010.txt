@@ -1,0 +1,26 @@
+# E630_010: the school field, Daisuke's Social Link rank 1; {player} is introduced to the soccer team and meets Daisuke and Kou.
+0:00.2 The school field, a wide yard of packed earth.
+^Alright guys, listen up. You have a new teammate => White painted lines cross the pale-brown earth; a soccer goal hung with white netting, orange cones in a row, a tall green chain-link fence, thick-crowned trees and a tall plain school building behind.
+^Alright guys, listen up. You have a new teammate => The P.E. teacher stands beside {player}, a man with short dark hair in a dark-red tracksuit with white stripes, his hands on his hips.
+^Alright guys, listen up. You have a new teammate => Six players face them in a loose line, three in green bibs and three in orange, each bib over a black-and-yellow striped jersey, with pale shorts and striped socks.
+^I'd say this season is in the bag => The P.E. teacher nods, grinning, proud of his own idea.
+^You can hear the other players => The six players shift on their feet, glancing sideways at one another with sour faces.
+^Probably thinks he's better than us => Two of the players fold their arms and scowl at {player}.
+^Nice meetin' ya => {player} has stepped up in front of the line, facing the players, who answer with flat looks and hands at their sides.
+^why don't you just watch for today => A small white burst mark flashes above the P.E. teacher's head as he waves the players off.
+^The other players, showing no interest => The players drift away in twos and threes across the field, leaving {player} alone.
+^...Hey, man => A boy of {player}'s age walks up: short light-brown hair, heavy straight brows, narrow eyes and a plaster across the bridge of the nose.
+^...Hey, man => He wears an orange bib over a black-and-yellow striped jersey, pale shorts and striped socks, and holds himself loose and easygoing.
+@I'm Daisuke Nagase => Daisuke holds out a hand toward {player}, a small smile on his face.
+^Yo Daisuke, you waiting for => A slim boy with short dark-blue hair swept across the forehead, thin eyes, a small earring and a crooked, easy smile strides in from the left.
+^Yo Daisuke, you waiting for => He wears a pale sleeveless top and dark-green track trousers, arms crossed over his chest.
+^Shut up! Your team => Daisuke snaps round at him, eyes narrowed.
+@This big mouth here is Kou => Kou smirks, chin raised, one hand at his chest.
+^Man, get your head outta the clouds => Daisuke gives him a flat, tired look.
+^Stop calling him that => Daisuke frowns at Kou, firm.
+^Ahhh, I can hear it now => Kou drawls with a lazy grin, arms folded.
+^Then this'll be easy => Kou grins and nods at {player}.
+@faint bond forming => White floods the field, then dims.
+^Dammit, now I'm behind on my laps => Daisuke scowls, jaw tight, then turns to {player}.
+@Alright, I'll go get changed => Kou lifts a hand in a quick wave, smiling.
+0:14.2 The field fades to black.

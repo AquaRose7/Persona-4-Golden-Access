@@ -1,0 +1,10 @@
+# E115_001 (0:15): a back street in Inaba, April 13 early morning; a student on a bicycle crashes and meets {player}.
+0:00.2 Cloudy early morning on a narrow street of stone walls.
+0:02.3 {player} walks along with his bag; Yosuke cycles in.
+0:04.1 A long-haired girl in glasses passes; {player} stops.
+^S-Someone => Yosuke has crashed into rubbish bags, his yellow bicycle on its side beside a green bin.
+0:09.2 Yosuke is up again, steadying his bicycle.
+^Whew, you saved me => He winks and grins.
+^Dangling a dead body => Yosuke grimaces, lip curled.
+^Oh crap, we're late => His eyes go wide.
+^You wanna ride => He gives {player} a lopsided grin and a wink.

@@ -1,0 +1,12 @@
+# E530_070 (0:19): Okina Station front, any day; Rise's rank 7 scene, a shopping trip where she overhears two boys talk about a younger idol.
+^Today, we're buying for you => Rise and {player} stand before the station stairs, Rise pointing toward the shops with one hand.
+0:04.2 Rise looks off toward a shop front, her smile fading.
+^Oh, uhh => Rise glances back at {player} and tries to smile.
+0:08.0 Two teenage boys walk up from the left and stop close by.
+^You overhear a conversation => One boy has short dark hair and a dark top. The other wears a pale knit cap and an orange top.
+^Somewhere between a little sister => The boys talk, facing each other, and gesture as they speak.
+0:12.5 The two boys turn and stroll away toward the stairs.
+0:14.0 Rise stands stiffly beside {player}, her eyes lowered.
+^yeah, I'm => Rise lifts her chin, her mouth set in a tight line.
+^Hey! All that stuff => Rise's head snaps up, her mouth open.
+^Let's go home => Rise lowers her gaze and turns half away.

@@ -1,0 +1,19 @@
+# E444_504 (0:50): 1 January, daytime, snow; Tatsuhime Shrine, a New Year's visit with Naoto (one of several alternatives).
+0:00.6 Snow covers a shrine yard under a pale gray sky; a red wooden torii wears a white cap of snow.
+^Tatsuhime Shrine => Evergreens flecked with white and bare black branches crowd behind a low fence, a small snow-roofed side shrine beside the gate.
+^Tatsuhime Shrine => Snow lies in drifts across the stone-paved path and the round stepping stones; stone foxes and a lion-dog keep watch.
+^Tatsuhime Shrine => At the right, the dark wooden hall's roof is white; a thick straw rope with paper streamers hangs across its front.
+^Tatsuhime Shrine => {player} stands alone on the path in his school jacket, back half turned.
+0:05.2 Naoto walks in from the left and stops before {player}.
+^Could it be that I don't meet => New Year's outfit: a bright turquoise coat over a red, white and blue diamond-patterned sweater, orange trousers, dark red boots.
+^Could it be that I don't meet => The dark blue cap stays on over short blue hair; Naoto holds both hands pressed together at the waist.
+0:12.5 {player} and Naoto walk across the snowy paving toward the hall, Naoto a step ahead.
+0:16.2 They halt side by side before the dark wooden steps, facing the hall.
+0:19.0 Both stand still before the hall, snow falling lightly around them.
+0:24.9 Beside the stone lion-dog at the foot of the steps, Naoto turns to face {player}.
+0:28.5 They cross the path to the small side shrine, where a stone fox crouches and a gray box lies.
+^For things to continue harmoniously => Naoto's eyes close for a moment while speaking.
+0:42.6 They stroll back across the snow, side by side; a white mark pops beside Naoto.
+0:47.0 They stand close together on the paving beside the stone lion-dog, a white burst mark flashing near them.
+^Wait... This was written for your romance => Naoto's cheeks flush pink and her eyes slide to the side.
+^Still, it may be that I'm actually => Naoto's cheeks flush pink and her eyes slide to the side.

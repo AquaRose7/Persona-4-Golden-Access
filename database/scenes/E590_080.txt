@@ -1,0 +1,31 @@
+# E590_080: the Samegawa riverbank, Chie's Social Link rank 8; Takeshi returns and Chie tells how she met Yukiko.
+^Samegawa riverbank => The Samegawa riverbank, the grassy slope with the bench under the tree.
+^You decided to train => Chie lifts a leg in a high kick beside the bench while {player} stands watching.
+^In the movie => Chie turns to {player} with a bright, eager grin.
+0:02.3 A boy walks in from the left.
+@Ch-Chie! => Takeshi stops beside the tree, a hand at his hip.
+^Oh, hey Takeshi => Chie turns to him with a stiff, forced smile.
+^W-Were you robbed => Chie leans toward him, eyes wide.
+^No... => Takeshi shrugs, looking away.
+^took off right after => Takeshi fidgets, his eyes on the ground.
+^Why don't you be a man => Chie plants her hands on her hips and stares him down.
+^Wh-What...? => Takeshi jerks back, scowling.
+^Shut up => Chie bunches her fists, glaring.
+^Speaking of which => Takeshi tilts his head, curious.
+^That funky laugh => Chie frowns, her eyes narrowing.
+^you've rubbed off => Takeshi shakes his head with a pained smile.
+^If you get into trouble => Chie lets out a long breath and looks at the ground.
+^Huh? Oh, uh => Takeshi blinks, caught off guard.
+^So why don't you shut => Chie steps up to him, fists tight, glaring.
+^Wh-What the hell => Takeshi flinches back, his hands raised.
+0:09.5 Takeshi turns and stomps off to the left, out of sight.
+^I just remembered => Chie looks away, her fierce look fading into a distant one.
+^From that moment on => Chie's face turns earnest, a fist drawn to her chest.
+^Somewhere along the way => Chie's head droops and her eyes lower.
+^I feel like I missed => Chie gives a sheepish smile, one eye winking.
+^Chie is smiling weakly => Chie gives {player} a weak smile.
+^I wonder if there's anyone => Chie looks up past the tree, her gaze far away.
+^everyone's looking for it => Chie lowers her eyes with a thin smile.
+^Oh yeah... That dog => Chie perks up, grinning.
+^Come by and see => Chie beckons with one hand, still grinning.
+^Maybe I'll walk it => Chie ducks her head, smiling shyly.

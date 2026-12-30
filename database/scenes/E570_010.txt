@@ -1,0 +1,11 @@
+# E570_010 (0:35): an empty room of Inaba Municipal Hospital; {player} cleans it and meets Sayoko, the nurse.
+^Inaba Municipal Hospital, empty hospital room => An empty hospital room with a wooden floor and pale pink-beige walls. Two hospital beds stand along the walls, frames of green metal with dark red wooden boards at head and foot.
+^Inaba Municipal Hospital, empty hospital room => A yellow curtain hangs between them. Beside the beds: drip stands with orange bags, a reading lamp, a teal chair, a cream cabinet with sliding doors, and a framed photograph of a town.
+^Inaba Municipal Hospital, empty hospital room => {player} leans over a bed table, wiping it with a cloth.
+0:03.0 {player} straightens up and listens.
+0:04.8 The nurse stands across the room, clipboard to her chest, a question mark over her head.
+@Nice to meet you => Sayoko raises one hand to her chest as she introduces herself, her head tilted.
+^I hear you're a high schooler => Sayoko has stepped right up to {player}, and a "!?" jumps up over his head.
+^Hmhm, your skin => Sayoko leans toward him, her face close to his.
+^Oho... How adorable => Blue drops of sweat fly off {player}'s head as Sayoko smiles at him.
+0:24.1 Sayoko turns and walks away across the room, clipboard at her chest, while {player} watches her go.

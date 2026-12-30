@@ -1,0 +1,8 @@
+# E630_001: the faculty office, Daisuke's Social Link start; Ms. Kashiwagi registers {player} for the soccer team.
+0:00.2 The faculty office, where {player} stands beside a crowded desk.
+^Hm? This is the faculty office => A cramped office of crowded desks heaped with papers, folders and stacks of books, under a tall window of small square panes.
+^Hm? This is the faculty office => Glass-fronted file cabinets stand along the back wall; two potted plants, one with red flowers, sit beside a laptop,; gray double doors fill the left.
+^Hm? This is the faculty office => Ms. Kashiwagi leans forward beside a swivel chair with a red cushion, hands on her knees, facing {player}, who stands at the desk.
+^Oh, you're here to join a sport => Ms. Kashiwagi tilts her head, smiling, her eyes half closed.
+^But, I'm sure I can pull some strings => She winks and straightens a little, pleased with herself.
+@Have fun getting all sweaty => Ms. Kashiwagi gives a bright, teasing smile.

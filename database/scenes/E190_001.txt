@@ -1,0 +1,17 @@
+# E190_001 (0:38): the Junes food court, 3 May daytime; the group sits with Nanako, and a Social Link begins.
+^Junes food court => The Junes food court again, in bright daylight: white tables and chairs on reddish tiles, blue scalloped awnings, red noodle banners.
+^Junes food court => Yellow barrier tape edges the tables, hung with children's drawings of a cow and a giraffe; a green sign shows a rabbit, and a stuffed panda's head pokes in at the lower right.
+^Why'd you bring => Five of them sit round one white table: Chie on the left, Yosuke behind her, in front of a hedge.
+^Why'd you bring => Yukiko sits across the table; Nanako faces it at the near side; {player} sits on the right, legs crossed.
+^What the--Yukiko => A "!?" pops up above Chie's head.
+^Here, Nanako-chan can be our judge => Yosuke winks and grins.
+^I-I see... Um => The grin drops from Yosuke's face; he looks stricken.
+^...And now I have a brother => Nanako's cheeks flush pink as she smiles with her eyes closed.
+^C'mon, Nanako-chan => Yosuke winks and rises from his seat.
+0:15.6 Yosuke and Nanako walk off toward the food stalls at the back.
+0:21.2 Chie rises, fists clenched, and strides off toward the stalls.
+0:24.2 Yukiko follows; {player} stays seated alone.
+^Do you want something too => Nanako has come back and stands at the far left, smiling.
+^Nanako gives you a carefree smile => Eyes closed, Nanako beams.
+0:32.0 {player} stands up from the table and walks over to Nanako.
+0:34.3 The two stand side by side among the tables, Nanako looking up at him.

@@ -1,0 +1,4 @@
+# E448_505 (0:05): the ski slope, 12 February; {player} stands alone and picks who to ski with.
+0:00.4 The ski slope again.
+0:01.8 {player} stands alone on skis.
+^The sun is going to be setting => Skis, a snowboard and a red sled rest in the snow beside the orange net fence, pines and a lift cable behind; {player} holds his poles, goggles on his forehead.

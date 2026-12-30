@@ -1,0 +1,4 @@
+# E393_001 (0:04): a memory in the dark blue room, 4 December; a man phones a girl he has seen on the TV.
+0:00.3 A girl in a black sailor uniform stands in the dark blue room.
+^She looked as if => A man in a white shirt stands at the window, a phone at his ear. On the old TV, a girl's dark outline twists.
+^That's why I warned => Namatame grits his teeth, the phone at his ear. A red anger mark flashes by his head.

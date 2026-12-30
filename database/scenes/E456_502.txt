@@ -1,0 +1,22 @@
+# E456_502 (0:41): the Samegawa flood plain rain shelter, any day; Yukiko after her link is maxed, a talk about her inn, her Persona reborn again.
+^Samegawa flood plain => The rain shelter on the Samegawa flood plain. {player} and Yukiko sit side by side on the bench at its table.
+^It's actually "Customer's Day" => Yukiko turns toward {player}, one hand raised as she explains.
+^That's why I wanted to stay out of it => Yukiko leans back with a rueful smile.
+^I told everyone at the inn => Yukiko looks at the table, then up again.
+^But they all just laughed => Yukiko opens a hand, half smiling.
+^It made me realize how small I was => Yukiko's eyes close and she shakes her head slowly.
+0:16.4 Yukiko rises from the bench and stands beside it.
+^When I open my eyes => Yukiko stands tall, her face lifted.
+0:19.4 {player} stands up beside Yukiko.
+0:21.8 A yellow question mark hovers over Yukiko's head.
+0:23.6 Yukiko stands alone in a night of stars, looking up.
+^Yukiko's heart, having developed => A slender figure rises in blue light at the heart of a vast fan of long pleated blades.
+0:29.3 White light fills the screen.
+^Yukiko's Persona has been reborn => The figure stands changed, pale gold from head to foot, long flame-like golden hair streaming upward, the fan of pleated blades wider and golden.
+0:33.0 The glare fades; the rain shelter returns, Yukiko and {player} standing by its table.
+^Ever since I fell in love with you => Yukiko turns to {player}, her face soft and earnest.
+^As long as all of you are with me => Yukiko smiles, her eyes closed.
+0:40.2 The screen fades to black.
+@Please continue to stay at my side => White lines burst over {player}'s head.
+^Yukiko seems relieved => Yukiko's shoulders ease and she smiles at {player}.
+^It's actually "Customer's Day" => A small white burst flashes over Yukiko's head.

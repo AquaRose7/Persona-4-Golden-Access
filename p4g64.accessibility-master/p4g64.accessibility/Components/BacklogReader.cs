@@ -40,19 +40,16 @@ internal sealed unsafe class BacklogReader
         unchecked((nint)0x146248768L),
     };
     private static readonly byte[] TaskName = Encoding.ASCII.GetBytes("itfBacklogDraw");
-    private static readonly nint SetUiTextVA = unchecked((nint)0x140450C60L);
 
     internal static volatile bool IsOpen;
+    private static readonly object Owner = new();   // the selected line's I J K L row (MenuPanel)
 
-    private IHook<SetTextDelegate>? _hook;
-    private delegate nint SetTextDelegate(nint p1, byte p2, byte p3, uint p4, byte p5, nint p6);
 
     private bool _wasOpen;
     private int _pendingCursor = int.MinValue, _pendingSince;
 
     internal BacklogReader(IReloadedHooks hooks)
     {
-        _hook = hooks.CreateHook<SetTextDelegate>(OnText, SetUiTextVA).Activate();
         new Thread(Poll) { IsBackground = true, Name = "BacklogReader" }.Start();
         Log("[Backlog] reader ready (task itfBacklogDraw)");
     }
@@ -75,6 +72,7 @@ internal sealed unsafe class BacklogReader
         nint work = node != 0 && IsReadable(node + 0x48, 8) ? *(nint*)(node + 0x48) : 0;
         if (work == 0 || !IsReadable(work, 0x30))
         {
+            if (_wasOpen) MenuPanel.Clear(Owner);
             IsOpen = false; _wasOpen = false;
             return;
         }
@@ -104,7 +102,7 @@ internal sealed unsafe class BacklogReader
             _lastReadKey = int.MinValue;
             _pendingCursor = int.MinValue;
             _wasFirstRead = false;
-            if (!open) return;
+            if (!open) { MenuPanel.Clear(Owner); return; }
         }
 
         if (!open) return;
@@ -121,7 +119,7 @@ internal sealed unsafe class BacklogReader
             if (_pendingSince >= 150)
             {
                 _lastReadKey = cursor;
-                bool spoke = Speak(work, cursor, count, prefix: _wasFirstRead ? null : "Backlog. ");
+                bool spoke = Speak(work, cursor, count, first: !_wasFirstRead);
                 if (spoke) _wasFirstRead = true;   // keep the "Backlog." lead until a line is actually read
             }
         }
@@ -143,18 +141,22 @@ internal sealed unsafe class BacklogReader
     }
 
 
-    // The 450C60 hook stays installed but idle — the backlog draws GLYPH-BY-GLYPH
-    // through it (capture-proven 2026-07-20: one char per call, interleaved across
-    // rows), useless as a text source. Text comes from the record chain instead.
-    private nint OnText(nint p1, byte p2, byte p3, uint p4, byte p5, nint p6)
-        => _hook!.OriginalFunction(p1, p2, p3, p4, p5, p6);
+    // (2026-12-10, review 6: the idle 450C60 pass-through hook is gone — the backlog draws glyph by glyph
+    // through it, useless as a text source; text comes from the record chain.)
 
     /// <summary>Speak entry <paramref name="index"/>: its decoded line text plus a
     /// "Voiced" tag (Space replays it — the game's own legend). Chain from the row
     /// drawer FUN_140459780: msgObj = *(0x1451FE688 + rec[0]*0x40); block = *(msgObj+8);
     /// lineHdr = *(block + 0x38 + rec[1]*0x10); line COUNT i16 @+0x1A; a QWORD text
     /// pointer per line @+0x20 (the record's mask bit i set = the game skips line i).</summary>
-    private bool Speak(nint work, int index, int count, string? prefix)
+    // THE BACKLOG ON THE MENUS' CONTRACT (12-30, Haru: "check the backlog, is it working good since we didn't touch it in the mod
+    // rebuild"). Live in the test game: a message of two pages read its next page too ("> Yuuta is more energetic than ever. > Once
+    // again, …" — the decode ran to the message's end; now each page ends at the next page's start), narration said its ">" and every
+    // line got a second stop ("…it!." / "center...."). Now: the narration mark dropped as the dialogue reader does, a stop only where the
+    // line has none, the line's place ("3 of 4"), "Backlog" and "Voiced" in the game's language (the title = the game's own name of
+    // its Backlog key, cmpConfigItem row 59), its keys on the first line / F2 (KeyHelp "backlog"), and the line as one I J K L row
+    // (I / K whole, J / L the speaker, the line, Voiced).
+    private bool Speak(nint work, int index, int count, bool first)
     {
         nint rec = FindRecord(work, index);
         if (rec == 0 || !IsReadable(rec, 0x1B0)) return false;
@@ -163,6 +165,9 @@ internal sealed unsafe class BacklogReader
 
         string text = ReadEntryText(rec);
         if (text.Length == 0) return false;   // empty render (e.g. a fully-masked row)
+        bool narration = text.StartsWith(">");
+        if (narration) text = text[1..].Trim();   // the narration mark, as Dialogue.SanitiseDialog
+        if (text.Length == 0) return false;
 
         // Speaker name — WIRED 2026-07-30 via the game's own lookup (see ResolveSpeaker;
         // the old name-holder heuristic that read Rise as "Kou" is replaced). Spoken as
@@ -171,13 +176,31 @@ internal sealed unsafe class BacklogReader
         // speaker id in the data, but the game shows no name plate on them — the leading
         // '>' bracket IS the narration marker (user-tested 2026-07-30), so suppress.
         string speaker = "";
-        if (!text.StartsWith(">"))
+        if (!narration)
             try { speaker = ResolveSpeaker(*(int*)rec, sub); } catch { }
-        string suffix = voiced ? " Voiced." : "";
-        Speech.Say(speaker.Length > 0
-            ? $"{prefix}{speaker}: {text}.{suffix}"
-            : $"{prefix}{text}.{suffix}", true);
+        string voicedWord = voiced ? ModWords.Get("backlog.voiced", "Voiced") : "";
+        string body = speaker.Length > 0 ? $"{speaker}: {text}" : text;
+        string line = voiced ? $"{Stop(body)} {voicedWord}." : Stop(body);
+        line = ModWords.WithPlace(line, index + 1, count);
+        var parts = new List<string>();
+        if (speaker.Length > 0) parts.Add(speaker);
+        parts.Add(text);
+        if (voiced) parts.Add(voicedWord);
+        MenuPanel.Set(Owner, $"backlog|{index}", ModWords.RowsWithPlace(new List<Native.RowCursor.Row> { new(line, parts.ToArray()) }, index + 1, count)!);
+        if (first) line = KeyHelp.WithKeys($"{Title()}. {line}", "backlog", rows: true);
+        Speech.Say(line, true);
         return true;
+    }
+
+    /// <summary>The screen's name: the game's own name of its Backlog key (the Config screen's row, the game's language).</summary>
+    private static string Title()
+        => (Camp.CampData.Tables() is { } t ? Camp.CampData.Text(t.ConfigItem(59)) : null) ?? ModWords.Get("backlog.title", "Backlog");
+
+    /// <summary>A stop at the end only where the line has none of its own ("…it!", "center...", 「…。」).</summary>
+    private static string Stop(string s)
+    {
+        string t = s.TrimEnd();
+        return t.Length > 0 && ".!?…。！？」』\"'".IndexOf(t[^1]) >= 0 ? t : t + ".";
     }
 
     /// <summary>The exact on-screen text of one backlog record. RE 2026-07-20 (live
@@ -222,7 +245,7 @@ internal sealed unsafe class BacklogReader
             for (int i = 0; i < count; i++)
             {
                 if ((mask & (1u << i)) != 0) continue;
-                string s = DecodeAtlusRun(*(nint*)(line + 0x20 + i * 8));
+                string s = DecodeRunAt(line, i, count);
                 if (s.Length == 0) continue;
                 if (sb.Length > 0) sb.Append(' ');
                 sb.Append(s);
@@ -234,9 +257,25 @@ internal sealed unsafe class BacklogReader
             // mask0x1 -> run1, ...). Its sibling records cover the other runs.
             int run = -1;
             for (int i = 0; i < count; i++) if ((mask & (1u << i)) == 0) { run = i; break; }
-            if (run >= 0) sb.Append(DecodeAtlusRun(*(nint*)(line + 0x20 + run * 8)));
+            if (run >= 0) sb.Append(DecodeRunAt(line, run, count));
         }
         return sb.ToString().Trim();
+    }
+
+    /// <summary>Run <paramref name="i"/> of the message, ENDING where the next run begins (live 12-30: a run is not 00-terminated — a
+    /// message's pages sit end to end and only the last ends with 00, so decoding a page to the 00 read every page after it).</summary>
+    private static string DecodeRunAt(nint line, int i, int count)
+    {
+        nint p = *(nint*)(line + 0x20 + i * 8);
+        if (p == 0 || !IsReadable(p, 2)) return "";
+        int len = 600;
+        if (i + 1 < count)
+        {
+            nint next = *(nint*)(line + 0x20 + (i + 1) * 8);
+            long gap = (long)next - (long)p;
+            if (gap > 0 && gap < len) len = (int)gap;
+        }
+        return Native.Text.GameText.DecodeMsg(p, len);
     }
 
     /// <summary>Decode one backlog line's Atlus-MSG run. Format (RE 2026-07-20):
@@ -370,27 +409,6 @@ internal sealed unsafe class BacklogReader
         return term < 0x20 || term >= 0x7F;
     }
 
-    [DllImport("kernel32.dll")]
-    private static extern nint VirtualQuery(nint lpAddress, byte* lpBuffer, nint dwLength);
-
     private static bool IsReadable(nint addr, int size)
         => Utils.ProbeReadable(addr, size);   // RPM probe (2026-08-31) — was a VirtualQuery copy; see Utils.ProbeReadable
-
-    // Guarded ASCII read (the ConfigValueText/UiTextSpy helper).
-    private static string ReadCStr(nint p, int maxLen)
-    {
-        if (p == 0) return "";
-        ulong a = (ulong)p;
-        if (a < 0x10000UL || a > 0x00007FFFFFFFFFFFUL) return "";
-        if (!IsReadable(p, 1)) return "";
-        var sb = new StringBuilder(maxLen);
-        for (int i = 0; i < maxLen; i++)
-        {
-            if (!IsReadable(p + i, 1)) break;
-            byte b = *(byte*)(p + i);
-            if (b == 0) break;
-            sb.Append(b >= 0x20 && b < 0x7F ? (char)b : '?');
-        }
-        return sb.ToString();
-    }
 }

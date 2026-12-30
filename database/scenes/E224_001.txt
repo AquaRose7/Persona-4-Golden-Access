@@ -1,0 +1,22 @@
+# E224_001 (0:17): Class 2-2 at lunchtime, June 7; the four friends eat instant noodles and talk about the rain and the school campout.
+0:00.2 In Class 2-2 at lunchtime, Yukiko, {player} and Chie walk in.
+^instant noodles really hit => Chie sits at desks pushed together, a green noodle cup before her, her face glowing.
+^rainy season's just about here => Yukiko, a red cup in front of her, turns her head, calm and serious.
+^Isn't it a little early => Yosuke looks over, eyebrows raised, headphones round his neck.
+^I didn't even think of that => Yosuke winces and rubs the back of his head.
+^Hehe, I thought you were worried => Yosuke winks with a sly grin.
+^Why are you so excited => Chie tilts her head, puzzled.
+^first time for you two => Yukiko gives a small, knowing smile.
+^develop a love for one's hometown => Chie holds up a finger, her eyes lively.
+^Well you see, the way we supposedly => Chie winks, then makes a face of mock sourness.
+^slave labor => A yellow "!?" pops over Yosuke's head and he stares, mouth open.
+^night's kinda fun => Chie smiles broadly and nods.
+^four of us are in the same group => Yukiko smiles gently, hands resting by her red cup.
+^Does that mean we sleep together => Another "!?" pops over Yosuke, eyes wide.
+^You wish => Chie glares at him, jaw set.
+^This gets worse and worse => Yosuke slumps, brow creased, eyes drifting to one side.
+^only for one night => Yukiko answers softly, head tipped.
+^fun at the river => Chie looks up and away, remembering, a small smile on her lips.
+^Do they let you go swimming => Yosuke perks up, a hopeful grin on his face.
+^So you can swim in the river => Yosuke winks, a sly smirk spreading.
+0:15.0 A shrinking round window of light closes on the room and it goes black, the others still around the noodle cups.

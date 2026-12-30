@@ -17,6 +17,8 @@ namespace p4g64.accessibility.Components.Battle;
 /// </summary>
 internal sealed unsafe class ResultReader
 {
+    private long _lastErrMs;   // rate limit for the poll's error line
+
     private const int PollMs = 50;
     private static readonly nint MgrG    = unchecked((nint)0x140EC08F0L);
     private static readonly nint WalletA = unchecked((nint)0x1451BCD70L);
@@ -40,6 +42,7 @@ internal sealed unsafe class ResultReader
     {
         uint before = IsReadable(WalletA, 4) ? *(uint*)WalletA : 0;
         _hook.OriginalFunction(expCtx, spoils);
+        _applied = true;
         try
         {
             uint after = IsReadable(WalletA, 4) ? *(uint*)WalletA : before;
@@ -54,17 +57,83 @@ internal sealed unsafe class ResultReader
                 // displayed money we read early was wrong.
                 if (_earlyMoney >= 0 && money != _earlyMoney)
                 {
+                    Speech.Say(ModWords.Fill("bw.res.correction", "Correction, {n} yen", ("n", money.ToString())), true);
+                    _money = (int)money;   // the rows say the true amount too (the merge review 12-27 #3)
                     Log($"[Result] money correction: early {_earlyMoney}, actual {money}");
-                    Speech.Say($"Correction, {money} yen", true);
                 }
                 return;
             }
             _announced = true;
-            string msg = $"Gained {exp} EXP, {money} yen{items}";
-            Log($"[Result] {msg}");
+            Keep(exp, money, Items(spoils));
+            string msg = Line();
             Speech.Say(msg, true);
+            Log($"[Result] {msg}");
         }
         catch { }
+    }
+
+    // ── THE RESULTS PAGE, the P5R mod's (the battle rebuild F1, 2026-12-26): "Results. 5670 EXP. 3300 yen. Items: Black Reins, 2."
+    // when the page shows, and its rows for I J K L while it is up (task battle_result, seen live with the page: work +0x10 = the
+    // money): "You got 3300 yen. You have 52,000 yen." · "You got 5670 EXP." · "Items: Black Reins, 2." (J / L an item at a time) ──
+    private static volatile int _exp, _money = -1;
+    private static volatile string[] _items = Array.Empty<string>();
+    private static volatile bool _applied;            // the spoils are in the wallet (the apply hook ran)
+    internal static volatile bool ResultsUp;          // the results page is up (battle_result, checked after the line)
+    private static readonly byte[] ShuffleTask = System.Text.Encoding.ASCII.GetBytes("battle_shuffle");
+    private static readonly byte[] ResultTask = System.Text.Encoding.ASCII.GetBytes("battle_result");
+
+    private static void Keep(int exp, long money, string[] items) { _exp = exp; _money = (int)money; _items = items; }
+
+    private static string ItemsText(string[] items)
+        => items.Length == 0 ? "" : $" {ItemsRow(items)}";
+
+    /// <summary>"Items: Black Reins, 2. Plant Balm."</summary>
+    private static string ItemsRow(string[] items)
+        => ModWords.Plural("bw.res.items", items.Length, "Item: {list}.", "Items: {list}.")
+            .Replace("{list}", AffinityWords.Sentences(items));   // lang: id (a slot)
+
+    private static string Line()
+        => ModWords.Fill("bw.res.line", "Results. {exp} EXP. {money} yen.", ("exp", _exp.ToString()), ("money", _money.ToString()))
+           + ItemsText(_items);
+
+    /// <summary>"Black Reins, 2" / "Plant Balm" — the drops as the page lists them.</summary>
+    private static string[] Items(nint spoils)
+    {
+        var list = new List<string>();
+        int n = IsReadable(spoils + 0x30, 4) ? *(int*)((byte*)spoils + 0x30) : 0;
+        for (int i = 0; i < n && i < 8 && IsReadable(spoils + 0x24 + i * 4, 4); i++)
+        {
+            int id = *(short*)((byte*)spoils + 0x24 + i * 4);
+            int cnt = *(short*)((byte*)spoils + 0x26 + i * 4);
+            string name = null;
+            try { name = Item.GetName(id); } catch { }
+            if (string.IsNullOrWhiteSpace(name)) name = ModWords.Fill("bw.res.item_id", "item {n}", ("n", id.ToString()));
+            list.Add(cnt > 1 ? $"{name}, {cnt}" : name);
+        }
+        return list.ToArray();
+    }
+
+    /// <summary>The results page's rows for I J K L (BattleParty), null while it is not up.</summary>
+    internal static List<Native.RowCursor.Row>? Rows()
+    {
+        if (!ResultsUp || _money < 0) return null;
+        int money = _money;
+        uint wallet = IsReadable(WalletA, 4) ? *(uint*)WalletA : 0;
+        long have = _applied ? wallet : wallet + money;
+        var moneyParts = new[]
+        {
+            ModWords.Fill("bw.res.got_yen", "You got {n} yen", ("n", money.ToString())),
+            ModWords.Fill("bw.res.have_yen", "You have {n} yen", ("n", have)),
+        };
+        string expLine = ModWords.Fill("bw.res.got_exp", "You got {n} EXP", ("n", _exp.ToString()));
+        var items = _items;
+        return new List<Native.RowCursor.Row>
+        {
+            new(AffinityWords.Sentence(AffinityWords.Sentences(moneyParts)), moneyParts),
+            new(AffinityWords.Sentence(expLine), new[] { expLine }),
+            items.Length == 0 ? new(ModWords.Get("bw.res.items_none", "Items: none."), new[] { ModWords.Get("bw.res.none", "none") })
+                              : new(ItemsRow(items), items),
+        };
     }
 
     private static string ItemList(nint spoils)
@@ -121,9 +190,10 @@ internal sealed unsafe class ResultReader
 
         _announced = true;
         _earlyMoney = money;
-        string msg = $"Gained {exp} EXP, {money} yen{ItemList(spoils)}";
-        Log($"[Result] early: {msg} (spoils @ 0x{spoils:X})");
+        Keep(exp, money, Items(spoils));
+        string msg = Line();
         Speech.Say(msg, true);
+        Log($"[Result] early: {msg} (spoils @ 0x{spoils:X})");
     }
 
     private void Poll()
@@ -139,16 +209,22 @@ internal sealed unsafe class ResultReader
                 if (!FieldTracker.InBattle)
                 {
                     _announced = false; _earlyMoney = -1; _lastEarly = (-1, -1, -1);
+                    ResultsUp = false; _applied = false; _money = -1;
                     continue;
                 }
+                // the page is up while its task runs (looked up only after the line: a registry walk is no per-poll cost otherwise)
+                ResultsUp = _announced && GameTasks.Work(ResultTask) != 0;
                 int state = CurrentState();
                 if (state >= 1 && state < 12)
                 {
                     _announced = false;                  // fresh battle → re-arm
+                    _applied = false; _money = -1;
                     _earlyMoney = -1;
                     _lastEarly = (-1, -1, -1);
                 }
-                else if (!_announced && (state == 17 || state == 18) && !ShuffleReader.ShuffleActive)
+                // (the GAME's shuffle task, not the old reader's flag: it stayed up after a pick and the page after a Shuffle Time was never
+                // read — live 12-26)
+                else if (!_announced && (state == 17 || state == 18) && GameTasks.Work(ShuffleTask) == 0)
                 {
                     // State 17 hosts the WHOLE post-battle flow (cards, reveal, reward
                     // panel — even in battles without a shuffle). The reliable "panel
@@ -160,7 +236,11 @@ internal sealed unsafe class ResultReader
                     TryEarlyAnnounce();
                 }
             }
-            catch { }
+            catch (Exception ex)   // was an empty catch: every poll error went unseen (review 2, M1)
+            {
+                long now = Environment.TickCount64;
+                if (now - _lastErrMs > 5000) { _lastErrMs = now; Log($"[ResultReader] poll error (caught): {ex.GetType().Name}: {ex.Message}"); }
+            }
         }
     }
 
@@ -173,8 +253,6 @@ internal sealed unsafe class ResultReader
 
     private delegate void SpoilsDelegate(nint expCtx, nint spoils);
 
-    [DllImport("kernel32.dll")]
-    private static extern nint VirtualQuery(nint lpAddress, byte* lpBuffer, nint dwLength);
 
     private static bool IsReadable(nint addr, int size)
         => Utils.ProbeReadable(addr, size);   // RPM probe (2026-08-31) — was a VirtualQuery copy; see Utils.ProbeReadable

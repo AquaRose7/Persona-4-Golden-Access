@@ -1,0 +1,22 @@
+# E745_595 (0:23): the Junes food court, Marie's last Social Link scene (another version); the friends arrive.
+^Junes Food Court => {player} and Marie sit at a round white table, a little apart.
+^Marie: ...... => Marie glances about her.
+^Marie is constantly looking around => Marie turns her head from side to side, scanning the tables.
+^You know, I really think you're incredible => Marie looks at {player}, then drops her eyes.
+^I-I'm not making sense => Marie fidgets, her cheeks flushed.
+^Yo, Senpai => Kanji strides up toward the table.
+^Hey there, Marie-chan => Chie hurries up beside Kanji, waving.
+0:05.5 Four more friends crowd up round the table, a round bear-suited figure among them; white marks flash above one of them.
+^Awww, Sensei, no fair => Teddie flings out both arms.
+^Huh...? Er, why => Marie looks round at the crowd, her eyes wide.
+^Heheh, did I interrupt your date => Yosuke winks and grins.
+^C'mon, Senpai, aren't you leaving us => Kanji scowls, his lip stuck out.
+^Heehee! I figured that => Rise smiles, her eyes bright.
+^Huh? Share what => Marie tilts her head, puzzled.
+^Ugh! That's not how it goes => Rise frowns, flustered, her mouth open.
+0:17.1 The screen goes dark, then lights again.
+^You spend a fun time with everyone => The friends and Marie sit along a long wooden table, white marks flashing above several of them.
+0:22.3 The screen fades to black.
+?54 ^...Don't you think you're being a bit cold => Naoto has stepped in among the friends round the table.
+?54 ^I think we deserve => Naoto's face stays calm and serious.
+?54 ^You spend a fun time with everyone => Naoto sits on the near end of the right-hand bench, back turned.

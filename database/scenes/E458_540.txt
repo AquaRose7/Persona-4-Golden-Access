@@ -1,0 +1,17 @@
+# E458_540 (0:44): the lane before the Dojima house, 14 February after school; Marie gives {player} chocolate (an alternative of the Valentine's date).
+^Dojima residence => Snow lies heaped on the roofs, the low pierced wall and the wooden fence along the lane before the Dojima house.
+^Dojima residence => A small round snowman with stick arms stands beside the dark lattice door, and the silver scooter leans against the wall.
+0:02.0 {player} walks up the lane toward the house, his hands at his sides.
+0:04.0 Marie stands down the lane at the left, watching him.
+0:06.4 {player} stops by the wall; Marie walks up and halts near him.
+^...You're late => Marie, in her blue cap, white sleeveless shirt with a black tie, red plaid skirt and striped stockings, holds up a small red box.
+0:14.0 Marie holds the red box out and {player} takes it in both hands, standing close to her.
+^You can eat it => Marie points toward the box with one raised hand.
+^unsettling feeling => A small gray cloud swirls above {player}'s head.
+0:26.4 The lane goes dark.
+^You ate it all => The lane is back; Marie raises one hand as she speaks to {player}.
+^it's not like that => Marie waves a hand quickly in front of her.
+0:37.0 Marie turns and steps up close in front of {player}.
+0:40.6 Marie stays close in front of him; then all goes black.
+^I love you so much => Marie stands pressed close against {player}, the two of them nearly touching.
+^You smell the sweet aroma => Black closes in a shrinking circle round Marie and {player}, standing close together.

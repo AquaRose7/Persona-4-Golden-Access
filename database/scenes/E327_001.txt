@@ -1,0 +1,10 @@
+# E327_001 (0:28): the school corridor by the bulletin board, 28 October lunchtime; Yosuke and {player} find their names on the pageant list.
+0:00.3 The school corridor at the bulletin board again, dim: a dark staircase with a red-brown rail behind the pinned posters.
+0:02.8 {player} and Yosuke come down the steps; white bursts flash over them.
+0:05.4 They cross the plank floor toward the board.
+0:07.6 Students in black uniforms crowd the board; the two join them.
+^Haha, they're doing => In the corner Yosuke winks, a smirk on his face.
+^Meeeeeee => Yosuke's mouth drops open, his brows shoot up.
+0:16.4 Yosuke and {player} stand shoulder to shoulder at the board.
+^It's them => Yosuke's face tightens in a frown, eyes narrowed.
+^It seems that you'll => Gray scribble clouds swirl above Yosuke and {player}.

@@ -1,0 +1,4 @@
+# E472_001 (0:03): Class 2-2, April 13 morning; Mr. Morooka silences the class.
+0:00.1 Before class, students sit and stand chatting between the desks.
+^Be quiet, you idiots => The chatter stops. Mr. Morooka glares from his desk at the front, teeth bared.
+^You listened to the lecture => The class sits silent over the desks as Mr. Morooka, hands folded, scowls from the front.

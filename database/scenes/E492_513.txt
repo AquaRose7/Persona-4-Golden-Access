@@ -1,0 +1,6 @@
+# E492_513 (0:05): the Dojima living room, 4 January daytime; the friends visit the sick {player}.
+0:00.2 The Dojima living room, dim; the friends gather around {player}, asleep on a futon.
+^He looks like he's in pain => Chie kneels at the futon, her brow furrowed, eyes on {player}.
+@I think it's a cold => Yosuke glances up at the ceiling, rubbing the back of his neck.
+^why did you put him under a kotatsu => Chie turns to Teddie, frowning, one hand raised.
+^That's THE cold => Yukiko lowers her eyes and shakes her head slowly.

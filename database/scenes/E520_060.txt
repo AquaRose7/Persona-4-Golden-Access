@@ -1,0 +1,13 @@
+# E520_060 (0:12): the Dojima living room, any day; Nanako's rank 6 scene, a TV documentary and her worry about being "real" to her father.
+0:00.4 The Dojima living room.
+^decided to watch TV => {player} and Nanako sit on cushions at the low table, facing the small TV in the corner.
+?1690 ^decided to watch TV => The low table wears a thick dark-gray quilt: a kotatsu.
+^Nanako is staring => Nanako sits very still, her eyes fixed on the screen.
+^What do they mean => Nanako turns her face to {player}, her brows drawn together.
+^Maybe I'm not => Nanako sits hunched at the table, her head lowered.
+^Daddy doesn't come home => Nanako looks down at the tabletop, her mouth small.
+^Mom... => Nanako lifts her eyes and looks into the distance.
+^picked flowers at Samegawa => Nanako closes her eyes for a moment.
+^Hey... Big bro => Nanako turns toward {player} and looks up at him.
+^It's getting late, so you put => Black fills the screen.
+^I see... Then you're my real => Nanako smiles, her eyes closed.

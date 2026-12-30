@@ -1,0 +1,21 @@
+# E710_020 (0:12): the music room after school; band rehearsal, then Ayane after practice; Social Link rank 2.
+0:00.1 The music room. The band plays in rows behind their stands, the band captain conducting from the red podium.
+^Cut, cut, cut => The band captain throws up a hand, and the music stops.
+^The trombone is flat => The band captain turns toward the rows of players.
+^I-I'm sorry => Ayane lowers her head, her eyes downcast, her brows drawn tight.
+^You played your trumpet with passion => The band plays on, {player} among them with a trumpet raised.
+^You must be tired, Senpai => The music room is empty again, chairs and stands scattered. {player} and Ayane stand in the aisle.
+^You have such great tone => Ayane smiles, her eyes shut, her cheeks rosy.
+^Oh, sorry, I know that doesn't mean much => Her smile fades and her eyes drop.
+^I wish I had as much talent => Ayane's mouth turns down; she glances aside.
+^You really think so => Ayane's eyes open wide, then close again in a happy smile, her cheeks rosy.
+^Y-You're right => Ayane's eyes widen, her face eager.
+^I shouldn't delude myself => Ayane's brows tilt up and her lips press together, her eyes lowered.
+^Oh, but... we have another trombone player => Ayane looks up, her face open.
+^Takeru-senpai => Ayane's gaze falls, her shoulders drooping.
+^I'm sorry... I shouldn't bother you => Ayane bows her head, her cheeks flushed,.
+^Cleanup looks like a big task => Chairs and stands lie scattered in rows; {player} and Ayane stand among them.
+^Huh? Uh, ummm => Ayane flutters her hands, her eyes wide.
+^Thank you so much => Ayane lowers her head, apologetic, her brows tilted up.
+^Oh my, it's already getting dark => Ayane looks round, her lips parted.
+^Alright, let's do it => Ayane smiles with her eyes shut.

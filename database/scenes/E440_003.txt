@@ -1,0 +1,7 @@
+# E440_003 (0:15): a golden dais among the clouds inside the TV, 20 March after school; Margaret asks if {player} is ready to duel.
+^So, you've come => A round platform of golden-brown tiles floats in a hazy sky of white cloud and pale blue.
+^So, you've come => Tall winged statues of golden stone, hands clasped in prayer, stand on pillars around its rim; red and violet patterns are inlaid in the tiles.
+^So, you've come => Margaret stands a few steps away, facing {player}.
+@So, you've come => Margaret lifts one hand, palm up, her golden eyes on {player}.
+^Are you sure you're ready => Margaret turns her open hand toward {player}.
+@kin indeed => The scene fades out to black.

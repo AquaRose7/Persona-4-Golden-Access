@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using p4g64.accessibility.Native;
 using static p4g64.accessibility.Utils;
 
 namespace p4g64.accessibility.Components.Battle;
@@ -24,9 +25,11 @@ namespace p4g64.accessibility.Components.Battle;
 /// </summary>
 internal sealed unsafe class ProfileNav
 {
+    /// <summary>The Analyze / Q panel is up (its I J K L); published each tick (the battle rebuild, 2026-12-26).</summary>
+    internal static volatile bool PanelActive;
     private const int PollMs = 40;
     private const int VK_I = 0x49, VK_K = 0x4B, VK_J = 0x4A, VK_L = 0x4C;
-    private const int Rows = 4;
+    private const int Rows = 5;   // name · HP/SP · elements · skills · Description (the enemy's look, 2026-12-20)
 
     private readonly Thread _thread;
     private volatile bool _stopped;
@@ -34,7 +37,7 @@ internal sealed unsafe class ProfileNav
     private int _row, _item = -1;
     private bool _qaWasActive;   // Q quick-panel was the active source last tick
     private nint _lastTarget;
-    private bool _panelWas;
+    private int _headerWaits;   // polls spent waiting for the reveal state (I3)
 
     public ProfileNav()
     {
@@ -58,6 +61,9 @@ internal sealed unsafe class ProfileNav
     private void Tick()
     {
         if (!Utils.GameHasFocus()) return;   // ignore I/K/J/L while alt-tabbed
+        // review 2, I3: the analyze panel's state is the render hook's and outlived the battle — a later battle
+        // reusing a unit address could match it. Out of battle it is cleared.
+        if (!FieldTracker.InBattle) { Battle.AnalyzeSkillUnit = 0; _lastTarget = 0; return; }
         // Active inside the ANALYSIS screen: command 0 with an enemy resolved. We do NOT
         // gate on the overlay pointer (it flickers and fires at turn-start). Instead the
         // hover auto-read is avoided by only auto-reading when the analyzed enemy CHANGES
@@ -65,6 +71,11 @@ internal sealed unsafe class ProfileNav
         // the same lingering enemy stays silent. I/K/J/L still navigates the panel.
         nint target = Battle.AnalyzeSelectedEnemy();
         bool active = Battle.CurrentCommand == 0 && target != 0 && Battle.UnitSide(target) == 1;
+        // THE PANEL IS REALLY DRAWN (the battle rebuild, 2026-12-26 — Haru: "when you go to analize and back out it'll read the enemy
+        // name"; live: backing out of the Analyze target choice made the selected-enemy flag valid for a moment and the header was
+        // read): only while the panel's render drew it visibly within the last moment
+        bool drawn = Battle.AnalyzeSkillUnit != 0 && Environment.TickCount64 - Interlocked.Read(ref Battle.AnalyzeDrawTick) < 200;
+        if (active && !drawn) active = false;
 
         // Q QUICK-ANALYZE panel (2026-07-11): during targeting the game's Q panel
         // renders through the SAME analyze fn, so Battle.AnalyzeSkillUnit holds the
@@ -85,7 +96,9 @@ internal sealed unsafe class ProfileNav
             }
         }
         _qaWasActive = qaActive;
+        PanelActive = active;   // the battle rebuild: BattleParty leaves I J K L to this panel while it is up
 
+        if (active) Describe.BattleLooks.FocusEnemy(target);   // Y says the enemy's look (2026-12-20)
         if (!active)
         {
             _row = 0; _item = -1;   // keep _lastTarget so re-hover same enemy is silent
@@ -97,13 +110,21 @@ internal sealed unsafe class ProfileNav
         // not (so hovering Analysis in the ring after a scan is silent).
         if (target != _lastTarget)
         {
+            // review 2, I3: the reveal state comes from the render hook a frame AFTER the target resolves — a header
+            // read in between said "level unknown" for an analyzed enemy. Wait up to ~240 ms for it.
+            if (Battle.AnalyzeSkillUnit != target && ++_headerWaits < 6)
+            {
+                _iW = IsKeyDown(VK_I); _kW = IsKeyDown(VK_K); _jW = IsKeyDown(VK_J); _lW = IsKeyDown(VK_L);
+                return;
+            }
+            _headerWaits = 0;
             _lastTarget = target; _row = 0; _item = -1;
-            Announce(target);
+            Announce(target, withPosition: true);
         }
 
         bool i = IsKeyDown(VK_I), k = IsKeyDown(VK_K), j = IsKeyDown(VK_J), l = IsKeyDown(VK_L);
-        if (i && !_iW) { _row = Math.Max(0, _row - 1); _item = -1; Announce(target); }
-        if (k && !_kW) { _row = Math.Min(Rows - 1, _row + 1); _item = -1; Announce(target); }
+        if (i && !_iW) { int w = _row; _row = Math.Max(0, _row - 1); _item = -1; if (w == _row) BattleParty.EdgeSound(); Announce(target); }
+        if (k && !_kW) { int w = _row; _row = Math.Min(Rows - 1, _row + 1); _item = -1; if (w == _row) BattleParty.EdgeSound(); Announce(target); }
         if (j && !_jW) StepItem(target, -1);
         if (l && !_lW) StepItem(target, +1);
         _iW = i; _kW = k; _jW = j; _lW = l;
@@ -113,17 +134,20 @@ internal sealed unsafe class ProfileNav
     {
         var (_, items) = BuildRow(target, _row);
         if (items.Length == 0) return;
-        _item = _item < 0 ? (dir > 0 ? 0 : items.Length - 1)
-                          : Math.Clamp(_item + dir, 0, items.Length - 1);
+        int wasItem = _item;
+        _item = _item < 0 ? 0 : Math.Clamp(_item + dir, 0, items.Length - 1);   // P5R: the first press, either key, reads the FIRST part
+        if (wasItem >= 0 && wasItem == _item) BattleParty.EdgeSound();
         Speech.Say(items[_item], true);
         Log($"[ProfileNav] row {_row} item {_item}: {items[_item]}");
     }
 
-    private void Announce(nint target)
+    private void Announce(nint target, bool withPosition = false)
     {
         var (label, items) = BuildRow(target, _row);
-        string body = items.Length > 0 ? string.Join(", ", items) : "nothing";
-        string msg = label != null ? $"{label}. {body}" : body;
+        string body = items.Length > 0 ? string.Join(", ", items) : "nothing";   // lang: id (unused: RowText words the row)
+        string msg = AffinityWords.RowText(label, items);
+        // a new enemy on the panel: its place among them, "2 of 3" (the P5R mod's; the gap review 12-26)
+        if (withPosition && Battle.UnitOrdinal(target) is var (idx, cnt) && cnt > 1 && idx > 0) msg += $", {ModWords.Of(idx, cnt)}";
         Speech.Say(msg, true);
         Log($"[ProfileNav] row {_row}: {msg}");
     }
@@ -138,7 +162,7 @@ internal sealed unsafe class ProfileNav
                 // basic-info block the game HIDES behind "?" until the enemy is
                 // analyzed — only read them when the panel is actually revealing them
                 // (else we leaked a boss's real level/arcana, user 2026-07-20).
-                string name = Battle.UnitName(unit) ?? "Enemy";
+                string name = Battle.UnitName(unit) ?? ModWords.Get("bm.enemy", "Enemy");
                 var items = new List<string> { name };
                 bool revealed = Battle.AnalyzeSkillUnit == unit && Battle.AnalyzeBasicRevealed;
                 if (revealed)
@@ -146,24 +170,24 @@ internal sealed unsafe class ProfileNav
                     string arcana = Battle.EnemyArcanaName(unit);
                     int lvl = Battle.EnemyLevel(unit);
                     if (!string.IsNullOrEmpty(arcana)) items.Add(arcana);
-                    items.Add(lvl >= 0 ? $"level {lvl}" : "level unknown");
+                    items.Add(lvl >= 0 ? ModWords.Fill("bm.level", "level {n}", ("n", lvl)) : ModWords.Get("bm.level_unknown", "level unknown"));
                 }
-                else items.Add("level unknown");
+                else items.Add(ModWords.Get("bm.level_unknown", "level unknown"));
                 return (null, items.ToArray());
             }
             case 1:
             {
                 bool revealed = Battle.AnalyzeSkillUnit == unit && Battle.AnalyzeBasicRevealed;
                 if (revealed && Battle.EnemyMaxHpSp(unit, out int mhp, out int msp))
-                    return (null, new[] { $"Max HP {mhp}", $"Max SP {msp}" });
-                return (null, new[] { "Max HP unknown", "Max SP unknown" });
+                    return (null, new[] { ModWords.Fill("bm.max_hp", "Max HP {n}", ("n", mhp.ToString())), ModWords.Fill("bm.max_sp", "Max SP {n}", ("n", msp.ToString())) });
+                return (null, new[] { ModWords.Get("bm.max_hp_unknown", "Max HP unknown"), ModWords.Get("bm.max_sp_unknown", "Max SP unknown") });
             }
             case 2:
             {
                 var items = new List<string>();
                 foreach (var (id, nm) in Battle.ProfileElements)
                     items.Add(Battle.ElementAffinityText(unit, id, nm));
-                return ("Elements", items.ToArray());
+                return (AffinityWords.Label, AffinityWords.Items(items));
             }
             case 3:
             {
@@ -171,19 +195,20 @@ internal sealed unsafe class ProfileNav
                 // enemy-skills upgrade). The analyze render publishes the reveal state;
                 // if it isn't showing them for THIS enemy, we say so instead of leaking.
                 if (Battle.AnalyzeSkillUnit != unit || !Battle.AnalyzeSkillsRevealed)
-                    return ("Skills", new[] { "not revealed" });
+                    return (ModWords.Get("bm.row.skills", "Skills"), new[] { ModWords.Get("bm.not_revealed", "not revealed") });
                 string[] names = Battle.AnalyzeSkillNames();
-                return ("Skills", names.Length > 0 ? names : new[] { "none" });
+                return (ModWords.Get("bm.row.skills", "Skills"), names.Length > 0 ? names : new[] { ModWords.Get("bm.none", "none") });
             }
+            case 4:
+                // what the enemy LOOKS like: what the model shows, never analyze data (the reveal rule holds)
+                return Describe.BattleLooks.Row(Describe.BattleLooks.EnemyLookOf(unit));
         }
         return (null, Array.Empty<string>());
     }
 
     [DllImport("user32.dll")] private static extern short GetAsyncKeyState(int vKey);
-    private static bool IsKeyDown(int vKey) => (GetAsyncKeyState(vKey) & 0x8000) != 0;
+    private static bool IsKeyDown(int vKey) => Input.Keys.Down(vKey);
 
-    [DllImport("kernel32.dll")]
-    private static extern nint VirtualQuery(nint lpAddress, byte* lpBuffer, nint dwLength);
 
     private static bool IsReadable(nint addr, int size)
         => Utils.ProbeReadable(addr, size);   // RPM probe (2026-08-31) — was a VirtualQuery copy; see Utils.ProbeReadable

@@ -1,0 +1,12 @@
+# E368_001 (0:16): the hospital room, December 3 evening; Dojima begs the doctor to save Nanako, and the friends are asked to leave the room.
+0:00.2 The hospital room again, dim and cramped, its blinds shut. Nanako lies small and still in the bed.
+^Inaba Municipal Hospital => A monitor on a cart shows colored lines, a drip stand with orange bags stands by the bed, and a pale blue chair waits at the right.
+^Dojima is listening => Dojima stands at the bedside in a white hospital gown, out of his wheelchair, facing the doctor; the friends stand behind them, silent.
+^What a commotion => Chie glances aside, a blue sweat drop at her temple.
+^What the hell's that supposed to mean => Dojima rounds on the doctor, teeth bared, and yellow exclamation marks pop up over the friends' heads.
+^Nngh => Dojima sways and bends forward, his face twisted.
+^Dojima-san! => Yosuke rushes to Dojima's side and takes hold of his shoulder.
+^Just save her => Dojima's face is taut and drawn, his gaze lowered, his head bowed.
+0:07.5 The friends turn from the bed, Yosuke steering Dojima away with a hand on his back.
+0:10.9 Teddie, Kanji and Naoto go first; Yukiko, Chie and Rise follow.
+0:14.0 Dojima's brow knots and his jaw sets hard, his face grave.

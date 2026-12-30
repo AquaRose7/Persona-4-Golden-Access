@@ -1,0 +1,51 @@
+# E540_080 (0:47): Tatsuhime Shrine, any day; Yukiko's rank 8 scene, she stands up to a pushy TV reporter who comes after her at the shrine.
+0:00.4 Tatsuhime Shrine, at the foot of its dark wooden hall.
+^Yukiko seems embarrassed => {player} sits on the stone steps of the hall; Yukiko stands beside him.
+^Uh... Umm => Yukiko looks down, her cheeks flushed pink.
+^Do you remember Kasai-san => She turns her face toward {player} and speaks fast and shyly.
+^Maybe next time, you can just come in => Her eyes slide aside and her blush deepens.
+0:04.0 A man in a tan suit walks up from the right.
+^Oh, Yuki-chan => The man stops at the foot of the steps. He has short gray hair swept back, a lined, friendly face, a tan suit and a tie.
+^Oh, Yuki-chan => A yellow exclamation mark flashes above Yukiko's head.
+^Oh, the deputy mayor => Yukiko turns toward the deputy mayor.
+^Oh no! Today was the interview => Her eyes go wide and she lifts a hand to her cheek.
+0:09.4 The deputy mayor walks off to the right.
+^I'm sorry, I have to go => Yukiko turns her eyes to {player}, her face apologetic.
+^Goodb-- => Yukiko starts to turn away.
+0:13.0 Kasai hurries in from the lower left.
+^There you are, Yuki-chan => Kasai stops by the steps and faces Yukiko.
+^That TV crew came => Kasai leans toward Yukiko, her face tight with worry.
+^And I think they're looking for you => She points toward the path.
+^Huh... O-Okay, but => Yukiko frowns, looking from Kasai toward the path.
+0:17.2 Three men come up the stone path and stop before the steps.
+^No use in hiding => Their backs are turned: one in an orange top and a knit cap, one in a brown suit, one in black.
+^No use in hiding => {player} stands up on the steps beside Yukiko. Kasai stands before the steps with her hands folded before her sash.
+^We know all about that murder case => The man in the brown suit spreads his arms as he talks.
+^C-Cursed inn => Yukiko's face stiffens and her eyes widen.
+^I want you to be the star => The man in the brown suit leans in toward her, his hands moving.
+^That sounds like a great idea => Small yellow flowers sparkle above the man in the orange top.
+^Listen, you => Kasai takes a half step forward.
+^Anyway, please leave => Yukiko faces the men with her chin high and her eyes narrowed.
+^You're refusing => The man in the brown suit shrugs, one hand held out, shaking his head.
+^I... won't be... the next manager => Yukiko lowers her head and speaks quietly, her eyes closed.
+^How dare you say that to Yuki-chan => Kasai's face flushes and her hands ball at her sides.
+^It's okay. Let him say what he wants => Yukiko stands very still with her eyes shut and a tight, calm face.
+^Use your head, will ya => A pink heart pops above {player}'s head.
+^the hell up => Yukiko's eyes snap open and she glares at the men.
+^Don't say another word about our inn => Yukiko steps forward and stands firm.
+^You... bitch => A red anger mark flashes above {player}'s head.
+^Go ahead, by all means => Yukiko stands tall and unflinching.
+^This isn't sounding good => A blue sweat drop runs down beside the man in the orange top.
+0:32.8 The three men turn and hurry off down the stone path.
+^I said some incredible things => Yukiko's cheeks flush pink and a blue sweat drop slides beside her head.
+^Haha => Small orange flowers sparkle above Kasai as she laughs.
+^Hahaha => Yukiko laughs too, her face relaxing.
+0:38.0 Kasai stands before the steps, smiling at the two of them.
+^Oh, I should contact the inn => Kasai smiles and nods.
+0:40.2 Kasai hurries off. The screen fades to black and back.
+^I just... kind of lost it => {player} and Yukiko stand alone by the steps; Yukiko's cheeks are pink.
+^W-Was I scary => She looks up at {player} with a worried face.
+^There was a time not long ago => Yukiko looks down and speaks softly, her eyes lowered.
+^I can't let it close => Her head lifts and her face firms.
+^Hey... Can you stay here => Yukiko faces {player} with a deep blush, her eyes shy and shining.
+^You stayed with Yukiko => Black fills the screen.

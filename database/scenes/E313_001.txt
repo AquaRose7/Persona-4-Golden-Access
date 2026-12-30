@@ -1,0 +1,10 @@
+# E313_001 (0:22): the Yasogami Front Gate, October 6 early morning (cloudy); Naoto joins the friends and the students talk about the rumour.
+0:00.3 The Yasogami Front Gate again in gray cloudy light: stone gatepost, mossy wall, students walking in.
+0:02.5 Chie, Yosuke and {player} walk along the wall toward the gate.
+0:05.2 Naoto walks up from the left, cap on, in the white short-sleeved shirt and black trousers again.
+^Don't mention it => Yosuke winks and gestures toward Naoto's clothes.
+^Hey, it's the Detective Prince => Two boys in white shirts and black trousers stop behind the group, one pointing toward Naoto.
+^Aww => Two girls in sailor uniforms step up beside the boys, one with short black hair, one with a short auburn bob.
+0:15.6 The students wander off, leaving the four by the gate.
+^I'm myself => Naoto lowers both eyes for a moment, calm.
+^Let's go over the finer points => Naoto holds out one open hand toward the others.

@@ -1,0 +1,20 @@
+# E110_001 (0:33): Class 2-2, April 12 early morning in the rain; the homeroom teacher introduces {player}, the transfer student.
+0:00.2 Gray rainy light falls through tall windows with green curtains into Class 2-2: rows of wooden desks on a dark parquet floor.
+^Talk about bad luck => A black chalkboard fills the front wall, a glass-fronted bookcase and a teacher's desk beside it; students in black uniforms chat in small groups.
+^Talk about bad luck => A boy with spiky light-brown hair lies face-down across his desk, motionless, while a boy with short auburn hair stands by the window.
+^Talk about bad luck => Girls in dark sailor uniforms and plaid skirts sit and stand around the room, turning toward each other as they talk.
+^from the city... Just like you => A girl in a green track jacket turns in her seat: short brown bob, brown eyes, yellow stripes and round badges on her zip-up jacket, a teasing look.
+^don't wanna talk => Yosuke lifts his head: messy light-brown hair, brown eyes, orange headphones round his neck, a black jacket open over a white shirt with red trim. He grimaces, eyes lowered.
+^Who knows => A girl at the next desk sits upright: long straight black hair, a red headband, a red cardigan over a gray plaid skirt, her face calm.
+0:10.7 The chatter fades as two figures step to the front of the room: a man in a blue suit, and {player}.
+^Awright => The man stands behind the teacher's desk in a blue pinstriped suit and yellow checkered tie, slicked-back dark hair, a long face, a toothy scowl.
+@Awright => Mr. Morooka glares over the class; {player} stands beside the board, school bag at his side.
+@Tell 'em your name => {player} stands straight at the front, facing the class.
+^Courage has increased => Small marks flash above {player}'s head as he faces the class.
+^That's it, you're on my => Mr. Morooka's face twists, his toothy scowl deepening.
+^look you're giving => Mr. Morooka's brow knits into deep lines and he glares across the room.
+^Excuse me => At her desk the girl in the green jacket raises one hand.
+0:20.8 {player} walks down the aisle between the desks, past Yosuke, who is still slumped asleep with his head on his arms.
+0:26.0 {player} reaches a desk beside the girl in green and sits down.
+^He's the worst => The girl in green leans toward {player} with a sympathetic wince.
+^Your life at this => Mr. Morooka sits behind his desk, hands clasped, as the class sits quietly in the gray light.

@@ -1,0 +1,10 @@
+# E520_081 (0:13): the central shopping district, any day; part of Nanako's rank 8, the friends join the search.
+0:00.4 The central shopping district.
+0:02.0 {player} stands alone in the middle of the street.
+^I ran into Dojima-san => Yosuke, Chie and Yukiko have come up and stand in a loose ring around {player}.
+^You coulda just asked => Chie looks at Yosuke, frowning.
+^We got a call from Yosuke-kun => Yukiko looks at {player}, her face calm and earnest.
+^do you know what kinda places => Yosuke turns to {player}, his brows raised.
+^A place where Nanako would go => {player} stands with his head bowed, thinking.
+^You told your friends => The friends listen, their eyes on {player}.
+@Samegawa...? => Yosuke looks round at the others, one hand lifted.

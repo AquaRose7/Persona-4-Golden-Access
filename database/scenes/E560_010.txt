@@ -1,0 +1,16 @@
+# E560_010 (0:20): the Dojima living room, any day in the evening; Dojima's rank 1 scene, an awkward talk about school and friends.
+0:00.4 The Dojima living room.
+^We haven't had time => Dojima sits at the low table across from {player}, his hands resting on it.
+^desperately casting about => Dojima looks away from {player}, searching for something to say.
+^how's school => Dojima turns back to {player}, his eyebrows raised.
+^That's good to hear => A small smile crosses Dojima's face.
+^Looks like you've made plenty => Dojima's brow knots and his mouth sets in a scowl.
+^Huh. So you did notice => Dojima's eyes stay fixed on {player}, steady and sharp.
+^wherever there's an incident => Dojima's eyes narrow and his jaw tightens as he leans in.
+^My job is all about => Dojima frowns hard, his mouth open mid-word.
+^What's wrong => Nanako stands a few steps from the table, looking worriedly at Dojima.
+^Big bro didn't do => Nanako frowns up at Dojima.
+^I-I know => Dojima turns to her, flustered.
+@Go to sleep => Nanako turns away from the table and walks off.
+^She's really taking a shine => Dojima lets out a breath, his shoulders dropping.
+^You said good night => Black fills the screen.

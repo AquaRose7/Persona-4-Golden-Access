@@ -1,0 +1,10 @@
+# E278_001 (0:12): inside the TV, the orange-brick courtyard again; July 27 daytime; Mitsuo faces the friends; the glowing figure fades; he collapses.
+0:00.6 The orange-brick courtyard again. The friends stand in a loose row, facing Mitsuo.
+^Ugh... => Mitsuo sways on his feet, head hanging, eyes half shut.
+0:04.0 Mitsuo stands alone before them, shoulders slack.
+0:06.8 Far behind Mitsuo, a blurred figure in blue glow dissolves into red haze.
+^Wh-Where did it go => Rise looks about, startled, her lips parted.
+^Take that => Mitsuo smiles weakly, his eyelids drooping.
+^Urgh => His knees give way and he drops to the ground, curled on his side.
+^H-Hey => Kanji starts forward, one arm out; the friends crowd toward the fallen boy.
+^He's exhausted => Mitsuo lies still on the orange bricks among them.

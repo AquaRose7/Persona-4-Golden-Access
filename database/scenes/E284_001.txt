@@ -1,0 +1,14 @@
+# E284_001 (0:10): the Dojima living room, 13 August evening; a sushi dinner with Adachi.
+0:00.3 The Dojima living room again, dim and warm; an electric fan stands by the low table.
+^Wow, what a great => Adachi settles at the low table with Dojima, Nanako and {player}; a wide sushi platter and bottles of tea and juice are laid out.
+^Ah, it's about this => Dojima turns and points toward the small TV in the corner.
+^I didn't care who it was => On the TV a newsreader in a dark suit sits before a pale blue-green backdrop.
+^It was actually really tough => Adachi leans back, one hand waving, a pleased grin on his face.
+^Enough, Adachi => Dojima glares sideways at him, brows drawn down.
+@Oh, you're right => Adachi raises a hand in apology.
+^Huh? You don't like sushi => Adachi looks across the table; Nanako sits with her face drooping over her plate.
+^Here, I'll take it off => Dojima leans toward her plate.
+^...Halibut => Nanako's eyes shut in a wide smile.
+^Too late => Adachi grins, one hand reaching for the platter.
+0:06.3 Dojima sits back, scowling; Nanako and Adachi bend over their sushi, {player} beside them.
+0:08.6 The four sit close around the table, eating together.

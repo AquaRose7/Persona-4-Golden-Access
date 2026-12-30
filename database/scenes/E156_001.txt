@@ -1,0 +1,14 @@
+# E156_001 (0:32): Class 2-2, April 16 early morning; Chie worries about Yukiko and phones the inn.
+0:00.3 Class 2-2: bright light slants through the tall windows over rows of wooden desks.
+0:03.3 {player} sits at his desk; Yosuke stands beside him, and Chie approaches down the aisle.
+^Never mind that => Chie stands with her face tense and worried.
+^Calm down => Yosuke holds up one hand, palm out, trying to settle her.
+^What's that supposed to mean => Chie stiffens, her eyes wide.
+0:13.0 Chie turns away toward the teacher's desk and lifts her phone to her ear.
+0:17.0 She waits there, half turned away, as Yosuke folds his arms.
+^Stop it => Chie whirls toward Yosuke, glaring.
+0:23.5 Chie holds the phone to her ear, one hand on her hip.
+^Oh, is this Yukiko => Chie's face lights up with relief.
+0:27.3 She lowers the phone, shoulders sagging, and sighs.
+^Oh, for crying out loud => Chie turns on Yosuke, hand on her hip, scowling.
+^S-Sorry => Yosuke raises a hand and winces.

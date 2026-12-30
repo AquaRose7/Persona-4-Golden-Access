@@ -1,0 +1,11 @@
+# E890_502 (0:06): the Dojima living room, 4 February evening; Nanako writes about washing dishes, then finishes her studying.
+0:00.2 The Dojima living room again, dark at night.
+^You decide to help => {player} sits at the side of the kotatsu, Dojima at its far side, and Nanako bends over her paper at the right.
+^Um, today I'm studying => Nanako smiles up from her paper, her eyes shut.
+^you mean Life Environment => Dojima tilts his head, one hand out above the table.
+^Well, you washed the dishes => Dojima nods toward Nanako, calm.
+^Nanako is doing her best => Nanako writes slowly, her head low over the page.
+^When I wash dishes => Nanako reads out her sentence, eyes lowered to the paper.
+^I didn't know that's how => Dojima's eyebrows draw together as he looks at her.
+^All done => Orange and yellow flowers bloom beside Nanako, who beams with her eyes shut.
+^You feel closer => Yellow musical notes float above the kotatsu.

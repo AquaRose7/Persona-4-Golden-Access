@@ -1,0 +1,15 @@
+# E254_001 (0:46): the Dojima living room, June 24 evening; Adachi brings a drunk Dojima home.
+0:00.3 Nanako and {player} sit at the low table over boxed dinners.
+^He's back => Yellow marks flash above their heads as both look up.
+0:04.3 At the back, Adachi hauls the staggering Dojima in, an arm round his shoulders.
+0:08.4 {player} stands, hand on hip, watching the two men.
+^Whooo => Dojima's face is flushed red, his jaw slack, his eyes half shut; a few small stars circle above his head.
+0:12.5 Nanako hurries off to the left. Adachi steers Dojima across the room, and Dojima lurches from side to side.
+0:17.0 Dojima staggers, drops to the floor and sits slumped with his legs stretched out, swaying. Adachi stands over him.
+^How else => Dojima flings out a hand, scowling, his cheeks red.
+@Friggin' fancy-talkin' => Dojima glares at the floor, eyes squeezed shut, and lets his head droop.
+^Awww => A red anger mark flashes above Dojima's head as he waves a hand in the air.
+^Oh... Haha, um => Blue sweat drops appear above {player}'s head as he stands with a hand on his hip.
+0:28.5 Adachi bends and heaves Dojima up by the arm; Dojima hangs bent forward, his head down.
+0:35.0 Adachi drags the hunched Dojima away behind them. Nanako, small beside the table, and {player} stand watching.
+0:40.5 Dojima is gone. Nanako and {player} stand quietly by the table, looking toward the doorway.

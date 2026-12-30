@@ -1,0 +1,12 @@
+# E881_500 (0:23): the Samegawa road on the way to school, April 14 early morning, in the rain; Chie shares {player}'s umbrella.
+0:00.2 Rain falls on the Samegawa Flood Plain road: a tall gray stone bank patterned in zigzag diamonds, trees, wet grass, a blue signboard.
+^Perfect timing => {player} walks the road alone under a clear plastic umbrella, his black jacket dark with rain.
+0:02.9 Chie ducks under the umbrella, pressing against him.
+^I did have my own => Chie stands tight against {player}'s side, looking up at him with a sheepish look.
+@mimic the movie => Chie winks, one eye shut.
+0:10.3 They walk on side by side as a girl in a dark uniform, a white bag at her hip, overtakes them.
+^Oh... U-Uhh => A question mark pops up above {player}'s head as Chie fidgets at his side, flustered.
+^I-It's kinda awkward => Chie edges away from him, one hand raised, her eyes dropping.
+^If you say so => A small burst of orange flowers appears above their heads.
+@Alright, let's go => They walk on together under the clear umbrella as the screen closes to a small circle and goes black.
+^the thing we were talking about yesterday => Chie keeps her eyes on {player}, her face earnest.

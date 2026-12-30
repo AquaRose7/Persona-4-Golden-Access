@@ -1,0 +1,8 @@
+# E154_001 (0:20): April 15 midnight, the Velvet Room; Igor gives {player} a key.
+0:01.5 The Velvet Room, glowing deep blue as before, seen from the bar end of the long car.
+0:03.8 Igor sits hunched at the small round table, Margaret beside him on the sofa with her dark book on her knees.
+^Welcome => Igor grins, his wide white eyes unblinking, chin resting on his clasped hands.
+^space that only those => Margaret lifts one hand beside her shoulder as she speaks, her golden eyes calm.
+@Hold on to this => Igor reaches out a long-fingered hand toward {player}.
+^Social Links are necessary => Margaret raises a hand again, her head tilted slightly.
+@til we meet again => The two figures sit still at their table as the blue light turns to blinding white.

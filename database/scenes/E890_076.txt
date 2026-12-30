@@ -1,0 +1,7 @@
+# E890_076 (0:08): the Dojima living room, 26 August evening; Nanako writes a book report.
+0:00.1 The Dojima living room in the evening, dim, the fan humming at the left of the tatami.
+^You decide to look over => {player} sits at the low table in his white shirt; Nanako beside him writes in her notebook.
+^Nanako puts a lot of effort => Nanako bends over the page, her pencil moving steadily.
+^The king said he was happy => Her smile fades and her gaze drops; a moment later her eyes close.
+^Um, big bro => Nanako looks up at {player}, serious and a little shy.
+@Maybe I should write about you => Nanako goes back to her notebook.

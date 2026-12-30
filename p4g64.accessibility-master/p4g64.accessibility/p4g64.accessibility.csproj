@@ -61,6 +61,12 @@
 	<PackageReference Include="Reloaded.Memory.SigScan.ReloadedII.Interfaces" Version="1.2.0" />
     <PackageReference Include="NAudio" Version="2.2.1" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- CriFsV2Lib (Sewer56, LGPL-3.0; the build in Reloaded's crifs.v2.hook 2.6.0): GameData is extracted from the
+         player's own CPKs (Native/GameDataFiles.cs, 2026-12-10). Copied to the output, shipped in the mod folder. -->
+    <Reference Include="CriFsV2Lib"><HintPath>..\lib\CriFsV2Lib.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="CriFsV2Lib.Definitions"><HintPath>..\lib\CriFsV2Lib.Definitions.dll</HintPath><Private>true</Private></Reference>
+  </ItemGroup>
 
   <ItemGroup>
     <!-- BF Emulator interface. Reference the DLL shipped by the BF emulator mod

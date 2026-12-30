@@ -1,0 +1,10 @@
+# E363_001 (0:13): the hospital corridor, 21 November after school; a doctor speaks with Dojima and the friends about Nanako.
+0:00.2 The hospital corridor again, seen from its far end.
+^You received an explanation => Under the white ceiling lights, the friends stand in a half-circle by the black benches.
+^You received an explanation => Dojima sits among them in his wheelchair, a white blanket over his lap and green slippers on his feet.
+^You received an explanation => A doctor with short gray hair, in a long white coat, stands facing them.
+^How's it going with Namatame => Dojima looks over his shoulder toward Adachi.
+^Well, he's awake now => Adachi's face is troubled, his brows pinched.
+^It's so foggy out => Adachi's brows lift, his eyes anxious.
+^Now that's just ridiculous => Dojima scowls, a gray scribble cloud flickering over his head.
+@blowing smoke => Dark closes in from the edges of the scene until only black remains.

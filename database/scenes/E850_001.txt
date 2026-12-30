@@ -1,0 +1,12 @@
+# E850_001 (0:09): Okina Station, a Sunday outing with Kou and Daisuke.
+^Okina Station => A wide staircase between two escalators, a yellow guide strip along the pavement.
+@Okina Station => Three boys stand in a row before the stairs.
+@You came here with => Kou stands on the left with his arms folded, {player} in the middle, Daisuke on the right.
+@haven't breathed air => Kou looks about with a grimace.
+@I know what you mean => Daisuke frowns, shoulders hunched.
+@How 'bout you, HUHU => Kou holds out one hand toward {player}.
+@real city boy => Kou grins, head tilted.
+@Hey, I like Junes => Daisuke smiles broadly at {player}.
+@Huh? What does Yosuke => Kou looks round, mouth open.
+@It promises to be an entertaining day => Yellow music notes pop up above the three.
+^You spent the day => The screen fades to black.

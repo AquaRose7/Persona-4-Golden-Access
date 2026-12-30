@@ -1,0 +1,32 @@
+# E448_504 (0:23): the ski slope, 12 February daytime; Kanji teaches Naoto to ski while Rise watches.
+0:00.4 The ski slope again, in daylight.
+0:01.3 Four friends stand on skis.
+^Everyone is enjoying => Rise, Kanji, Naoto and {player} stand in a row on skis, poles in hand, beside the orange net fence with pines behind.
+^kind of surprised => Rise smiles with her head tilted, eyes bright, one pigtail swinging.
+@kind of surprised => Naoto stands stiff on skis, legs bowed apart, poles planted.
+^No... Not at all => Naoto's eyes widen, her mouth tight with worry.
+^Quit freakin' out => Kanji glares sideways under the black beanie, brow low.
+^C'mon, keep your balance => Kanji bends at the knees, turned inward, to demonstrate.
+^B-But if I stand => Naoto's skis slide wider apart and her knees wobble.
+^Like I keep sayin' => Kanji nods firmly, jaw set.
+^You're so nice => Rise leans forward with a teasing pout.
+^You already know how to ski => Kanji's mouth opens in an awkward answer.
+^Right, Senpai => Rise looks at {player} with a hopeful smile and a tilt of the head.
+0:06.2 The group has slid further down the slope.
+^They're doin' that today => Kanji's eyes go wide as he stares off down the slope.
+@Maybe they just don't know => Further down, skiers tumble over in the snow.
+^Ah, it's Chie-senpai => Rise waves a hand high over her head, smiling.
+0:09.3 A snowboarder in a red jacket rushes past, blurred.
+0:11.8 The group watches them go.
+^Those two are lookin' good => Kanji stares after them, eyes wide, mouth a little open.
+^jealous that they can snowboard => Rise clasps her hands, beaming, a few yellow sparkles at her head.
+^feel bad that we're in other => Rise turns toward the slope, smile bright.
+^P-Please, wait => Naoto holds both poles out, eyes wide and pleading.
+^Okay! Last one => Rise pushes off with her poles and sets her skis downhill.
+^W-Wait, weren't you listening => Naoto's face drops as her feet slide.
+^Don't worry! Someone's going to be there => Rise looks back over her shoulder at Kanji with a grin.
+^Huh? That's, well => Kanji flinches, mouth open, eyes wide.
+^Geez, you're too nervous => Rise glides ahead with a smile, one hand raised.
+0:15.2 Naoto stands splay-legged on skis, Kanji beside.
+^What the hell's he doin' now => Kanji spins round, mouth wide open, eyes wide.
+^think I'm going to walk => Naoto shoulders the poles and looks down at the skis.

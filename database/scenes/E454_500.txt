@@ -1,0 +1,40 @@
+# E454_500 (0:25): the Junes Food Court, 22 January daytime, snow; the friends celebrate Nanako coming home.
+^Junes food court => The Junes Food Court again, now white with snow; flakes drift down.
+^Junes food court => Snow heaps on the green-and-white striped awning and in a big mound beside the benches.
+^Junes food court => A blue elephant-shaped slide stands out against the white.
+0:01.0 Under the awning, everyone sits round a long dark wooden table with snacks and bottles.
+^Ready, everyone => Kanji, Yosuke, Chie and Naoto sit with their backs turned; Teddie, {player}, Nanako, Rise and Yukiko face them.
+^I feel great now => Nanako beams, eyes shut, cheeks flushed, in a white coat with a red diamond-patterned collar.
+^Haha, I think you're even more energetic => Yosuke lifts an arm and grins, winking across the table at Nanako.
+^went missing => Yosuke's cheerful smile fades into a worried frown.
+^I don't really remember => Nanako's smile drops; she lowers her eyes.
+^You need to practice => Chie turns on Yosuke, one brow raised.
+^Yosuke: Sorry => Yosuke screws his eyes shut; a blue sweat drop slides down.
+^You can't blame her => Naoto speaks with a steady, serious look.
+^He went to work today => Nanako tilts her head, an orange question mark over her.
+^aren't you bored => Rise leans toward Nanako with a gentle smile.
+^it's fun being with everyone => Nanako smiles wide, eyes closed.
+^Let's go see all the food => Teddie leans in, blue eyes shining.
+^they don't => Yosuke winces, teeth gritted.
+^What about tag => Teddie waves a hand, wide-eyed and eager.
+^Heck, your whole idea => Yosuke scowls, one brow raised.
+^hide-and-seek in a store => Kanji glances aside with a sly look.
+^I'm good at that => Nanako grins proudly, eyes shut.
+0:16.0 Nanako's grin fades; she stares across the table at {player}.
+^Wait, that's => Chie's eyes go wide.
+^do you remember => Yukiko turns a gentle look on Nanako.
+^You were all cool => Nanako blushes and grins; orange flowers pop out above her head.
+^Don't cry => Blue tears fly from Teddie's eyes at the far end.
+^I see... You remember => Rise smiles softly at Nanako.
+^Then let's do it => Yosuke gets to his feet, grinning, and winks.
+^Nanako: Really => Nanako's eyes go wide; orange flowers burst over her head.
+^I-Is that okay => Naoto's brow lifts and her eyes dart aside.
+^That's my boss => Teddie gasps, blue eyes wide.
+^If I get permission => Yosuke turns on Teddie, wide-eyed.
+^This is so exciting => Yukiko smiles, eyes bright.
+^winner gets meat => Chie grins broadly, eyes bright.
+^Why are you betting => Yosuke flings a hand out, wide-eyed.
+^Hahaha => Nanako laughs, eyes shut, flowers popping over her head.
+0:22.4 Black closes in a shrinking circle over the group.
+^You sound like Dad => Nanako's eyes widen, her lips a little parted.
+^That's only because => Chie smiles gently, her head tilted.

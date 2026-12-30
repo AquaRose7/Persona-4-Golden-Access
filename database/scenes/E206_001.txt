@@ -1,0 +1,24 @@
+# E206_001 (0:17): the shopping street (north), May 17 after school; the stakeout ends with Kanji chasing them off.
+0:00.2 The north shopping street again, gray cloud overhead.
+^We regret to inform => The four stand by the red postbox in front of a dark wooden shopfront, lamp posts and red banners above them.
+^We regret to inform => Chie winks, one flat hand raised to her brow in a mock salute.
+^There was nowhere to hide => Yosuke shrugs, eyes turned aside.
+^let's wait here a little longer => Yukiko looks off down the street, her face calm.
+@Yeah... => Yosuke glances along the street, brows raised.
+0:02.7 Kanji strides in, hands in pockets, and stops before them.
+^What're you guys doing here => Kanji scowls, head thrust forward.
+^You're those stupid lovebirds => Kanji jabs a finger at Chie and Yosuke, scowling.
+^We are not a couple => Chie plants both fists on her hips, cheeks flushed, scowling back.
+^Why are you assholes followin' => Kanji snarls, one fist raised and clenched.
+^I ain't sayin' this is you guys' => Kanji lowers his eyes and rubs the back of his neck with a sigh.
+^Hey, uh... mind if we ask something => Yosuke steps forward, a placating hand raised.
+^What's this "strange" stuff => Kanji bares his teeth and leans in, fists clenched.
+^Huh? N-No, I didn't mean => Yosuke jerks back, both palms up, a question mark over his head.
+^You shitheads better get => Kanji points a rigid finger at them, jaw jutting.
+^Wha--!? Wait, why => Yosuke recoils, eyes wide.
+^I look like I'm joking => Kanji glares, fists raised in front of his chest.
+0:08.6 The four bolt away down the street; Kanji stands alone.
+^Urgh... Too much running => The four stand panting in a dim stretch of street along a dark wooden wall; Chie bends forward, hands on her knees.
+^Well, nothing happened today => Yosuke straightens, his face grave, eyes on the ground.
+^Then we can't let our guard down => Yukiko speaks quietly, hands clasped before her.
+^Let's go home => Chie winks, slumping her shoulders.

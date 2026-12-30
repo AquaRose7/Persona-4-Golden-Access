@@ -1,21 +1,24 @@
+using p4g64.accessibility.Native;
 using static p4g64.accessibility.Utils;
 
 namespace p4g64.accessibility.Components;
 
 /// <summary>
 /// The TV "Weather News" weekly-forecast panel (2026-07-30, user feature). The seven
-/// day cards are BAKED SPRITES (no text hook), but the mod already carries the whole
-/// year's weather (weather_schedule.json) and the in-game date — so the panel is
-/// "today+1 .. today+7" from our own data, no icon reading needed.
+/// day cards are BAKED SPRITES (no text hook), but the game's own per-day weather lookup is read for the whole year
+/// (GameWeatherCalendar, 2026-12-16 — the sheet is gone) — so the panel is "today+1 .. today+7" from the game's data.
 ///
 /// Detection = the NAMED-TASK REGISTRY (the silent-screen anchor): task
 /// <b>weather_spr</b> exists exactly while the panel is up (live diff 2026-07-30,
 /// open vs closed at the living-room TV; `check_livingroom_tv` also appears there but
 /// is TV-spot-specific — the panel opens from 3 places, weather_spr is the panel
-/// itself). While open, <b>J / L</b> browse the seven cards ("Saturday, February 4.
-/// Cloudy."); the game doesn't use those keys here. The dialogue reader speaks the
-/// screen's own "This is the weekly forecast…" line as usual; our open prompt queues
-/// after it (non-interrupting).
+/// itself). The dialogue reader speaks the screen's own "This is the weekly forecast…"
+/// line as usual; our open line queues after it (non-interrupting).
+///
+/// THE ROWS (12-30, Haru: "let's make it so 2 row first one tells you the headline here is the weither then the second row the days"):
+/// the shared I J K L rows (MenuPanel) — row 1 the headline, row 2 the whole week, J / L one day at a time ("Saturday, February 4.
+/// Cloudy, 1 of 7"). Its own J / L reading is gone: on a town field the scanner answered the same keys over it (the rows make it stand
+/// down). The days refresh while the panel is up (the game's calendar answers on the game thread); the rows go when it closes.
 /// </summary>
 internal sealed unsafe class WeatherNews
 {
@@ -26,17 +29,15 @@ internal sealed unsafe class WeatherNews
         unchecked((nint)0x146248768L),
     };
     private static readonly byte[] TaskName = System.Text.Encoding.ASCII.GetBytes("weather_spr");
-
-    private const int VK_J = 0x4A, VK_L = 0x4C;
+    private static readonly object Owner = new();   // the forecast's I J K L rows (MenuPanel)
 
     private bool _open;
-    private int _idx;            // 1..7 = the browsed card (today+idx); 0 = none yet
-    private bool _jWas, _lWas;   // edge flags, synced on open (ghost-key guard pattern)
+    private string? _offered;   // the days last offered (the rows are set again only when they change)
 
     internal WeatherNews()
     {
         new Thread(Poll) { IsBackground = true, Name = "WeatherNews" }.Start();
-        Log("[Weather] Weather News panel reader ready (weather_spr task; J/L browse)");
+        Log("[Weather] Weather News panel reader ready (weather_spr task; I J K L rows)");
     }
 
     private void Poll()
@@ -54,36 +55,35 @@ internal sealed unsafe class WeatherNews
         if (open != _open)
         {
             _open = open;
-            if (open)
-            {
-                _idx = 0;
-                // Ghost-key guard: only presses that BEGIN while the panel is open count.
-                _jWas = IsKeyDown(VK_J);
-                _lWas = IsKeyDown(VK_L);
-                // Queued AFTER the screen's own "This is the weekly forecast…" dialogue line.
-                Speech.Say("Seven day forecast. J and L to browse.", interrupt: false);
-            }
+            _offered = null;
+            if (!open) { MenuPanel.Clear(Owner); return; }
+            Offer();
+            // Queued AFTER the screen's own "This is the weekly forecast…" dialogue line.
+            Speech.Say(KeyHelp.Device(ModWords.Get("forecast.open", "Seven-day forecast. <K>, the days; <J> and <L>, one day at a time."),
+                                      ModWords.Get("forecast.open_pad", "Seven-day forecast. The right stick down, the days; left and right, one day at a time.")), interrupt: false);
             return;
         }
-        if (!open || !GameHasFocus() || SettingsMenu.IsOpen) return;
-
-        bool j = IsKeyDown(VK_J);
-        if (j && !_jWas) Step(-1);
-        _jWas = j;
-
-        bool l = IsKeyDown(VK_L);
-        if (l && !_lWas) Step(+1);
-        _lWas = l;
+        if (open) Offer();   // the days as the game's calendar answers (the same key: the cursor stays where it is)
     }
 
-    private void Step(int dir)
+    /// <summary>Row 1 the headline, row 2 the week — read whole on I / K, a day at a time on J / L.</summary>
+    private void Offer()
     {
-        // Cards = tomorrow (today+1) .. today+7. First press of either key starts at
-        // tomorrow; ends clamp (re-reading the edge card is the "you're at the end" cue).
-        _idx = _idx == 0 ? 1 : Math.Clamp(_idx + dir, 1, 7);
-        string line = FieldTracker.ForecastLine(_idx);
-        if (line.Length == 0) { Speech.Say("Forecast unavailable.", true); return; }
-        Speech.Say(line, true);
+        var lines = new string[7];
+        var days = new string[7];
+        for (int i = 1; i <= 7; i++)
+        {
+            string line = FieldTracker.ForecastLine(i);
+            lines[i - 1] = line.Length == 0 ? ModWords.Get("forecast.none", "Forecast unavailable.") : line;
+            days[i - 1] = line.Length == 0 ? lines[i - 1] : ModWords.WithPlace(line, i, 7);
+        }
+        string week = string.Join(" ", lines);
+        // the same week and still ours (or another screen holds the rows now): nothing to do — but rows another screen took and CLEARED
+        // (the backlog over the forecast's dialogue) are offered again (round-2 review #3)
+        if (week == _offered && (MenuPanel.Owns(Owner) || MenuPanel.HeldByAnother(Owner))) return;
+        _offered = week;
+        string title = ModWords.Get("forecast.title", "Seven-day forecast");
+        MenuPanel.Set(Owner, "forecast", new List<RowCursor.Row> { new(title, new[] { title }), new(week, days) });
     }
 
     private static bool TaskAlive()
@@ -107,9 +107,4 @@ internal sealed unsafe class WeatherNews
         }
         return false;
     }
-
-    private static bool IsKeyDown(int vKey) => (GetAsyncKeyState(vKey) & 0x8000) != 0;
-
-    [System.Runtime.InteropServices.DllImport("user32.dll")]
-    private static extern short GetAsyncKeyState(int vKey);
 }

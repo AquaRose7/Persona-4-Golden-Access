@@ -1,0 +1,8 @@
+# E590_110: {player}'s room, Chie's Social Link after the max; Chie says how at home she feels.
+^Your room => {player}'s room. Chie and {player} stand near the window.
+0:01.4 Chie rocks on her heels, hands on her hips.
+^your smell => Chie glances at {player} and quickly looks away.
+^I'm not saying you stink => Chie waves both hands in front of her, flustered.
+^Hahaha => Chie laughs, then goes quiet, her cheeks flushing.
+^I really love you => Chie's smile turns soft and she looks straight at {player}.
+0:03.5 The screen goes black.

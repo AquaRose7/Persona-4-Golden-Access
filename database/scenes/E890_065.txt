@@ -1,0 +1,29 @@
+# E890_065 (0:58): 21 August evening, the festival at Tatsuhime Shrine; Chie and {player}, the candy apple stall and the lottery.
+^Tatsuhime Shrine => The shrine's stone path is lined with festival stalls under peach-orange canvas awnings, hung with round red paper lanterns lettered in white.
+^Tatsuhime Shrine => Grills smoke behind tall white price boards, a few villagers in summer clothes stand at the counters, and the lantern glow turns the gray paving red-gold.
+^Sorry for making you => Chie turns toward {player} with an embarrassed, apologetic smile, her eyes lowered.
+0:03.0 Chie and {player} turn from the stalls and walk away up the stone path.
+0:07.4 In darkness, they stand before wide stone steps.
+^Yesterday... I actually => Chie looks up at {player} with a warm, shy smile.
+^O-Oh => Chie smiles, her cheeks rosy.
+0:10.8 {player} claps and bows his head before the hall.
+0:14.5 Back on the lantern-lit path, Chie and {player} walk past a stone lion-dog statue toward a glowing stall.
+^Hey, why don't you two => A stall with a red-striped front stands by the path, a banner of large Japanese characters across its top.
+^Hey, why don't you two => On its counter, a wooden rack holds rows of glossy red candy apples on sticks, beside a white box with a picture of an apple.
+^Hey, why don't you two => Behind it stands the stall keeper, a slim young man with short black hair in a white sleeveless shirt, calling to them.
+^H-He called you => Chie's eyes widen as she glances sideways at {player}.
+^Here! The okonomiyaki => At another stall, a grill smokes under red lanterns beside tall white price boards; {player} stands before it, Chie at his side.
+^These goldfish-fishing => At a goldfish stall, a long shallow tank glows pale blue with orange fish; Chie crouches at its edge while {player} stands behind her.
+^Okay, you both get to draw => Under the shrine hall's wooden walkway, beside a big red lantern with white lettering, a lottery attendant waits with folded arms.
+^Okay, you both get to draw => He is a young man with short dark hair, in a white T-shirt with a red and blue print across the chest and pale blue jeans.
+0:33.9 The attendant walks off into the dark.
+0:36.1 He returns with a small wooden box.
+^This book => A blue sweat drop appears beside Chie's head.
+0:47.6 Chie and {player} stroll back along the path past the goldfish tank.
+0:50.6 They stop, facing each other.
+^Really!? => Chie's face lights up in a wide, happy smile.
+^Gah, reality just hit me => Chie looks at {player}, startled, her eyes wide.
+^Anyway, I'm going to ask for that too => Chie sets her jaw, her eyes bright and determined.
+^I need money, too => Chie's face droops, her eyes sliding aside.
+^And it ran up a pretty hefty bill => A gray scribble cloud puffs up above Chie's head.
+^Yeah, I'm going to ask for money => Chie grins at {player}.

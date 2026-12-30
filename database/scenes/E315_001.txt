@@ -1,0 +1,9 @@
+# E315_001 (0:17): Class 2-2, October 7 daytime; Naoto asks the friends to a checkup after school.
+0:00.2 Class 2-2 again, bright daylight; {player} sits at his desk, Chie in front.
+^Excuse me => Yosuke stands by the desks with arms crossed, Yukiko beside him; a white burst mark flashes between them.
+0:04.2 Naoto walks in between the rows of desks toward the group.
+^Did something happen => Chie turns, eyes wide.
+^scary stuff => Yosuke grimaces, brow knotted.
+^Her height's a big giveaway => Yosuke winks and flashes a quick grin.
+^Well... I'll see you => Naoto lowers both eyes and turns to go.
+0:13.8 Naoto leaves the classroom; Yosuke stays standing, arms crossed, beside {player}'s desk.

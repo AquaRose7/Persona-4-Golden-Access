@@ -1,0 +1,5 @@
+# E461_002 (0:06): the Samegawa flood plain road, April 21 early morning, in the rain; Yosuke walks with {player} to school.
+0:00.5 Rain falls on the Samegawa flood plain road. Students in black uniforms pass under clear umbrellas, one under a red one, as {player} walks along.
+^Yo => Yosuke steps up beside {player} under his own clear umbrella, his orange bag at his hip, and glances over.
+^I hear that it's gonna => Yosuke looks off to one side as he talks, the umbrellas of other students drifting along behind them.
+^Looks like we're not gonna => Rain keeps falling on the gray stone bank; Yosuke's expression stays easy and relaxed.

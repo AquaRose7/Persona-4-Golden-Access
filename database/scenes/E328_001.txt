@@ -1,0 +1,20 @@
+# E328_001 (0:30): Class 2-2, 28 October after school; the friends learn they are all in the cross-dressing pageant.
+0:01 Class 2-2 again, rows of desks standing nearly empty; Chie and Yukiko wait between them, facing the door.
+0:04 {player}, Kanji and Yosuke cross to them; Yosuke squares up to Chie.
+^For what? => Chie looks back at him, head slightly tilted, and says it with a blank face.
+^Ohhh, that thing => Chie gives a light, easy smile and waves the matter off.
+^This is cross-dressing => Yosuke grimaces, teeth showing, and flings out his hands.
+^Don't worry => Yukiko smiles calmly, head lowered a little.
+^man's pride => Kanji glares, jaw set, and folds his arms.
+^Yeah, yeah => Chie answers with a flat look, one hand on her hip.
+0:15.4 Yosuke droops, shoulders sagging.
+^Why're you giving up => An orange !? pops up over Kanji's head; he leans forward, scowling.
+@scary gal => Kanji flinches and eases back a step.
+@I guarantee it => Yukiko smiles sweetly, hands folded in front of her.
+0:20.2 Kanji grins slyly.
+^Hey, why're you suddenly fine => Yosuke stares at Kanji, mouth open, eyes wide.
+@I seriously refuse => Yosuke shuts his eyes and shakes his head slowly.
+0:25.4 Chie stands with her fists on her hips and a flat look, watching Yosuke.
+@exact same joke => Yosuke tips his head back and bursts into hollow laughter, one eye shut.
+0:28 Yellow sparkles flicker over the group. Yosuke laughs on, the others stand silent among the empty desks as the screen fades to black.
+^Whoa, are you serious => Yosuke whips round to {player}, brow knit, mouth open in alarm.

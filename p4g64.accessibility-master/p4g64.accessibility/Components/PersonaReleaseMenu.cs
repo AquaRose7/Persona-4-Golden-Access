@@ -71,14 +71,17 @@ internal sealed unsafe class PersonaReleaseMenu
                 bool inContext = FieldTracker.InBattle && ShuffleFlowActive();
                 if (!inContext)
                 {
+                    Up = false; _listLine = null; _panelRec = 0; _validSinceMs = 0;
                     if (_menu != 0) { _menu = 0; _lastCursor = -1; _lastEmbId = -1; _lastPanelRec = 0; _lastPanelId = -1; }
                     _scanCursor = ScanLo;
                     continue;
                 }
 
-                // Re-validate the latched menu; if gone, drop it.
-                if (_menu != 0 && !IsMenu(_menu))
+                // Re-validate the latched menu; if gone, drop it (also when the result task's menu is no longer this one — a finished
+                // menu's struct can keep its data: the merge review 12-27 #2)
+                if (_menu != 0 && (!IsMenu(_menu) || ResultMenuAnchor() != _menu))
                 {
+                    Up = false; _listLine = null; _panelRec = 0; _validSinceMs = 0;
                     _menu = 0;
                     _lastCursor = -1;
                     _lastEmbId = -1;
@@ -113,15 +116,26 @@ internal sealed unsafe class PersonaReleaseMenu
                 // The embedded new-persona id is the menu's identity: when it
                 // changes, this is a NEW menu — re-announce from scratch.
                 int embId = RdU16(_menu + 0x1E);
-                if (embId != _lastEmbId) { _lastEmbId = embId; _lastCursor = -1; }
+                if (embId != _lastEmbId) { _lastEmbId = embId; _lastCursor = -1; _validSinceMs = 0; Up = false; }   // (+ its wait, review 12-26 #2)
 
                 // F "View Status" panel (task shdPersonaStatusDraw): its work+0x00
                 // points at the DISPLAYED PersonaInfo record (live hunt 2026-07-19).
                 ReadPanel();
 
-                if (cursor == _lastCursor || cursor < 0 || cursor >= count) continue;
+                if (cursor < 0 || cursor >= count) continue;
+                // THE MENU IS UP only once the game's dialogue has closed (Haru 12-26: "the mod read the persona in the dialog not when
+                // the menu opened" — the menu's data is filled while "Select a Persona to release." is still on screen)
+                // (the first reading only, 4 s at most — should a prompt box stay up with the menu; a move is always read)
+                // (12-26, second round: the 300 ms "no dialogue" gate still read it in the GAP between "You have welcomed X" and "You
+                // cannot retain any more Personas" — 3 s apart. The menu's own STATE is the int before it, task work + 0x38: 1 while its
+                // data is filled during those boxes, 2 the moment the prompt closes and the list slides in — a field watcher, live)
+                if (_validSinceMs == 0) _validSinceMs = Environment.TickCount64;
+                if (_lastCursor == -1 && RdI(_menu - 4) < 2 && Environment.TickCount64 - _validSinceMs < 20000) continue;
+                Up = true;
+                _listLine = DescribePersona(_menu, cursor, count);
+                if (cursor == _lastCursor) continue;
                 _lastCursor = cursor;
-                string line = DescribePersona(_menu, cursor, count);
+                string line = _listLine;
                 Log($"[PersonaRelease] {line}");
                 Speech.Say(line, true);
             }
@@ -145,13 +159,13 @@ internal sealed unsafe class PersonaReleaseMenu
             int nid = RdU16(menu + 0x1E);
             int nlv = RdU8(menu + 0x20);
             if (nid >= 1 && nid <= 512 && nlv >= 1 && nlv <= 99)
-                return $"New persona, {SafeName(nid)}, level {nlv}. 1 of {count}";
-            return $"New persona. 1 of {count}";
+                return ModWords.WithPlace(ModWords.Fill("release.new", "New persona, {name}, level {n}", ("name", SafeName(nid)), ("n", ModWords.Number(nlv))), 1, count);
+            return ModWords.WithPlace(ModWords.Get("release.new_bare", "New persona"), 1, count);
         }
         nint pr = RdP(menu + ListOff + (cursor - 1) * 8);
         if (pr == 0 || (ulong)pr < PersonaLo || (ulong)pr >= PersonaHi)
-            return $"Item {cursor + 1} of {count}";
-        return $"{SafeName(RdU16(pr + RecId))}, level {RdU8(pr + RecLevel)}. {cursor + 1} of {count}";
+            return ModWords.WithPlace(ModWords.Get("release.unknown", "A Persona"), cursor + 1, count);
+        return ModWords.WithPlace(ModWords.Fill("release.persona", "{name}, level {n}", ("name", SafeName(RdU16(pr + RecId))), ("n", ModWords.Number(RdU8(pr + RecLevel)))), cursor + 1, count);
     }
 
     private static readonly byte[] PanelTaskName = System.Text.Encoding.ASCII.GetBytes("shdPersonaStatusDraw");
@@ -187,10 +201,11 @@ internal sealed unsafe class PersonaReleaseMenu
             }
             if (rec != 0) break;
         }
-        if (rec == 0) { _lastPanelRec = 0; _lastPanelId = -1; return; }
+        if (rec == 0) { _lastPanelRec = 0; _lastPanelId = -1; _panelRec = 0; return; }
 
         int id = RdU16(rec + RecId), lv = RdU8(rec + RecLevel);
         if (id < 1 || id > 512 || lv < 1 || lv > 99) return;
+        _panelRec = rec; _panelId = id; Interlocked.Exchange(ref _panelMs, Environment.TickCount64);
         if (rec == _lastPanelRec && id == _lastPanelId) return;
         _lastPanelRec = rec; _lastPanelId = id;
 
@@ -208,18 +223,54 @@ internal sealed unsafe class PersonaReleaseMenu
             }
             catch { }
         }
-        string line = $"{SafeName(id)}, level {lv}. Strength {st}, Magic {ma}, Endurance {en}, " +
-                      $"Agility {ag}, Luck {lu}." +
-                      (skills.Count > 0 ? $" Skills: {string.Join(", ", skills)}." : "");
+        // the words in the game's language (the leftovers 12-30: this line was English everywhere) — the panels' own stat words
+        var (_, statItems) = Battle.Battle.StatsRow(new[] { (int)st, (int)ma, (int)en, (int)ag, (int)lu });
+        string line = $"{SafeName(id)}, {ModWords.Fill("bm.level", "level {n}", ("n", lv))}. {string.Join(", ", statItems)}." +
+                      (skills.Count > 0 ? $" {ModWords.Get("bm.row.skills", "Skills")}: {string.Join(", ", skills)}." : "");
         Log($"[PersonaRelease] panel: {line}");
         Speech.Say(line, true);
+    }
+
+    // ── I J K L (Haru 12-26: "the IJKL in the persona menu and the panel read the cards not their menus") ──
+    /// <summary>The release menu is up (its dialogue closed): Shuffle Time's card rows step aside.</summary>
+    internal static volatile bool Up;
+    private static volatile string? _listLine;
+    private long _validSinceMs;
+    private static nint _panelRec;
+    private static int _panelId;
+    private static long _panelMs;
+
+    /// <summary>The rows for BattleParty's I J K L: in the View Status panel the Persona's rows (the camp menu's: name, affinities,
+    /// stats, skills, experience, description); in the list the highlighted Persona's one row ("Pixie, level 3. 2 of 13").</summary>
+    internal static List<Native.RowCursor.Row>? Rows(out string key)
+    {
+        key = "";
+        if (!Up) return null;
+        nint rec = _panelRec;
+        // (probed: PersonaDetailRow reads the record directly — the merge review 12-27 #8)
+        if (rec != 0 && Environment.TickCount64 - Interlocked.Read(ref _panelMs) < 600 && ProbeReadable(rec, 0x30))
+        {
+            key = $"release-panel|{rec:X}|{_panelId}";
+            var rows = new List<Native.RowCursor.Row>();
+            for (int r = 0; r < CommandMenus.PlayerMenu.PersonaDetailRows; r++)
+            {
+                var (label, items) = CommandMenus.PlayerMenu.PersonaDetailRow(rec, _panelId, r);
+                if (items.Length == 0) continue;
+                rows.Add(new(Native.AffinityWords.RowText(label, items), items));
+            }
+            return rows.Count > 0 ? rows : null;
+        }
+        string? line = _listLine;
+        if (line == null) return null;
+        key = $"release-list|{line}";
+        return new List<Native.RowCursor.Row> { new(line, line.Split(new[] { ". ", ", " }, StringSplitOptions.RemoveEmptyEntries)) };
     }
 
     private static string SafeName(int id)
     {
         string n = "Persona";
         try { n = Native.Persona.GetName(id); } catch { }
-        return string.IsNullOrWhiteSpace(n) ? $"Persona {id}" : n;
+        return string.IsNullOrWhiteSpace(n) ? ModWords.Fill("num.persona", "Persona {n}", ("n", id)) : n;
     }
 
     /// <summary>Strict release-menu validation (v2, 2026-07-19). The old
@@ -339,9 +390,9 @@ internal sealed unsafe class PersonaReleaseMenu
                     while (len < 24 && nm[len] >= 0x20 && nm[len] < 0x7F) len++;
                     string name = System.Text.Encoding.ASCII.GetString(nm.Slice(0, len));
                     nint work = RdP(node + 0x48);
-                    sb.Append($" {name}: work=0x{work:X} d={(long)menu - (long)work:X}");
+                    sb.Append($" {name}: work=0x{work:X} d={(long)menu - (long)work:X}");   // lang: id
                     for (int off = 0; off < 0x400; off += 8)
-                        if (RdP(work + off) == menu) sb.Append($" [work+0x{off:X}=MENU]");
+                        if (RdP(work + off) == menu) sb.Append($" [work+0x{off:X}=MENU]");   // lang: id
                 }
                 node = RdP(node + 0x50);
             }

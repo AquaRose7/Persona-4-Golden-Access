@@ -1,0 +1,8 @@
+# E256_002 (0:32): {player}'s room, July 9 evening; Chie phones with terrible news.
+0:02.5 In {player}'s dim room, he walks across the checkered carpet toward the curtained window.
+0:07.3 He stops at the curtain, one hand raised to it, and looks out.
+0:10.5 He turns away from the window, rubbing his forehead.
+@It's Chie => {player} lifts the phone to his ear and stands still, head slightly bowed.
+0:22.0 He stays rooted to the spot, phone at his ear, his shoulders sagging.
+^You suddenly feel => {player} sways and presses a hand to his forehead.
+0:27.6 He folds down into a crouch, head bowed, as pale light spills across the floor from the shelf on the right.

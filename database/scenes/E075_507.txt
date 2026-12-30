@@ -1,0 +1,11 @@
+# E075_507 (0:18): Mr. Edogawa's TV classroom, lecture 8 (TV Listings bonus lecture, no date).
+0:01.0 Red and orange shapes sweep across a dark screen.
+0:03.9 The tall title card appears: "Mr. Edogawa's TV Classroom. Everyone Loves Jungian Psychology! Psychological Types for Beginners. Lesson 8."
+^Hello there, everyone => Mr. Edogawa's TV classroom. He stands behind the lectern.
+^I know the lesson's just beginning => Little lines flash above his head; he holds one hand out.
+^Next, we have another question => He holds one hand out to the side.
+^The second subject used => A small mark flashes above his head.
+^So you see, "Extroversion/Introversion" => The board is a white slide: a cross with "Feeling" above, "Thinking" below, "Sensation" on the left and "Intuition" on the right.
+^So you see, "Extroversion/Introversion" => Green numbers 1 to 4 and blue numbers 5 to 8 sit on its ends. A green arrow is marked "Extroversion", a blue one "Introversion".
+^As a warning => The class is back. A small mark flashes above his head.
+0:17.3 The screen fades to black.

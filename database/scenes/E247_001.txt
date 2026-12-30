@@ -1,0 +1,24 @@
+# E247_001 (0:25): inside the TV, a new place, a lavish red-and-pink club hall with a stage; June 24 after school.
+0:00.5 Near-total darkness: {player}, Chie, Yosuke, Yukiko, Kanji and Teddie huddle, backs turned.
+0:02.2 Chie stands with her hands on her hips.
+^What is this place => Hidden in the dark is a garish club hall of hot pink and deep red, built around a raised stage.
+^What is this place => A red carpet of swirling scrolls covers the floor; plump red leather booths with small wooden tables line both sides.
+^What is this place => At the far end, dark steps climb to a round stage with a chequered floor, fenced by white posts and a rope.
+^What is this place => Heart-printed pink curtains in red velvet swags and white lace hang behind it, around a dark archway ringed with colored bulbs.
+^What is this place => Neon bands of yellow, green and cyan curve overhead among steel trusses and blinding white spotlights; purple mist creeps over the stage.
+^What is this place => A small question mark hangs above Chie's head.
+0:04.6 The lights blaze on: the group stands on the red carpet before the stage steps.
+0:07.8 Above them, a canopy of red velvet and white lace hangs with dazzling white globes.
+0:11.0 Beside the steps, a corner booth: a curved red leather seat and a small wooden table.
+^Oh, like the kind => Yosuke grins, one eye shut.
+^Ah, I think you're right => Yukiko's eyes go wide, her mouth open in alarm.
+^Huh. So this is a strip joint => Kanji looks on with narrowed eyes behind his glasses.
+^Aha! I know what that is => Teddie's round white face lights up, eyes wide.
+^Strip... Like a zebra => Teddie bobs eagerly, wide-eyed and hopeful.
+^......  => Chie's face goes flat, eyes half shut.
+^It's so bright here => Yukiko winces, squinting against the glare.
+^Doesn't anyone get the joke => Teddie's eyes droop in a flat look as he waits for a laugh.
+^Can anyone shut this thing up => Chie glares at Teddie, eyes narrowed.
+^Huh? Zebra => Yukiko blinks, head tilted, puzzled.
+^I-I won't say it again => Teddie's round face sags.
+0:21.0 Black closes in a shrinking circle over the group's backs, facing the dark archway.

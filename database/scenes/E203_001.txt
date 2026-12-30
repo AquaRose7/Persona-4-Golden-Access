@@ -1,0 +1,16 @@
+# E203_001 (0:39): the Yasogami Front Gate, May 17 after school; the stakeout of Kanji begins.
+0:01 At the Yasogami Front Gate, dry again: Yosuke, Chie and Yukiko huddle behind the stone gatepost, peering out.
+^Has the target arrived => {player} stands behind them in the post's shadow; a lone student walks away down the road toward the left.
+^Yes, Ma'am => Yosuke snaps up straight, arms folded, then lets one hand fly out as he reports.
+^Visual ID => Chie nods sharply, arms crossed, eyes fixed on the road.
+^Oh, he's here => Chie stiffens and ducks her head closer to the post, pointing down the road.
+0:07.0 Kanji walks up the road toward the gate, stiff and awkward, glancing from side to side.
+0:11.5 He stops in the middle of the road and waits, shifting from foot to foot.
+0:15.5 The slender youth in the blue cap walks up and stops beside Kanji.
+0:21.0 The two walk off together along the road, away from the gate.
+0:23.8 The four step out from behind the post and stare after them.
+^Okay... Then let's split => Yosuke makes a chopping gesture with one hand between himself and Chie.
+^Not in a million years => A red anger mark flashes above Chie's head and her face tightens.
+0:29.7 Chie and Yosuke hurry off, leaving {player} and Yukiko by the stone post.
+^U-Um, that leaves us => Yukiko turns to {player}, her hands clasped at her waist, a little flustered.
+0:38.3 A shrinking circle closes around {player} and Yukiko, then black.

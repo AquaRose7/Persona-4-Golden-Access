@@ -1,0 +1,29 @@
+# E314_001 (0:16): the Junes Food Court, October 6 after school; Naoto tells what happened and joins the friends.
+^Junes food court => The Junes Food Court again: round white tables and chairs on reddish tiles, a yellow rail hung with children's drawings, the green rabbit board.
+^Junes food court => Yosuke sits at the left with arms crossed, Chie beside Teddie in his bear costume, Yukiko on the right.
+^Junes food court => Kanji and Rise stand at the back; {player} sits with his back turned.
+^First, I heard the doorbell => Naoto stands at the table's right side, hands at sides, speaking evenly.
+^Wow, how could you remember => Rise's eyebrows lift and her eyes widen.
+^No wonder you're an ace => Teddie's round face lights up in a wide smile.
+^That ain't something => Kanji scowls, one brow raised.
+^So you were immediately => Chie leans in, eyes wide, mouth open.
+^But man => Yosuke shakes his head, eyes turned up.
+^Mitsuo could enter => Chie frowns, brow furrowed.
+^They wouldn't admit => Rise frowns, lips pressed tight.
+^Those dickheads => Kanji glares, mouth twisted in a snarl.
+^But uh, Naoto => Yosuke looks aside, brow raised.
+^U-Um => Naoto's eyes drop, her cap shading her face.
+^It can't be helped => Yukiko turns her head, expression gentle.
+^You got balls => Yosuke winks and gives a sly grin.
+^R-Regardless => Naoto's eyes narrow, jaw set.
+0:06.6 Naoto stands straight, turned toward {player}.
+^Thank you very much => Naoto closes both eyes and bows her head slightly.
+^Since I'm the King => Teddie puffs out his chest, eyes closed, proud.
+^Th-Thank you => A blue sweat drop appears over Naoto's head.
+^They told me about you => Naoto, eyes closed, speaks calmly toward Teddie.
+^Wow... What a nice girl => Small orange flowers float above Teddie's head as he beams.
+^It was very rude of me => Naoto lowers her head, her eyes cast down under the cap.
+^C'mon, let her join => Rise smiles brightly and tilts her head.
+^Wh-Why bring me into this => Kanji's eyes go wide as he turns toward Rise.
+^I look forward to working => Naoto keeps her eyes lowered, her face composed.
+^Huh...? Y-Yeah => Kanji's cheeks flush red as he looks aside.

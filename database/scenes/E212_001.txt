@@ -1,0 +1,17 @@
+# E212_001 (0:32): deeper in the steamy place inside the TV, May 18 after school; Kanji performs and strides off.
+^There he is => A wide hall glows orange and gold: floorboards of warm wood run to a huge opening filled with yellow light.
+^There he is => Dark carved pillars flank the opening, and a row of banners with red spiral crests hangs above it; paper lanterns glow on the side walls.
+^There he is => On both sides low wooden platforms rise in steps, with pale mats here and there. The four stand on the boards, backs turned, with a pink-violet glow far ahead.
+@Kanji! => The glow is a column of golden light on a raised wooden stage.
+0:03.4 Kanji stands in it, a microphone at his mouth.
+^Oooooh, my my => He is barefoot in only a white loincloth, hunched, wrapped in a pink-violet haze.
+^Oooooh, my my => Close on his face: pale green-tinged hair, flushed cheeks, a coy sideways smirk, bare shoulders.
+0:07.4 Pink and gold rays flare. Words burst over him like a show title: Men only!! Kanji Tatsumi in Rosy Steam Paradise.
+^Crap... This is so wrong => Big blue sweat drops fly off Yosuke, Chie, Yukiko and {player}; Teddie stands stiffly among them.
+^Those voices again => Chie shuts one eye in a wince.
+^The Shadows are getting => Teddie scowls, eyebrows slanting down.
+^That elusive thing => Kanji sways, blushing, a small burst of sparks above his head.
+0:18.8 Kanji strides away down the long hall, trailing a violet glow, until he is a small bright shape in the haze.
+^Kanji-kun! => Yukiko stares after him, eyes wide and mouth open.
+^That was his other self => Teddie leans in, black eyes large and serious.
+0:29.0 Chie, Yosuke, Yukiko and {player} dash off along the floorboards, leaving Teddie in a heap on the floor.

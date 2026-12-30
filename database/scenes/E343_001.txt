@@ -1,0 +1,16 @@
+# E343_001 (0:33): a room in the police station, 5 November night; Dojima questions {player}, then Adachi stays behind.
+^Later that night => A bare gray room with scuffed concrete walls, a plain dark gray door at the left and a cork notice board hung with pinned papers.
+^Later that night => A pale gray table stands at the center with black office chairs; at the right a small old TV sits on a wooden chest of drawers.
+^Later that night => At the left a little desk with a lamp, a blue waste bin beside it, and a pillow and gray blanket spread on the floor in the near corner.
+0:01.0 Dojima sits at the table; {player} sits at the small desk, Adachi standing beside the door.
+0:05.0 Dojima gets up and walks across to {player}'s desk.
+0:08.2 Dojima walks back to the table and sits down facing {player}.
+^Persona...? => Dojima stares, his brows drawn together in disbelief.
+^I thought you'd finally tell me => Dojima's face falls, his brows knotted with hurt.
+^Enough! That's enough => Dojima scowls, his eyes sharp and his mouth tight.
+^I guess half a year => Dojima's face looks weary and sad, his eyes cast aside.
+0:20.2 Dojima strides out the door; Adachi jumps aside.
+0:22.3 The door shuts; Adachi turns toward {player}, a blue sweat drop fading above his head.
+^I mean, sure, I want to believe you => Adachi smiles warmly, a little sheepish, one hand lifting to his chest.
+^A-Ahaha => Adachi laughs nervously, a small blue sweat drop beside his head.
+0:29.2 Adachi slips out the door, leaving {player} alone at the small desk.

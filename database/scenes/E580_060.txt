@@ -1,0 +1,17 @@
+# E580_060 (0:22): the Samegawa riverbank, any day after school; Kanji's rank 6 scene, the boy asks him for more dolls.
+0:00.3 The Samegawa riverbank, the cobbled shore below the stone stairway.
+0:02.0 Kanji and {player} stand on the cobbles, Kanji with his hands in his pockets.
+^I can't get this place => Kanji looks down toward the water, brow low.
+^Not that I'm wading => Kanji scowls and jerks his chin up.
+^There you are => The boy runs up and stops in front of Kanji, a small figure between him and {player}.
+^quit callin => Kanji bristles, then waves the word away.
+^Can you make some more => A small mark pops over the boy's head and he bounces up toward Kanji.
+^Pay me => Kanji flinches back, eyes wide.
+^My mom wants a cat => The boy talks fast, looking up at Kanji.
+^Ohh, like the one => Kanji's brow knits in thought.
+^Yay! Thank you => The boy throws both arms up, yellow stars flying round his head.
+^Strange situation => Kanji, now alone with {player}, turns to him with a puzzled frown.
+^When I was in elementary school => Kanji looks aside, his face turning grave.
+^Haha, it feels good => Kanji's face brightens into a grin.
+^Oh... Well, I gotta jet => A blush spreads across Kanji's face.
+^I have to go to Okina Station => Kanji turns his glance away, scarlet.

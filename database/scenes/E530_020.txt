@@ -1,0 +1,11 @@
+# E530_020 (0:17): the Souzai Daigaku deli stall, any day; Rise's rank 2 scene, she talks about eating out.
+^Souzai Daigaku => A deli stall under a low wooden awning, with a glass case of food and a yellow sign of tall characters above it.
+^Souzai Daigaku => At its right stand a drinks vending machine and a folding table with red and green crates beside it.
+^You came at Rise's earnest request => Rise sits on a crate by the folding table. {player} stands near the glass case.
+^I can't take another bite => Rise leans back on her crate, smiling, relaxed.
+0:05.0 Rise gets up from the crate and walks over to stand beside {player}.
+0:08.0 Rise turns to face {player}, standing close, her head a little tilted.
+^I didn't really have many friends => Her smile fades and her eyes drop.
+^Er, that's enough talk => Rise lifts her head and waves a hand in front of her face, grinning.
+^It's so great that I came => Rise closes her eyes in a warm smile.
+^Why don't I start by asking => Small yellow flowers float above Rise as she leans toward {player}.

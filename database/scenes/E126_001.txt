@@ -1,0 +1,15 @@
+# E126_001 (0:33): inside the TV, April 14 after school; Yosuke, Chie and {player} meet a talking bear.
+0:00.3 The yellow-hazed TV studio again; Yosuke stands arms folded, {player} calm, Chie hand on hip.
+^Whew => Chie sighs, shoulders sagging, then her head snaps round as she peers into the haze.
+^There's something over there => Yosuke and {player} flinch, startled marks flashing above their heads.
+0:06.5 Seen from behind, the three face the bright haze; far ahead, a faint round shape stands still.
+0:11.0 The shape grows clearer as it shuffles closer: a round figure with stubby arms.
+^That's what I wanna know => A round bear stops before them: a big white head with a blue top, small round blue ears, wide black oval eyes and a tiny dark nose.
+^That's what I wanna know => His body is red and white, with round red buttons and a studded silver collar.
+@It talked => Chie jerks back and raises her fists.
+^D-Don't yell => The bear shrinks back, arms pulled in close.
+@You... live here => Yosuke and Chie lean forward, question marks above their heads.
+0:19.2 The bear bobs in front of them, stubby arms swinging, while Yosuke folds his arms and Chie plants her fists on her hips.
+0:23.6 The bear stamps, then flings both arms up.
+0:27.3 A tall stack of three old TVs now stands there, screens glowing.
+0:29.7 The bear pushes them from behind.

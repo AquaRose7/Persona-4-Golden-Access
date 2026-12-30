@@ -1,0 +1,29 @@
+# E630_060: the school field, Daisuke's Social Link rank 6; a practice turns tense between Kou and Daisuke; Kou asks {player} to talk.
+0:00.2 The school field. Players in orange and green bibs stand near the goal; the P.E. teacher watches.
+0:02.2 The players spread out and pass balls.
+^Huh? What do you mean => Daisuke frowns, brows drawn together, one hand on his chest.
+^Wow, basketball => Kou walks up to the group, one hand raised.
+^You're running like => The players stand in a loose ring round Daisuke.
+^Don't worry => Daisuke looks aside, jaw set.
+^Yeah, well, when I play => The player laughs, trying to lighten the mood.
+^You have to play seriously => Kou turns to Daisuke, brows drawn, serious.
+^Kou...? What's that => Daisuke glares at Kou, brows lowered.
+^Go on, say it => Daisuke scowls at Kou, teeth clenched.
+^The air is tense => The players stand frozen in a tight ring round the two.
+^Why don't you ask yourself => Kou answers, eyes narrowed.
+^Hey, what the hell's going on => The ring of players turns toward the new voice.
+^...Daisuke, sprint => Daisuke lowers his gaze, his face blank.
+0:11.4 Daisuke runs off toward the goal; a girl in a school uniform waits by the cones.
+^Hey, are you okay => The girl stands a few steps behind Daisuke.
+^...Kinda => Daisuke answers with his eyes down.
+^You just earned yourself five => Daisuke's shoulders sag and his head drops.
+^S-Sorry => The girl lowers her head.
+^O-Okay. I'll, um => The girl turns and walks off toward the far end of the field.
+0:20.0 Players in orange and green bibs stand about; Kou stands among them, facing {player}.
+^we need to talk => Kou looks at {player}, serious, one arm lifted.
+^I have to do some family stuff => Kou spreads a hand, apologetic.
+^You promised Kou that you'd listen => Kou's shoulders ease and he smiles, relieved.
+^Daisuke really likes you => Kou's eyes soften, a gentle smile on his face.
+@You sense a bond has formed => A card with a blue-green figure turns in the air in a burst of yellow shards.
+^Oh, sorry. I better get going => Kou lifts a hand and half turns to leave.
+^You finished practice and went home => The screen goes black.

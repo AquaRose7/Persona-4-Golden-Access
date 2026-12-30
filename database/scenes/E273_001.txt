@@ -1,0 +1,20 @@
+# E273_001 (0:41): 26 July, midnight; {player}'s room; the Midnight Channel shows a boy; Yosuke, Teddie and Chie phone.
+0:01.2 {player}'s room is dim; he stands at the curtained window, hands at his sides, looking out.
+0:04.0 {player} turns from the curtains and walks barefoot across the checkered carpet toward the old TV.
+0:08.5 He stops in front of the old TV and stands still, watching its dark screen.
+0:12.8 A faint glow wakes in the screen as the room's darkness presses close around it.
+^Someone appeared => On the screen, marked LIVE, a young man in an orange sweater and blue jeans leans against a pale brick wall, eyes closed.
+@A boy is standing => Behind him stands a heavy wooden gate; a caption bubble below him ends in the letters XXX.
+^You all think you can see me => The boy's eyes open and stare straight out of the screen; his face is pale and thin, his black hair spiky, a small mole beside one eye.
+0:16.8 The boy dissolves into gray fuzz; {player} stands before the TV, motionless.
+0:21.5 {player} lifts a phone to his ear, shoulders tense.
+^Hey, did you see that => Yosuke's face fills the corner of the screen, eyes wide, mouth open in alarm.
+^Sensei! It's me => Teddie's face fills the corner instead, beaming, bright blue eyes wide.
+^Gotcha! I knew => White burst marks flash above {player}'s head.
+^That's enough, Ted => Yosuke is back on the line, brows drawn together, one hand raised.
+0:27.5 {player} lowers the phone and stands still; ringing marks bounce above his head.
+0:31.0 He raises the phone to his ear again.
+^Oh, I finally got through => Chie leans in, eyes wide and lips parted, hand near her neck.
+@You recapped => White burst marks flash above {player}'s head as he talks.
+^Yeah, we gotta get to the bottom => Chie gives a small, tired smile, head tilted.
+0:37.0 {player} lowers the phone and stands alone in the dim room.

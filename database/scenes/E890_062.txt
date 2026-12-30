@@ -1,0 +1,24 @@
+# E890_062 (0:45): Tatsuhime Shrine, 21 August evening, the summer festival; {player} and Yumi make a wish, try the stalls and win the lottery.
+^Tatsuhime Shrine => The Tatsuhime Shrine festival at night: a wide stone-paved path runs between stalls strung with round red paper lanterns that glow in the dark.
+^Tatsuhime Shrine => On the left, a large pale orange canopy shades a row of stalls with white price boards. On the right stand dark hedges and a stone lantern.
+^Tatsuhime Shrine => Farther on, a candy-apple stall with a striped red awning stands beside a grill stall whose steam drifts up into the lantern light.
+^Tatsuhime Shrine => Beyond the stalls a low, dark shrine hall waits at the top of three stone steps, a stone lion-dog crouching beside the path.
+^Wow, there are a lot of stands => Beside {player} stands a girl with a short black bob, the ends curving toward her chin and a small blue clip pinned in her bangs.
+^Wow, there are a lot of stands => She has narrow brown eyes and a calm, warm face, and wears a white blouse with a high round collar and a thin necklace.
+^Wow, there are a lot of stands => Her skirt is deep blue and falls to her knees. She stands straight, hands loose at her sides, looking down the row of stalls.
+@Wow, there are a lot of stands => Yumi smiles as her eyes travel over the lanterns.
+^Oh, hey, candy apples => Yumi's face brightens and her eyes shine.
+0:03.3 Yumi and {player} walk side by side down the stone path, away from the stalls.
+0:07.5 They stop before the three dark shrine steps, Yumi at his side.
+^Th-That's not really necessary => Yumi's eyes close in a flustered, shy smile.
+0:15.6 They walk back along the path past the stone lion-dog, red lanterns glowing ahead of them.
+^Hello there! I've got the best candy => At the candy-apple stall, a man with short black hair in a white shirt stands behind the counter.
+^Hello there! I've got the best candy => A box of red apples with a paper sign of a red apple sits at one end, and a board holds a row of glossy candy apples on sticks.
+^It's okonomiyaki => Steam rises from the iron griddle of a grill stall, and a burst of white lines flashes over Yumi's head as she beams.
+^They're so cute => A shallow blue basin of small orange goldfish rests by the path. Yumi crouches at its edge, looking in, while {player} stands beside her.
+^Hm... You've got => At the foot of the shrine steps, beside a big glowing red lantern, a man with short dark hair stands with arms crossed.
+^Hm... You've got => He wears a white T-shirt with red and blue stripes across the chest and pale blue trousers. {player} and Yumi stand before him.
+0:35.3 The man walks off into the dark between the wooden pillars.
+^Okay now, close your eyes => He is back, holding a small wooden box before them.
+^Yaaaaay => Yumi lifts one hand in delight, smiling broadly.
+0:43.9 The light closes in around {player} and Yumi until everything goes dark.

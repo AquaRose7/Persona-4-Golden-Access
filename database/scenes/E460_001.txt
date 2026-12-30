@@ -1,0 +1,7 @@
+# E460_001 (0:08): the flood plain road, June 13 early morning; two girls chat about the summer uniforms and rain.
+0:00.1 The flood plain road, its stone bank before green trees.
+0:01.2 {player} wears a white short-sleeved shirt now.
+0:03.4 Two schoolgirls in white short-sleeved sailor blouses and gray plaid skirts pass close by.
+^summer wardrobe => The girl with a short blue-black bob and bangs carries a black briefcase, her white socks pulled up to the knee.
+^So refreshing => Her friend wears brown hair in a high bun, a white sports bag over her shoulder.
+0:06.6 A boy in a white shirt sprints past them down the road.

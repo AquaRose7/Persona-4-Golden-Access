@@ -1,0 +1,29 @@
+# E590_030: the Samegawa riverbank, Chie's Social Link rank 3; Nanako meets Chie training and a grasshopper lands on her.
+^Samegawa River => The Samegawa riverbank, the grassy slope with the bench under the tree.
+^Today's the day => Chie plants her fists on her hips and looks up, full of energy.
+0:02.2 Chie shadow-boxes beside the bench.
+0:03.5 Nanako walks in from the left.
+0:04.8 Nanako walks up, head tilted.
+^Training, of course => Chie lifts her fists in a fighting stance.
+^Myself => Chie scratches her cheek and glances away.
+^just kidding => Chie waves one hand and laughs nervously.
+^Wow, cool => Nanako's eyes close in a wide smile.
+^Y-You think => Chie rubs the back of her neck, grinning awkwardly.
+^Oh, a grasshopper => Nanako looks down, then points at Chie's back.
+^Huh!? N-No way => Chie spins around and flinches, arms stiff at her sides.
+^Ahhhhhh => Chie hops from foot to foot, flailing her arms and twisting to see her back.
+@Get it off me => Nanako reaches up and plucks the grasshopper off Chie's back.
+^You don't like grasshoppers => Nanako holds the insect in her cupped hands, looking up at Chie.
+^thin, jointed legs => Chie shudders, hugging her arms to herself.
+^But they're cute => Nanako smiles up at Chie.
+^You're like Yukiko => Chie looks at Nanako with a small sigh and a wan smile.
+^Kinda funny, huh => Chie puts a hand to her own cheek and laughs awkwardly at {player}.
+^Wh-What're you saying => Chie stands rigid facing {player}, her arms stiff at her sides.
+^A lot of kids in my class => Nanako smiles warmly, eyes closed.
+^you don't know how happy => Chie clasps her hands together as little yellow flowers float over her.
+^wanna train too => Chie turns to Nanako, bouncing on her toes.
+^Okay! => Nanako nods eagerly, her smile wide.
+^Let's start with form => Chie squares her shoulders and raises her arm to show a stance.
+^I'm gonna get over => Chie clenches a fist, jaw set, with {player} standing beside the bench.
+^goosebumps => Chie rubs her arms and shivers.
+^won't lose to Shadows => Chie punches a fist into her palm.

@@ -1,0 +1,15 @@
+# E740_510 (0:25): Junes electronics department, a Social Link outing; Marie and Chie meet at the TVs.
+^Junes, Electronics department => Marie walks between the rows of TVs, looking about; {player} follows a step behind.
+^Hey, what happened just now => A question mark pops up over Marie's head as she looks around at the shoppers.
+^are you doin => Chie hurries up from the right, grinning and waving.
+^Who's this girl => Chie leans toward Marie, her eyes bright.
+^Well... I guess so => Marie turns her face aside, her eyes closed.
+^Marie looks perplexed => Marie glances from {player} to Chie, her brow knit.
+0:10.1 Marie steps up to the TVs; a yellow mark pops up beside her.
+^I-I don't want one => Marie looks away from the TVs, flustered.
+^You explain to Marie => {player} raises a hand and points at a TV; small marks flash above his head.
+^Huh!? Are you one of those people => Chie spins toward Marie, an exclamation mark and a question mark popping up over her head.
+^Oh... But there's no => Marie turns her head, her eyes half closed.
+^Hey, wait, Marie-chan => Marie turns and hurries off to the left, out of sight; a blue sweat drop flies from Chie's head.
+0:24.5 The screen fades to black.
+^Why the hell not => Marie scowls at {player}, her eyes narrowed and her brows low.

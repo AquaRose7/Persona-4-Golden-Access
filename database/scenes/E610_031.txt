@@ -1,0 +1,8 @@
+# E610_031: the Yasogami front gate, Naoto's Social Link rank 3 (umbrella variant); the two share one umbrella.
+0:00.1 The Yasogami front gate. {player} and Naoto walk close under one clear umbrella.
+^U-Umm => Naoto stiffens, eyes darting to the umbrella and then away.
+^W-We're standing rather close => Naoto's cheeks flush pink and she stares at the ground.
+^Naoto looks embarrassed => Naoto tugs her cap's brim lower, still blushing.
+^A-Anyway => Naoto hurries a step ahead, one hand waving {player} along.
+^C-Come => Naoto glances back over a shoulder, flustered and urgent.
+0:07.0 Black fills the screen.

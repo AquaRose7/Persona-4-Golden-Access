@@ -1,0 +1,7 @@
+# E640_005 (0:15): the school's shoe-locker area after school; Saki Konishi's brother is still there and gives {player} a handkerchief.
+0:00.3 In a school hallway, {player} walks on toward a wide room at its end.
+^is still here => The ground-floor shoe-locker hall.
+^Oh... => Far off by the shelves stands Saki Konishi's brother, alone; he starts as {player} turns toward him.
+^Use this => He holds out a small folded handkerchief toward {player}.
+@cute handkerchief => {player} takes it; the two stand close together.
+@Never mind => Saki Konishi's brother lowers his eyes and shifts his weight.

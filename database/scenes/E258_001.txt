@@ -1,0 +1,16 @@
+# E258_001 (0:20): the Junes Food Court, July 10 daytime; the friends gather at a table and take in bad news.
+0:00.3 The Junes Food Court again, in bright sunshine: orange-brown tiles, round white tables, almost empty.
+^Hey, over here => Chie calls from beside a round table, in a green sleeveless top and short dark shorts.
+^Hey, over here => Yukiko sits at the next table, in a short black jacket over a white top and a long white skirt.
+^Hey, over here => Kanji sits hunched at the front table, his back turned.
+0:05.8 {player} walks up, in a white polo with a green emblem and brown trousers, and stops by Yukiko.
+^Yeah, it was murder => Yosuke hurries in, out of breath, in a white T-shirt with a red print and red trousers.
+^You mean THAT King Moron => Kanji shoots up from his chair, one arm flung out toward Yosuke.
+^Gotta be shitting me => Kanji's face twists into a scowl.
+^How am I supposed to know => Yosuke's brows knot, his mouth twisted in frustration.
+^Dammit! We came so far => Yosuke grimaces, brows knotted tight.
+0:15.0 Nobody moves; the five stand in a ring around the table in the sun.
+^Kanji-kun => Yukiko gives a gentle, worried smile.
+^Hmph... Big talk => Yosuke winks with a crooked smile.
+^Wh-What's that => Kanji's eyes widen and he flinches back.
+^No way we'll back down => Yosuke folds his arms across his chest, a determined half-smile on his face.

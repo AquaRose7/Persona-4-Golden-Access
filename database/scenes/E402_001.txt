@@ -1,0 +1,50 @@
+# E402_001 (0:47): the hospital corridor by the nurses' counter, 5 December evening; the friends confront Adachi in front of Dojima.
+0:00.3 The hospital corridor by the nurses' counter again, in cool blue-gray light; green-topped desks behind it.
+0:02.0 Adachi faces the nurse at the counter, her folder held to her chest.
+0:04.0 The friends walk up and stop behind Adachi.
+^Huh? What are you guys doing here => Adachi turns round and stares at them, eyes wide.
+0:08.4 The nurse turns away and walks off past the counter.
+^I've been wondering => Naoto fixes Adachi with a steady look, brows drawn.
+^Huh? Oh, well, yeah => Adachi gives a quick, nervous smile.
+^Adachi... Where's Namatame => Dojima stands in the corridor facing Adachi; the friends are bunched with their backs turned.
+^D-Dojima-san! What're you doing here => Adachi stares, eyes wide and mouth open.
+^You did what => Dojima glares at Adachi, brows low, lips pulled back in a snarl.
+^G-Gimme a break => Adachi's face crumples, brows raised, eyes lowered.
+^Those first two murders => Dojima speaks sternly, frowning at Adachi.
+^Is this more of your => Adachi answers with a strained, uneasy face.
+^And you kids should really get home => Adachi turns to the friends with a thin, nervous smile.
+^What's gotten into you today => Dojima narrows his eyes at Adachi.
+^C-C'mon, I'm always giving => Adachi grins, nervous and over-bright.
+^What are you all doing here => Dojima turns to the friends, frowning.
+^We came to confirm something => Yosuke answers with a tight face, looking aside.
+0:20.5 The friends stand in a ring facing Adachi, with Dojima a little behind him.
+^The time the announcer went missing => Adachi glances away and up, brows knit, as if searching his memory.
+^Why wouldn't I question her => Adachi answers with a thin smile, eyes on them.
+^Was that all you wanted to ask => Adachi gives a weak smile.
+^Warning letter? => Adachi's face tightens, his eyes lifting.
+^The one that was delivered => Naoto looks levelly at Adachi.
+^Uhh... I don't really remember => A gray scribble cloud puffs above Adachi's head.
+^Hey, whaddya mean you don't remember => Dojima turns on Adachi, glaring, jaw set.
+^Ha... haha, I'm sorry => Adachi gives a weak, sheepish smile, eyes lowered.
+^B-Besides, that thing was just a prank => Adachi's smile slips; he looks from face to face.
+0:26.7 Adachi takes a few quick steps back from Dojima.
+^Geez, what're you asking me all this for => Adachi's eyes widen, his voice rising.
+^Dojima-san, you really need to get back => Adachi's brows pull together as he faces Dojima.
+^And you all need to go home right now => Adachi looks back at the friends, mouth open.
+^I'm going back => Adachi gives a quick, tight smile and starts to turn away.
+0:29.0 The friends close into a half circle round Adachi.
+^Adachi-san... Do you have any idea => Naoto keeps a level gaze on Adachi.
+0:32.2 Nobody speaks; the friends stand shoulder to shoulder around Adachi.
+^'Cause we think it mighta been you => Kanji glares at Adachi, eyes narrowed.
+^What!? Th-That's ridiculous => Adachi's eyes go wide, his mouth open.
+^What did you just say => Chie stares, eyes wide.
+^putting them in => Dojima's head comes up sharply, brows lowered.
+^Do you know something about the method => Dojima's frown deepens as he looks at Adachi.
+^I see... Now I finally understand => Naoto's eyes narrow, sure and steady.
+^Do you recall when I read => Naoto holds Adachi's gaze, unsmiling.
+^I-I don't know => Adachi leans back from them, face panicked, eyes wide.
+0:37.9 Adachi bolts; the friends surge after him.
+0:39.8 The friends run off after Adachi, leaving Dojima standing alone.
+^Adachi... Ngh... Dammit => Dojima sinks to his hands and knees on the floor.
+^Adachi!! => Dojima stays down on his hands and knees, mouth open, shouting after him.
+0:45.3 The screen fades to black on Dojima kneeling alone in the corridor.

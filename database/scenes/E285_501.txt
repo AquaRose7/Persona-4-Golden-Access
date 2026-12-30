@@ -1,0 +1,6 @@
+# E285_501 (0:13): {player}'s room, 23 August early morning; Yosuke calls and proposes the beach.
+0:00.8 Bright morning light slants into {player}'s room; ringing marks float over his head.
+0:02.8 {player} stands by the low table, holding his phone out and looking at it.
+^Mornin' => {player} lifts the phone to his ear and listens.
+^Right!? => Yosuke's face fills the corner of the screen, winking, headphones round his neck.
+@I'll go ahead => {player} lowers the phone and stands still in the quiet room.

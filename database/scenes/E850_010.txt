@@ -1,0 +1,15 @@
+# E850_010 (0:13): Souzai Daigaku, a Sunday outing with Naoki; Kanji comes by.
+^Central shopping district => Souzai Daigaku. {player} sits at the folding table, Naoki across from him.
+@Sorry I'm in this depressing outfit => Naoki looks down at himself with a rueful frown.
+^Well... => Naoki lowers his eyes, shoulders sagging.
+@only one I feel that I can talk to => A small smile crosses Naoki's face.
+^Eh? Naoki and Senpai? => Kanji strides in from the right and stops beside the table, eyebrows raised.
+@Us? What are you doing here => A blue sweat drop slides down Naoki's head as he looks up at Kanji.
+@Oh wait, never mind => Naoki's eyes widen as he looks up at him.
+^So's yours => Kanji scowls, arms at his sides.
+@Your mom's gonna be pissed => Kanji glowers down at Naoki.
+^My mother's not like that => Naoki looks up at him, calm.
+@doesn't cook as well as your mother => Kanji stands beside the table, still.
+^Yeah, uh, my mom didn't make => Kanji looks down at Naoki, face turned a little aside.
+@What!? For ten years => Naoki's mouth falls open as he stares at Kanji.
+^The three of you have an enjoyable => The screen fades to black.

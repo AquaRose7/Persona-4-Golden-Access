@@ -1,0 +1,28 @@
+# E560_101 (0:31): the Samegawa riverbank, any day in the evening; Dojima's rank 10 scene, a walk with Nanako that ends when he runs off to arrest thieves.
+0:00.2 The Samegawa riverbank.
+^It's scary at night => Nanako stands between Dojima and {player} on the pebble path, a tall stone-faced slope rising behind them.
+^But it's fun with you and big bro => Nanako smiles with her eyes shut.
+@Don't fall in => Dojima smiles down at Nanako, his hand at his chin.
+^Fog, huh => Nanako stands between Dojima and {player} on the pebble path, a tall stone-faced slope rising behind them.
+^I'm fine! I'm with you => Nanako smiles with her eyes shut.
+@...I see => Dojima smiles down at Nanako, his hand at his chin.
+^Why'd we come here => Nanako looks up at Dojima, small orange flowers floating over her head.
+^Well, you've been saying all the time => Dojima smiles at her, warm and easy.
+^Yeah! Yay => Nanako's cheeks flush pink and her smile widens.
+^Alright, alright. Watch your step => Dojima grins and nods.
+0:05.0 Nanako skips off down the path toward the water, a green music note over her head.
+^That look on her face => Dojima watches her go with a soft smile.
+^I... am going to keep up my search => Dojima's face turns serious, his eyes on the ground ahead.
+^You made me remember => Dojima looks at {player}, his eyes steady and kind.
+^This town is my town => Dojima's face is calm and resolved.
+0:15.4 Nanako runs back up the path as Dojima turns; a question mark floats over his head.
+^What the? => Dojima's face hardens, his brow low.
+^Detective Dojima...? => Dojima faces a police officer who has come up to them.
+^Don't sweat it => Dojima lifts an arm and points down the path.
+^Thieves!? => Dojima's jaw sets, his brow low.
+^Dad, are you going => Nanako looks up at him, worried.
+^Yeah... => Dojima's face softens and he gives Nanako a small nod.
+^A big smile spread across => Dojima's face breaks into a big grin.
+^Don't you know who I am => Dojima grins fiercely, one hand raised.
+0:25.0 Dojima turns and runs off along the path, out of sight.
+^Go get 'em, Dad => Nanako beams, her eyes shut.

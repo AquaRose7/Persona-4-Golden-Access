@@ -1,0 +1,5 @@
+# E183_001 (0:20): {player}'s room, April 29 midnight; he waits for the Midnight Channel.
+0:00.4 {player} stands alone in his dark room.
+0:03.5 He walks toward the door, then back past the sofa, head down, looking at the floor.
+0:09.5 He crosses the checkered carpet and stops before the old TV at the far end of the room.
+0:12.5 The screen glows a dull, empty gray; he stands with his arms at his sides, watching it.

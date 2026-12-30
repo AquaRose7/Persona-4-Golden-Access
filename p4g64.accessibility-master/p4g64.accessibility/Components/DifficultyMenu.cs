@@ -74,7 +74,7 @@ internal unsafe class DifficultyMenu : IDisposable
         string name = _names != null && cursor < _names.Length && _names[cursor].Length > 0 ? _names[cursor] : Options[cursor];
         string desc = _descs != null && _descs[cursor].Length > 0 ? _descs[cursor] : Descriptions[cursor];
         LogDebug($"Difficulty menu: cursor={cursor} -> {name}");
-        Speech.Say($"{name}. {desc}", !wasFirstRender);
+        Speech.Say(ModWords.WithPlace($"{name}. {desc}", cursor + 1, Options.Length), !wasFirstRender);   // its place (12-30)
     }
 
     // ── The game's own texts, in the game's language (2026-10-15) ──

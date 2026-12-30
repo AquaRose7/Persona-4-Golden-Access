@@ -1,0 +1,13 @@
+# E620_040: the school gym, Kou's Social Link rank 4; the P.E. teacher brings the team a reluctant manager, Ai.
+0:00.2 The gym. A basketball arcs toward the hoop.
+^You attended basketball practice => Two players in black jerseys dribble and pass across the court.
+^Huh? The others already left => The P.E. teacher faces {player}, Kou and two players; beside {player} stands a girl with long wavy golden-brown hair.
+^Huh? The others already left => She wears a black school jacket with a yellow neckerchief and a dark green plaid skirt, arms hanging loose.
+^...Ai Ebihara => The girl lifts her chin, her look cool and bored.
+^Great! You can take it from here => A scatter of orange flowers pops up beside the players.
+0:06.8 The P.E. teacher walks away. Ai turns to face the team.
+^I'm gonna tell you guys straight up => Ai speaks flatly, chin high.
+^Huh? Then why'd you => Kou's brow furrows and his head tilts, puzzled.
+0:10.8 Ai turns and walks off across the court, away from the players.
+0:12.6 The players watch her go.
+^Anyway, I'm hungry => Kou turns to the others with a grin.

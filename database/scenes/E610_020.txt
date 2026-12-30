@@ -1,0 +1,17 @@
+# E610_020: the Samegawa flood plain, Naoto's Social Link rank 2; Naoto reports on the card, then takes a phone call.
+^Samegawa flood plain => The Samegawa flood plain. Naoto and {player} sit across from each other at the table of the rain shelter.
+^It seems Naoto has something => Naoto lays the plain white card flat on the table and slides it toward {player}.
+^But it does feel a bit stiff => Naoto lifts the card and bends it slightly between two fingers.
+^chalk it up as a prank => Naoto sets the card down again with a small, dismissive flick of her hand.
+^Yes, it's quite common => Naoto lifts both shoulders in a brief shrug.
+^excuse me => Naoto pulls out a mobile phone and lifts it to one ear.
+^Yes, it's me => Naoto turns slightly away, listening with eyes narrowed.
+^In the Shirogane estate => Naoto's eyes widen, then narrow; she sits up straight with the phone pressed to her ear.
+^I don't keep anything => Naoto's mouth sets in a calm line and she shakes her head once.
+^hung up quickly => Naoto ends the call and lowers the phone to the table.
+^Oh... Sorry => Naoto's eyes dart aside and she shifts on the bench, uncomfortable.
+^That was from Yakushiji => Naoto folds both hands on the table and speaks with a serious, steady gaze.
+^You're right => Naoto gives a small, grave nod, eyes on the card.
+^Regardless => Naoto straightens and meets {player}'s eyes, composed again.
+^I'm not sure how to react => Naoto's gaze drops to the table and she fidgets, flustered.
+0:10.1 The Samegawa flood plain fades to black.

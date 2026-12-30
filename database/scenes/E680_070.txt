@@ -1,0 +1,16 @@
+# E680_070 (0:10): the Nakajima home study; maths tutoring, Shu says he is tired; Social Link rank 7.
+^You tutored Shu => The Nakajima study. Shu writes at the desk; {player} stands beside his chair.
+^I've memorized this formula => Shu looks up from his page at {player}.
+0:02.0 {player} and Shu sit across the low table.
+^These equations can be used => Shu looks up with bright eyes and a small smile.
+^I wish I was a genius => Shu's smile fades and his eyes drop to the table.
+^You can become a genius through hard work => Small white lines flick out above {player}'s head.
+@You can become a genius through hard work => Shu's brows draw together and he looks at his hands.
+^I'm sorry, I've been tired => Shu looks tired, his shoulders low.
+^Let's change the subject => Shu lifts his head and tries a weak smile.
+^Whenever you talk about your school => A small gray tangle of scribbles floats above Shu's head; his eyes lower.
+^Oh, I'm sorry. It looks like => Shu glances up and sits straighter.
+^Thanks for talking with me today => Shu smiles, his shoulders loosening.
+^Then... Goodbye => Shu looks at {player} with a faint smile.
+^That was unnecessary => Small white lines flick out above {player}'s head.
+@I can't do anything about it => Shu shuts his eyes and shrugs.

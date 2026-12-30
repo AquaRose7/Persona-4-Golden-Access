@@ -1,0 +1,22 @@
+# E620_101: the school roof, Kou's Social Link rank 10 (variant); Kou thanks his friends and entrusts them with the letter, and the link reaches its maximum.
+0:00.2 The roof, with its rows of solar panels.
+^Kou asked you and Daisuke => {player}, Kou and Daisuke sit in a row on low pipes, Daisuke at the right end.
+^Well, I did it. I asked them => Kou leans forward on his seat, his hands moving as he talks.
+^My mom started crying => Kou holds his arms wide, a tired grin on his face.
+^Man, what is with people => Kou throws up one hand, baffled.
+^Kou, it's time you learned => Daisuke leans back, smirking.
+^Ha, well, I'm starting to think so too => Kou laughs and scratches his head.
+^Y'know, it's really the people => Kou touches his chest, then gestures toward his friends.
+^But... => Kou's smile fades and he looks down at his hands.
+^Without you guys => Kou looks at {player} and Daisuke in turn.
+^Thank you => Kou bows his head.
+^Man... You say some mushy stuff => Daisuke shrugs and looks away, rubbing his nose.
+^So while I'm on a roll => Kou stands and steps toward {player} and Daisuke, holding out the envelope.
+^D-Dude... We can't take this => Daisuke raises both palms and stares at the envelope.
+@Look, I'm not giving it to you => Kou pushes the envelope toward them again, his face earnest.
+^Yeah, but... => Daisuke hesitates, frowning at the envelope.
+^Fine, but this is just for now => Daisuke gives a reluctant nod and takes it.
+^I know. I'll ask for it back => Kou gives a small, grateful smile.
+0:15.2 Kou claps a hand on each friend's shoulder, and the three sit together.
+^Received the => The roof dims as a card with a blue-green figure turns in the air.
+0:19.5 Black closes in a shrinking circle round the three friends.

@@ -1,0 +1,2 @@
+# E830_514 (0:04): the gym at lunch, any day; {player} eats the lunch he made (a variant of E830_014; Yosuke is not drawn).
+^Yasogami High gym => The gym. {player} sits on the edge of the stage, an open lunch box beside him.

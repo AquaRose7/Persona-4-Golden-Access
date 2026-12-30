@@ -1,0 +1,6 @@
+# E700_111 (0:04): {player}'s room; Yumi asks to stay beside {player}; after the maximum.
+^Your room => {player}'s room.
+^You brought Yumi here => {player} and Yumi stand side by side by the desk.
+^Ahhh, it's so relaxing here => Yumi smiles with her eyes closed, her cheeks flushed.
+^Hey... => Yumi opens her eyes; her face is red and her brows lifted shyly.
+^You spent a long time with Yumi => Black fills the screen.

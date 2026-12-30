@@ -23,20 +23,34 @@ public unsafe class Skill
             address => { _skillElements = (SkillElements**)GetGlobalAddress(address + 3); });
     }
 
+    // 2026-12-10 (review 1, C1): every read below is guarded — a garbage or out-of-range skill id, or a table not
+    // loaded yet, used to dereference raw (an AccessViolation kills the game; the callers' try/catch cannot catch it).
+    // A failed read now yields the zeroed fallback row (cost type None, Physical, Active, single target).
+    private static readonly ActiveSkillData* _emptyActive =
+        (ActiveSkillData*)NativeMemory.AllocZeroed((nuint)sizeof(ActiveSkillData));
+
     internal static ActiveSkillData* GetActiveSkillData(int skillId)
     {
-        return &(*_activeSkillData)[skillId];
+        if (skillId < 0 || _activeSkillData == null) return _emptyActive;
+        ActiveSkillData* table;
+        if (!TryReadRaw((nint)_activeSkillData, &table, sizeof(nint)) || table == null) return _emptyActive;
+        var row = &table[skillId];
+        return ProbeReadable((nint)row, sizeof(ActiveSkillData)) ? row : _emptyActive;
     }
 
-    internal static ElementalType GetSkillElement(int skillId)
+    private static SkillElements ReadElements(int skillId)
     {
-        return (*_skillElements)[skillId].Element;
+        SkillElements e = default;
+        if (skillId < 0 || _skillElements == null) return e;
+        SkillElements* table;
+        if (!TryReadRaw((nint)_skillElements, &table, sizeof(nint)) || table == null) return e;
+        TryReadRaw((nint)(table + skillId), &e, sizeof(SkillElements));
+        return e;
     }
 
-    internal static SkillType GetSkillType(int skillId)
-    {
-        return (*_skillElements)[skillId].Type;
-    }
+    internal static ElementalType GetSkillElement(int skillId) => ReadElements(skillId).Element;
+
+    internal static SkillType GetSkillType(int skillId) => ReadElements(skillId).Type;
 
     /// <summary>Target scope from ActiveSkillData+0x0C: 0 = single target, 1 = all targets
     /// (confirmed 2026-06-30 — Bufula 0x00 vs Mabufu 0x01). Side (enemies vs allies) is inferred
@@ -44,6 +58,14 @@ public unsafe class Skill
     internal static byte GetTargetScope(int skillId)
     {
         return ((byte*)GetActiveSkillData(skillId))[0x0C];
+    }
+
+    /// <summary>Target SIDE from ActiveSkillData+0x0D: 1 = allies, 2 = enemies (decoded live 2026-12-26 over 27 skills: Dia,
+    /// Mediarahan, Tarukaja, Matarukaja, Makarakarn, Dekunda, Recarm, Amrita, Shield of Justice = 1; Agi, Maragi, Ziodyne, Tarunda,
+    /// Matarunda, Rakunda, Mahamaon = 2). +0x0E = 4 on the revive skills (Recarm, Samarecarm: a fallen ally).</summary>
+    internal static byte GetTargetSide(int skillId)
+    {
+        return ((byte*)GetActiveSkillData(skillId))[0x0D];
     }
 
     /// <summary>
@@ -59,24 +81,26 @@ public unsafe class Skill
     /// <returns>The name of the skill in English</returns>
     internal static string GetDescription(int skillId)
     {
-        var skillHelpDialog = Dialog.GetExecution(Dialog.HelpBmd.Skill);
-        var bmd = skillHelpDialog->Info->Bmd;
-        if (skillId > bmd->Header.DialogCount)
-        {
-            LogError(
-                $"Unable to get the description for skill {skillId} as the bmd only has {bmd->Header.DialogCount} messages!");
-            return "";
-        }
+        // 2026-12-10 (review 1, C1): every hop guarded like Item.GetDescription / PlayerMenu.ReadHelpText; the bound
+        // is >= (id == DialogCount read past the header array and dereferenced it); "" on any failure.
+        if (skillId < 0) return "";
+        var exec = Dialog.GetExecution(Dialog.HelpBmd.Skill);
+        if (!ProbeReadable((nint)exec, 0x10)) return "";
+        var info = exec->Info;
+        if (!ProbeReadable((nint)info, 0x10)) return "";
+        var bmd = info->Bmd;
+        if (!ProbeReadable((nint)bmd, 0x30)) return "";
+        if (skillId >= bmd->Header.DialogCount) return "";
 
-        var messageDialog = (&bmd->DialogHeaders)[skillId].MessageDialog;
-        if (messageDialog->PageCount < 1)
-        {
-            LogError($"Unable to get the description for skill {skillId} as the message has no pages!");
-            return "";
-        }
+        var header = (&bmd->DialogHeaders) + skillId;
+        if (!ProbeReadable((nint)header, 0x10)) return "";
+        var md = header->MessageDialog;
+        if (!ProbeReadable((nint)md, 0x28) || md->PageCount < 1) return "";
 
-        var page = messageDialog->Pages; // First (and only) page
-        return GameText.DecodeMsg((nint)page.Text, page.TextSize);   // 2026-09-09: function-code aware
+        var page = md->Pages; // First (and only) page
+        int size = page.TextSize;
+        if (size < 1 || size > 1024 || !ProbeReadable((nint)page.Text, size)) return "";
+        return GameText.DecodeMsg((nint)page.Text, size);   // 2026-09-09: function-code aware
     }
 
     internal struct EnglishSkillName

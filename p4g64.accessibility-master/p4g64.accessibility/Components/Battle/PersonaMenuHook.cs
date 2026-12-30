@@ -47,8 +47,6 @@ internal sealed unsafe class PersonaMenuHook
 
     private delegate void UpdateDelegate(nint param1, nint menuObj);
 
-    [DllImport("kernel32.dll")]
-    private static extern nint VirtualQuery(nint lpAddress, byte* lpBuffer, nint dwLength);
 
     private static bool IsReadable(nint addr, int size)
         => Utils.ProbeReadable(addr, size);   // RPM probe (2026-08-31) — was a VirtualQuery copy; see Utils.ProbeReadable

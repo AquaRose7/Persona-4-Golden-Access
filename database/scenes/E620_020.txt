@@ -1,0 +1,15 @@
+# E620_020: the school gym, Kou's Social Link rank 2; Kou is hungry after practice, and Daisuke brings word of a girl's sweets.
+0:00.2 The gym. A basketball arcs toward the hoop.
+^You attended basketball practice => Two players in black jerseys dribble and pass across the court.
+^Man, I'm hungry => Kou stands facing {player}, arms folded, with a loose grin.
+^Ooh, you really know => Kou gestures at {player}, delighted.
+^Hey Kou, hurry up => Daisuke walks up from the side and stops beside {player}.
+^Oh yeah, this girl => Daisuke grins, one hand resting on his chest.
+^Well, I do like me some sweets => A gray puff floats above Kou's head.
+^No no, we're just friends => Kou waves a hand, laughing.
+^I swear, the more girls => Kou's nose wrinkles in distaste.
+^Well? What are you gonna do => Daisuke raises an eyebrow at Kou.
+0:10.8 Kou walks off across the court, then turns back.
+^If I mention you => Kou grins widely and pumps a fist.
+^I'm off => Kou waves a hand, already turning to go.
+^Funny thing is => Blue drops of sweat fly above Daisuke as he sighs.

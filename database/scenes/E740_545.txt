@@ -1,0 +1,10 @@
+# E740_545 (0:16): Souzai Daigaku, a Social Link outing; Marie's friends find her eating skewers.
+^Souzai Daigaku => {player} sits at the folding table with Marie across from him, a plate of steak skewers between them.
+^Marie-chan. => Chie and Yukiko walk up from the right; a yellow exclamation mark pops up above Marie's head.
+^Yo, Senpai => Kanji joins them beside Chie and Yukiko; white marks flash above Chie's head.
+0:08.5 Teddie bounces up behind Marie's seat as the group gathers round the table.
+^no fair => Rise hurries up from the right, white marks flashing above her head.
+^Everyone seems to have gathered => Everyone stands in a ring round the table.
+^fun time => A green music note floats above Marie.
+@fun time => The screen fades to black.
+?54 ^You coulda called => Naoto has joined the group at the right end of the ring, beside Rise.

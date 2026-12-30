@@ -1,0 +1,14 @@
+# E285_510 (0:24): {player}'s room, August 30 early morning; Rise phones about the fireworks festival, then Nanako looks in.
+0:00.8 {player}'s room: orange door, black metal shelf, low table. He stands by the shelf, a phone ringing.
+0:02.8 He lifts the phone to his ear and listens, head bowed.
+^Did you know => Rise's face appears at the right, pigtails swinging, smiling.
+^Don't forget about tonight => Rise smiles brightly, her eyes warm and a little playful.
+0:07.4 {player} lowers the phone and stands in the middle of the room, hand at his side.
+0:10.0 He waits, glancing toward the orange door at the left.
+^Big bro => Nanako appears at the right, her eyes wide, her head tilted.
+^I'm going to play => Nanako stands at the door beside a small electric fan, looking up at {player}, who faces her.
+^You tell Nanako => {player} turns toward her and raises a hand as he speaks.
+^Mmm-hmm => Nanako's eyes close and she smiles broadly, nodding.
+0:21.6 Nanako stands smiling beside {player}, and the room fades to black.
+^like a date => Rise's cheeks flush pink and her eyes droop shyly as she smiles.
+^natural-born playboy => Rise's cheeks flush pink; she smiles with her eyes half closed, teasing.

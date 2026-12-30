@@ -1,0 +1,12 @@
+# E199_001 (0:33): {player}'s room, May 15 at midnight in rain; another Midnight Channel night, a call from Yosuke.
+0:00.5 In the dark room, {player} stands barefoot by the curtained window.
+0:04.5 He walks slowly across the checkered carpet toward the old TV.
+0:08.5 {player} stops before the black screen and waits.
+0:12 He stands there, still and silent, his eyes fixed on the screen.
+0:15.5 A pale green glow flickers on the screen.
+^A figure appeared => Green static fills the TV, a dark shape moving blurred inside it.
+@But you feel like you've seen him => The silhouette shows only a head and shoulders, with no face to see.
+0:20.5 A small mark flashes above {player}'s head.
+0:22.5 He lifts a phone to his ear and stands waiting, his other hand at his side.
+^Huh? Seriously => Three short strokes flash above {player}'s head.
+0:28.5 {player} lowers the phone and stands alone in the dim room, hands loose at his sides.

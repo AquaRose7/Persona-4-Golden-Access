@@ -1,0 +1,13 @@
+# E360_002 (0:30): {player}'s room, 20 November evening; Kanji phones with bad news and {player} is overcome by dizziness.
+0:00.4 {player}'s room again, dim, with its checkered carpet and low wooden table.
+0:02.4 {player} walks across the room toward the curtained window.
+0:04.8 {player} reaches the curtains and stands with one hand raised to them.
+0:09.0 {player} turns from the window and walks back into the room.
+0:11.2 {player} lifts a hand to the forehead and rubs it.
+^Your cell phone is ringing => Black ringing marks flash above {player}'s head.
+^It's Kanji => {player} holds the phone to an ear.
+^...They found more dead bodies => Kanji's portrait fills the screen right: a scowl, brow low, eyes narrowed.
+^...Dammit => Kanji's mouth gapes in an angry shout.
+0:23.0 Yellow and orange light flares and smears the room around {player}.
+0:25.4 {player} crouches, a hand pressed to the head, in a haze of pale smoke.
+0:27.8 White light swallows the room.

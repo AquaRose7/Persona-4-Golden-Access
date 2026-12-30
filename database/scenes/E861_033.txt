@@ -1,0 +1,4 @@
+# E861_033 (0:06): {player}'s room; studying at the desk.
+^exams are coming closer => {player}'s room. {player} sits at a wooden desk under the window, a bookshelf above it.
+^challenge a difficult => {player} leans closer over the desk.
+@enough for today => The screen fades to black.

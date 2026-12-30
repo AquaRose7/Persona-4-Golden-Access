@@ -47,7 +47,8 @@ internal class AutoWalker
     private const byte SC_W = 0x11, SC_A = 0x1E, SC_S = 0x1F, SC_D = 0x20;
 
     private const int VK_ESCAPE = 0x1B;
-    private static readonly int[] CancelVKeys = { VK_ESCAPE, 0x25, 0x26, 0x27, 0x28 }; // Esc + arrows
+    // Esc, the arrows and (2026-12-23, the stick walk presses no keys) W A S D: the player's own movement takes over
+    private static readonly int[] CancelVKeys = { VK_ESCAPE, 0x25, 0x26, 0x27, 0x28, 0x57, 0x41, 0x53, 0x44 };
 
     // Arrival (CHECK prompt is primary; radii deliberately tight).
     private const float FinalTolUnits = 160f;
@@ -60,7 +61,7 @@ internal class AutoWalker
 
     private const float TurnSpeechDeg = 30f;
     private const int NoProgressMs = 2000;
-    private const int CountdownStepInterval = 5;
+    private const int CountdownStepInterval = 12;   // meters since 12-25 (was 5 steps of 2.5 m — review 12-25 #4)
 
     // Hunt: autonomous approach-and-strike (Backspace on a Shadow). Walks to
     // the shadow's back and swings; commits face-to-face if it keeps turning.
@@ -152,7 +153,8 @@ internal class AutoWalker
     /// </summary>
     internal static void TravelToStairs() => Launch(() => TravelLoop(
         (px, pz) => { bool ok = GridRouter.FindNearestStairs(px, pz, out float tx, out float tz); return (ok, tx, tz); },
-        DoorTolUnits, "Heading to the stairs.", "Arrived. Find the door to go to the next floor."),
+        DoorTolUnits, ModWords.Get("walk.heading_stairs", "Heading to the stairs."),
+        ModWords.Get("walk.arrived_find_door", "Arrived. Find the door to go to the next floor.")),
         stairsTarget: true);
 
     /// <summary>Travel to a FIXED point (an Event mark) using the full explore/route/open-doors loop
@@ -160,13 +162,14 @@ internal class AutoWalker
     /// For tricky scripted-floor marks (e.g. the Bathhouse door whose path A* can't route in one shot).
     /// Chain several marks (browse nearest-first, Backspace each) to thread a winding route.</summary>
     internal static void TravelTo(string label, float tx, float tz) => Launch(() => TravelLoop(
-        (px, pz) => (true, tx, tz), DoorTolUnits, $"Traveling to {label}.", $"Reached {label}."));
+        (px, pz) => (true, tx, tz), DoorTolUnits, ModWords.Fill("walk.traveling", "Traveling to {name}.", ("name", DungeonNav.SaidLabel(label))),
+        ModWords.Fill("walk.reached", "Reached {name}.", ("name", DungeonNav.SaidLabel(label)))));
 
     // Travel (explore + open doors) to a chest, then EASE ONTO the openable spot — drive in
     // until the game's CHECK prompt shows (like the old chest walk) so the player can open it.
     internal static void TravelToChest(float cx, float cz) => Launch(() =>
     {
-        if (!TravelLoop((px, pz) => (true, cx, cz), FinalTolUnits, "Heading to the chest.", null)) return;
+        if (!TravelLoop((px, pz) => (true, cx, cz), FinalTolUnits, ModWords.Get("walk.heading_chest", "Heading to the chest."), null)) return;
         float pitch = GridRouter.CellPitch(); if (pitch <= 0) pitch = WorldPerStep * 5f;
         long until = Environment.TickCount64 + 2500;
         bool chk = FieldTracker.CheckPromptActive;
@@ -179,7 +182,7 @@ internal class AutoWalker
             chk = FieldTracker.CheckPromptActive;
         }
         ReleaseAll();
-        Speech.Say(chk ? "At the chest. Press to open." : "At the chest.", true);
+        Speech.Say(chk ? ModWords.Get("walk.at_chest_open", "At the chest. Press to open.") : ModWords.Get("walk.at_chest", "At the chest."), true);
     });
 
     // Travel to NEAR a (possibly distant) shadow, opening doors on the way, then hand off to
@@ -201,7 +204,7 @@ internal class AutoWalker
             }
             cx = nx; cz = nz;
             return (true, cx, cz);
-        }, near, "Heading to the shadow.", null);
+        }, near, ModWords.Get("walk.heading_shadow", "Heading to the shadow."), null);
         if (ok) Hunt(cx, cz);
     });
 
@@ -211,7 +214,8 @@ internal class AutoWalker
     // first poll every time (live 2026-06-11). A key only arms (can cancel)
     // after it's been released once; then a FRESH press during the walk =
     // genuine manual override.
-    private static readonly bool[] _cancelArmed = new bool[5];
+    private static readonly bool[] _cancelArmed = new bool[CancelVKeys.Length];
+    private static bool _stickArmed;   // the player's real stick (ControllerInput's own pad read) was centred since the start
 
     // BATTLE RESUME OFFER (2026-09-30, nav pt2 item 3): a walk stopped by a battle leaves its target
     // here; DungeonNav speaks "Backspace continues to X" once the floor is back (same floor, quiet).
@@ -262,6 +266,7 @@ internal class AutoWalker
         // Arm only the cancel keys that are UP right now.
         for (int i = 0; i < CancelVKeys.Length; i++)
             _cancelArmed[i] = !IsKeyDown(CancelVKeys[i]);
+        _stickArmed = !PlayerStickPushed();
         _startTick = Environment.TickCount64;
         new Thread(() =>
         {
@@ -271,7 +276,7 @@ internal class AutoWalker
             catch (Exception ex)
             {
                 Log($"[AutoWalker] error: {ex.GetType().Name}: {ex.Message}");
-                Speech.Say("Auto-walk failed.", true);
+                Speech.Say(ModWords.Get("walk.failed", "Auto-walk failed."), true);
             }
             finally
             {
@@ -320,7 +325,7 @@ internal class AutoWalker
             var raw = new byte[MinimapTracker.CELL_SIZE];
             for (int r = rlo; r <= rhi; r++)
             {
-                var sb = new System.Text.StringBuilder($"[StairsDiag] r{r,2}: ");
+                var sb = new System.Text.StringBuilder($"[StairsDiag] r{r,2}: ");   // lang: id
                 for (int c = clo; c <= chi; c++)
                 {
                     string mark = (r == r0 && c == c0) ? "@" : (r == r1 && c == c1) ? "*" : " ";
@@ -359,7 +364,9 @@ internal class AutoWalker
     private const int SlidePolls = 10;                // ~500ms of disagreement = a confirmed slide
     private const int StairsMaxSlides = 6;            // recoveries before an honest give-up
     private const float DoorSeekUnits = 700f;         // a stall with a door this near = a closed door, not a wall
-    private const int MaxDoorTries = 2;               // door threads per waypoint before an honest give-up
+    private const int MaxDoorTries = 2;               // door threads per DOOR before an honest give-up
+    private const int MaxDoorOpensPerWalk = 24;       // all doors of one walk (B7F had 11 on one route) — review 3, #1
+    private const int MaxStallPresses = 3;            // stall-time door presses per walk — review 3, #1
     private const float StallConsumeSlack = 180f;     // stalled this close past the radius = we ARE there — consume,
                                                       // don't reroute (Heaven 07-17: five reroutes burned on stalls
                                                       // 92-222u from their waypoints → budget gone → false give-up)
@@ -372,7 +379,7 @@ internal class AutoWalker
     private const float WalkVeerK = 1.0f;             // veer strength when a wall is close ahead
 
     /// <summary>Backspace on the Exits/Stairs selection: walk to the stairs' room door.</summary>
-    internal static void WalkToStairs() => Launch(StairsBody, stairsTarget: true, resumeLabel: "the stairs");
+    internal static void WalkToStairs() => Launch(StairsBody, stairsTarget: true, resumeLabel: ModWords.Get("walk.the.stairs", "the stairs"));
 
     /// <summary>Target kinds for the v2 walk — the drive is identical; only the
     /// final approach and arrival announcement differ.</summary>
@@ -384,6 +391,11 @@ internal class AutoWalker
     /// = stop centered in front; spot = arrive + prompt note).</summary>
     internal static void WalkTarget(string label, float tx, float tz, TargetKind kind)
         => Launch(() => TargetBody(label, tx, tz, kind), resumeLabel: SpokenTarget(label));
+
+    /// <summary>The way back (12-28): walk to the reachable point (<paramref name="tx"/>, <paramref name="tz"/>), then ease toward the
+    /// staircase back (<paramref name="ex"/>, <paramref name="ez"/>) until the game's CHECK prompt lights, as at a chest.</summary>
+    internal static void WalkToWayBack(string label, float tx, float tz, float ex, float ez)
+        => Launch(() => TargetBody(label, tx, tz, TargetKind.Spot, ex, ez), resumeLabel: SpokenTarget(label));
 
     /// <summary>v2 shadow walk: drive near the shadow (re-acquired on every
     /// replan — they move), then hand off to the proven back-strike Hunt.</summary>
@@ -406,7 +418,7 @@ internal class AutoWalker
         var blocked = new HashSet<int>();
         float px0 = FieldTracker.LivePlayerX, pz0 = FieldTracker.LivePlayerZ;
         if (float.IsNaN(px0) || !GridRouter.FindNearestStairsBlock(px0, pz0, out var blk))
-        { Speech.Say("Stairs not found. Explore more.", true); return; }
+        { Speech.Say(ModWords.Get("walk.stairs_not_found", "Stairs not found. Explore more."), true); return; }
         float sx = blk.TX, sz = blk.TZ;
         StairsPlan.Result Planner(float ppx, float ppz, HashSet<int> blk,
             out List<(float x, float z)> w, out bool same)
@@ -416,11 +428,12 @@ internal class AutoWalker
         var res = Planner(px0, pz0, blocked, out var wps, out bool sameRoom);
         if (res != StairsPlan.Result.Ok || wps.Count == 0)
         {
-            Speech.Say(TileGrid.LastLockedBlock ? "The stairs are behind a locked door. Find its key first." : "No route to the stairs.", true);
+            Speech.Say(TileGrid.LastLockedBlock ? ModWords.Get("walk.stairs_locked", "The stairs are behind a locked door. Find its key first.")
+                : ModWords.Get("walk.no_route_stairs", "No route to the stairs."), true);
             Log($"[AutoWalker] stairs walk: no route (lockedBlock={TileGrid.LastLockedBlock})");
             return;
         }
-        Speech.Say("Walking to the stairs.", true);
+        Speech.Say(ModWords.Get("walk.to_stairs", "Walking to the stairs."), true);
         Log($"[AutoWalker] stairs walk: {wps.Count} waypoints, sameRoom={sameRoom}, stairs=({sx:F0},{sz:F0}) "
             + $"known={blk.Known} sprite=0x{blk.Sprite:X2} rot={blk.Rot} center=({blk.BX:F0},{blk.BZ:F0})");
         CalibrateSign();
@@ -442,15 +455,16 @@ internal class AutoWalker
                 // one side) — that's not "couldn't get through"; try for the prompt, then say so.
                 Log($"[AutoWalker] stairs walk: stuck beside the stairs ({_gaveUp}) — searching for the prompt");
                 bool near = TurnInPlaceForPrompt() || SearchStairsPrompt(blk);
-                Speech.Say(near ? "At the stairs. Press to go to the next floor."
-                                : "The stairs are right here, but I can't find the way onto them. Try walking around them.", true);
+                Speech.Say(near ? ModWords.Get("walk.at_stairs_press", "At the stairs. Press to go to the next floor.")
+                                : ModWords.Get("walk.stairs_no_way_on", "The stairs are right here, but I can't find the way onto them. Try walking around them."), true);
                 Log($"[AutoWalker] stairs walk: ended beside the stairs (prompt={near})");
                 return;
             }
             bool chk = EaseOntoPrompt(sx, sz, stopDist: 40f, pushPast: 200f) && !DoorNearPlayer(400f);
             if (!chk) chk = TurnInPlaceForPrompt();
             if (!chk) chk = SearchStairsPrompt(blk);
-            Speech.Say(chk ? "At the stairs. Press to go to the next floor." : "In the stairs room. The stairs are close.", true);
+            Speech.Say(chk ? ModWords.Get("walk.at_stairs_press", "At the stairs. Press to go to the next floor.")
+                : ModWords.Get("walk.in_stairs_room", "In the stairs room. The stairs are close."), true);
             Log($"[AutoWalker] stairs walk: arrived (prompt={chk})");
         }
         finally { FieldTracker.SetWalkProbe(false); }
@@ -458,12 +472,36 @@ internal class AutoWalker
 
     /// <summary>Generic kind labels read as "the door" / "the open door" / "the marker"; a NAME
     /// keeps its capitals (NVDA read "Walking to yukiko" and "Walking to Open door", 2026-09-29).</summary>
-    private static string SpokenTarget(string label) => label switch
+    /// A numbered one (the lists' numbers, 2026-12-26) keeps its number: "door 3" (review 12-26 #2).
+    private static string SpokenTarget(string label)
     {
-        "Door" or "Open door" or "Locked door" or "Stairs" or "Chest" or "Marker" or "Unmapped marker"
-            => "the " + label.ToLowerInvariant(),
-        _ => label,
-    };
+        var (kind, num) = KindOfLabel(label);
+        return kind switch
+        {
+            "Door" => num == null ? ModWords.Get("walk.the.door", "the door")   // lang: mod text
+                : ModWords.Fill("walk.numbered.door", "door {n}", ("n", num)),
+            "Open door" => num == null ? ModWords.Get("walk.the.open_door", "the open door")   // lang: mod text
+                : ModWords.Fill("walk.numbered.open_door", "open door {n}", ("n", num)),
+            "Locked door" => num == null ? ModWords.Get("walk.the.locked_door", "the locked door")   // lang: mod text
+                : ModWords.Fill("walk.numbered.locked_door", "locked door {n}", ("n", num)),
+            "Stairs" => num == null ? ModWords.Get("walk.the.stairs", "the stairs")   // lang: mod text
+                : ModWords.Fill("walk.numbered.stairs", "stairs {n}", ("n", num)),
+            "Chest" => num == null ? ModWords.Get("walk.the.chest", "the chest")   // lang: mod text
+                : ModWords.Fill("walk.numbered.chest", "chest {n}", ("n", num)),
+            "Marker" => num == null ? ModWords.Get("walk.the.marker", "the marker")   // lang: mod text
+                : ModWords.Fill("walk.numbered.marker", "marker {n}", ("n", num)),
+            "Unmapped marker" => num == null ? ModWords.Get("walk.the.unmapped_marker", "the unmapped marker")   // lang: mod text
+                : ModWords.Fill("walk.numbered.unmapped_marker", "unmapped marker {n}", ("n", num)),
+            _ => label,
+        };
+    }
+
+    /// <summary>A label without the lists' number ("Door 3" → "Door", "3"); a label with no number is its own kind.</summary>
+    private static (string Kind, string? Num) KindOfLabel(string label)
+    {
+        int sp = label.LastIndexOf(' ');
+        return sp > 0 && sp < label.Length - 1 && int.TryParse(label.AsSpan(sp + 1), out _) ? (label[..sp], label[(sp + 1)..]) : (label, null);
+    }
 
     // STAIRS SEARCH (2026-09-29): the stairs block's center is the stairs ROOM's center, not
     // the staircase — Castle 1F's staircase foot lit the CHECK prompt at (+650,−430) from it,
@@ -595,7 +633,7 @@ internal class AutoWalker
         return chk;
     }
 
-    private static void TargetBody(string label, float tx, float tz, TargetKind kind)
+    private static void TargetBody(string label, float tx, float tz, TargetKind kind, float easeX = float.NaN, float easeZ = float.NaN)
     {
         // GRIDLESS areas (the TV-world Entrance hub, dungeon lobbies) have no
         // minimap grid for the v2 planner — fall back to the proven one-shot
@@ -614,11 +652,13 @@ internal class AutoWalker
                           out var wps, out bool sameRoom);
         if (res != StairsPlan.Result.Ok || wps.Count == 0)
         {
-            Speech.Say(TileGrid.LastLockedBlock ? $"{char.ToUpper(SpokenTarget(label)[0])}{SpokenTarget(label)[1..]} is behind a locked door." : $"No route to {SpokenTarget(label)}.", true);
+            Speech.Say(TileGrid.LastLockedBlock
+                ? ModWords.Fill("walk.behind_locked", "{name} is behind a locked door.", ("name", $"{char.ToUpper(SpokenTarget(label)[0])}{SpokenTarget(label)[1..]}"))
+                : ModWords.Fill("walk.no_route_to", "No route to {name}.", ("name", SpokenTarget(label))), true);
             Log($"[AutoWalker] target walk: no route to {label} (lockedBlock={TileGrid.LastLockedBlock})");
             return;
         }
-        Speech.Say($"Walking to {SpokenTarget(label)}.", true);
+        Speech.Say(ModWords.Fill("walk.to", "Walking to {name}.", ("name", SpokenTarget(label))), true);
         Log($"[AutoWalker] target walk ({kind}) {label} ({tx:F0},{tz:F0}): {wps.Count} waypoints");
         CalibrateSign();
         FieldTracker.SetWalkProbe(true);
@@ -633,13 +673,17 @@ internal class AutoWalker
                 // Ease onto the openable spot until the game's CHECK prompt shows
                 // (the proven TravelToChest tail — the player presses to open).
                 bool chk = EaseOntoPrompt(tx, tz);
-                Speech.Say(chk ? "At the chest. Press to open." : "At the chest.", true);
+                Speech.Say(chk ? ModWords.Get("walk.at_chest_open", "At the chest. Press to open.") : ModWords.Get("walk.at_chest", "At the chest."), true);
             }
             else if (kind == TargetKind.Door)
-                Speech.Say(FieldTracker.CheckPromptActive ? "At the door. Press to open." : "At the door.", true);
+                Speech.Say(FieldTracker.CheckPromptActive ? ModWords.Get("walk.at_door_open", "At the door. Press to open.")
+                    : ModWords.Get("walk.at_door", "At the door."), true);
             else
-                Speech.Say(FieldTracker.CheckPromptActive ? $"Reached {SpokenTarget(label)}. Press to interact."
-                                                          : $"Reached {SpokenTarget(label)}.", true);
+            {
+                if (!float.IsNaN(easeX) && !FieldTracker.CheckPromptActive) EaseOntoPrompt(easeX, easeZ, stopDist: 40f);
+                Speech.Say(FieldTracker.CheckPromptActive ? ModWords.Fill("walk.reached_interact", "Reached {name}. Press to interact.", ("name", SpokenTarget(label)))
+                                                          : ModWords.Fill("walk.reached", "Reached {name}.", ("name", SpokenTarget(label))), true);
+            }
             Log($"[AutoWalker] target walk arrived: {label}");
         }
         finally { FieldTracker.SetWalkProbe(false); }
@@ -667,8 +711,8 @@ internal class AutoWalker
         var blocked = new HashSet<int>();
         var res = Planner(FieldTracker.LivePlayerX, FieldTracker.LivePlayerZ, blocked,
                           out var wps, out bool sameRoom);
-        if (res != StairsPlan.Result.Ok || wps.Count == 0) { Speech.Say("No route to the shadow.", true); return; }
-        Speech.Say("Heading to the shadow.", true);
+        if (res != StairsPlan.Result.Ok || wps.Count == 0) { Speech.Say(ModWords.Get("walk.no_route_shadow", "No route to the shadow."), true); return; }
+        Speech.Say(ModWords.Get("walk.heading_shadow", "Heading to the shadow."), true);
         Log($"[AutoWalker] shadow walk: {wps.Count} waypoints to ({cx:F0},{cz:F0})");
         CalibrateSign();
         FieldTracker.SetWalkProbe(true);
@@ -685,7 +729,7 @@ internal class AutoWalker
     [System.Diagnostics.Conditional("DEBUG")]
     private static void LogPlan(string what, List<(float x, float z)> w)
     {
-        var sb = new System.Text.StringBuilder($"[WalkPlanDiag] {what}:");
+        var sb = new System.Text.StringBuilder($"[WalkPlanDiag] {what}:");   // lang: id
         foreach (var (x, z) in w) sb.Append($" ({x:F0},{z:F0})");
         Log(sb.ToString());
     }
@@ -704,7 +748,12 @@ internal class AutoWalker
         // pressed across cell boundaries (smooth), we only switch the target bearing.
         var steer = new Steerer();
         int wi = 0, reroutes = 0, slides = 0, slideRun = 0, noRouteCycles = 0;
-        int stallWi = -1, stallCount = 0, doorWi = -1, doorTries = 0, laneWi = -1;
+        int stallWi = -1, stallCount = 0, laneWi = -1;
+        // review 3, #1: whole-walk budgets. The stall press had NO limit (a lit prompt that does nothing = Enter every
+        // ~1.5 s forever), and door tries were keyed by the waypoint INDEX, which the two inserted crossing points
+        // shift — so the count reset and the walk looped silently. Tries are now kept per DOOR (its position).
+        int stallPresses = 0, doorOpens = 0, nanPolls = 0;
+        var doorTriesAt = new Dictionary<(int, int), int>();
         float best = float.MaxValue;
         long lastProgress = Environment.TickCount64;
         float lastPx = float.NaN, lastPz = float.NaN;
@@ -719,9 +768,16 @@ internal class AutoWalker
         while (wi < wps.Count)
         {
             Thread.Sleep(PollMs);
-            if (CheckStop(maj0, min0, out string? why)) { steer.Release(); Announce(why ?? "Auto-walk stopped."); return false; }
+            if (CheckStop(maj0, min0, out string? why)) { steer.Release(); Announce(why ?? ModWords.Get("walk.stopped", "Auto-walk stopped.")); return false; }
             float px = FieldTracker.LivePlayerX, pz = FieldTracker.LivePlayerZ;
-            if (float.IsNaN(px) || float.IsNaN(pz)) continue;
+            if (float.IsNaN(px) || float.IsNaN(pz))
+            {
+                // review 3, #5: a position that stays lost used to keep the last keys held forever.
+                steer.Release();
+                if (++nanPolls >= 40) { GiveUp(ModWords.Get("walk.lost_position_stopped", "Stopped. Your position was lost.")); return false; }   // 2 s
+                continue;
+            }
+            if (nanPolls > 0) { nanPolls = 0; best = float.MaxValue; lastProgress = Environment.TickCount64; }   // no false stall
 
             var (wx, wz) = wps[wi];
             float dx = wx - px, dz = wz - pz, dist = MathF.Sqrt(dx * dx + dz * dz);
@@ -750,7 +806,7 @@ internal class AutoWalker
                 steer.Release();
                 var (wa, wl, wr) = FieldTracker.WalkProbe();
                 Log($"[AutoWalker] wall slide #{slides} at ({px:F0},{pz:F0}) wp{wi}=({wx:F0},{wz:F0}) probe a={wa:F0} l={wl:F0} r={wr:F0}");
-                if (slides > StairsMaxSlides) { GiveUp("Stopped. Kept sliding off the route."); return false; }
+                if (slides > StairsMaxSlides) { GiveUp(ModWords.Get("walk.kept_sliding", "Stopped. Kept sliding off the route.")); return false; }
                 Thread.Sleep(180);
                 // Re-target the NEAREST waypoint in a one-step window — the slide
                 // may have carried us past the turn or back down the corridor.
@@ -783,8 +839,8 @@ internal class AutoWalker
                     Log($"[AutoWalker] {tag}: stalled {dist:F0}u from the final point — counting as arrived");
                     return true;
                 }
-                if (FieldTracker.CheckPromptActive && StallPromptIsDoor(px, pz))
-                { PressConfirm(); best = float.MaxValue; lastProgress = Environment.TickCount64; continue; }
+                if (stallPresses < MaxStallPresses && FieldTracker.CheckPromptActive && StallPromptIsDoor(px, pz))
+                { stallPresses++; PressConfirm(); best = float.MaxValue; lastProgress = Environment.TickCount64; continue; }
 
                 // Stalled ESSENTIALLY AT the waypoint (wedged on a prop/frame lip
                 // for the last few units) — that's arrival, not an obstacle.
@@ -803,10 +859,11 @@ internal class AutoWalker
                 // door with the proven prompt-gated procedure and resume this leg.
                 if (TryStallDoor(px, pz, wx, wz, out float doorX, out float doorZ))
                 {
-                    if (doorWi != wi) { doorWi = wi; doorTries = 0; }
-                    if (doorTries < MaxDoorTries)
+                    var doorKey = ((int)MathF.Round(doorX / 200f), (int)MathF.Round(doorZ / 200f));
+                    doorTriesAt.TryGetValue(doorKey, out int doorTries);
+                    if (doorTries < MaxDoorTries && doorOpens < MaxDoorOpensPerWalk)
                     {
-                        doorTries++;
+                        doorTries++; doorTriesAt[doorKey] = doorTries; doorOpens++;
                         Log($"[AutoWalker] stall at wp{wi}: door @({doorX:F0},{doorZ:F0}) — opening (try {doorTries})");
                         bool okDoor = OpenDoorAt(doorX, doorZ);
                         // Cross via INJECTED centered waypoints — the MAIN drive
@@ -830,7 +887,7 @@ internal class AutoWalker
                         stallWi = -1; stallCount = 0; slideRun = 0;
                         continue;
                     }
-                    GiveUp("Stopped. A door would not open.");
+                    GiveUp(ModWords.Get("walk.door_would_not_open", "Stopped. A door would not open."));
                     return false;
                 }
 
@@ -851,7 +908,7 @@ internal class AutoWalker
                         stallWi = -1; stallCount = 0; slideRun = 0;
                         continue;
                     }
-                    if (CheckStop(maj0, min0, out string? why2)) { steer.Release(); Announce(why2 ?? "Auto-walk stopped."); return false; }
+                    if (CheckStop(maj0, min0, out string? why2)) { steer.Release(); Announce(why2 ?? ModWords.Get("walk.stopped", "Auto-walk stopped.")); return false; }
                     best = float.MaxValue; lastProgress = Environment.TickCount64;
                 }
 
@@ -912,7 +969,7 @@ internal class AutoWalker
                     {
                         wps = freshF; wi = 0; bend = BendFlags(wps); steer = new Steerer();
                         Log($"[AutoWalker] {tag} fine reroute #{reroutes}: {freshF.Count} waypoints");
-                        LogPlan($"{tag} fine reroute #{reroutes}", wps);
+                        LogPlan($"{tag} fine reroute #{reroutes}", wps);   // lang: id
                     }
                     stallWi = -1; stallCount = 0; slideRun = 0;
                     best = float.MaxValue; lastProgress = Environment.TickCount64;
@@ -934,7 +991,7 @@ internal class AutoWalker
                         bend = BendFlags(wps);
                         steer = new Steerer();
                         Log($"[AutoWalker] {tag} reroute #{reroutes} around ({br},{bc}): {fresh.Count} cells");
-                        LogPlan($"{tag} reroute #{reroutes}", wps);
+                        LogPlan($"{tag} reroute #{reroutes}", wps);   // lang: id
                         continue;
                     }
                     // NoRoute after blocking ONE cell = the block itself was wrong:
@@ -957,14 +1014,14 @@ internal class AutoWalker
                     {
                         wps = fresh2; wi = 0; bend = BendFlags(wps); steer = new Steerer();
                         Log($"[AutoWalker] replanned after retreat: {fresh2.Count} cells");
-                        LogPlan($"{tag} after retreat", wps);
+                        LogPlan($"{tag} after retreat", wps);   // lang: id
                     }
                     stallWi = -1; stallCount = 0; slideRun = 0;
                     best = float.MaxValue; lastProgress = Environment.TickCount64;
                     continue;
                 }
                 Log($"[AutoWalker] give-up at wp{wi}: reroutes={reroutes}/{StairsMaxReroutes}");
-                GiveUp("Stopped. Couldn't get through.");
+                GiveUp(ModWords.Get("walk.couldnt_get_through", "Stopped. Couldn't get through."));
                 return false;
             }
 
@@ -1084,6 +1141,7 @@ internal class AutoWalker
                 Log("[AutoWalker] door: stairs own this prompt — not pressing");
                 break;
             }
+            if (OtherOwnsPrompt(doorX, doorZ)) break;   // review 3, #9
             PressConfirm();
             Thread.Sleep(450);
             if (!FieldTracker.CheckPromptActive)
@@ -1196,8 +1254,7 @@ internal class AutoWalker
         private const float GrindVel = 60f;        // keys held but slower = grinding
         private const float WallErrDeg = 50f;
 
-        public byte[] Held = Array.Empty<byte>();
-        private float _pwmAcc;
+        private bool _pushing;
         private readonly float[] _rx = new float[4];
         private readonly float[] _rz = new float[4];
         private int _rn, _ri;
@@ -1212,20 +1269,10 @@ internal class AutoWalker
             _camMisses = 0;
             float camX = cfx * _camSign, camZ = cfz * _camSign;
 
-            // PWM between the two flanking 45° combos = any exact angle.
+            // The stick at the exact angle (2026-12-23; the old walker alternated two 45° key combinations to fake it).
             float angCam = Norm(RouteSpeech.SignedAngleDeg(camX, camZ, bx, bz));
-            float baseOff = MathF.Floor(angCam / 45f) * 45f;
-            float frac = (angCam - baseOff) / 45f;
-            _pwmAcc += frac;
-            float useOff;
-            if (_pwmAcc >= 1f) { _pwmAcc -= 1f; useOff = baseOff + 45f; }
-            else useOff = baseOff;
-            var combo = ComboFor(useOff);
-            if (!SameKeys(Held, combo))
-            {
-                SwitchKeys(Held, combo);
-                Held = combo;
-            }
+            PushAt(angCam);
+            _pushing = true;
 
             // Velocity classification against the commanded bearing.
             _rx[_ri] = px; _rz[_ri] = pz;
@@ -1250,7 +1297,7 @@ internal class AutoWalker
                 }
                 else if (_wallHits > 0) _wallHits--;
             }
-            else if (sp2 < GrindVel * GrindVel && Held.Length > 0)
+            else if (sp2 < GrindVel * GrindVel && _pushing)
             {
                 if (++_slowHits >= 10)
                 {
@@ -1267,13 +1314,13 @@ internal class AutoWalker
         public void Release()
         {
             ReleaseAll();
-            Held = Array.Empty<byte>();
+            _pushing = false;
             ResetMotion();
         }
 
         public void ResetMotion()
         {
-            _rn = 0; _wallHits = 0; _slowHits = 0; _pwmAcc = 0;
+            _rn = 0; _wallHits = 0; _slowHits = 0;
         }
     }
 
@@ -1481,19 +1528,26 @@ internal class AutoWalker
         // Stairs behave like doors for the final approach: walk STRAIGHT in and
         // let contact trigger the floor transition (scripted stairs transition
         // on contact, no press). So treat both door-like.
-        bool doorLike = label == "Door" || label == "Stairs";
+        string labelKind = KindOfLabel(label).Kind;   // "Door 3" is a door (review 12-26 #2)
+        bool doorLike = labelKind == "Door" || labelKind == "Stairs";   // lang: mod text
         float finalTol = doorLike ? DoorTolUnits : FinalTolUnits;
 
         var pts = PlanPoints(tx, tz, approach: approach);
-        if (pts == null) { if (!_travelMode) Speech.Say("No mapped path to walk.", true); return; }
+        if (pts == null) { if (!_travelMode) Speech.Say(ModWords.Get("walk.no_mapped_path", "No mapped path to walk."), true); return; }
 
         float px = FieldTracker.LivePlayerX, pz = FieldTracker.LivePlayerZ;
-        int totalSteps = RouteSpeech.StepsFromUnits(
-            MathF.Sqrt((tx - px) * (tx - px) + (tz - pz) * (tz - pz)));
+        // the distance said = the ROUTE it is about to walk (Haru 12-30: "not like 9 meters while you need 12 to arrive"): the planned
+        // points from here, then the last bit to the target itself (a door's approach point stands short of it); in a lobby the plan IS
+        // the straight line (no floor grid there)
+        float routeUnits = TileGrid.RouteLength(px, pz, pts);
+        var (lx, lz) = pts.Count > 0 ? pts[^1] : (px, pz);
+        routeUnits += MathF.Sqrt((tx - lx) * (tx - lx) + (tz - lz) * (tz - lz));
+        int totalSteps = RouteSpeech.StepsFromUnits(routeUnits);
         Log($"[AutoWalker] start {label} target=({tx:F0},{tz:F0}) pts={pts.Count} pitch={pitch:F0}");
         // Lower-case only the GENERIC kind words ("door", "stairs"); a name keeps its capitals
         // (NVDA read "Walking to yukiko" — 2026-09-29).
-        if (!_travelMode) Speech.Say($"Walking to {SpokenTarget(label)}, {totalSteps} step{(totalSteps == 1 ? "" : "s")}.", true);
+        if (!_travelMode) Speech.Say(ModWords.Fill("walk.to_distance", "Walking to {name}, {distance}.", ("name", SpokenTarget(label)),
+            ("distance", MeterWords(totalSteps))), true);
 
         CalibrateSign();
 
@@ -1535,7 +1589,7 @@ internal class AutoWalker
                 // calling it arrival re-ordered the same leg forever (7× in the
                 // 07-15 log, the computer-room exit). Travel legs fall through
                 // to the ladder: the door ahead is usually the actual answer.
-                if (!(_travelMode && label == "ahead"))
+                if (!(_travelMode && label == "ahead"))   // lang: id
                     return FieldTracker.CheckPromptActive ? 2 : 3;
                 if (FieldTracker.CheckPromptActive) return 2;
             }
@@ -1570,11 +1624,13 @@ internal class AutoWalker
             }
 
             // Stage 3 — leg failed. Keep the black box recording.
+#if DEBUG   // [PocketDiag] (it also walks the scene mesh) — DEBUG only (review 3, #12)
             if (Environment.TickCount64 >= _pocketDiagDue)
             { _pocketDiagDue = Environment.TickCount64 + 25000; DumpPocketDiag(px, pz); }
+#endif
             if (_travelMode)
             { _travelLegStuck = true; Log($"[AutoWalker] {reason} — leg failed, escalating"); return 0; }
-            Announce($"{reason} {RemainingSpeech(px, pz, tx, tz)}");
+            Announce($"{reason} {RemainingSpeech(px, pz, tx, tz, pts, wi)}");
             return 0;
         }
 
@@ -1589,7 +1645,7 @@ internal class AutoWalker
                 px = FieldTracker.LivePlayerX; pz = FieldTracker.LivePlayerZ;
                 if (float.IsNaN(px) || float.IsNaN(pz))
                 {
-                    if (++nanPolls >= 8) { Announce("Position lost, stopping."); return; }
+                    if (++nanPolls >= 8) { Announce(ModWords.Get("walk.position_lost", "Position lost, stopping.")); return; }
                     continue;
                 }
                 nanPolls = 0;
@@ -1628,7 +1684,7 @@ internal class AutoWalker
                     {
                         switch (steer.Tick(px, pz, ftx, ftz))
                         {
-                            case Steerer.Ev.CamLost: Announce("Camera unreadable, stopping."); return;
+                            case Steerer.Ev.CamLost: Announce(ModWords.Get("walk.camera_unreadable", "Camera unreadable, stopping.")); return;
                             case Steerer.Ev.Wall:
                             case Steerer.Ev.Grind:
                                 if (fdist <= pitch * 0.7f) atDoor = true;   // at the closed frame
@@ -1644,7 +1700,8 @@ internal class AutoWalker
                     // AT THE DOOR/STAIRS — stop here. A door the player opens;
                     // stairs transition on contact (often already changed floor).
                     ReleaseAll();
-                    if (!_travelMode) Speech.Say(label == "Stairs" ? "At the stairs." : "At the door. Press to open.", true);
+                    if (!_travelMode) Speech.Say(KindOfLabel(label).Kind == "Stairs" ? ModWords.Get("walk.at_stairs", "At the stairs.")   // lang: mod text
+                        : ModWords.Get("walk.at_door_open", "At the door. Press to open."), true);
                     Log($"[AutoWalker] {label} reached at ({tx:F0},{tz:F0}) fdist={fdist:F0}");
                     return;
                 }
@@ -1676,7 +1733,8 @@ internal class AutoWalker
                     if (MathF.Abs(bend) > TurnSpeechDeg)
                     {
                         int legSteps = Math.Max(1, RouteSpeech.StepsFromUnits(dist));
-                        if (!_travelMode) Speech.Say($"{(bend > 0 ? "Right" : "Left")}, {legSteps}.", true);
+                        if (!_travelMode) Speech.Say(bend > 0 ? ModWords.Fill("walk.turn_right", "Right, {n}.", ("n", legSteps))
+                            : ModWords.Fill("walk.turn_left", "Left, {n}.", ("n", legSteps)), true);
                     }
                 }
                 prevBearX = bx; prevBearZ = bz;
@@ -1705,7 +1763,7 @@ internal class AutoWalker
 
                 switch (steer.Tick(px, pz, sbx, sbz))
                 {
-                    case Steerer.Ev.CamLost: Announce("Camera unreadable, stopping."); return;
+                    case Steerer.Ev.CamLost: Announce(ModWords.Get("walk.camera_unreadable", "Camera unreadable, stopping.")); return;
                     case Steerer.Ev.NoCam: continue;
                     case Steerer.Ev.Wall:
                     case Steerer.Ev.Grind:
@@ -1720,7 +1778,7 @@ internal class AutoWalker
                         // stop-learn-backup-replan. Recovery now waits for a TRUE
                         // stall (~1s without approach progress).
                         if (Environment.TickCount64 - lastProgress < 1000) break;
-                        switch (HandleBlocked("Blocked by a wall."))
+                        switch (HandleBlocked(ModWords.Get("walk.blocked_wall", "Blocked by a wall.")))
                         { case 0: return; case 2: goto arrived; case 3: goto closeStop; }
                         continue;
                 }
@@ -1746,7 +1804,7 @@ internal class AutoWalker
                 }
                 else if (Environment.TickCount64 - lastProgress > NoProgressMs)
                 {
-                    switch (HandleBlocked("Stuck."))
+                    switch (HandleBlocked(ModWords.Get("walk.stuck", "Stuck.")))
                     { case 0: return; case 2: goto arrived; case 3: goto closeStop; }
                 }
             }
@@ -1755,13 +1813,13 @@ internal class AutoWalker
 
     arrived:
         ReleaseAll();
-        if (!_travelMode) Speech.Say($"Arrived. {label}.", true);
+        if (!_travelMode) Speech.Say(ModWords.Fill("walk.arrived_at", "Arrived. {name}.", ("name", DungeonNav.SaidLabel(label))), true);
         Log($"[AutoWalker] arrived at {label} ({tx:F0},{tz:F0})");
         return;
 
     closeStop:
         ReleaseAll();
-        if (!_travelMode) Speech.Say($"{label} is right there, a step ahead.", true);
+        if (!_travelMode) Speech.Say(ModWords.Fill("walk.right_ahead_name", "{name} is right there, just ahead.", ("name", DungeonNav.SaidLabel(label))), true);
         Log($"[AutoWalker] stopped at {label} without CHECK ({tx:F0},{tz:F0})");
     }
 
@@ -1812,7 +1870,7 @@ internal class AutoWalker
                 // the grid a wall — give the learn-and-reroute loop room to converge
                 // before declaring the target unreachable (2026-07-06 rethink).
                 if (now > deadline || now - lastProgress > 25000)
-                { ReleaseAll(); Speech.Say("Couldn't reach it from here. Try getting a little closer.", true); Log("[AutoWalker] travel give up"); return false; }
+                { ReleaseAll(); Speech.Say(ModWords.Get("walk.try_closer", "Couldn't reach it from here. Try getting a little closer."), true); Log("[AutoWalker] travel give up"); return false; }
 
                 float px = FieldTracker.LivePlayerX, pz = FieldTracker.LivePlayerZ;
                 if (float.IsNaN(px) || float.IsNaN(pz)) { Thread.Sleep(PollMs); continue; }
@@ -1943,12 +2001,12 @@ internal class AutoWalker
                             }
                             ReleaseAll();
                             if (!string.IsNullOrEmpty(arriveMsg)) Speech.Say(arriveMsg, true);
-                            else Speech.Say("It's right ahead.", true);
+                            else Speech.Say(ModWords.Get("walk.its_ahead", "It's right ahead."), true);
                             Log("[AutoWalker] travel arrived (closest reachable + push)");
                             return true;
                         }
                         ReleaseAll();
-                        Speech.Say("This is as close as I can get from here.", true);
+                        Speech.Say(ModWords.Get("walk.as_close", "This is as close as I can get from here."), true);
                         Log("[AutoWalker] travel: closest reachable point reached, target still far — stopping honestly");
                         return false;
                     }
@@ -2028,7 +2086,7 @@ internal class AutoWalker
                     else
                     {
                         DungeonGrid.LogGridPatch(px, pz);   // black box: why was there no subgoal?
-                        ReleaseAll(); Speech.Say("Can't find a way there.", true); Log("[AutoWalker] travel no subgoal"); return false;
+                        ReleaseAll(); Speech.Say(ModWords.Get("walk.no_way_there", "Can't find a way there."), true); Log("[AutoWalker] travel no subgoal"); return false;
                     }
                 }
 
@@ -2090,14 +2148,17 @@ internal class AutoWalker
             return found;
         }
 
-        if (!TrackShadow()) { Speech.Say("No shadow nearby.", true); return; }
+        if (!TrackShadow()) { Speech.Say(ModWords.Get("walk.no_shadow", "No shadow nearby."), true); return; }
 
         float px = FieldTracker.LivePlayerX, pz = FieldTracker.LivePlayerZ;
-        if (float.IsNaN(px)) { Speech.Say("Position unavailable.", true); return; }
-        int steps0 = RouteSpeech.StepsFromUnits(
-            MathF.Sqrt((sx - px) * (sx - px) + (sz - pz) * (sz - pz)));
+        if (float.IsNaN(px)) { Speech.Say(ModWords.Get("walk.position_unavailable", "Position unavailable."), true); return; }
+        // the walking route's length on the floor's own corridors (as the lists say it), else the straight line (Haru 12-30)
+        float shadowUnits = MathF.Sqrt((sx - px) * (sx - px) + (sz - pz) * (sz - pz));
+        try { float r = TileGrid.RouteLengths(px, pz, new List<(float x, float z)> { (sx, sz) })[0]; if (!float.IsNaN(r) && r > 0) shadowUnits = r; }
+        catch { }
+        int steps0 = RouteSpeech.StepsFromUnits(shadowUnits);
         Log($"[AutoWalker] hunt start shadow=({sx:F0},{sz:F0}) steps={steps0}");
-        Speech.Say($"Walking to shadow, {steps0} step{(steps0 == 1 ? "" : "s")}.", true);
+        Speech.Say(ModWords.Fill("walk.to_shadow", "Walking to shadow, {distance}.", ("distance", MeterWords(steps0))), true);
 
         CalibrateSign();
 
@@ -2119,7 +2180,8 @@ internal class AutoWalker
 
                 if (CheckStop(startMajor, startMinor, out string? why))
                 {
-                    if (why == "Battle.") { ReleaseAll(); Speech.Say("Engaged!", true); Log("[AutoWalker] hunt → battle"); return; }
+                    if (why == ModWords.Get("walk.battle", "Battle."))   // lang: mod text
+                    { ReleaseAll(); Speech.Say(ModWords.Get("walk.engaged", "Engaged!"), true); Log("[AutoWalker] hunt → battle"); return; }
                     Announce(why!);
                     return;
                 }
@@ -2127,12 +2189,12 @@ internal class AutoWalker
                 px = FieldTracker.LivePlayerX; pz = FieldTracker.LivePlayerZ;
                 if (float.IsNaN(px) || float.IsNaN(pz))
                 {
-                    if (++nanPolls >= 8) { Announce("Position lost, stopping."); return; }
+                    if (++nanPolls >= 8) { Announce(ModWords.Get("walk.position_lost", "Position lost, stopping.")); return; }
                     continue;
                 }
                 nanPolls = 0;
 
-                if (!TrackShadow()) { Announce("Shadow lost."); return; }
+                if (!TrackShadow()) { Announce(ModWords.Get("walk.shadow_lost", "Shadow lost.")); return; }
 
                 float dxs = sx - px, dzs = sz - pz;
                 float dist = MathF.Sqrt(dxs * dxs + dzs * dzs);
@@ -2149,7 +2211,7 @@ internal class AutoWalker
                         if (tdx * tdx + tdz * tdz < 400f * 400f) continue;
                         float pdx = ox - px, pdz = oz - pz;
                         if (pdx * pdx + pdz * pdz < 1100f * 1100f)
-                        { lastAmbushWarn = now; Speech.Say("Another shadow close!", false); break; }
+                        { lastAmbushWarn = now; Speech.Say(ModWords.Get("walk.another_shadow", "Another shadow close!"), false); break; }
                     }
                 }
 
@@ -2157,7 +2219,7 @@ internal class AutoWalker
                 {
                     announcedStrike = true;
                     strikeSince = now;
-                    Speech.Say("Closing in.", true);
+                    Speech.Say(ModWords.Get("walk.closing_in", "Closing in."), true);
                 }
 
                 // Behind point = a step behind the shadow along its facing.
@@ -2201,12 +2263,12 @@ internal class AutoWalker
 
                 switch (steer.Tick(px, pz, sbx, sbz))
                 {
-                    case Steerer.Ev.CamLost: Announce("Camera unreadable, stopping."); return;
+                    case Steerer.Ev.CamLost: Announce(ModWords.Get("walk.camera_unreadable", "Camera unreadable, stopping.")); return;
                     case Steerer.Ev.Wall:
                     case Steerer.Ev.Grind:
                         steer.Release();
                         plan = null;
-                        if (++blockedCount > 6) { Announce("Can't reach it."); return; }
+                        if (++blockedCount > 6) { Announce(ModWords.Get("walk.cant_reach", "Can't reach it.")); return; }
                         KeyDown(SC_S); Thread.Sleep(220); KeyUp(SC_S);
                         break;
                 }
@@ -2447,7 +2509,7 @@ internal class AutoWalker
                 var nsb = new System.Text.StringBuilder();
                 foreach (var (dr, dc, name) in new[] { (-1, 0, "r-1"), (1, 0, "r+1"), (0, -1, "c-1"), (0, 1, "c+1") })
                     if (MinimapTracker.ReadCell(pr + dr, pc + dc, out var nc2))
-                        nsb.Append($"{name}:flag={nc2.Flag},spr=0x{nc2.Sprite:X2} ");
+                        nsb.Append($"{name}:flag={nc2.Flag},spr=0x{nc2.Sprite:X2} ");   // lang: id
                 if (nsb.Length > 0) Log($"[PocketDiag] neighbours: {nsb}");
                 if (MinimapTracker.CellToWorld(pr, pc, out float ccx, out float ccz))
                     Log($"[PocketDiag] offset inside cell: ({px - ccx:F0},{pz - ccz:F0}) of pitch {GridRouter.CellPitch():F0}");
@@ -2509,28 +2571,6 @@ internal class AutoWalker
         return (bx + pushX * bmag * 0.6f, bz + pushZ * bmag * 0.6f);
     }
 
-    // ── 8-way key combos ─────────────────────────────────────────────────────
-
-    private static readonly (float offset, byte[] keys)[] Combos =
-    {
-        (0f,    new[] { SC_W }),
-        (45f,   new[] { SC_W, SC_D }),
-        (90f,   new[] { SC_D }),
-        (135f,  new[] { SC_S, SC_D }),
-        (180f,  new[] { SC_S }),
-        (-135f, new[] { SC_S, SC_A }),
-        (-90f,  new[] { SC_A }),
-        (-45f,  new[] { SC_W, SC_A }),
-    };
-
-    private static byte[] ComboFor(float offsetDeg)
-    {
-        float o = Norm(offsetDeg);
-        foreach (var (offset, k) in Combos)
-            if (MathF.Abs(Norm(o - offset)) < 1f) return k;
-        return Combos[0].keys;
-    }
-
     private static float Norm(float deg)
     {
         while (deg > 180f) deg -= 360f;
@@ -2538,41 +2578,36 @@ internal class AutoWalker
         return deg;
     }
 
-    private static bool SameKeys(byte[] a, byte[] b)
-    {
-        if (a.Length != b.Length) return false;
-        for (int i = 0; i < a.Length; i++) if (a[i] != b[i]) return false;
-        return true;
-    }
-
-    private static void SwitchKeys(byte[] from, byte[] to)
-    {
-        foreach (byte k in from) if (Array.IndexOf(to, k) < 0) KeyUp(k);
-        foreach (byte k in to) if (Array.IndexOf(from, k) < 0) KeyDown(k);
-    }
-
     // ── Stop conditions ──────────────────────────────────────────────────────
+
+    private static bool PlayerStickPushed()
+        => MathF.Abs(ControllerInput.LeftStickX) > 0.5f || MathF.Abs(ControllerInput.LeftStickY) > 0.5f;
 
     private static bool CheckStop(int startMajor, int startMinor, out string? why)
     {
         why = null;
-        if (_cancelRequested) { why = "Cancelled."; return true; }
-        // Alt-tabbed away: stop. Synthesized WASD keystrokes go to the FOCUSED
-        // window, so continuing would inject movement keys into the other app.
-        if (!Utils.GameHasFocus()) { why = "Lost focus."; return true; }
+        if (_cancelRequested) { why = ModWords.Get("walk.cancelled", "Cancelled."); return true; }
+        // Alt-tabbed away: stop (the walk feeds the game's pad read — no keys leave the game — but a player who left wants it to stop).
+        if (!Utils.GameHasFocus()) { why = ModWords.Get("walk.lost_focus", "Lost focus."); return true; }   // no real keys any more (the stick): the server's answer is fine
         // The CAMP MENU opened (Haru 2026-10-18): the walk's held keys would drive its cursor — stop.
-        if (CommandMenus.PlayerMenu.IsMenuOpen) { why = "Walk stopped."; return true; }
+        if (CommandMenus.PlayerMenu.IsMenuOpen) { why = ModWords.Get("walk.walk_stopped", "Walk stopped."); return true; }
+        // A MESSAGE came up (player report #7, 12-30): it freezes the hero (read as a wall before: the lane search and the stall
+        // presses ran under it) — stop, as the town walk does; the line queues behind the message (Dialogue is protected).
+        if (MessageUp()) { why = ModWords.Get("walk.walk_stopped", "Walk stopped."); return true; }
         for (int i = 0; i < CancelVKeys.Length; i++)
         {
             bool down = IsKeyDown(CancelVKeys[i]);
             if (!down) { _cancelArmed[i] = true; continue; }   // released → now armable
             if (_cancelArmed[i])
-            { why = $"Cancelled (key 0x{CancelVKeys[i]:X2})."; return true; }
+            { why = ModWords.Fill("walk.cancelled_key", "Cancelled (key {key}).", ("key", $"0x{CancelVKeys[i]:X2}")); return true; }
             // down but not armed = it was held at launch; ignore until released.
         }
+        // the player's own stick past halfway takes over (2026-12-23, as the P5R stick walk); held at the start: once centred
+        if (!PlayerStickPushed()) _stickArmed = true;
+        else if (_stickArmed) { why = ModWords.Get("walk.cancelled_stick", "Cancelled (stick)."); return true; }
         int major = FieldTracker.CurrentMajor, minor = FieldTracker.CurrentMinor;
-        if (FieldTracker.IsBattleMajor(major)) { why = "Battle."; return true; }
-        if (major != startMajor || minor != startMinor) { why = "Floor changed."; return true; }
+        if (FieldTracker.IsBattleMajor(major)) { why = ModWords.Get("walk.battle", "Battle."); return true; }
+        if (major != startMajor || minor != startMinor) { why = ModWords.Get("walk.floor_changed", "Floor changed."); return true; }
         return false;
     }
 
@@ -2590,18 +2625,31 @@ internal class AutoWalker
     private static void Announce(string why)
     {
         ReleaseAll();
-        if (why == "Battle." && _resumeLabel != null)
+        if (why == ModWords.Get("walk.battle", "Battle.") && _resumeLabel != null)   // lang: mod text
         { _pendingResume = _resumeLabel; _pendingFloor = _launchFloor; _pendingMs = Environment.TickCount64; }
         Speech.Say(why, true);
         Log($"[AutoWalker] stop: {why}");
     }
 
-    private static string RemainingSpeech(float px, float pz, float tx, float tz)
+    private static string RemainingSpeech(float px, float pz, float tx, float tz, List<(float x, float z)>? pts = null, int from = 0)
     {
+        // the ROUTE still to walk (night review 12-30 #3 — Haru: the route, not the straight line): the planned points from the one
+        // being walked to, then the last bit to the target; no plan = the straight line
         float dx = tx - px, dz = tz - pz;
-        int steps = RouteSpeech.StepsFromUnits(MathF.Sqrt(dx * dx + dz * dz));
-        return $"{steps} step{(steps == 1 ? "" : "s")} remaining.";
+        float units = MathF.Sqrt(dx * dx + dz * dz);
+        if (pts != null && from >= 0 && from < pts.Count)
+        {
+            var rest = pts.GetRange(from, pts.Count - from);
+            var (lx, lz) = rest[^1];
+            units = TileGrid.RouteLength(px, pz, rest) + MathF.Sqrt((tx - lx) * (tx - lx) + (tz - lz) * (tz - lz));
+        }
+        int steps = RouteSpeech.StepsFromUnits(units);
+        return ModWords.Fill("walk.remaining", "{distance} remaining.", ("distance", MeterWords(steps)));
     }
+
+    /// <summary>"1 meter" / "12 meters" in the game's language.</summary>
+    private static string MeterWords(int n)
+        => ModWords.Plural("walk.meters", n, "{n} meter", "{n} meters").Replace("{n}", ModWords.Number(n));   // lang: id (a slot)
 
     private static float Dist(float px, float pz, (float x, float z) p)
     {
@@ -2703,8 +2751,14 @@ internal class AutoWalker
     private static bool FieldInterrupted(int maj, int min)
     {
         int m = FieldTracker.CurrentMajor;
-        return m != maj || FieldTracker.CurrentMinor != min || FieldTracker.IsBattleMajor(m);
+        // + the camp menu (review 3, #4): the inner loops (stairs tail, door opening, lane search …) checked only
+        // this, so a camp menu opened mid-tail kept getting WASD; the outer loop's CheckStop then says why.
+        return m != maj || FieldTracker.CurrentMinor != min || FieldTracker.IsBattleMajor(m)
+            || CommandMenus.PlayerMenu.IsMenuOpen || MessageUp();
     }
+
+    /// <summary>A message or a choice is on screen (the dialogue box draws: <see cref="Dialogue.LastDialogTick"/> within 400 ms).</summary>
+    private static bool MessageUp() => Environment.TickCount64 - Dialogue.LastDialogTick < 400;
 
     /// <summary>Drive toward a world point until within stopDist (or maxMs / camera lost). True if it ended close.</summary>
     private static bool DriveToward(float tx, float tz, float stopDist, int maxMs)
@@ -2777,6 +2831,26 @@ internal class AutoWalker
     /// actor sits right beside the player (≤350u) and the next-floor stairs don't own the
     /// prompt. Anything else lit (the floor-entry stairs = EXIT, a chest, the Fox, a party
     /// member, the save point) must never be pressed by the walker.</summary>
+    /// <summary>review 3, #9: a chest, the Fox or a party member at least as close as the door may own the lit prompt
+    /// (the same rule as <see cref="StallPromptIsDoor"/>; a press there opened a chest — types 8/9/10 are battles).</summary>
+    private static bool OtherOwnsPrompt(float doorX, float doorZ)
+    {
+        try
+        {
+            float px = FieldTracker.LivePlayerX, pz = FieldTracker.LivePlayerZ;
+            if (float.IsNaN(px) || float.IsNaN(pz)) return true;   // unknown: never press blind
+            float door = MathF.Sqrt((doorX - px) * (doorX - px) + (doorZ - pz) * (doorZ - pz));
+            float other = DungeonNav.NearestNonDoorInteractable(px, pz);
+            if (other <= door + 100f)
+            {
+                Log($"[AutoWalker] door {door:F0}u but another interactable {other:F0}u — not pressing");
+                return true;
+            }
+            return false;
+        }
+        catch { return true; }
+    }
+
     private static bool StallPromptIsDoor(float px, float pz)
     {
         try
@@ -2947,6 +3021,7 @@ internal class AutoWalker
                     Log("[AutoWalker] door: stairs own this prompt — not pressing");
                     break;
                 }
+                if (OtherOwnsPrompt(doorX, doorZ)) break;   // review 3, #9
                 PressConfirm();
                 Thread.Sleep(450);
                 bool after = FieldTracker.CheckPromptActive;
@@ -3040,7 +3115,7 @@ internal class AutoWalker
         // align drive just turned the body to FACE the door — if the prompt is
         // lit now and this is a real un-opened door, press once before driving.
         if (open && !DungeonNav.IsDoorOpenMarked(doorX, doorZ) && FieldTracker.CheckPromptActive
-            && !StairsPromptRisk(doorX, doorZ)
+            && !StairsPromptRisk(doorX, doorZ) && !OtherOwnsPrompt(doorX, doorZ)   // review 3, #9
             && !_cancelRequested && Utils.GameHasFocus() && !FieldInterrupted(dmaj0, dmin0))
         {
             PressConfirm();
@@ -3072,22 +3147,54 @@ internal class AutoWalker
 
     // ── Input ────────────────────────────────────────────────────────────────
 
-    private static void KeyDown(byte scan) => keybd_event(0, scan, KEYEVENTF_SCANCODE, UIntPtr.Zero);
-    private static void KeyUp(byte scan) => keybd_event(0, scan, KEYEVENTF_SCANCODE | KEYEVENTF_KEYUP, UIntPtr.Zero);
+    // THE STICK (2026-12-23, Haru: "the WASD auto walk isn't practical, can we make it like p5 where it uses a real stick
+    // movement"): the walker no longer presses keys. Its "keys" are VIRTUAL: W A S D held make a stick push (Native/WalkStick,
+    // W forward of the camera), Enter is the confirm bit, both fed into the game's pad read by ControllerInput while the walk
+    // runs; the steering itself pushes at the exact angle (Steerer). Nothing reaches Windows: no window but the game's can get
+    // them (the 12-23 incident).
+    private static bool _kw, _ka, _ks, _kd;
+    private const int ConfirmMs = 100;   // ≥ 3 frames of the confirm bit
 
-    // Tap the field ACTION/confirm key (Enter) — opens a door when its prompt is up.
-    private static void PressConfirm() { KeyDown(SC_ENTER); Thread.Sleep(60); KeyUp(SC_ENTER); }
+    private static void KeyDown(byte scan) => SetKey(scan, true);
+    private static void KeyUp(byte scan) => SetKey(scan, false);
+
+    private static void SetKey(byte scan, bool down)
+    {
+        switch (scan)
+        {
+            case SC_W: _kw = down; break;
+            case SC_A: _ka = down; break;
+            case SC_S: _ks = down; break;
+            case SC_D: _kd = down; break;
+            case SC_ENTER:
+                if (down) Interlocked.Exchange(ref ControllerInput.WalkConfirmUntil, Environment.TickCount64 + ConfirmMs);
+                return;
+            default: return;
+        }
+        ControllerInput.WalkStick = Native.WalkStick.FromKeys(_kw, _ka, _ks, _kd);
+    }
+
+    /// <summary>The steering push: at <paramref name="angleDeg"/> clockwise from the camera's forward, full tilt (the run).</summary>
+    private static void PushAt(float angleDeg)
+    {
+        _kw = _ka = _ks = _kd = false;
+        ControllerInput.WalkStick = Native.WalkStick.FromCameraAngle(angleDeg, 1f);
+    }
+
+    // Tap the field ACTION / confirm — opens a door when its prompt is up.
+    // NEVER while a message is up (player report #7, 12-30): the press would answer it ("It's locked." after a locked door's try).
+    private static void PressConfirm()
+    {
+        if (MessageUp()) { Log("[AutoWalker] a message is up — not pressing"); return; }
+        KeyDown(SC_ENTER); Thread.Sleep(ConfirmMs + 20);
+    }
 
     private static void ReleaseAll()
     {
-        KeyUp(SC_W); KeyUp(SC_A); KeyUp(SC_S); KeyUp(SC_D);
+        _kw = _ka = _ks = _kd = false;
+        ControllerInput.WalkStick = -1;
     }
 
-    [DllImport("user32.dll", SetLastError = true)]
-    private static extern void keybd_event(byte bVk, byte bScan, uint dwFlags, UIntPtr dwExtraInfo);
-    private const uint KEYEVENTF_SCANCODE = 0x0008;
-    private const uint KEYEVENTF_KEYUP = 0x0002;
-
     [DllImport("user32.dll")] private static extern short GetAsyncKeyState(int vKey);
-    private static bool IsKeyDown(int vKey) => (GetAsyncKeyState(vKey) & 0x8000) != 0;
+    private static bool IsKeyDown(int vKey) => Input.Keys.Down(vKey);
 }

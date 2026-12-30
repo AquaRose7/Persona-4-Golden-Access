@@ -1,0 +1,10 @@
+# E720_060 (0:08): the day care's play yard; rank 6; the children play Featherman and a boy calls Yuuta a liar.
+0:00.3 The day care's play yard.
+^You helped out at the day care => Children run and dart about the yard; the supervisor stands on the deck in her yellow apron.
+^Take this, Feather Vacuum => A boy thrusts both arms out at Yuuta; Yuuta stands facing him, arms half raised.
+^...Feather Chop => Yuuta chops one hand through the air.
+^There's no such move => The other boy shakes his head, a finger pointing at Yuuta.
+^Y-Yeah there is => Yuuta clenches both fists at his sides.
+^You're a liar => The boy points at him and hops from foot to foot; a girl in a pink top looks on.
+^Yuuta is angrily biting his lip => Yuuta stands stiff, his head lowered, lips pressed together.
+^Once again, the children tug => Children pull at {player}'s apron from every side.

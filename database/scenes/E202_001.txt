@@ -1,0 +1,20 @@
+# E202_001 (0:30): the shopping street (north), May 16 after school; the friends spy on Kanji and the slender youth.
+0:02 Evening on a narrow shopping street under a pale gray cloudy sky; a dark wooden shopfront with a low tiled eave runs along the right.
+^Kanji-kun => Across the road stand older buildings: a gray plaster house with a red postbox at its corner and a tall barber's sign striped red, white and blue.
+^Kanji-kun => Red banners with white lettering hang from lamp posts, black iron lamps curve overhead, and two lit vending machines glow at the far corner; the road bends away to the left.
+^Kanji-kun => The four friends walk in single file along the shopfronts: Yukiko in red, Chie in green, Yosuke, and {player}.
+0:04.2 Yosuke herds the others behind the red postbox; farther on, the slender youth faces Kanji.
+^T-Tomorrow's fine => Kanji, a head taller, has bleached blond hair cropped short and spiky, sharp pale eyes under heavy brows, and a permanent scowl.
+^T-Tomorrow's fine => He wears a black jacket with a houndstooth collar open over a dark shirt with a white skull, and black trousers; broad-shouldered, arms stiff at his sides.
+@Then I'll meet you => The slender youth turns and walks off down the street, out of sight.
+0:08.4 Kanji stares after him, rigid, fists clenched.
+^What the hell are you pricks => Kanji whirls around toward the postbox, teeth bared, glaring.
+0:14.0 Kanji stands alone by the red postbox, a small cloud puffing above his head.
+0:17.6 The four friends run along the dark wall.
+^Remember the common points => Yosuke raises a hand, ticking off points as he talks, his brow furrowed.
+^Argh => Yosuke squeezes his eyes shut and flaps a hand in frustration.
+^wasn't Kanji making plans => Yosuke jerks his thumb back over his shoulder.
+^Was this your plan => Chie turns on Yosuke with narrowed eyes.
+^Whoa... She didn't hear => Yosuke sags, his mouth hanging open, staring at Yukiko.
+^......  => Yukiko looks away with lowered eyes, calm and distant.
+^Whoo, I'm getting goosebumps => Orange sparkles float above Chie's head as she hugs her arms and shivers.

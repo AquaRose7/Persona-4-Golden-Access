@@ -1,0 +1,13 @@
+# E364_001 (0:26): the south shopping street outside the tofu shop, 21 November after school; two women talk about the fog and a stranger shouts a warning.
+0:00.3 The south shopping street outside the tofu shop, again, in a green-gray haze of fog.
+^Isn't this weather strange => A dark green awning with a ringed mark and white characters shades the shop's wooden front, two low concrete steps before its door.
+^Isn't this weather strange => Along the pavement stand a stone gatepost, a clipped hedge and a black bin; across the road, a pale house and a shop sign.
+^Isn't this weather strange => Two women in aprons stand on the pavement. One has brown hair pinned up, a cream blouse, a pink apron and a dark olive skirt.
+^Isn't this weather strange => The other has short brown hair, a pale blue top and a yellow apron over a long skirt. Both wear sandals.
+0:03.2 A man in a gray suit and yellow tie walks in from the right and stops by the hedge.
+^This fog is poison => A figure in an orange coat and dark trousers steps up to the women, back turned.
+0:07.4 The man in the orange coat hurries off along the road.
+^He's not the first one => The woman in the pink apron presses a hand to her chest.
+0:13.9 The woman in the pink apron hurries away; a yellow exclamation mark flashes over the other.
+0:16.4 The woman in the yellow apron and the man in the gray suit walk off.
+0:20.6 Rise's grandmother stands on the shop's step, hands folded.

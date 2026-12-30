@@ -1,0 +1,15 @@
+# E850_014 (0:10): Croco Fur at Okina Station, a Sunday outing with Kanji, Rise, Chie and Yukiko.
+^Okina Station, Croco Fur => Croco Fur. Kanji and {player} stand on the left, Yukiko, Chie and Rise in a row beside them.
+^...... => Kanji looks aside at the girls, frowning.
+^Yeah! We're gonna celebrate => Rise beams and sweeps a hand toward the racks of clothes.
+^Senpai... now I need saving => Kanji turns to {player}, his shoulders slumped.
+^A better place...? => {player} raises a hand, a yellow exclamation mark above. Chie frowns, her head tilted.
+^Are you trying to trick us => Yukiko narrows her eyes at {player}.
+^Attaboy => Chie grins at {player}, her face bright.
+^I'm going to buy a lot today => Yukiko smiles, her head tilted a little.
+^Me too! I've got money to burn => Rise grins, her eyes bright.
+^Grrrr => Rise puffs out her cheeks, scowling.
+^Alright, alright => Kanji sighs, eyes lowered.
+@Tch... I should've told => Rise flings out an arm, pink marks bursting around the girls.
+^It promises to be an entertaining day => Kanji hangs his head as the girls chatter.
+^You spent an afternoon with the group => The screen fades to black.

@@ -143,9 +143,9 @@ internal static class StairsPlan
         var path = new List<(int r, int c)>();
         if (!GridWalk.TryCellPath(r0, c0, r1, c1, path, blocked)) return Result.NoRoute;
 
-        // LOCKED DOORS (2026-09-04, Bath #3: six players parked at the locked west door of the
-        // stairs room): a crossing whose door is locked (DungeonNav.IsDoorLocked — the game's
-        // own lock bits) is a WALL for this plan. Block the far cell and re-plan, up to a few
+        // LOCKED DOORS (since 2026-12-28 found by TRYING — plan 2026-12-28-dungeon-puzzles): a crossing whose
+        // door was found locked (DungeonNav.IsDoorLocked: tried while the game's own flags keep it shut) is a
+        // WALL for this plan. Block the far cell and re-plan, up to a few
         // rounds; if nothing else routes, keep the original path (the drive's door ladder then
         // reports what it can).
         {

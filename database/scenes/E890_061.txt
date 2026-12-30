@@ -1,0 +1,26 @@
+# E890_061 (0:46): 21 August evening, the festival at Tatsuhime Shrine; Ai and {player}, the candy apple stall and the lottery.
+^Tatsuhime Shrine => A stone-paved path runs between festival stalls under peach-orange canvas awnings, hung with round red paper lanterns lettered in white.
+^Tatsuhime Shrine => Grills smoke behind tall white price boards, a few people stand at the counters, and the lantern glow turns the gray paving red-gold.
+^Mobile stalls => Beside {player} on the path stands a tall, slim young woman with long, wavy golden-brown hair, in a short white cardigan over a pink dress.
+^Mobile stalls => The dress deepens from pale pink to rose at the hem; a big pink-and-white bow sits at her chest, and she wears pink high heels.
+^This place looks pretty dead => Close on her: amber eyes, a pearl drop at her ear, a thin pendant at her collar, a bright, restless look.
+^Oh well. Why don't we => Her face brightens as she names the apples.
+^Why are you making that face => A gray scribble cloud puffs beside Ai's head.
+0:03.0 Ai and {player} turn from the stalls and walk away up the stone path.
+0:07.0 In darkness, they stand before wide stone steps below a low, dark wooden hall.
+^Y-You don't have to wish => Ai glances away, her cheeks tinged pink.
+0:11.2 {player} claps his hands and bows his head before the hall, Ai beside him.
+0:15.0 Back on the lantern-lit path, Ai and {player} walk past a stone lion-dog statue toward a glowing stall.
+^Now it's time for those apples => A white burst mark flashes above Ai's head.
+^Hello there => A stall with a red-striped front stands by the path, a banner of large Japanese characters across its top.
+^Hello there => On its counter, a wooden rack holds rows of glossy red candy apples on sticks, beside a white box with a picture of an apple.
+^Hello there => Behind it stands the stall keeper, a slim young man with short black hair in a white sleeveless shirt, calling to them.
+^Huh? => An orange question mark pops up above Ai's head.
+^Can I get ten orders => At another stall, a grill smokes under red lanterns beside tall white price boards; {player} stands before it, Ai at his side.
+^goldfish scooping => At a goldfish stall, a long shallow tank glows pale blue with orange fish; Ai crouches at its edge while {player} stands at the left.
+^Hm... You've got => Under the shrine hall's wooden walkway, beside a big red lantern with white lettering, a lottery attendant waits with folded arms.
+^Hm... You've got => He is a young man with short dark hair, in a white T-shirt with a red and blue print across the chest and pale blue jeans.
+0:33.4 The attendant walks off into the dark.
+0:36.2 He returns with a small wooden box.
+^A bale of rice? => A gray scribble cloud puffs above Ai's head.
+^we better get home => A white burst mark flashes above Ai's head.

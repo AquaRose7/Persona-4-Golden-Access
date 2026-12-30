@@ -1,0 +1,15 @@
+# E289_501 (0:29): the Yasogami Front Gate after school, an unplaced typhoon scene; Nanako has come to meet {player}.
+0:00.4 The Yasogami Front Gate: {player}, Chie, Yosuke and Yukiko stop; Nanako waits by the stone gatepost, a red backpack on her back.
+^Huh? Nanako-chan => Yukiko's eyes widen and her brows lift.
+@Ah! Big bro => Nanako walks over to {player}, and the others gather round.
+^Wh-What's wrong => Chie leans toward Nanako, her face worried.
+^What a good girl => Yellow flowers float up beside Yosuke.
+^Okay, you got me there => A gray scribble cloud swirls above Chie.
+^Nanako-chan was scared of the lightning => Yellow flowers float up beside Yosuke as he grins.
+^Need a friendly back => Yosuke holds out an arm to Chie, grinning.
+^Dude, stop saying that => Yosuke waves both hands, his face alarmed.
+^Strike him down => Chie jabs a finger toward Yosuke.
+^Aaah! Stop it => Yosuke flings up an arm, backing away.
+0:22.0 Chie lunges at Yosuke, who fends her off; blue sweat drops run beside {player}'s head.
+0:24.6 The five walk off across the yard, Nanako beside {player}.
+0:27.4 Black closes in a shrinking circle.

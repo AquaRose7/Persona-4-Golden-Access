@@ -1,0 +1,9 @@
+# E890_021 (0:09): {player}'s room, 15 August; Yosuke phones to ask for a favour.
+0:01.2 {player}'s room again.
+0:01.9 He raises a phone to his ear.
+^Hey, it's Yosuke => Yosuke grins and winks.
+^I'll buy you lunch => Yosuke squeezes his eyes shut, pleading.
+^Oh, sweet => Yosuke grins and winks.
+^Yosuke hung up => {player} lowers the phone from his ear.
+@decided to work at Junes => The screen fades to black.
+^H-Hey, come on => Yosuke keeps his eyes shut, his brows drawn together in a pleading frown.

@@ -1,0 +1,163 @@
+# What each party member's COSTUME looks like (plan database/plans/2026-12-20-describe-keys.md, part 3c): the battle models
+# model/pack/bc00<char>_c<n>.pac, drawn from the game's files. Keys:
+#   K<char>_<group><TAB>the clothes     char 1 the hero … 8 Teddie; the costume ITEM = 1792 + (group - 1) * 8 + char;
+#                                       the battle model = bc00<char> for group 1, else bc00<char>_c<group - 1 in hex>.
+#   K<char><TAB>the face                for a character with no portrait look (the hero).
+# Each line is the clothes only (the name and face come from the character's own look). In battle everyone wears the TV
+# glasses, which the face lines of the portraits already say. Only what is seen; no names.
+K1	A boy with neat, straight gray hair falling over his brow, gray eyes, and glasses with thin black frames.
+K1_1	An open black school jacket with a stand-up collar over a white shirt, and dark trousers.
+K1_2	A white short-sleeved school shirt and dark trousers.
+K1_3	A white polo shirt with a small emblem, brown trousers and a wristwatch.
+K1_4	A dark navy jacket over a black top, and dark trousers.
+K1_5	A black blazer with a red emblem on the chest and a striped tie, and dark trousers.
+K1_6	A girls' long dark sailor uniform with a yellow neckerchief and a long pleated skirt, and a long dark wig.
+K1_7	Black swim trunks with a white stripe, bare-chested and barefoot.
+K1_8	A teal tracksuit striped in white, the letters Y.H on the chest.
+K1_9	A pale blue cleaning uniform with a matching cap and a whistle on a cord.
+K1_11	A red hero suit with a bird-shaped helmet, a white belt, white gloves and white boots.
+K1_12	A white towel wrapped around the waist, bare-chested.
+K1_13	A black suit with a black tie and dark sunglasses.
+K1_14	The black school jacket, and joke glasses with a big nose and a bushy mustache.
+K1_15	The white school shirt, and joke glasses with a big nose and a bushy mustache.
+K1_16	A red Santa suit trimmed with white fur, with a red Santa hat.
+K1_17	A green striped jinbei, a short top and shorts, with wooden sandals.
+K1_18	A black top hat, a white ruffled shirt with a gray vest, and a long black cape lined in red.
+K1_19	A blue-gray coat over a gray sweater, black gloves and dark trousers.
+K1_20	A black butler's tailcoat over a vest and white shirt, with white gloves.
+K1_21	A long black school coat buttoned to the neck, a white headband with long tails, a yellow armband and white gloves.
+K1_22	A deep blue attendant's uniform with gold-ringed buttons, a small blue cap and black gloves.
+K1_23	A gray shirt with a red tie, dark trousers, and a dark fedora.
+K1_24	A long white double-breasted coat with a gray plaid scarf, black gloves and dark trousers.
+K2_1	An open black school jacket over a red V-neck T-shirt, orange headphones around the neck, and dark trousers.
+K2_2	A white short-sleeved school shirt open over a red T-shirt, orange headphones around the neck, and dark trousers.
+K2_3	A white T-shirt with a red print, red trousers, and orange headphones around the neck.
+K2_4	A cream winter jacket with a fur-trimmed hood over an orange shirt, olive trousers and brown boots.
+K2_5	A dark blazer with a stand-up collar over a white shirt, and dark trousers.
+K2_6	A girls' summer uniform: a cream sweater vest with a big red bow, a short red plaid skirt and black knee socks, with a red flower in the hair.
+K2_7	Red swim trunks with a pattern on one leg, bare-chested and barefoot.
+K2_8	A teal tracksuit striped in white, the letters Y.H on the chest.
+K2_9	A brown Junes apron with a red stripe, over a white T-shirt and red trousers.
+K2_11	A yellow hero suit with a bird-shaped helmet, a black belt, white gloves and white boots.
+K2_12	A white towel wrapped around the waist, bare-chested.
+K2_13	A black suit with a black tie and dark sunglasses.
+K2_14	The black school jacket, and joke glasses with a big nose and a bushy mustache.
+K2_15	The white school shirt, and joke glasses with a big nose and a bushy mustache.
+K2_16	A brown reindeer suit with antlers on the hood and a red nose.
+K2_17	A navy jinbei printed with a goldfish, navy shorts and wooden sandals.
+K2_18	A werewolf costume: furry ears, a ragged fur vest, olive trousers and big furry paws.
+K2_19	A red jacket with a gray hood over a striped shirt, and pale trousers.
+K2_20	A black butler's tailcoat over a vest and white shirt, with white gloves.
+K2_21	A long black school coat buttoned to the neck, a white headband with a red circle, a yellow armband and white gloves.
+K2_22	A deep blue attendant's uniform with gold-ringed buttons, a small blue cap and black gloves.
+K2_23	Tan coveralls with a red stripe across the chest, and brown work boots.
+K2_24	The black school jacket over a blue hooded top, orange headphones around the neck, and white sneakers.
+K3_1	A green track jacket with yellow stripes over a pleated gray skirt.
+K3_2	A white sailor blouse with a green jacket tied around the waist, and a pleated gray skirt.
+K3_3	A green tank top, denim shorts and white sneakers.
+K3_4	A bright lime-green jacket open over a white top, a short skirt and green leg warmers.
+K3_5	A black blazer with a red ribbon at the collar, and a short dark skirt.
+K3_7	A yellow striped bikini top and pale blue shorts.
+K3_8	A teal tracksuit striped in white, the letters Y.H on the chest.
+K3_9	A yellow jumpsuit with black stripes down the sides, and fingerless gloves.
+K3_10	Silver armor over a dark bodysuit, with long silver gloves and teal boots.
+K3_11	A green hero suit with a bird-shaped helmet and a short skirt, white gloves and white boots.
+K3_13	A black suit with a black tie.
+K3_14	The green track jacket, and joke glasses with a big nose and a bushy mustache.
+K3_15	The white sailor blouse, and joke glasses with a big nose and a bushy mustache.
+K3_16	A short red Santa dress trimmed with white fur, a Santa hat and red boots.
+K3_17	A white yukata patterned with bright flowers, tied with a yellow sash.
+K3_18	A pumpkin costume: a round orange skirt, a green top and a little green hat, with purple striped stockings.
+K3_19	A teal puffer jacket with a white fur hood, a pink scarf and red boots.
+K3_20	A black maid's dress with a white apron, a white headband and white stockings.
+K3_21	An orange cheerleader's dress with white trim.
+K3_22	A deep blue attendant's dress with gold-ringed buttons, a small blue cap, blue gloves and blue boots.
+K3_23	A short red Chinese dress with golden knot buttons, and a round red cap.
+K3_24	An olive parka with a fur-trimmed hood and badges on the front, over a short skirt, with patterned leg warmers.
+K4_1	A red cardigan over a dark sailor uniform with a yellow neckerchief, a pleated gray skirt and black tights.
+K4_2	A red cardigan over a white sailor blouse, a pleated gray skirt and white socks.
+K4_3	A black short-sleeved top with white lace, a white pleated skirt and sandals.
+K4_4	A red dress with a red scarf tied at the neck, and dark knee boots.
+K4_5	A black blazer with a red ribbon at the collar, a short dark skirt and black stockings.
+K4_7	A pale pink bikini top with a short white skirt, barefoot.
+K4_8	A teal tracksuit striped in white, the letters Y.H on the chest.
+K4_9	A pink kimono patterned with small flowers, tied with a green sash, the hair pinned up.
+K4_10	Red and gold armor over a red bikini, with white boots.
+K4_11	A pink hero suit with a bird-shaped helmet and a short skirt, white gloves and white boots.
+K4_13	A black suit with a black tie.
+K4_14	The red cardigan uniform, and joke glasses with a big nose and a bushy mustache.
+K4_15	The red cardigan over the white sailor blouse, and joke glasses with a big nose and a bushy mustache.
+K4_16	A short red Santa dress trimmed with white fur, long red gloves, red boots and a Santa hat.
+K4_17	A purple yukata patterned with pale flowers, tied with a pink sash.
+K4_18	A witch costume: a tall black pointed hat and a short red-and-black dress laced at the front.
+K4_19	A white blouse with big buttons, a red skirt and dark tights.
+K4_20	A black maid's dress with a white apron and a white headband.
+K4_21	An orange cheerleader's dress with white trim.
+K4_22	A long deep blue coat with gold-ringed buttons.
+K4_23	A black ceremonial kimono with a golden sash and a painted hem, the hair pinned up with an ornament.
+K4_24	A tan double-breasted coat with a red tartan scarf, and black tights.
+K6_1	An open black school jacket worn over the shoulders like a cape, a black T-shirt with a white skull, and dark trousers.
+K6_2	A black tank top printed with orange flames, a studded belt and dark trousers.
+K6_3	A black tank top with a printed picture, a belt and brown trousers.
+K6_4	A black leather biker jacket with yellow cuffs over a yellow top, and dark trousers.
+K6_5	A dark blazer with an emblem over a white shirt, and dark trousers.
+K6_6	A curly platinum-blond wig, a pale blue dress with a full skirt, and pale heels.
+K6_7	Black briefs, bare-chested and barefoot.
+K6_8	A teal track jacket open over a white T-shirt, and teal track pants.
+K6_9	A long purple duster coat open over a bare chest, a white headband with a red mark, and dark boots.
+K6_11	A black hero suit with a bird-shaped helmet, white gloves and white boots.
+K6_12	A white towel wrapped around the waist, bare-chested.
+K6_13	A black suit with a black tie.
+K6_14	The school jacket over the skull T-shirt, and joke glasses with a big nose and a bushy mustache.
+K6_15	The flame tank top, and joke glasses with a big nose and a bushy mustache.
+K6_16	A brown reindeer suit with antlers on the hood and a red nose.
+K6_17	A dark gray striped jinbei, a short top and shorts, with wooden sandals.
+K6_18	A short black leather jacket over a black top, black shorts and black boots.
+K6_19	A black leather jacket over a yellow T-shirt, and dark trousers.
+K6_20	A black butler's tailcoat over a vest and white shirt, with white gloves.
+K6_21	A long black school coat buttoned to the neck, a white headband with a red circle, a yellow armband and white gloves.
+K6_22	A deep blue attendant's uniform with gold-ringed buttons, a small blue cap and black gloves.
+K6_23	Navy work clothes: a wrapped jacket and loose trousers, with wooden sandals.
+K6_24	A purple sweatshirt with a skull print under an open black jacket, and dark trousers.
+K7_1	A dark gray school jacket buttoned over a white shirt, dark trousers, and a navy newsboy cap.
+K7_2	A white short-sleeved shirt, dark trousers, and a navy newsboy cap.
+K7_3	A teal shirt with a loose yellow tie, dark trousers, and a navy newsboy cap.
+K7_4	A navy double-breasted coat trimmed in pale blue, dark plaid trousers, and a navy newsboy cap.
+K7_5	A black blazer with a red ribbon at the collar, a short black skirt and black stockings.
+K7_7	A navy one-piece school swimsuit, barefoot.
+K7_8	A teal tracksuit striped in white, the letters Y.H on the chest, and a navy newsboy cap.
+K7_9	A girls' dark sailor uniform with a yellow neckerchief, a pleated gray skirt and black knee socks.
+K7_10	Navy and silver armor over a dark bikini, with long navy gauntlets and boots.
+K7_11	A blue hero suit with a bird-shaped helmet, white gloves and white boots.
+K7_13	A black suit with a black tie and dark sunglasses.
+K7_14	The school jacket, and joke glasses with a big nose and a bushy mustache.
+K7_15	The white short-sleeved shirt, and joke glasses with a big nose and a bushy mustache.
+K7_16	A brown reindeer dress with antlers on the head and a red nose, brown gloves and boots.
+K7_17	A blue checked jinbei, a short top and shorts, with wooden sandals.
+K7_18	A black cat costume: cat ears, a black top tied with a golden bow, black shorts, long black gloves and boots.
+K7_19	A teal coat over an argyle vest, tan trousers and brown boots.
+K7_20	A black maid's dress with a white apron, a white headband and black stockings.
+K7_21	A long black school coat buttoned to the neck, white tails at the shoulders, a yellow armband and white gloves.
+K7_22	A deep blue attendant's uniform with gold-ringed buttons, a small blue cap and black gloves.
+K7_23	A detective's outfit: a brown deerstalker hat, a short brown caped coat, plaid trousers and white gloves.
+K7_24	A purple plaid double-breasted coat, dark trousers, and a navy newsboy cap.
+K8_1	The round bear costume: a big white face with wide black oval eyes, little blue ears and a blue top, a silver zipper around the face, and a red-and-white body with big red buttons.
+K8_3	A white ruffled shirt with a red rose at the chest, and dark trousers.
+K8_5	A dark blazer with an emblem over a white shirt, and dark trousers.
+K8_6	A long blond wig with a blue headband, a light blue dress with a white apron, white stockings and black shoes.
+K8_7	Blue striped swim trunks, bare-chested and barefoot.
+K8_8	A teal tracksuit striped in white, the letters Y.H on the chest.
+K8_9	A little prince's outfit: a small golden crown, a white ruff, a blue vest, puffed red-and-yellow striped shorts and white stockings.
+K8_11	The bear costume turned into a white hero suit, with a bird-shaped black visor and gold trim.
+K8_12	A white towel wrapped around the waist, bare-chested.
+K8_13	The bear costume in a black suit and tie, with dark sunglasses.
+K8_14	The bear costume with joke glasses: big round lenses, a big pink nose and a bushy mustache.
+K8_15	The bear costume with joke glasses: big round lenses, a big pink nose and a bushy mustache.
+K8_16	The bear costume dressed as a reindeer: brown, with antlers, a round red nose and a golden bell at the neck.
+K8_17	The bear costume in a blue happi coat with a black sash and a white headband.
+K8_18	The bear costume hidden in a big orange jack-o'-lantern with a carved face and a small purple witch's hat.
+K8_19	White earmuffs, a pink-and-white plaid vest over a striped top, dark trousers and tan boots.
+K8_20	A black butler's tailcoat over a vest and white shirt, with white gloves.
+K8_21	A long blond wig with a white headband, and an orange cheerleader's dress.
+K8_22	A deep blue attendant's uniform with gold-ringed buttons, a small blue cap and black gloves.
+K8_23	A cream apron with a red hem over a white shirt with a red rose, and dark trousers.

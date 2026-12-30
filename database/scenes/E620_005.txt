@@ -1,0 +1,5 @@
+# E620_005: the school gym, the start of Kou's Social Link; {player} watches the basketball team practise.
+0:00.2 The gym. An orange basketball arcs toward the hoop.
+^You watched the basketball team => A player in a black jersey dribbles across the floor while {player} watches from the side.
+@Nice shot => A player in a black-and-gold jersey grins, shoulders loose and relaxed.
+^Alright, let's run some basic drills => Another player in black dribbles away at a jog.

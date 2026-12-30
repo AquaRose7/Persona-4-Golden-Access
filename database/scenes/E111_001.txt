@@ -1,0 +1,27 @@
+# E111_001 (1:11): Class 2-2, April 12 after school; an announcement keeps everyone in, and Chie and Yukiko introduce themselves to {player}.
+0:00.2 Class 2-2 in dull afternoon light; Mr. Morooka stands at the chalk-covered blackboard.
+@That's all for today => The students push back their chairs and stand up in clusters.
+0:04.0 A girl with a short auburn bob and a sailor uniform starts, surprised, as the room fills with chatter.
+0:10.2 Mr. Morooka leaves through the door by the blackboard while the students murmur and mill around the desks.
+0:14.4 Students drift toward the tall windows and crowd along them.
+0:16.8 At the windows boys in black uniforms press close to the glass, looking out at the gray sky.
+0:22.8 A boy with dark hair crosses the classroom toward a girl with long black hair and a red headband, who sits at her desk.
+^H-Hey, Yukiko-san => The boy stops beside her desk and leans in, polite and curious.
+@I can't discuss such things => Yukiko lowers her eyes and answers with a calm, closed look.
+0:28.0 The boy backs away, one hand raised.
+0:29.3 The girl in green crosses toward Yukiko's desk.
+^Sheesh, how much longer => The girl in green stops beside Yukiko's desk, one hand on her hip, and sighs.
+^didja try what I told you => She gestures with one hand, leaning in with a sly look.
+0:36.2 The auburn-haired girl and her friend hurry out between the desks, and others follow toward the door.
+^are you going home by yourself => The room is nearly empty. {player} stands by his desk, bag in hand, as the girl in green and the girl with the red headband walk up to him.
+@I sit next to you => Chie plants a hand on her hip, smiling.
+^I'm sorry that this is so sudden => Yukiko inclines her head slightly, hands in front of her bag, with an apologetic look.
+0:47.2 Yosuke edges toward the group, hands fidgeting before him, his eyes darting toward Chie.
+^This was really awesome => Yosuke smiles nervously, his eyes sliding aside.
+^It was an accident => Yosuke squeezes his eyes shut and hunches his shoulders, pleading.
+@See ya! Thanks! => Yosuke bolts for the door, his bag swinging.
+^Argh! => Yosuke doubles over, bent forward at the waist, his face twisted.
+^I can't believe this => Chie holds a flat case in both hands and stares down at it, aghast.
+^Are you all right => Yukiko steps toward Yosuke, her hands raised, worry on her face.
+1:04.0 Chie marches for the door; Yukiko follows.
+1:05.6 {player} walks past the doubled-over Yosuke.

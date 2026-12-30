@@ -1,0 +1,5 @@
+# E850_002 (0:07): Chinese Diner Aiya, a Sunday outing with Yosuke and Chie.
+^Central shopping district => Three friends sit in a row at the diner counter, bowls and chopsticks before them.
+@But no one showed up => Chie sits on the left, {player} in the middle, Yosuke on the right.
+@I came with an empty stomach => Chie lifts her chopsticks to her mouth.
+^The three of you enjoy => The screen fades to black.

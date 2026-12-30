@@ -1,0 +1,23 @@
+# E444_505 (0:56): 1 January, daytime, snow; Tatsuhime Shrine, a New Year's visit with Ai (one of several alternatives).
+0:00.6 Snow covers a shrine yard under a pale gray sky; a red wooden torii wears a white cap of snow.
+^Tatsuhime Shrine => Evergreens flecked with white and bare black branches crowd behind a low fence, a small snow-roofed side shrine beside the gate.
+^Tatsuhime Shrine => Snow lies in drifts across the stone-paved path and the round stepping stones; stone foxes and a lion-dog keep watch.
+^Tatsuhime Shrine => At the right, the dark wooden hall's roof is white; a thick straw rope with paper streamers hangs across its front.
+^Tatsuhime Shrine => {player} stands alone on the path in his school jacket, back half turned.
+0:05.2 Ai walks in from the left, long wavy hair swinging, and stops before {player}.
+^Happy New Year. I-I hope => Ai wears her pink dress and white cardigan, pink heels on the snowy stones.
+0:13.6 {player} and Ai turn and set off along the stone path together.
+0:16.5 They walk side by side toward the dark wooden hall.
+0:19.0 They reach the foot of the hall's steps, Ai a pace ahead of {player}.
+0:27.0 Ai turns from the steps and walks away across the snowy paving, {player} following.
+0:32.5 They cross to a small side shrine, where a stone fox crouches on a post and a gray box lies on its ledge.
+0:44.5 Ai steps away from the small shrine over the snow, {player} behind.
+0:48.5 Beside the stone lion-dog, Ai stands facing {player}, who paces closer.
+^These stock, stereotypical greetings => Ai stands with her hands on her hips, facing {player}.
+^I wore one yesterday => Ai laughs, her face bright.
+^Sheesh... You made me come out => Ai shuts one eye in a wink.
+^Yuck, what a creeper => Ai frowns, her brows drawn together.
+^I think our fortunes got reversed => Small burst lines flash above Ai's head, her mouth open in surprise.
+^Ai is smiling mischievously => Ai grins slyly, her eyes narrowed.
+^Ai: ...Huh? => Ai tilts her head, one eye shut.
+^Haha, you're right => Ai smiles, her face turned up to {player}.

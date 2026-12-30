@@ -1,0 +1,11 @@
+# E075_509 (0:18): Mr. Edogawa's TV classroom, lecture 10, the last (TV Listings bonus lecture, no date).
+0:01.0 Red and orange shapes sweep across a dark screen.
+0:03.9 The tall title card appears: "Mr. Edogawa's TV Classroom. Everyone Loves Jungian Psychology!"
+^Hello there, everyone => Mr. Edogawa's TV classroom. He stands behind the lectern.
+^Looking back => Little lines flash above his head; he holds one hand out.
+^It can't be said for sure => A small mark flashes above his head; he holds one hand out.
+^Jung built up his original knowledge => The board is a white slide. In the middle, the word "Jung" with arrows pointing out from it.
+^Jung built up his original knowledge => Around it, in a pink ring, are twelve topics, among them "Archetypes", "Complexes", "Mandala", "Alchemy", "UFOs" and "Dream Interpretation".
+^Their very existence is doubtful => The class is back.
+^And his results were => He rests one hand on his hip.
+0:17.3 The screen fades to black.

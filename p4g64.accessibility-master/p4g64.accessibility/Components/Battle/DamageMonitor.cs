@@ -42,7 +42,6 @@ internal sealed unsafe class DamageMonitor
     // resolver hook 0x14004D0A0 never fired in live battles (verified
     // 2026-06-10), but whatever protected code drives enemy turns must still
     // write these fields; a transition to a valid skill = "this enemy is acting".
-    private readonly Dictionary<nint, (int skill, nint target)> _lastAction = new();
 
     public DamageMonitor()
     {
@@ -74,7 +73,6 @@ internal sealed unsafe class DamageMonitor
         if (!FieldTracker.InBattle)   // battle major = 200 + floor major (band 220-299)
         {
             if (_last.Count > 0) _last.Clear();
-            if (_lastAction.Count > 0) _lastAction.Clear();
             Battle.LastTargetedEnemy = 0;
             Battle.CurrentCommand = -1;
             Battle.LastEnemyBannerActor = 0;
@@ -120,21 +118,6 @@ internal sealed unsafe class DamageMonitor
             bool down = (status & Battle.StatusDown) != 0;
             present.Add(unit);
 
-            // Enemy action watch: announce "X uses Y" when a living enemy's
-            // action fields transition. First sighting is a silent baseline.
-            if (side == 1 && hp > 0)
-            {
-                int skill = *(ushort*)((byte*)unit + 0xAE);
-                nint tgt = *(nint*)((byte*)unit + 0x48);
-                if (!_lastAction.TryGetValue(unit, out var pa))
-                    _lastAction[unit] = (skill, tgt);
-                else if (skill != pa.skill || tgt != pa.target)
-                {
-                    _lastAction[unit] = (skill, tgt);
-                    if (skill > 0 && skill < 0x8000) AnnounceEnemyAction(unit, skill, tgt);
-                }
-            }
-
             if (!_last.TryGetValue(unit, out var prev))
             {
                 _last[unit] = (hp, sp, down, status); // first sighting — baseline, don't announce
@@ -163,14 +146,16 @@ internal sealed unsafe class DamageMonitor
                 if (isCost)
                 {
                     Battle.PendingHpCost = 0;   // consume — one cast, one cost
-                    parts.Add($"spent {delta} HP");
+                    parts.Add(ModWords.Fill("bw.spent_hp", "spent {n} HP", ("n", delta.ToString())));
                 }
                 else if (delta > 0)
                 {
-                    parts.Add(hp == 0 ? $"took {delta} damage, defeated" : $"took {delta} damage");
+                    parts.Add(hp == 0 ? ModWords.Fill("bw.dm.took_defeated", "took {n} damage, defeated", ("n", delta.ToString()))
+                                      : ModWords.Fill("bw.dm.took", "took {n} damage", ("n", delta.ToString())));
+                    if (hp == 0 && side == 1) BattleFeed.SilentDefeat(unit, delta);   // said by the feed only when the game sent no result
                     if (side == 0) { partyDamaged = true; damagedParty.Add(unit); }
                 }
-                else parts.Add($"recovered {-delta} HP");
+                else parts.Add(ModWords.Fill("bw.dm.recovered_hp", "recovered {n} HP", ("n", (-delta).ToString())));
             }
             // SP deltas (v1.3.5 — the "Spirit Drain reads nothing" report). A unit's
             // SP drop during ITS OWN side's action is a cast cost (silent — the skill
@@ -187,26 +172,28 @@ internal sealed unsafe class DamageMonitor
                     // (the Turn pointer often clears before the deduction lands).
                     bool ownCast = playerActing ||
                                    (unit == _lastPartyActing && nowTick - _lastPartyActingTick < 2500);
-                    if (d > 0) parts.Add(ownCast ? $"spent {d} SP" : $"lost {d} SP");
-                    else if (d < 0) parts.Add($"recovered {-d} SP");
+                    if (d > 0) parts.Add(ownCast ? ModWords.Fill("bw.spent_sp", "spent {n} SP", ("n", d.ToString()))
+                                                : ModWords.Fill("bw.lost_sp", "lost {n} SP", ("n", d.ToString())));
+                    else if (d < 0) parts.Add(ModWords.Fill("bw.dm.recovered_sp", "recovered {n} SP", ("n", (-d).ToString())));
                 }
                 else if (d > 0 && playerActing)
                 {
-                    parts.Add($"lost {d} SP");   // the party drained an enemy
+                    parts.Add(ModWords.Fill("bw.lost_sp", "lost {n} SP", ("n", d.ToString())));   // the party drained an enemy
                 }
             }
             // A weakness or critical hit knocks the target down (→ "1 More") — the
             // real-time "you hit a weakness" cue.
-            if (down && !prev.down) parts.Add("knocked down");
+            if (down && !prev.down) parts.Add(ModWords.Get("bw.knocked_down", "knocked down"));
             // An enemy whose dead-bit sets while its HP is still positive FLED
             // (seen live: a feared Pesce left at full HP, silently).
             if (side == 1 && hp > 0
                 && (status & Battle.StatusDead) != 0 && (prev.status & Battle.StatusDead) == 0)
-                parts.Add("fled");
+                parts.Add(ModWords.Get("bw.fled", "fled"));
             if (parts.Count == 0) continue;
 
-            string name = Battle.UnitDisplayName(unit) ?? (side == 1 ? "Enemy" : "Ally");
-            msgs.Add($"{name} {string.Join(", ", parts)}");
+            string name = Battle.UnitDisplayName(unit)
+                          ?? (side == 1 ? ModWords.Get("bw.enemy_name", "Enemy") : ModWords.Get("bw.ally_name", "Ally"));
+            msgs.Add(ModWords.Fill("bw.dm.line", "{who} {what}", ("who", name), ("what", AffinityWords.Commas(parts))));
         }
 
         // Forget units that left the fight so a future battle re-baselines them.
@@ -216,7 +203,7 @@ internal sealed unsafe class DamageMonitor
             foreach (var k in _last.Keys) if (!present.Contains(k)) gone.Add(k);
             foreach (var k in gone)
             {
-                _last.Remove(k); _lastAction.Remove(k);
+                _last.Remove(k);
 #if DEBUG
                 _buffShadow.Remove(k);
 #endif
@@ -225,7 +212,7 @@ internal sealed unsafe class DamageMonitor
 
         if (msgs.Count > 0)
         {
-            string line = string.Join(". ", msgs);
+            string line = AffinityWords.Sentences(msgs);
 
             // Attacker attribution — ONLY for enemies attacking the party, and
             // ONLY while it's actually an enemy acting: the Turn pointer is
@@ -258,12 +245,14 @@ internal sealed unsafe class DamageMonitor
                     if (atk == 0 && now - Battle.LastEnemyBannerTick < AttributeWindowMs)
                         atk = Battle.LastEnemyBannerActor;
                     string an = atk != 0 && Battle.UnitSide(atk) == 1 ? Battle.UnitDisplayName(atk) : null;
-                    if (!string.IsNullOrWhiteSpace(an)) line = $"{an} attacks. {line}";
+                    if (!string.IsNullOrWhiteSpace(an)) line = $"{BattleWords.Attacks(an)} {line}";
                     else Log($"[DamageMonitor] party damage, no attacker (banner=0x{Battle.LastEnemyBannerActor:X})");
                 }
             }
 
             Log($"[DamageMonitor] {line}");
+            // the battle rebuild (2026-12-26): BattleFeed says what happened from the game's own results — this guess stays quiet
+            if (BattleFeed.Active) return;
             // Queue, don't interrupt: the game's skill-name bubble ("enemy uses
             // Agi") often speaks right before the damage lands — interrupting
             // here cut those names off (user report 2026-06-10).
@@ -319,29 +308,6 @@ internal sealed unsafe class DamageMonitor
     }
 #endif
 
-    private void AnnounceEnemyAction(nint unit, int skill, nint target)
-    {
-        Battle.LastEnemyAttacker = unit;
-        Battle.LastEnemyAttackerTick = Environment.TickCount64;
-
-        string name = Battle.UnitDisplayName(unit);
-        if (string.IsNullOrWhiteSpace(name)) return;
-        string sname = null;
-        try { sname = Skill.GetName(skill); } catch { }
-        string tname = target != 0 && IsReadable(target, 0xCF8) ? Battle.UnitDisplayName(target) : null;
-
-        // The plain attack: skill 0 AND the enemy skill 365 are both named "Attack" ("Attaque" in French —
-        // init_free.bin tables), so compare with the game's OWN name for skill 0 in the current language;
-        // the English literal alone made French read "Shadow uses Attaque" (2026-10-02 language audit).
-        string msg = string.IsNullOrWhiteSpace(sname) || skill == 0 || sname == Skill.GetName(0) || sname == "Attack"
-            ? $"{name} attacks"
-            : $"{name} uses {sname}";
-        Log($"[EnemyAction] poll: unit=0x{unit:X} skill={skill}(\"{sname}\") target=0x{target:X}(\"{tname}\") -> \"{msg}\"");
-        Speech.Say(msg, false);
-    }
-
-    [DllImport("kernel32.dll")]
-    private static extern nint VirtualQuery(nint lpAddress, byte* lpBuffer, nint dwLength);
 
     private static bool IsReadable(nint addr, int size)
         => Utils.ProbeReadable(addr, size);   // RPM probe (2026-08-31) — was a VirtualQuery copy; see Utils.ProbeReadable

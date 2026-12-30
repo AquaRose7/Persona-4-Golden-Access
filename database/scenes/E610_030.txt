@@ -1,0 +1,16 @@
+# E610_030: the school's shoe-locker hall, Naoto's Social Link rank 3; Naoto shows a sealed letter from a shoe locker.
+0:00.8 The school's shoe-locker hall. {player} and Naoto walk in side by side beside the tall dark lockers.
+0:03.5 Naoto holds up a small sealed letter.
+^Naoto is holding a sealed letter => Naoto turns the envelope over; a small red heart seals its back.
+^You're quite old-fashioned => Naoto's head tips back and she laughs, eyes crinkling shut.
+^Judging by the name => Naoto studies the envelope, brow furrowed, one finger pointing at the handwriting.
+^In other words => Naoto lowers the letter and gives a curt, businesslike shake of her head.
+^I apologize => Naoto closes both eyes and lets out a long sigh, shoulders dropping.
+^How misleading => Naoto's mouth turns down and she glances at the letter in distaste.
+^Even if I read it => Naoto eyes the letter coolly and shrugs.
+^Saying they love me => Naoto's lip curls slightly as she grips the letter tighter.
+^Let's go => Naoto stuffs the letter away and turns toward the door.
+0:11.5 Naoto glances back at {player}.
+^Naoto is taking the case seriously => Naoto gives a firm nod, jaw set.
+^Then, shall we be off => Naoto waits, head tilted slightly toward the exit.
+0:15.7 Black fills the screen.

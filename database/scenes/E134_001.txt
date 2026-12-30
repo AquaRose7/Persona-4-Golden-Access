@@ -1,0 +1,7 @@
+# E134_001 (0:09): the Samegawa road, April 15 early morning, in rain; two girls gossip about the police cars.
+0:00.5 Rain falls on the Samegawa road at dawn, under heavy dark cloud, pylons rising over the green bank.
+0:03.0 Two schoolgirls in black sailor uniforms and gray plaid skirts stand by a metal barrier.
+^three police cars => One girl holds a clear umbrella and a white shoulder bag; the other holds a red umbrella and a black bag.
+^three police cars => Two more students in black walk past on the right, one under a pale umbrella.
+@juicy stories => The girls stay where they are, umbrellas shining in the rain.
+@decide to head to school => The screen fades to black on the two girls in the rain.

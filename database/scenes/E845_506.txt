@@ -1,0 +1,8 @@
+# E845_506 (0:07): the shopping district, any day; a talk with Daisuke.
+0:00.4 A street stall with an orange awning and a vending machine; a folding table stands on the pavement.
+^The other day => Daisuke sits across the folding table from {player}, arms folded on his chest.
+@Fancy plays just => Orange flower marks drift up beside Daisuke.
+@Daisuke seems a bit embarrassed => Daisuke lifts one hand and talks on, eyes turned aside.
+@pull off in a real game => The two sit still on either side of the table.
+@Oh, hey, take this => Daisuke smiles at {player}.
+@Later => The screen fades to black.

@@ -1,0 +1,17 @@
+# E459_504 (0:42): the summer epilogue, the Dojima living room; the friends gather round a feast and Nanako comes home.
+^Mmmmm => The Dojima living room again, in bright summer sunshine through the tall windows onto the garden.
+^Mmmmm => A low table is crowded with a big platter of food, small plates and orange drinks.
+^Mmmmm => {player}, Yosuke, Chie, Kanji, Yukiko, Naoto, Rise and Teddie sit and kneel round it, Dojima at the back by the windows.
+^that's your second one => Chie smiles happily, her yellow top bright against the dark table.
+@started learning the piano => Dojima laughs at the back of the table.
+0:11.3 Nanako steps in and stops, facing the friends round the table.
+@is big bro => Nanako beams, her eyes squeezed shut.
+@Welcome home, Nana-chan => Teddie grins at her.
+0:17.5 The screen fades to black.
+0:19.0 Everyone has turned toward the small TV in the corner.
+^Hello! Mariko Kusumi => On the small TV a young woman with dark hair and glasses talks brightly to the viewers.
+@Please calm down => The young woman on the TV waves a hand, grinning.
+@The weather forecaster is Marie => Marie keeps smiling at the viewers from the screen.
+0:28.0 Marie smiles from the TV.
+0:34.6 Dojima's face turns bright red.
+0:38.8 White burst marks pop up over the friends' heads at the table.
