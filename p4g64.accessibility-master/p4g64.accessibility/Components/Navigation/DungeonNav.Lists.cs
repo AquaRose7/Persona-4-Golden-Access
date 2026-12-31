@@ -44,8 +44,8 @@ internal partial class DungeonNav
             {
                 Cat.Doors => !FloorMap.DoorShown(e.TX, e.TZ),
                 Cat.Chests => !FloorMap.ChestShown(e.TX, e.TZ),
-                Cat.Shadows => !FloorMap.ShadowShown(e.TX, e.TZ),   // the minimap's red dots: near you, explored or not (12-25)
-                Cat.Exits => (e.Bare ?? e.Label) == "Stairs" && !FloorMap.Shown(e.TX, e.TZ),   // lang: id
+                Cat.Shadows => !FloorMap.ShadowShown(e.TX, e.TZ),   // the minimap's red dots, by the game's rule (Rise's Enemy Radar, v2.5.1)
+                Cat.Exits => (e.Bare ?? e.Label) == "Stairs" && !FloorMap.StairsOn && !FloorMap.Shown(e.TX, e.TZ),   // lang: id ("Show the stairs": always, v2.5.1)
                 Cat.Npc => !FloorMap.OnFloor(e.TX, e.TZ),   // a person parked off the map is not on the floor (12-25)
                 _ => false,
             });

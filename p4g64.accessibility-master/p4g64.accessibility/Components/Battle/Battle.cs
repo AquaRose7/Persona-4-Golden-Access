@@ -372,6 +372,23 @@ internal unsafe class Battle
     /// DamageMonitor's "X attacks" attribution. Cleared when battle ends.</summary>
     internal static volatile nint LastEnemyBannerActor;
     internal static long LastEnemyBannerTick;
+    /// <summary>That name was the PLAYER'S AIM — shown while a member was choosing (the target cursor names the enemy it is on), not an
+    /// enemy acting (v2.5.1, Haru 12-31: "Kanji when Attack the mod says if the enemy attacked", a player's Megidolaon "said that the
+    /// enemy used it"; live 12-31 an enemy's Ziodyne was given to the Hablerie Kanji had just aimed at and killed).</summary>
+    internal static volatile bool LastEnemyBannerAimed;
+
+    /// <summary>The ACTING enemy the info window last named — the attacker signal: 0 when that name was the player's own aim, or the unit
+    /// is defeated (a dead enemy acts no more) unless <paramref name="allowDefeated"/> (damage it did just before it fell — its own reflected
+    /// hit, a self-destruct: review 12-31 #6). Callers keep their own time window on <see cref="LastEnemyBannerTick"/>.</summary>
+    internal static nint EnemyBannerActor(bool allowDefeated = false)
+    {
+        if (LastEnemyBannerAimed) return 0;
+        nint a = LastEnemyBannerActor;
+        return a != 0 && !allowDefeated && UnitHpPercent(a) == 0 ? 0 : a;
+    }
+
+    /// <summary>A member is choosing (the command phase: the game's Turn names a party unit — the ring, the skill list, the target cursor).</summary>
+    internal static bool MemberChoosing() => ActingUnit() is var au && au != 0 && UnitSide(au) == 0;
 
     /// <summary>The enemy whose action most recently locked in (set by
     /// EnemyActionHook from the move resolver). Cleared when battle ends.</summary>

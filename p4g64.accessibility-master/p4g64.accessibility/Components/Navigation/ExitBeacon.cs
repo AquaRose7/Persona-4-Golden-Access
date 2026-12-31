@@ -28,5 +28,6 @@ internal sealed class ExitBeacon : ProximityBeacon
     // In a LOBBY the way forward is the dungeon's entrance (no stairs there — 2026-12-23).
     protected override bool FindTarget(float px, float pz, out float tx, out float tz)
         => DungeonNav.IsLobby ? DungeonNav.TryLobbyEntrance(px, pz, out tx, out tz)
-                              : AutoWalk.GridRouter.FindNearestStairs(px, pz, out tx, out tz) && FloorMap.Shown(tx, tz);   // found stairs only (2026-12-23)
+                              : AutoWalk.GridRouter.FindNearestStairs(px, pz, out tx, out tz)
+                                && (FloorMap.StairsOn || FloorMap.Shown(tx, tz));   // found stairs only (2026-12-23), unless "Show the stairs" (v2.5.1)
 }

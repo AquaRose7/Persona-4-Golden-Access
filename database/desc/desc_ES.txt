@@ -894,7 +894,6 @@
 0edaf10f6c048ceb	Tiene la cara abatida y sigue con los ojos cerrados.
 0ee29dcb7ba98f13	Un hombre de mediana edad con el pelo oscuro peinado hacia atrás y párpados caídos, con traje verde grisáceo y corbata naranja de rayas.
 0eea42890fd9d2b7	Kanji frunce el ceño, con la barbilla baja.
-0ef1a0eb5eb60e47	{player} está encima, de frente, con las manos sueltas a los costados y su chaqueta negra.
 0ef71d33a9ee64c1	Primer plano de las traviesas de madera y los raíles, desiertos, con hierba primaveral en el borde.
 0ef9d2cdc336f427	Igor es calvo por arriba, con mechones blancos sobre las orejas puntiagudas. A su lado está sentada la mujer de azul, con un libro oscuro en las rodillas.
 0efb616ac3ac7695	Kanji saca otro muñeco y se lo tiende al niño, mirando a un lado.
@@ -1540,6 +1539,7 @@
 19c1c9d35615a4d1	Kanji está de pie entre la niebla por encima de {player}, con los brazos caídos.
 19c370fe9b4ac42b	Aprieta los dientes y agacha más la cabeza, con las lágrimas cayéndole.
 19d1626e6049abbc	Rise se arrima al costado de {player}, sonrojada y sonriente.
+19da59b678cd01c5	Una densa niebla blanca se hincha sobre el campo de batalla, con motas oscuras a la deriva, hasta que todo casi desaparece en el blanco.
 19dc287af5cc19e8	Yukiko junta las cejas, con los ojos muy abiertos.
 19df1a9459a7ce10	A Kanji se le despeja el ceño y se le iluminan los ojos.
 19e1a0c7e24c05c9	El murmullo se apaga cuando dos figuras se colocan al frente de la clase: un hombre de traje azul y {player}.
@@ -3643,7 +3643,6 @@
 3bdbc01d5a40fc76	Yosuke está de brazos cruzados, con las cejas arqueadas; Chie se inclina hacia él, con una mano en la cadera.
 3bdd85d879779e3a	Naoto alza la vista hacia {player} y la aparta otra vez, con los labios apretados.
 3bddb9e5202ab369	{player} camina detrás de dos chicas con uniforme marinero.
-3bdfd4443346baa1	El grupo permanece muy junto en la espesa niebla blanca; la figura no se ve por ninguna parte.
 3be043926a5021ea	Dojima le sonríe, cálido y relajado.
 3becc495bc02cf87	Ai se encoge de hombros y abre las manos.
 3bedc68a19258c59	La Sombra de Yukiko, un gran pájaro de plumas carmesí con cabeza de mujer, despliega las alas ante la jaula, con un corazón dorado en el pecho y plumas rojas cayendo a su alrededor.
@@ -4287,7 +4286,6 @@
 4697fc0d108ff4af	El cuarto de estudio de los Nakajima. Los amigos se han ido; {player} está sentado en un cojín ante la mesa baja, con Shu enfrente.
 469963623d6b8bb7	Vuelve la playa. Teddie está ante {player} entre los tocones, con los ojos muy abiertos y una pata en alto.
 469c0e1009594531	Yosuke habla con la cara tensa de preocupación y el ceño fruncido.
-46a92a8ede76a287	El plano se aleja hacia arriba: el grupo es un diminuto puñado engullido por la niebla blanca.
 46aabbc33a174edf	Otra vez el pasillo del hospital, visto desde el extremo opuesto.
 46acb8b8b4cc26ec	La Sombra de Yukiko abre los brazos sobre el estrado, envuelta en llamas azules, con la cabeza echada hacia atrás.
 46b5abfdcdc71a2b	Yosuke se va hacia la izquierda y deja a Chie con {player}.
@@ -5015,7 +5013,6 @@
 529be421f0a636f4	Yosuke, aún de brazos cruzados, mira fijamente al suelo mientras piensa.
 529dad41b15b9084	{player} está sentado en la arena junto a una rama de madera de deriva, mirando el mar.
 52a1d5e6901d632f	{player} se arrodilla en la niebla que se disipa, cabizbajo, con un antebrazo apoyado en la rodilla.
-52a5cc3fe2c9ca29	Un largo camino de baldosas cuadradas rojas ribeteadas de verde azulado oscuro se pierde en una neblina cian pálido, con una fina línea negra en el centro.
 52a5eb161aca756e	Naoto está delante, con el ceño fruncido y los ojos en Adachi, que espera a lo lejos, aún con los brazos extendidos.
 52aca45cebf0d2b6	Sin disfraz: el uniforme escolar de la temporada.
 52ae2c2f93ba5d8e	Hisano cierra los ojos un momento y su sonrisa se llena de calidez.
@@ -6655,7 +6652,6 @@
 6eba40bbd74e5005	Un nenúfar blanco flota en el agua brumosa; luego la vista se abre a unas verdes colinas onduladas junto a un lago en calma.
 6ebbcd21966b9bf8	Yukiko se vuelve hacia {player} y le tiende una mano con una sonrisa esperanzada.
 6ebcbad7ef2d3780	Kou echa la cabeza atrás, hacia el cielo.
-6ebe0197b917670f	Una densa niebla blanca se hincha alrededor del grupo, con motas oscuras a la deriva, hasta que casi desaparecen en el blanco.
 6ec0cc3268aaec33	Yumi frunce el ceño, con la cara roja vuelta hacia un lado.
 6ecd39a121effaa6	Unos cuantos alumnos y una mujer con vestido rosa pasean más adelante por la orilla de piedra gris.
 6ed038fe40e901c3	Ladea la cabeza, esperando.
@@ -7456,7 +7452,6 @@
 7bb7258a6a5a12b0	Otra vez el plató de televisión, envuelto en bruma amarilla: {player}, Yosuke, Chie y Yukiko están en fila en el escenario de cuadros.
 7bb951381f25e990	En un banco bajo unos ventanales, Kanji está encorvado, con la cabeza gacha, y {player} de pie a su lado.
 7bcb3b13f5ada67f	Kanji encara a Adachi, ceñudo, lanzando una mano hacia él.
-7bce3b3baf83c984	Una niebla blanca lo engulle todo.
 7bd25c79985affd7	Ayane agita las manos con los ojos muy abiertos.
 7bd9d4358b8e813b	Junto a la cabeza de {player} aparece un signo de interrogación; Hisano le sonríe, divertida.
 7be337aef552bda6	Unas marcas blancas saltan sobre Dojima mientras Adachi se inclina sobre su plato.
@@ -9059,6 +9054,7 @@
 96387e685be7cc96	Adachi sale por la puerta gris.
 963ccf6044b7f90d	Marie le da la espalda a {player} y mira hacia la barra.
 963f9bcf830b3024	Yosuke abre los ojos como platos y se queda boquiabierto.
+964876825819d1e4	Desde detrás de la figura borrosa, {player} es una pequeña silueta perdida a lo lejos en la niebla.
 964ba8cb81f2fec3	Ai tiene las mejillas sonrosadas y los labios apretados.
 965186e67e4ab81f	Yosuke agita una mano, exasperado.
 96530482c3bbdf38	Las mejillas se le encienden y aparta la mirada.
@@ -9701,6 +9697,7 @@ a126dab6290ea587	Naoto se vuelve hacia {player} y le sostiene la mirada.
 a1282a276e39bd47	Chie se aleja del cepillo pasando junto a un zorro de piedra, y {player} la sigue.
 a12c30713bced7ac	Rise junta las cejas y entreabre los labios, inquieta.
 a12e66e9c5897b6a	Yosuke y Chie llegan por la acera desde la derecha y se detienen junto a Yukiko.
+a133c996c5807290	{player} está solo en la espesa niebla blanca; la figura no se ve por ninguna parte.
 a13f3c32f24fd840	Ayane abre mucho los ojos, boquiabierta.
 a142ca491c162b69	Yukiko está de pie, rígida, con las mejillas muy rojas.
 a144314b35dc6e67	Un corpulento y encorvado hombre toro de piel blanca y brazos enormes, con una máscara gris pálido de ojos cerrados por cara, marcada con el número doce. Una desgreñada melena blanca le cubre la cabeza y los hombros, de ella se alzan dos largos cuernos blancos curvos, y de los pesados brazaletes de plata de sus muñecas cuelgan largas cadenas plateadas hasta el suelo.
@@ -9762,6 +9759,7 @@ a223762c891f500b	Chie se cruza de brazos y mira los adoquines, con el ceño frun
 a2299e0d1df97dbf	Un jugador con camiseta negra salta a por un balón de baloncesto con las dos manos.
 a2313fdbba334616	Kanji tiene las mejillas rojas; mira hacia un lado.
 a232cc9b38afefc1	Chie pone las dos manos en las caderas y sonríe.
+a24fa25a442dd319	El plano se aleja hacia arriba: {player} es una diminuta figura engullida por la niebla blanca.
 a253948301364914	Un cuerpo de mujer hecho de un limo verde azulado que gotea surge de la boca de una urna gris con dos asas retorcidas, con una máscara rosa en el frente de la urna. Un pelo largo y liso verde azulado le cubre la cara, sus largos brazos se extienden a los lados, y de ellos caen hilos de limo que arrastran detrás.
 a25456ca664f9d15	Naoto espera una respuesta con la cabeza un poco ladeada.
 a2573007f96b6d99	Junto a la cabeza de Rise aparece un pequeño signo de interrogación naranja.
@@ -10043,7 +10041,6 @@ a6c312bce58daa71	Yosuke mira a su alrededor, con el ceño fruncido.
 a6c8a3dcac30d09a	Inoue se da la vuelta y se aleja hacia la derecha.
 a6cb98e0a1495d22	La oscuridad se cierra desde los bordes de la escena hasta que solo queda negro.
 a6cbd78fd99bc9e3	La planta baja de una antigua casa familiar de madera. A lo largo de una pared hay una cocina estrecha con azulejos rosas, fogones de gas, un fregadero, un microondas sobre un armario crema y un frigorífico gris cubierto de notas y papeles.
-a6d84d6bbd7ab8cf	Desde detrás de la figura borrosa, uno del grupo es una pequeña silueta perdida a lo lejos en la niebla.
 a6d9d24f6ad86261	Otra vez la pista de esquí, con la nieve cayendo suavemente más allá de la valla de red naranja y los pinos.
 a6de604fd1b3b078	Dojima mira a Adachi con los ojos entrecerrados.
 a6e6b22008e2ea90	A Adachi se le desencaja la cara, con las cejas levantadas y la mirada baja.

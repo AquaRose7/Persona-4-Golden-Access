@@ -1963,7 +1963,19 @@ internal unsafe class FieldTracker
         // inField, so if the day flips during the transition (inField=false) the announce isn't
         // lost — it fires the moment the field resumes. The period is folded in here and the
         // separate period announce below is suppressed so it can't clobber this on the same tick.
-        if (curGameDay > 0 && curGameDay != _lastGameDay && inField)
+        // (no date while the TV Listings run from the title with no game loaded — the Miracle Quiz's show loads the game's default day,
+        //  "April 10": Haru 12-31 "it read a weird date at start"; nor in the VELVET ROOM, which never shows a date and where no day
+        //  changes — a new game's opening there holds that same default day: Haru 12-31 "in the velvet room seen at start it says date
+        //  while there is no in the screen"; the day is said in the next place, the station's April 11)
+        bool noDateHere = TvListingsReader.Session || (CurrentMajor == 8 && CurrentMinor == 3);
+        // The prologue's Velvet Room takes its default day in SILENTLY (review 4 #1): a save loaded before New Game left its own day
+        // here, and a day-10 save made the station's April 11 "no change" — never said.
+        if (inField && curGameDay > 0 && PrologueVelvet(CurrentMajor, CurrentMinor))
+        {
+            _lastGameDay = curGameDay; _gameDayStatic = curGameDay;
+            if (curPeriod >= 0) _lastTimePeriod = curPeriod;
+        }
+        if (curGameDay > 0 && curGameDay != _lastGameDay && inField && !noDateHere)
         {
             _lastGameDay = curGameDay;
             _gameDayStatic = curGameDay;
@@ -1987,7 +1999,7 @@ internal unsafe class FieldTracker
         if (LoadScreenTracker.PanelOpen) _afterSaveList = true;
 
         // review 4, #7: advance ONLY in the field, like the day above — a change during a transition is said on arrival.
-        if (curPeriod >= 0 && curPeriod != _lastTimePeriod && inField)
+        if (curPeriod >= 0 && curPeriod != _lastTimePeriod && inField && !noDateHere)   // (no game loaded, the Velvet Room: v2.5.1)
         {
             short fromPeriod = _lastTimePeriod;
             _lastTimePeriod = curPeriod;
@@ -2149,6 +2161,7 @@ internal unsafe class FieldTracker
     private void AnnounceWhere()
     {
         if (_lastMajor <= 0) { Speech.Say(ModWords.Get("where.none", "Not in a field area."), true); return; }
+        if (PrologueVelvet(_lastMajor, _lastMinor)) { Speech.Say(ModWords.Get("where.unknown", "Unknown place."), true); return; }   // v2.5.1
         var area = _lastDungeonFloorName ?? GetAreaName(_lastMajor, _lastMinor);
         string here = Navigation.FloorMap.Active ? Navigation.FloorMap.ShortHere
                     : Navigation.OverworldZones.CurrentZoneName ?? "";
@@ -2160,6 +2173,7 @@ internal unsafe class FieldTracker
     /// <summary>PERIOD: today — the date, the time of day and the weather.</summary>
     private void AnnounceToday()
     {
+        if (PrologueVelvet(_lastMajor, _lastMinor)) { Speech.Say(ModWords.Get("field.nodate", "No date here."), true); return; }   // v2.5.1
         if (_lastTimePeriod >= 0 && _lastGameDay > 0)
         {
             var date = FormatDate(_lastGameDay);
@@ -4121,6 +4135,10 @@ internal unsafe class FieldTracker
 
     private static int _areaSayGen;   // SayAreaWhenWalking: a newer name replaces one still waiting
 
+    /// <summary>The prologue's Velvet Room: a new game's opening there, on the default day (≤ 9, before April 11) — its name is not
+    /// known yet (Haru 12-31): no name on arrival, and the where key says "Unknown place." Later visits are named.</summary>
+    internal static bool PrologueVelvet(int major, int minor) => major == 8 && minor == 3 && LiveTime.Day is >= 0 and <= 9;
+
     /// <summary>An area's name, said when the hero can WALK there (Haru 2026-12-29: "the description / the name for a place when you
     /// go inside doesn't read when you [are] able to walk, it loads a little"): it was said the moment the area changed — during the
     /// loading fade, apart from its description, which already waits for the walk. Now both come at the walk: the name, then the place
@@ -4135,6 +4153,14 @@ internal unsafe class FieldTracker
         {
             // no game data for this area: its floor cannot be judged — said at once, the old way (review 12-29 #1)
             bool knowable = Native.GameData.Path($"field\\pack\\f{major:000}_{minor:000}.arc") != null;   // lang: id
+            // THE PROLOGUE'S VELVET ROOM (v2.5.1, Haru 12-31: "when the first game start the mod says Velvet Room while at the first seen
+            // you shouldn't know it's the velvet room yet"): a new game opens there on the default day (≤ 9, before April 11) — no name
+            // until Igor says it; later visits keep theirs. The day is read in the same poll: a moment's wait so it is this game's.
+            if (major == 8 && minor == 3)
+            {
+                Thread.Sleep(300);
+                if (PrologueVelvet(major, minor)) { Log("[FieldTracker] the prologue's Velvet Room: its name is not said"); return; }
+            }
             long until = Environment.TickCount64 + 600000;   // a long arrival scene still ends in its name (10 min cap)
             while (Environment.TickCount64 < until)
             {

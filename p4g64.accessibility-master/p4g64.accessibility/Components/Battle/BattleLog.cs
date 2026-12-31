@@ -70,6 +70,8 @@ internal sealed unsafe class BattleLog
         }
     }
 
+    private nint _enemyShowing;   // the enemy the window shows now (0 = hidden): an aim stays an aim while it shows
+
     private void Read(nint win)
     {
         if (!IsReadable(win, 0x30)) return;
@@ -77,7 +79,7 @@ internal sealed unsafe class BattleLog
         // Only a shown message has flag==0; reset de-dup when it hides so the
         // same thing shown again later re-announces.
         ushort flag = *(ushort*)(win + OFF_WIN_FLAG);
-        if (flag != 0) { _lastActor = 0; _lastSpoken = null; _recent.Clear(); Battle.LastTargetedEnemy = 0; Battle.AimedUnit = 0; return; }
+        if (flag != 0) { _lastActor = 0; _lastSpoken = null; _recent.Clear(); Battle.LastTargetedEnemy = 0; Battle.AimedUnit = 0; _enemyShowing = 0; return; }
 
         nint subA = *(nint*)(win + OFF_WIN_SUB);
         if (!IsReadable(subA, 0x50)) return;
@@ -101,8 +103,13 @@ internal sealed unsafe class BattleLog
         // DamageMonitor uses to name who hit the party.
         if (actor != 0 && Battle.UnitSide(actor) == 1)
         {
+            // THE PLAYER'S AIM is no enemy acting (v2.5.1): named while a member chooses = aimed — and it stays an aim while the window
+            // keeps showing that enemy (the action's animation runs with the game's Turn empty)
+            bool aim = Battle.MemberChoosing();
+            if (actor != _enemyShowing) { _enemyShowing = actor; Battle.LastEnemyBannerAimed = aim; }
+            else if (aim) Battle.LastEnemyBannerAimed = true;
             if (actor != Battle.LastEnemyBannerActor)
-                Log($"[BattleLog] enemy banner actor=0x{actor:X} \"{Battle.UnitDisplayName(actor)}\"");
+                Log($"[BattleLog] enemy banner actor=0x{actor:X} \"{Battle.UnitDisplayName(actor)}\"{(Battle.LastEnemyBannerAimed ? " (aimed)" : "")}");
             Battle.LastEnemyBannerActor = actor;
             Battle.LastEnemyBannerTick = Environment.TickCount64;
         }

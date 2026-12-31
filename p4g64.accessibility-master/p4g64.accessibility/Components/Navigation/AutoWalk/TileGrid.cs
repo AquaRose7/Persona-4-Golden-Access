@@ -478,6 +478,9 @@ internal static class TileGrid
     /// <summary>Fine plan player→target. False = no usable prefab data / no fine path (the caller falls
     /// back to the coarse planner). <paramref name="blocked"/> = the drive's per-walk blocked minimap
     /// cells (honoured). doorTarget = the plan ends centred in front of the target door.</summary>
+    /// <summary>The plans of a search (the teleporter way, v2.5.1 A4: ~100 asked per walk) log nothing.</summary>
+    [ThreadStatic] internal static bool Quiet;
+
     internal static bool TryPlan(float px, float pz, float tx, float tz, HashSet<int>? blocked, bool doorTarget,
         out List<(float x, float z)> waypoints)
     {
@@ -513,12 +516,12 @@ internal static class TileGrid
                     return false;
                 }
             }
-            Log($"[TileGrid] no reachable cell near the target ({tx:F0},{tz:F0}) — coarse planner");
+            if (!Quiet) Log($"[TileGrid] no reachable cell near the target ({tx:F0},{tz:F0}) — coarse planner");
             return false;
         }
 
         var path = AStar(clear, s0, g0);
-        if (path == null) { Log($"[TileGrid] no fine path ({px:F0},{pz:F0})→({tx:F0},{tz:F0}) — coarse planner"); return false; }
+        if (path == null) { if (!Quiet) Log($"[TileGrid] no fine path ({px:F0},{pz:F0})→({tx:F0},{tz:F0}) — coarse planner"); return false; }
 
         // Door crossings: a door within DoorWeaveUnits of the path whose plane the path CROSSES → the drive
         // gets a centred point in front of the gap and one beyond it (its door ladder opens a closed one).
@@ -577,7 +580,7 @@ internal static class TileGrid
         // Drop a first point the player already stands on.
         while (pts.Count > 1 && (pts[0].x - px) * (pts[0].x - px) + (pts[0].z - pz) * (pts[0].z - pz) < 120f * 120f) pts.RemoveAt(0);
         waypoints = pts;
-        Log($"[TileGrid] plan ({px:F0},{pz:F0})→({tx:F0},{tz:F0}): {path.Count} fine cells → {pts.Count} waypoints, "
+        if (!Quiet) Log($"[TileGrid] plan ({px:F0},{pz:F0})→({tx:F0},{tz:F0}): {path.Count} fine cells → {pts.Count} waypoints, "
             + $"{woven} door crossing(s) ({sw.ElapsedMilliseconds} ms)");
         return pts.Count > 0;
     }

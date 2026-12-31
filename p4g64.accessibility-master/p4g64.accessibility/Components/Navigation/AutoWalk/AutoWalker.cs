@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Runtime.InteropServices;
 using static p4g64.accessibility.Utils;
 
@@ -383,7 +384,15 @@ internal class AutoWalker
 
     /// <summary>Target kinds for the v2 walk — the drive is identical; only the
     /// final approach and arrival announcement differ.</summary>
-    internal enum TargetKind { Chest, Door, Spot }
+    /// <summary>Check = a thing you press at, behind a check box that cannot be walked onto (a hole in the floor, an item lying there, a
+    /// gate floor's way out): the walk arrives the moment the game's CHECK prompt lights near it (v2.5.1, Haru 12-31: the walk to the
+    /// Hole on Magatsu Inaba 2F "just move around its self and not stop at the promt").</summary>
+    /// <summary>Square = an Unexplored entry (the middle of a square): arrived on stepping INTO that square (review 12-31 #3: the middle
+    /// can be inside a wall — the planner's last point is the raw target).</summary>
+    internal enum TargetKind { Chest, Door, Spot, Check, Square }
+
+    /// <summary>A Check target's arrival: the game's CHECK prompt lit within this of the target (the Hole's lit at 3.5–4 m, 12-31).</summary>
+    private const float PromptArriveUnits = 800f;
 
     /// <summary>v2 walk for chests / doors / interactables / marks — the SAME
     /// drive as the stairs walk (turn-tight, slide-aware, door-opening), with the
@@ -420,9 +429,11 @@ internal class AutoWalker
         if (float.IsNaN(px0) || !GridRouter.FindNearestStairsBlock(px0, pz0, out var blk))
         { Speech.Say(ModWords.Get("walk.stairs_not_found", "Stairs not found. Explore more."), true); return; }
         float sx = blk.TX, sz = blk.TZ;
+        if (!WarpLegs("Stairs", sx, sz, out var maze)) return;   // lang: id — a teleporter maze: its teleporters first (v2.5.1 A4)
+        px0 = FieldTracker.LivePlayerX; pz0 = FieldTracker.LivePlayerZ;   // he may have been teleported
         StairsPlan.Result Planner(float ppx, float ppz, HashSet<int> blk,
             out List<(float x, float z)> w, out bool same)
-            => StairsPlan.TryPlanTo(ppx, ppz, sx, sz, blk, stopAtTargetRoomDoor: false,
+            => StairsPlan.TryPlanTo(ppx, ppz, sx, sz, WithWarps(blk, maze, tx: sx, tz: sz), stopAtTargetRoomDoor: false,
                                     doorTarget: false, out w, out same);
 
         var res = Planner(px0, pz0, blocked, out var wps, out bool sameRoom);
@@ -641,11 +652,12 @@ internal class AutoWalker
         // (memory/dungeon_lobby_places.md). Lobbies are open floors with
         // walk-up interactables; the straight-liner is the right tool there.
         if (!GridRouter.HasGrid() || DungeonNav.IsLobby) { Walk(label, tx, tz, null); return; }
+        if (!WarpLegs(label, tx, tz, out var maze)) return;   // a teleporter maze: its teleporters first (v2.5.1 A4)
 
         var blocked = new HashSet<int>();
         StairsPlan.Result Planner(float ppx, float ppz, HashSet<int> blk,
             out List<(float x, float z)> w, out bool same)
-            => StairsPlan.TryPlanTo(ppx, ppz, tx, tz, blk, stopAtTargetRoomDoor: false,
+            => StairsPlan.TryPlanTo(ppx, ppz, tx, tz, WithWarps(blk, maze, tx: tx, tz: tz), stopAtTargetRoomDoor: false,
                                     doorTarget: kind == TargetKind.Door, out w, out same);
 
         var res = Planner(FieldTracker.LivePlayerX, FieldTracker.LivePlayerZ, blocked,
@@ -666,7 +678,8 @@ internal class AutoWalker
         {
             float arrive = kind == TargetKind.Chest ? FinalTolUnits
                          : kind == TargetKind.Door ? DoorTolUnits : 260f;
-            if (!DriveRoute(Planner, ref wps, ref sameRoom, blocked, arrive, arrive, "target")) return;
+            if (!DriveRoute(Planner, ref wps, ref sameRoom, blocked, arrive, arrive, "target",
+                            promptArrive: kind == TargetKind.Check ? PromptArriveUnits : 0f, squareArrive: kind == TargetKind.Square)) return;
 
             if (kind == TargetKind.Chest)
             {
@@ -741,8 +754,10 @@ internal class AutoWalker
     /// consumed; FALSE when stopped (cancel/battle/give-up — already announced).
     /// The caller owns start/arrival speech, the walk probe, and any final tail.</summary>
     private static bool DriveRoute(PlanFn replan, ref List<(float x, float z)> wps, ref bool sameRoom,
-        HashSet<int> blocked, float finalArriveSame, float finalArriveCross, string tag, float lastStallArrive = 0f)
+        HashSet<int> blocked, float finalArriveSame, float finalArriveCross, string tag, float lastStallArrive = 0f,
+        float promptArrive = 0f, bool squareArrive = false)
     {
+        long promptCheckMs = 0;
         int maj0 = FieldTracker.CurrentMajor, min0 = FieldTracker.CurrentMinor;
         // ONE continuous Steerer over the fine centerline waypoints — keys stay
         // pressed across cell boundaries (smooth), we only switch the target bearing.
@@ -778,6 +793,50 @@ internal class AutoWalker
                 continue;
             }
             if (nanPolls > 0) { nanPolls = 0; best = float.MaxValue; lastProgress = Environment.TickCount64; }   // no false stall
+            // A TELEPORTER LEG (v2.5.1 A4): the jump IS the arrival — the game moved him to the teleporter's landing
+            if (_warpLeg)
+            {
+                if (!float.IsNaN(_warpPrevX) && Native.WarpRoute.Jumped(_warpPrevX, _warpPrevZ, px, pz))
+                {
+                    steer.Release(); _warpJumped = true;
+                    Log($"[AutoWalker] {tag}: teleported ({_warpPrevX:F0},{_warpPrevZ:F0}) → ({px:F0},{pz:F0})");
+                    return true;
+                }
+                _warpPrevX = px; _warpPrevZ = pz;
+            }
+
+            // A CHECK target (v2.5.1): the game's own CHECK prompt lit near it = arrived — its box cannot be walked onto (the Hole)
+            // … only when nothing else nearer to him can own the prompt (review 12-31 #2: a door, a chest or a floor person beside the
+            // way lights the same one prompt) — looked at every 250 ms while it is lit
+            if (promptArrive > 0f && FieldTracker.CheckPromptActive && wps.Count > 0 && Environment.TickCount64 - promptCheckMs >= 250)
+            {
+                promptCheckMs = Environment.TickCount64;
+                var (fx, fz) = wps[^1];
+                float fd = MathF.Sqrt((fx - px) * (fx - px) + (fz - pz) * (fz - pz));
+                if (fd <= promptArrive)
+                {
+                    if (NearerPromptOwner(px, pz, fd) is { } other)
+                        Log($"[AutoWalker] {tag}: a prompt is lit {fd:F0}u from the target, but {other} is nearer — walking on");
+                    else
+                    {
+                        steer.Release();
+                        Log($"[AutoWalker] {tag}: the game's prompt is lit {fd:F0}u from the target — arrived");
+                        return true;
+                    }
+                }
+            }
+            // AN UNEXPLORED SQUARE (review 12-31 #3): stepping into it is the arrival
+            if (squareArrive && wps.Count > 0)
+            {
+                var (sx, sz) = wps[^1];
+                if (MinimapTracker.WorldToCell(px, pz, out int hr, out int hc) && MinimapTracker.WorldToCell(sx, sz, out int tr, out int tc)
+                    && hr == tr && hc == tc)
+                {
+                    steer.Release();
+                    Log($"[AutoWalker] {tag}: in the target square ({tr},{tc}) — arrived");
+                    return true;
+                }
+            }
 
             var (wx, wz) = wps[wi];
             float dx = wx - px, dz = wz - pz, dist = MathF.Sqrt(dx * dx + dz * dz);
@@ -2578,6 +2637,124 @@ internal class AutoWalker
         return deg;
     }
 
+    // ── The teleporter legs (v2.5.1 A4) ─────────────────────────────────────
+    // Haru 12-31: "for the voide quest chapter 3 it'll guide you with the teleporters" — its crossings are islands joined only by
+    // teleporters (Components/Navigation/WarpMaze, Native/WarpRoute): the walk takes the ones the way needs, one leg at a time, and
+    // never steps on one it does not mean to take.
+
+    private static bool _warpLeg, _warpJumped;
+    private static float _warpPrevX = float.NaN, _warpPrevZ = float.NaN;
+
+    /// <summary>The planner's blocked squares + every teleporter's (a walk never steps on one by accident) but the target's own square
+    /// (review 12-31 #4: a target in a teleporter's square was "No route"); the same set off a maze.</summary>
+    private static HashSet<int> WithWarps(HashSet<int> blocked, WarpMaze.Maze? maze, int except = -1, float tx = float.NaN, float tz = float.NaN)
+    {
+        if (maze == null) return blocked;
+        var all = new HashSet<int>(blocked);
+        all.UnionWith(maze.Blocked(except));
+        if (!float.IsNaN(tx) && MinimapTracker.WorldToCell(tx, tz, out int r, out int c)) all.Remove(r * MinimapTracker.COLS + c);
+        return all;
+    }
+
+    /// <summary>What else, nearer to him than the target (by more than 1 m), may own a lit CHECK prompt: a closed door, a chest, a floor
+    /// person; null = none (the prompt is the target's).</summary>
+    private static string? NearerPromptOwner(float px, float pz, float targetDist)
+    {
+        try
+        {
+            foreach (var (x, z) in DungeonNav.Doors())
+            {
+                float d = MathF.Sqrt((x - px) * (x - px) + (z - pz) * (z - pz));
+                if (d + 100f < targetDist && d < 450f && !DungeonNav.IsDoorOpenMarked(x, z)) return $"a door {d:F0}u";   // lang: id — the log's only
+            }
+            float other = DungeonNav.NearestNonDoorInteractable(px, pz);
+            if (other + 100f < targetDist) return $"a chest or a person {other:F0}u";   // lang: id — the log's only
+        }
+        catch { }
+        return null;
+    }
+
+    /// <summary>On a teleporter maze: takes the teleporters the way to (tx, tz) needs, one leg at a time, until the target can be walked
+    /// to. True = walk on (no teleporter needed, now on the target's island, or no way found — the walk's own plan says so); false =
+    /// stopped (already said).</summary>
+    private static bool WarpLegs(string label, float tx, float tz, out WarpMaze.Maze? maze)
+    {
+        maze = WarpMaze.Here();
+        if (maze == null) return true;
+        var m = maze;
+        bool told = false;
+        for (int leg = 0; leg < 14; leg++)
+        {
+            float px = FieldTracker.LivePlayerX, pz = FieldTracker.LivePlayerZ;
+            if (float.IsNaN(px) || float.IsNaN(pz)) return true;
+            List<int>? way;
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            TileGrid.Quiet = true;
+            // a cancel stops the search too (review 12-31 #7): every check answers "no" and the search ends at once
+            try { way = Native.WarpRoute.Plan(px, pz, tx, tz, m.Warps, (fx, fz, gx, gz, w) => !_cancelRequested && CanWalk(m, fx, fz, gx, gz, w)); }
+            finally { TileGrid.Quiet = false; }
+            if (_cancelRequested) { Announce(ModWords.Get("walk.cancelled", "Cancelled.")); return false; }
+            Log($"[AutoWalker] teleporter way to {label} from ({px:F0},{pz:F0}): "
+                + $"{(way == null ? "none" : way.Count == 0 ? "walk" : string.Join(" → ", way.Select(i => m.Procs[i])))} ({sw.ElapsedMilliseconds} ms)");
+            if (way == null || way.Count == 0) return true;
+            if (!told)
+            {
+                string count = ModWords.Plural("walk.teleporters", way.Count, "{n} teleporter", "{n} teleporters").Replace("{n}", ModWords.Number(way.Count));   // lang: id (a slot)
+                Speech.Say(ModWords.Fill("walk.to_through", "Walking to {name}, through {count}.", ("name", SpokenTarget(label)), ("count", count)), true);
+                told = true;
+            }
+            if (!WalkIntoWarp(m, way[0])) return false;
+        }
+        return true;
+    }
+
+    /// <summary>Can he walk from (fx, fz) to (gx, gz) without stepping on a teleporter other than <paramref name="warp"/>?</summary>
+    private static bool CanWalk(WarpMaze.Maze m, float fx, float fz, float gx, float gz, int warp)
+    {
+        var blocked = m.Blocked(warp);
+        // the TARGET's own square stays open (review 12-31 #4)
+        if (warp < 0 && MinimapTracker.WorldToCell(gx, gz, out int r, out int c)) blocked.Remove(r * MinimapTracker.COLS + c);
+        return StairsPlan.TryPlanTo(fx, fz, gx, gz, blocked, stopAtTargetRoomDoor: false, doorTarget: false, out _, out _)
+               == StairsPlan.Result.Ok;
+    }
+
+    /// <summary>One leg: walk into teleporter <paramref name="i"/> (the others' squares blocked) until the game moves him; then wait out
+    /// the fade and its first-time line (a line that holds him stops the walk — he walks again from the landing). False = stopped.</summary>
+    private static bool WalkIntoWarp(WarpMaze.Maze m, int i)
+    {
+        float wx = m.Warps[i].X, wz = m.Warps[i].Z;
+        StairsPlan.Result Planner(float ppx, float ppz, HashSet<int> blk, out List<(float x, float z)> w, out bool same)
+            => StairsPlan.TryPlanTo(ppx, ppz, wx, wz, WithWarps(blk, m, i), stopAtTargetRoomDoor: false, doorTarget: false, out w, out same);
+        var blocked = new HashSet<int>();
+        if (Planner(FieldTracker.LivePlayerX, FieldTracker.LivePlayerZ, blocked, out var wps, out bool same) != StairsPlan.Result.Ok
+            || wps.Count == 0)
+        {
+            Speech.Say(ModWords.Get("walk.no_route_teleporter", "No route to the teleporter."), true);
+            Log($"[AutoWalker] teleporter leg: no route to {m.Procs[i]}");
+            return false;
+        }
+        Log($"[AutoWalker] teleporter leg: {m.Procs[i]} ({wx:F0},{wz:F0}), {wps.Count} waypoints");
+        CalibrateSign();
+        FieldTracker.SetWalkProbe(true);
+        _warpLeg = true; _warpJumped = false; _warpPrevX = float.NaN; _warpPrevZ = float.NaN;
+        bool drove;
+        try { drove = DriveRoute(Planner, ref wps, ref same, blocked, 60f, 60f, "teleporter"); }
+        finally { _warpLeg = false; FieldTracker.SetWalkProbe(false); }
+        if (!_warpJumped)
+        {
+            if (drove) { Log($"[AutoWalker] teleporter leg: at {m.Procs[i]} and not moved"); Announce(ModWords.Get("walk.walk_stopped", "Walk stopped.")); }
+            return false;
+        }
+        int maj0 = FieldTracker.CurrentMajor, min0 = FieldTracker.CurrentMinor;
+        long until = Environment.TickCount64 + 1500;
+        while (Environment.TickCount64 < until)
+        {
+            Thread.Sleep(PollMs);
+            if (CheckStop(maj0, min0, out string? why)) { Announce(why ?? ModWords.Get("walk.stopped", "Auto-walk stopped.")); return false; }
+        }
+        return true;
+    }
+
     // ── Stop conditions ──────────────────────────────────────────────────────
 
     private static bool PlayerStickPushed()
@@ -2593,7 +2770,17 @@ internal class AutoWalker
         if (CommandMenus.PlayerMenu.IsMenuOpen) { why = ModWords.Get("walk.walk_stopped", "Walk stopped."); return true; }
         // A MESSAGE came up (player report #7, 12-30): it freezes the hero (read as a wall before: the lane search and the stall
         // presses ran under it) — stop, as the town walk does; the line queues behind the message (Dialogue is protected).
-        if (MessageUp()) { why = ModWords.Get("walk.walk_stopped", "Walk stopped."); return true; }
+        // A PASSING line does not (v2.5.1 A2, Haru 12-31: "if you get a message that's not a pop out or open a dialog box the auto
+        // walk will stop while it can continue" — Rise's "An enemy! Be careful!"): the hero still walks free under it, so the walk
+        // goes on (the scanner's rule since 12-26) — unless he stops moving under it for 1.5 s.
+#if DEBUG
+        if (MessageUp() != _msgDiag)
+        {
+            _msgDiag = MessageUp();
+            if (_msgDiag) Log($"[WalkMsgDiag] a message is up — the hero walks free: {Describe.PlaceDescriber.HeroWalksFree()}");
+        }
+#endif
+        if (HeldByMessage() || PassingLineFrozen()) { why = ModWords.Get("walk.walk_stopped", "Walk stopped."); return true; }
         for (int i = 0; i < CancelVKeys.Length; i++)
         {
             bool down = IsKeyDown(CancelVKeys[i]);
@@ -2754,11 +2941,43 @@ internal class AutoWalker
         // + the camp menu (review 3, #4): the inner loops (stairs tail, door opening, lane search …) checked only
         // this, so a camp menu opened mid-tail kept getting WASD; the outer loop's CheckStop then says why.
         return m != maj || FieldTracker.CurrentMinor != min || FieldTracker.IsBattleMajor(m)
-            || CommandMenus.PlayerMenu.IsMenuOpen || MessageUp();
+            || CommandMenus.PlayerMenu.IsMenuOpen || HeldByMessage();
     }
 
     /// <summary>A message or a choice is on screen (the dialogue box draws: <see cref="Dialogue.LastDialogTick"/> within 400 ms).</summary>
     private static bool MessageUp() => Environment.TickCount64 - Dialogue.LastDialogTick < 400;
+
+    /// <summary>A message HOLDS the hero (v2.5.1 A2): it draws AND the hero does not walk free (the game's hero task: a talk runs as
+    /// (1, 12), a script holding him writes 2 — <see cref="Describe.PlaceDescriber.HeroWalksFree"/>). A passing line (the navigator's
+    /// "An enemy! Be careful!") leaves him free.</summary>
+    private static bool HeldByMessage() => MessageUp() && !Describe.PlaceDescriber.HeroWalksFree();
+
+#if DEBUG
+    private static bool _msgDiag;
+#endif
+    // a passing line's watch (the walk's thread): where the hero stood when it was first seen not moving, and the last look
+    private static long _passSince, _passLastLook;
+    private static float _passX, _passZ;
+    private const long PassingFrozenMs = 5000;
+
+    /// <summary>A passing line is up and the hero has not moved 0.6 m in 5 s under it: treated as a held one (the safety net if the hero
+    /// task ever reads free under a box that does freeze him). Off (and reset) while no message draws; restarted after a gap between
+    /// looks (a door or lane routine ran, a new walk started — review 12-31 #1: at 1.5 s it beat the door stall ladder, and a stale watch
+    /// stopped a new walk on its first look).</summary>
+    private static bool PassingLineFrozen()
+    {
+        long now = Environment.TickCount64;
+        bool gap = now - _passLastLook > 500;
+        _passLastLook = now;
+        if (!MessageUp()) { _passSince = 0; return false; }
+        float x = FieldTracker.LivePlayerX, z = FieldTracker.LivePlayerZ;
+        if (float.IsNaN(x) || float.IsNaN(z)) return false;
+        float dx = x - _passX, dz = z - _passZ;
+        if (gap || _passSince == 0 || dx * dx + dz * dz > 60f * 60f) { _passSince = now; _passX = x; _passZ = z; return false; }
+        if (now - _passSince < PassingFrozenMs) return false;
+        Log("[AutoWalker] a passing line is up and the hero has not moved for 5 s — stopping");
+        return true;
+    }
 
     /// <summary>Drive toward a world point until within stopDist (or maxMs / camera lost). True if it ended close.</summary>
     private static bool DriveToward(float tx, float tz, float stopDist, int maxMs)
@@ -3183,8 +3402,13 @@ internal class AutoWalker
 
     // Tap the field ACTION / confirm — opens a door when its prompt is up.
     // NEVER while a message is up (player report #7, 12-30): the press would answer it ("It's locked." after a locked door's try).
+    // A PASSING line (the hero still walks free, v2.5.1 A2) is waited out first, at most 4 s: the walk no longer stops for it, and the
+    // door it stands at must still open once the line is gone (12-31 log: "door open interrupted" under "An enemy! Be careful!").
     private static void PressConfirm()
     {
+        long until = Environment.TickCount64 + 4000;
+        while (MessageUp() && !HeldByMessage() && Environment.TickCount64 < until && !_cancelRequested && Utils.GameHasFocus())
+            Thread.Sleep(100);
         if (MessageUp()) { Log("[AutoWalker] a message is up — not pressing"); return; }
         KeyDown(SC_ENTER); Thread.Sleep(ConfirmMs + 20);
     }

@@ -202,6 +202,17 @@ internal sealed class SettingsMenu
             Check(() => ModWords.Get("menu.row.pieces", "Describe pieces as you enter"),
                   () => ModWords.Get("menu.desc.pieces", "On a dungeon floor, each piece of the map is described as you walk into it: its shape, its ways out, which of them lead somewhere unexplored, its doors, and what is in it. Slash says the piece you are in at any time."),
                   Navigation.FloorMap.Key, Defaults.PieceLines, () => Navigation.FloorMap.LinesOn, v => ModSettings.SetBool(Navigation.FloorMap.Key, v)),
+            Check(() => ModWords.Get("menu.row.show_stairs", "Show the stairs"),
+                  () => ModWords.Get("menu.desc.show_stairs", "On dungeon floors, the stairs to the next floor are in the Exits list and have their sound from the moment you arrive, so you can walk to them without exploring. Off, as in the game: the stairs show once the map has shown them."),
+                  Navigation.FloorMap.StairsKey, Defaults.ShowStairs, () => Navigation.FloorMap.StairsOn, v => ModSettings.SetBool(Navigation.FloorMap.StairsKey, v)),
+            new Row
+            {
+                Name = () => ModWords.Get("menu.row.quiz_time", "Miracle Quiz time limit"), Key = MiracleQuiz.TimeKey, Kind = Kind.Choice,
+                Options = () => ModWords.List("menu.opt.quiz_time", "The game's", "Three times as long", "No time limit"),
+                Desc = () => ModWords.Get("menu.desc.quiz_time", "How long you have to answer each question of the TV Listings' Miracle Quiz. The game gives about 5 seconds, too short to hear the question and its four answers; three times as long gives about 15 seconds; with no time limit the question waits for your answer."),
+                Def = Defaults.QuizTime, Min = 0, Max = 2, Step = 1,
+                Get = () => ModSettings.GetInt(MiracleQuiz.TimeKey, Defaults.QuizTime), Set = v => ModSettings.SetInt(MiracleQuiz.TimeKey, v),
+            },
             Check(() => ModWords.Get("menu.row.easy_shadows", "Easier Shadow advantage"),
                   () => ModWords.Get("menu.desc.easy_shadows", "On dungeon floors: a Shadow that has not noticed you cannot notice you while you stand still or are out of its sight, where you hear the sneak ticks, and notices you only from half the game's distance; a swing that lands on its back or its side gives you the player advantage; and when you press attack with a Shadow in reach, you turn to face it first so the swing lands. Off, all of this is as in the game."),
                   Navigation.AmbushCue.EasyKey, Defaults.EasyShadowAdvantage, () => Navigation.AmbushCue.EasyOn, v => ModSettings.SetBool(Navigation.AmbushCue.EasyKey, v)),
@@ -297,7 +308,7 @@ internal sealed class SettingsMenu
                 () => Mod.ChestBeaconInst?.Active == true, v => { if (Mod.ChestBeaconInst != null) Mod.ChestBeaconInst.Active = v; }),
             // Shadows
             Snd(() => ModWords.Get("menu.row.radar", "Shadow radar"),
-                () => ModWords.Get("menu.desc.radar", "Each Shadow's sound from where it is, and the danger sounds."),
+                () => ModWords.Get("menu.desc.radar", "The sound of each Shadow on the parts you have explored, and of those Rise's Enemy Radar finds, from where it is, and the danger sounds."),
                 "vol_shadow_radar", Defaults.RadarVol, () => SoundSettings.RadarVol, v => SoundSettings.RadarVol = v,
                 v => ToneCue.PlayTones(0.10f * v / 100f, (300f, 700)),
                 () => EnemyRadar.ActiveLive, v => EnemyRadar.ActiveLive = v, Defaults.RadarDefaultOn),

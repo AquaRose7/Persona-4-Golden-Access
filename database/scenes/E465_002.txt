@@ -1,7 +1,6 @@
 # E465_002 (0:29): April 11 evening; {player} alone in a bright misty place, then a thick fog.
-^living in this town => A long path of red square tiles edged in dark teal runs away into pale cyan mist, a thin black line down its middle.
-^living in this town => {player} stands on it facing front, hands loose at his sides, in his black jacket.
-^living in this town => White mist swallows everything.
+# 2026-12-31 (Haru: "the mod descrip the fog while the screen is black before it reveal"): the opening narration shows over a black
+# screen in the game (the recorder's quick start skipped that) — its three lines are gone; the first is the white mist at 0:04.
 0:04.0 Only white mist fills the screen.
 0:07.2 {player} kneels low in the thinning mist, head bowed, one forearm resting on his knee.
 0:11.5 He lifts his head slowly and rises, his hair falling back; red tiles show beneath him.

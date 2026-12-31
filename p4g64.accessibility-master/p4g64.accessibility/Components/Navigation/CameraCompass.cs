@@ -116,6 +116,9 @@ internal sealed class CameraCompass
         if (!FieldTracker.InFieldLive || FieldTracker.InBattle || FieldTracker.InAreaTransition) return;
         int major = FieldTracker.CurrentMajor;
         if (major <= 0 || major >= 220) return;
+        // only while he walks free — the only time the PLAYER turns the camera (v2.5.1, Haru 12-31: "after I've entered a name I heard
+        // north south weirdly": a key pressed on the name screen counted as a turn, and the Velvet Room scene's own camera moved)
+        if (!Describe.PlaceDescriber.HeroWalksFree()) return;
 
         var (fx, fz) = FieldTracker.CameraForward3D();
         if (fx == 0f && fz == 0f) return;

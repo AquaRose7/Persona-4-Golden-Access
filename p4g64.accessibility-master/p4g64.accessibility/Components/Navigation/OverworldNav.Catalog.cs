@@ -94,7 +94,11 @@ internal partial class OverworldNav
                 {
                     var pts = new List<(float x, float z)>();
                     foreach (var fp in fps.EnumerateArray())
-                        pts.Add((fp.GetProperty("x").GetSingle(), fp.GetProperty("z").GetSingle()));
+                    {
+                        var pt = (fp.GetProperty("x").GetSingle(), fp.GetProperty("z").GetSingle());
+                        pts.Add(pt);
+                        if (fp.TryGetProperty("idx", out var ix) && ix.ValueKind == JsonValueKind.Number) area.FollowByIdx[ix.GetInt32()] = pt;
+                    }
                     area.FollowPoints = pts;
                     for (int ti = 0; ti < area.Targets.Count; ti++)
                     {
@@ -148,6 +152,14 @@ internal partial class OverworldNav
         if (inst == null || !inst._catalog.TryGetValue($"{major:000}_{minor:000}", out var a)) return list;
         foreach (var t in a.Targets) if (t.Proc != null) list.Add((t.Proc, t.GateBits));
         return list;
+    }
+
+    /// <summary>The area's follower point (HBN category 14) by the game's own index — where a teleporter lands the hero (v2.5.1 A4).</summary>
+    internal static (float x, float z)? CatalogFollowPoint(int major, int minor, int idx)
+    {
+        var inst = Instance;
+        if (inst == null || !inst._catalog.TryGetValue($"{major:000}_{minor:000}", out var a)) return null;
+        return a.FollowByIdx.TryGetValue(idx, out var p) ? p : null;
     }
 
     internal static List<(string proc, float x, float z)> CatalogTriggers(int major, int minor)

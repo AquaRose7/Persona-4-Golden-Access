@@ -840,7 +840,8 @@ internal partial class DungeonNav : IScanSource
         // DIALOGUE GUARD (2026-09-30, nav pt2 item 11): a walk started while a message window is up
         // pushed the stick into the conversation for ~13 s ("grinds in place"). The DrawDialog hook
         // stamps LastDialogTick every frame a window with text/choices is visible.
-        if (Environment.TickCount64 - Dialogue.LastDialogTick < 600)
+        // A PASSING line (the hero still walks free under it — v2.5.1 A2, Haru 12-31) is no conversation: the walk starts.
+        if (Environment.TickCount64 - Dialogue.LastDialogTick < 600 && !Describe.PlaceDescriber.HeroWalksFree())
         {
             Speech.Say(ModWords.Get("dnav.walk.talk", "Finish the conversation first."), true);
             Log("[Nav] walk refused: a dialogue is on screen");
@@ -877,7 +878,8 @@ internal partial class DungeonNav : IScanSource
         if (cat == Cat.Exits && FieldTracker.CurrentMajor is >= 21 and <= 31 && e.HasPos && (e.Bare ?? e.Label) != "Stairs"   // lang: id
             && !Native.WayBackRules.IsWayBackLabel(e.Bare ?? e.Label))
         {
-            AutoWalk.AutoWalker.WalkTarget(WalkName(e.Label), e.TX, e.TZ, AutoWalk.AutoWalker.TargetKind.Spot);
+            // a check box: arrived once the game's prompt lights near it (v2.5.1 — a box may not be walkable to its middle)
+            AutoWalk.AutoWalker.WalkTarget(WalkName(e.Label), e.TX, e.TZ, AutoWalk.AutoWalker.TargetKind.Check);
             return;
         }
         if (cat == Cat.Exits && Native.WayBackRules.IsWayBackLabel(e.Bare ?? e.Label) && e.HasPos)   // the way back: walk to it
@@ -899,10 +901,10 @@ internal partial class DungeonNav : IScanSource
             TeleportRelativeFloor(jdir);
             return;
         }
-        if (cat == Cat.Events)  // Event marks ride the same v2 drive (Spot kind).
+        if (cat == Cat.Events)  // the floor's own things (the hole, items lying there): check boxes — Check kind (v2.5.1, Haru 12-31)
         {
             if (!e.HasPos) { Speech.Say(ModWords.Get("dnav.walk.noposition", "No position to walk to."), true); return; }
-            AutoWalk.AutoWalker.WalkTarget(WalkName(e.Label), e.TX, e.TZ, AutoWalk.AutoWalker.TargetKind.Spot);
+            AutoWalk.AutoWalker.WalkTarget(WalkName(e.Label), e.TX, e.TZ, AutoWalk.AutoWalker.TargetKind.Check);
             return;
         }
         if (!e.HasPos)
@@ -921,9 +923,9 @@ internal partial class DungeonNav : IScanSource
         // CENTERED in front of it (doorTarget planning) — the old cell-center
         // snap landed beside the frame on the wall. Everything else = Spot
         // (interactables, NPCs): arrive at the exact point, note the prompt.
-        var kind = cat == Cat.Doors
-            ? AutoWalk.AutoWalker.TargetKind.Door
-            : AutoWalk.AutoWalker.TargetKind.Spot;
+        var kind = cat == Cat.Doors ? AutoWalk.AutoWalker.TargetKind.Door
+                 : cat == Cat.Unexplored ? AutoWalk.AutoWalker.TargetKind.Square   // stepping into the square = arrived (review 12-31 #3)
+                 : AutoWalk.AutoWalker.TargetKind.Spot;
         AutoWalk.AutoWalker.WalkTarget(WalkName(e.Label), e.TX, e.TZ, kind);
     }
 

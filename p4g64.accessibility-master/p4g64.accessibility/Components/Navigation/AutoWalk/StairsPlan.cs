@@ -97,7 +97,7 @@ internal static class StairsPlan
                 float d = (cx - x) * (cx - x) + (cz - z) * (cz - z);
                 if (d < best) { best = d; br = nr; bc = nc; }
             }
-        if (br != r || bc != c) Utils.Log($"[StairsPlan] cell ({r},{c}) not walkable — snapped to ({br},{bc})");
+        if ((br != r || bc != c) && !TileGrid.Quiet) Utils.Log($"[StairsPlan] cell ({r},{c}) not walkable — snapped to ({br},{bc})");
         r = br; c = bc;
     }
 

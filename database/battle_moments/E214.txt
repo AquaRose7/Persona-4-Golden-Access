@@ -1,7 +1,9 @@
 # E214 — the dream fight in the fog (encounter 532). Written 2026-12-27 from the real fight (slot 12, test line "battle 532"), a
 # picture at each line. The figure speaks one line a turn and the fight ends when the leader loses consciousness.
+# 2026-12-31 (Haru: "the description says something about party but I think you stand alone there"): the test fight had slot 12's
+# full party; in the story's opening dream the hero fights ALONE — the party lines rewritten for him.
 start => Thick, pale fog fills everything; within it stands a dim human outline.
-^Hmmm... It seems that you can see a little => The party stands close together in the thick white fog; the figure is nowhere in sight.
-^But... You will not catch me so easily => From behind the dim figure, one of the party is a small shape far off in the fog.
+^Hmmm... It seems that you can see a little => {player} stands alone in the thick white fog; the figure is nowhere in sight.
+^But... You will not catch me so easily => From behind the dim figure, {player} is a small shape far off in the fog.
 ^Everyone sees what they want to => Only grey-green fog remains; the figure has vanished into it.
-^You are losing consciousness => The view pulls far up: the party is a tiny cluster swallowed by white fog.
+^You are losing consciousness => The view pulls far up: {player} is a tiny figure swallowed by white fog.

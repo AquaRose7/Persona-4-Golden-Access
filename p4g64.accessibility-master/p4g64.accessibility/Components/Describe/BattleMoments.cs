@@ -56,11 +56,15 @@ internal static unsafe class BattleMoments
                 Ensure();
                 if (!MovieDescription.Enabled) return;
                 for (int i = 0; i < _cues.Count; i++)
-                    if (!_done[i] && _cues[i].Fragment == null) { _done[i] = true; Speech.Say(DescWords.Say(_cues[i].Text), false); }
+                    if (!_done[i] && _cues[i].Fragment == null) { _done[i] = true; Speech.Say(Words(_cues[i].Text), false); }
             }
         }
         catch (Exception e) { Log($"[BattleMoments] start: {e.GetType().Name}: {e.Message}"); }
     }
+
+    /// <summary>A moment in the game's language, {player} = the hero's first name (v2.5.1: the opening dream's fight, where he stands
+    /// alone), then the Korean particles.</summary>
+    private static string Words(string english) => DescWords.Speak(english, t => t.Replace("{player}", MovieDescription.PlayerName()));   // lang: mod text
 
     /// <summary>The dialogue reader is about to speak <paramref name="line"/>: the moments bound to it first. True when one was said
     /// (the line then queues behind it).</summary>
@@ -79,7 +83,7 @@ internal static unsafe class BattleMoments
                     var c = _cues[i];
                     if (_done[i] || c.Fragment == null || !SceneScript.Matches(line, c.Fragment)) continue;
                     _done[i] = true;
-                    Speech.Say(DescWords.Say(c.Text), false);
+                    Speech.Say(Words(c.Text), false);
                     spoke = true;
                 }
                 return spoke;

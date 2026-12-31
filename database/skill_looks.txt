@@ -65,5 +65,5 @@ defeat:270	The light swells in the heart of her red tangle, swallowing her limbs
 132	The caster's Persona drives a huge blow into the foe, knocking it reeling back in a burst of violet dust.
 358	The giant hunches over in a red glow; then the hall goes dark, a pool of blue light spreads beneath the party and violet tendrils lash up around them.
 13	The hall darkens and a deep red glow spreads across the floor, then a thick red haze bursts up over the party, swallowing them.
-383	Thick white fog billows up around the party, dark specks drifting through it, until they are nearly lost in white.
+383	Thick white fog billows up over the battlefield, dark specks drifting through it, until everything is nearly lost in white.
 defeat:276	She sinks to her knees on the glowing floor, head bowed, her vast red cape spread out around her, the pale mask drifting among the ropes above.

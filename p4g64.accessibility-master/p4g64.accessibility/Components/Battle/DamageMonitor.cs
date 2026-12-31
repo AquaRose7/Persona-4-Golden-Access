@@ -243,7 +243,7 @@ internal sealed unsafe class DamageMonitor
                     }
                     if (atk == 0 && livingEnemies == 1) atk = onlyLiving;
                     if (atk == 0 && now - Battle.LastEnemyBannerTick < AttributeWindowMs)
-                        atk = Battle.LastEnemyBannerActor;
+                        atk = Battle.EnemyBannerActor(allowDefeated: true);   // never the player's aim (v2.5.1); one that fell from its own blow still did it
                     string an = atk != 0 && Battle.UnitSide(atk) == 1 ? Battle.UnitDisplayName(atk) : null;
                     if (!string.IsNullOrWhiteSpace(an)) line = $"{BattleWords.Attacks(an)} {line}";
                     else Log($"[DamageMonitor] party damage, no attacker (banner=0x{Battle.LastEnemyBannerActor:X})");

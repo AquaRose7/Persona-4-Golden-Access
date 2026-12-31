@@ -8,8 +8,11 @@ namespace p4g64.accessibility.Components;
 /// around them is voiced — untouched). All 186 questions + their 4 choices are
 /// baked offline from quiz.arc/msg_quiz.bmd into tvlistings_catalog.json
 /// ("quiz_questions", built by database/tools/build_quiz_questions.py), so the
-/// reader is a pure table lookup — zero capture latency against the show timer
-/// (the timer has its own audio cue; no timer feature needed).
+/// reader is a pure table lookup — zero capture latency against the show timer.
+/// THE TIMER (v2.5.1, Haru 12-31: "can we ajust the time limit for ansering the question"; found live 12-31 from Haru's run, a
+/// [QuizTimerDiag] log): work <b>+0x14 float</b>, set to 150 when the four answers appear and counted down about 30 a second (~5 s;
+/// "time is up" at 0) — too short to hear a question and its four answers. F1 General "Miracle Quiz time limit": the game's, three
+/// times as long (the mod puts back two thirds of each drop), or no limit (all of it); untouched once the player has answered (it stops).
 ///
 /// RE map (5-snapshot live hunt, 2026-07-31):
 ///  - Task <b>ch_quiz</b> (named-task registry) exists while the show runs;
@@ -22,7 +25,8 @@ namespace p4g64.accessibility.Components;
 ///  - ⚠ SPOILER RULE: BMD choice[0] is ALWAYS the correct answer — never
 ///    announce choices in BMD order; always speak through the permutation.
 ///  - A valid permutation of {0,1,2,3} doubles as the "question is staged"
-///    gate (announce trigger); during intro/transitions it isn't one.
+///    gate (announce trigger); during intro/transitions it isn't one. Question 0 (the work's start) is never said, and a question
+///    is said when its PANEL appears (+0x230 non-zero, v2.5.1) — the first one loads during the host's ~20 s opening.
 ///  - F re-reads the current question + choices.
 ///
 /// LANGUAGE SUPPORT (2026-07-31, user ask): the primary text source is the
@@ -89,6 +93,24 @@ internal sealed unsafe class MiracleQuiz
         catch (Exception ex) { Log($"[Quiz] catalog load failed: {ex.Message}"); }
     }
 
+
+    internal const string TimeKey = "quiz_time";
+    private float _lastTimer = float.NaN;
+
+    /// <summary>The F1 "Miracle Quiz time limit" (v2.5.1): while the game counts the question's timer (work +0x14) down, put back two thirds
+    /// of each drop (three times as long) or all of it (no limit). A timer that does not fall (answered, between questions) is left alone.</summary>
+    private unsafe void StretchTimer(nint work, float t)
+    {
+        int mode = ModSettings.GetInt(TimeKey, Defaults.QuizTime);
+        float last = _lastTimer;
+        _lastTimer = t;
+        if (mode == 0 || float.IsNaN(t) || float.IsNaN(last) || t <= 0f || t >= 1000f) return;
+        float drop = last - t;
+        if (drop <= 0f || drop > 60f) return;   // not counting, or a new question's start
+        float want = mode == 2 ? last : last - drop / 3f;
+        if (TryWriteRaw(work + 0x14, &want, 4)) _lastTimer = want;
+    }
+
     private void Poll()
     {
         while (true)
@@ -107,6 +129,7 @@ internal sealed unsafe class MiracleQuiz
             _active = active;
             _spokenRec = -1;
             _lastCursor = 0;
+            _lastTimer = float.NaN;
             _fWas = IsKeyDown(VK_F);          // ghost-key guard
             if (!active) { _bmdCached = 0; _img = null; _curChoices = Array.Empty<string>(); }
 #if DEBUG
@@ -114,7 +137,7 @@ internal sealed unsafe class MiracleQuiz
 #endif
             return;
         }
-        if (!active || !GameHasFocus() || SettingsMenu.IsOpen) return;
+        if (!active) return;
 
         var st = stackalloc byte[0x60];
         if (!TryReadRaw(work, st, 0x60)) return;
@@ -128,9 +151,17 @@ internal sealed unsafe class MiracleQuiz
             perm[k] = *(ushort*)(st + 0x56 + k * 2);
             if (perm[k] < 4) permMask |= 1 << perm[k];
         }
-        bool staged = permMask == 0xF && rec >= 0 && rec < 400;
+        bool staged = permMask == 0xF && rec >= 0 && rec < 400 && qn >= 1;   // Q0 = the work's start, nothing on screen (v2.5.1)
+        float timer = *(float*)(st + 0x14);
+        if (staged) StretchTimer(work, timer);
+        if (!GameHasFocus() || SettingsMenu.IsOpen) return;   // the timer is kept even then (review 2 #2: F1 open let it run out)
 
         if (!staged) return;   // keep _spokenRec latched — a perm flicker must not re-announce
+        // said when its PANEL appears (work +0x230: 0 hidden, 5 appearing, 4 shown, 6 leaving — 12-31 log), a few moments before the
+        // buzz-in (Haru 12-31: "make the question read before the press start for few moments … someone will press before you"): the
+        // first question loads during the host's ~20 s opening and shows at "Now for the first question!", 3 s before; the others ~2 s
+        int panel;
+        if (rec != _spokenRec && (!TryReadRaw(work + 0x230, &panel, 4) || panel == 0)) return;
 
         if (rec != _spokenRec)
         {

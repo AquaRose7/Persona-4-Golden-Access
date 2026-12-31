@@ -36,8 +36,12 @@ internal sealed class DungeonScript
                       PushIs = 29, PushLix = 30, PushLfx = 31, PopLix = 32, PopLfx = 33, PushStr = 34;
     // builtins
     private const int FnSel = 0x0003, FnBitChk = 0x000A, FnBitOn = 0x000B, FnGetItem = 0x0052, FnFloorId = 0x1002,
-                      FnDoorOpen = 0x1008, FnDoorState = 0x1010, FnDoorId = 0x1014, FnBattle = 0x1016;
+                      FnDoorOpen = 0x1008, FnDoorState = 0x1010, FnDoorId = 0x1014, FnBattle = 0x1016,
+                      FnPartyActor = 0x1004, FnPlaceAt = 0x100C;
     private const int MaxSections = 16;
+
+    /// <summary>A Store event's variable: the slot, globals apart from statics.</summary>
+    private static int StoreKey(int slot, bool global) => global ? 0x10000 | slot : slot;
 
     private abstract record Node;
     private sealed record Const(int V) : Node;
@@ -46,7 +50,7 @@ internal sealed class DungeonScript
     private sealed record Bin(int Op, Node A, Node B) : Node;
     private sealed record Unknown : Node { internal static readonly Unknown It = new(); }
 
-    private enum EvKind { Call, If, Goto, Proc }
+    private enum EvKind { Call, If, Goto, Proc, Store }
     private readonly record struct Ev(int At, EvKind Kind, Node? Cond = null, int Target = 0, CallNode? Fn = null, string? Proc = null);
 
     /// <summary>Null when the bytes are not a readable FLW0 with procedures, labels and instructions; never throws.</summary>
@@ -56,7 +60,70 @@ internal sealed class DungeonScript
         catch (Exception) { return null; }
     }
 
+    /// <summary>THE TELEPORTERS' LANDINGS (v2.5.1 A4 — Haru 12-31: "for the voide quest chapter 3 it'll guide you with the
+    /// teleporters"): an AREA script's teleporter procedures (names starting with <paramref name="prefix"/>, e.g. warp_63_) → the
+    /// index of the area's follower point (HBN category 14, the catalog's followPoints) the HERO lands on. The mover is the procedure
+    /// that calls FLD_FUNCTION_000C(FLD_FUNCTION_0004(0), v) — the hero's actor placed at the point in variable v (Void Quest: the
+    /// STATIC sVar0, POPLIX / PUSHLIX shared by the procedures); a teleporter sets v (PUSHIS n; POPLIX v) and calls the mover, or
+    /// calls another teleporter's procedure (03 → 02). Empty when nothing is found; never throws.</summary>
+    internal static Dictionary<string, int> WarpLandings(byte[] bf, string prefix)
+    {
+        var result = new Dictionary<string, int>();
+        try
+        {
+            if (Open(bf) is not var (ctx, names)) return result;
+            string? mover = null;
+            int heroSlot = -1;
+            static bool Hero(Node n) => n is CallNode { Fn: FnPartyActor } who && who.Args.Length == 1 && who.Args[0] is Const { V: 0 };
+            foreach (var (name, start) in names)
+            {
+                if (start < 0) continue;
+                foreach (var e in ctx.Decode(start))
+                {
+                    if (e.Kind != EvKind.Call || e.Fn!.Fn != FnPlaceAt || e.Fn.Args.Length != 2) continue;
+                    // the arguments as the stack holds them (the decoder's order is the reverse of the decompiler's): the actor, the point
+                    var (a, b) = (e.Fn.Args[0], e.Fn.Args[1]);
+                    var point = Hero(b) ? a : Hero(a) ? b : null;
+                    if (point is Var v) { mover = name; heroSlot = StoreKey(v.Slot, v.Global); break; }
+                }
+                if (mover != null) break;
+            }
+            if (mover == null) return result;
+            int? Resolve(string proc, int depth)
+            {
+                if (depth > 4 || !names.TryGetValue(proc, out int s) || s < 0) return null;
+                int? set = null;
+                foreach (var e in ctx.Decode(s))
+                {
+                    if (e.Kind == EvKind.Store && e.Target == heroSlot) set = e.Cond is Const c ? c.V : null;
+                    else if (e.Kind == EvKind.Proc && e.Proc == mover) return set;
+                    else if (e.Kind == EvKind.Proc && e.Proc != null && e.Proc != proc && e.Proc.StartsWith(prefix, StringComparison.Ordinal))
+                        return Resolve(e.Proc, depth + 1);
+                }
+                return null;
+            }
+            foreach (var name in names.Keys)
+                if (name.StartsWith(prefix, StringComparison.Ordinal) && Resolve(name, 0) is int n) result[name] = n;
+        }
+        catch (Exception) { result.Clear(); }
+        return result;
+    }
+
     private static DungeonScript? ParseOrThrow(byte[] bf)
+    {
+        if (Open(bf) is not var (ctx, names)) return null;
+        var doors = new List<LockableDoor>();
+        if (names.TryGetValue("dng_door", out int dd))
+            foreach (var (floor, proc) in Dispatch(ctx.Decode(dd)))
+                if (names.TryGetValue(proc, out int pf)) doors.AddRange(LockableIn(ctx.Decode(pf), floor));
+        var chests = new List<ScriptChest>();
+        if (names.TryGetValue("dng_tbox", out int tb)) chests.AddRange(ChestsIn(ctx, ctx.Decode(tb), names));
+        return new DungeonScript(doors, chests);
+    }
+
+    /// <summary>A FLW0's procedures, labels and code: the decoder and the procedures' first instructions by name; null when the bytes
+    /// are not one.</summary>
+    private static (Ctx Ctx, Dictionary<string, int> Names)? Open(byte[] bf)
     {
         if (bf.Length < 0x20 || bf[8] != 'F' || bf[9] != 'L' || bf[10] != 'W' || bf[11] != '0') return null;
         int sectionCount = BitConverter.ToInt32(bf, 0x10);
@@ -90,15 +157,7 @@ internal sealed class DungeonScript
         var labels = new int[labs.Value.Count];
         for (int k = 0; k < labels.Length; k++)
             labels[k] = BitConverter.ToInt32(bf, labs.Value.Offset + k * labs.Value.Size + labs.Value.Size - 8);
-        var ctx = new Ctx(bf, code.Value.Offset, code.Value.Count, labels, procName, starts);
-
-        var doors = new List<LockableDoor>();
-        if (names.TryGetValue("dng_door", out int dd))
-            foreach (var (floor, proc) in Dispatch(ctx.Decode(dd)))
-                if (names.TryGetValue(proc, out int pf)) doors.AddRange(LockableIn(ctx.Decode(pf), floor));
-        var chests = new List<ScriptChest>();
-        if (names.TryGetValue("dng_tbox", out int tb)) chests.AddRange(ChestsIn(ctx, ctx.Decode(tb), names));
-        return new DungeonScript(doors, chests);
+        return (new Ctx(bf, code.Value.Offset, code.Value.Count, labels, procName, starts), names);
     }
 
     // dng_door: if (GET_FLOOR_ID() == n) proc();
@@ -242,8 +301,10 @@ internal sealed class DungeonScript
                             ev.Add(new Ev(i, EvKind.Call, Fn: c));
                             break;
                         }
-                    case PopLix: locals[arg] = Pop(); break;
-                    case PopIx: case PopFx: case PopLfx: Pop(); break;
+                    case PopLix:   // a static's store: kept for the folding, and as an event (the teleporters' landing, v2.5.1)
+                        { var val = Pop(); locals[arg] = val; ev.Add(new Ev(i, EvKind.Store, Cond: val, Target: StoreKey(arg, false))); break; }
+                    case PopIx: ev.Add(new Ev(i, EvKind.Store, Cond: Pop(), Target: StoreKey(arg, true))); break;   // a global's store
+                    case PopFx: case PopLfx: Pop(); break;
                     case Add: case Sub: case Mul: case Div: case Or: case And: case Eq: case >= 23 and <= Le:
                         {
                             var b = Pop(); var a = Pop();

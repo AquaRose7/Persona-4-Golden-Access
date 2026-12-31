@@ -54,6 +54,8 @@ internal static class Defaults
     public const bool CameraCompass = true;     // turning the camera speaks the direction it faces (v2.2.1)
     public const bool CameraLockNorth = true;
     public const bool PieceLines = true;
+    public const int QuizTime = 1;              // v2.5.1 (Haru 12-31): the Miracle Quiz's time — 0 the game's (~5 s), 1 three times as long, 2 no limit
+    public const bool ShowStairs = false;       // v2.5.1 A4 (Haru 12-31): the stairs listed and walkable from arrival — OFF: as the game's map shows them
     public const bool EasyShadowAdvantage = true;   // ONE switch (Haru 2026-12-26: "fuze all the shadow stuf to one setting called easyer shadow advantige and it's on by defalte"): standing still / out of sight hides you, half sight, side hits strike first, the aim at the swing
     public const bool ScanAutoBeacon = true;    // the scanner's choice starts the beacon — in TOWN only (Haru 2026-12-25: "we said that in dungeons but not outside"; the TV world: P only, the P5R mod's rule); on since 12-23
     public const bool Hrtf3D = false;           // 3D sound through the measured head — OFF (Haru 2026-10-18: an old mod, players must not find it changed)

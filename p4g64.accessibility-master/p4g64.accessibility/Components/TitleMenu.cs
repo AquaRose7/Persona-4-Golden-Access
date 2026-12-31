@@ -92,6 +92,9 @@ internal unsafe class TitleMenu : IDisposable
     /// </summary>
     internal static void GameEventFired() => _lastCursor = -1;
 
+    /// <summary>When the title's menu was last open (TvListingsReader.Session: the guide opened FROM THE TITLE, review 2 #1).</summary>
+    internal static long MenuSeenMs;
+
     // ── Render hook ───────────────────────────────────────────────────────
 
     private void OnRender(nint param1, TitleMenuStruct* pMenu)
@@ -129,6 +132,8 @@ internal unsafe class TitleMenu : IDisposable
         }
         if ((screen & MenuBit) == 0) { _menuOpen = false; _pressSaid = false; return; }   // 0x02 / 0x03 starting, 0x20 leaving
         _pressSaid = false;
+        TvListingsReader.Session = false;   // the title's menu: the TV Listings are left (v2.5.1)
+        Interlocked.Exchange(ref MenuSeenMs, Environment.TickCount64);
 
         // A question box over the menu (the quick-save question after Continue, the Exit question): the popup reader
         // speaks it; when it closes, the highlighted row is said again so the player knows the menu is back.

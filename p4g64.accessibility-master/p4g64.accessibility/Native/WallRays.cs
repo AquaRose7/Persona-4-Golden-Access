@@ -13,8 +13,11 @@ internal static class WallRays
     /// <paramref name="max"/>.</summary>
     /// <summary>A DOOR is behind a wall only when every line to it is blocked: its middle and either half of its doorway (±
     /// <paramref name="half"/> across the line to it), each stopped <paramref name="stop"/> short — Haru 2026-12-25: "the door is really
-    /// close to me but I can't hear it": from beside a junction's opening the one line to the door's middle grazed the opening's corner.</summary>
-    internal static bool DoorwayBlocked(IReadOnlyList<float[]> segs, float px, float pz, float tx, float tz, float half = 150f, float stop = 100f)
+    /// close to me but I can't hear it": from beside a junction's opening the one line to the door's middle grazed the opening's corner.
+    /// Each line ignores its last 2 m (<paramref name="stop"/>, v2.5.1): a door's own wall never hides it — the opening dream's red door
+    /// stands ~1.2 m behind its corridor's end wall and was silent all the way (Haru 12-31); a door in the next corridor is mid-corridor,
+    /// 3 m or more from the wall between.</summary>
+    internal static bool DoorwayBlocked(IReadOnlyList<float[]> segs, float px, float pz, float tx, float tz, float half = 150f, float stop = 200f)
     {
         float d0 = MathF.Sqrt((tx - px) * (tx - px) + (tz - pz) * (tz - pz));
         if (d0 < stop + 50f) return false;

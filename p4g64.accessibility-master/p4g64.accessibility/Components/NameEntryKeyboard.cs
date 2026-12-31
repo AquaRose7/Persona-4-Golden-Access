@@ -401,7 +401,9 @@ internal unsafe class NameEntryKeyboard : IDisposable
                     if (now - since < 400) continue;   // let the prompts draw once
                     introDone = true;
                     // the keys named first (Korean picks its particles by the key's name), then the game's prompt in its place
-                    Speech.Say(Input.KeyLayout.Say(ModWords.Get("name.intro", "{prompt}. Press <X> when finished. <I> and <K> read the names, <J> and <L> the letters."))
+                    // the device in the player's hands (night review 12-30 #5: a pad player was told the keyboard's keys)
+                    Speech.Say(KeyHelp.Device(ModWords.Get("name.intro", "{prompt}. Press <X> when finished. <I> and <K> read the names, <J> and <L> the letters."),
+                                              ModWords.Get("name.intro_pad", "{prompt}. Press Start when finished. The right stick up and down reads the names, left and right the letters."))
                         .Replace("{prompt}", Prompt(row < 0 ? 0 : row).TrimEnd(' ', '.', '。')), false);   // lang: mod text (the prompt's own stop dropped: "famille..")
                     Log($"[NameEntry] prompts: {string.Join(" / ", new[] { Prompt(0), Prompt(1) })}; name cells {(last != null ? "read" : "not mapped on this screen")}");
                     prevLast = last; prevFirst = first; prevCursor = cursor; prevRow = row;

@@ -20,6 +20,14 @@ internal class Utils
     private static extern unsafe bool Rpm(nint h, nint addr, void* buf, nint size, out nint read);
     [DllImport("kernel32.dll", EntryPoint = "GetCurrentProcess")]
     private static extern nint SelfProc();
+    [DllImport("kernel32.dll", EntryPoint = "WriteProcessMemory")]
+    private static extern unsafe bool Wpm(nint h, nint addr, void* buf, nint size, out nint written);
+
+    /// <summary>Write <paramref name="size"/> bytes from <paramref name="src"/> to <paramref name="addr"/> — false (nothing written) on an
+    /// unwritable page instead of an access violation (v2.5.1, the Miracle Quiz's timer).</summary>
+    internal static unsafe bool TryWriteRaw(nint addr, void* src, int size)
+        => addr >= 0x10000 && (ulong)addr <= 0x00007FFFFFFFFFFFUL
+           && Wpm(SelfProc(), addr, src, size, out nint put) && put == (nint)size;
 
     /// <summary>Copy <paramref name="size"/> bytes from <paramref name="addr"/> into
     /// <paramref name="dst"/> — false (nothing copied) on any unreadable page. No VAD walk.</summary>

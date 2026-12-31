@@ -278,7 +278,7 @@ internal unsafe class BattleFeed
                 if (acting != 0 && (Battle.UnitStatusOf(acting) & (0x1u | 0x4u | 0x10u)) != 0) acting = 0;
                 if (acting == 0) acting = Battle.ActingUnit();
                 bool party = acting != 0 && Battle.UnitSide(acting) == 0;
-                nint foe = !party && now - Interlocked.Read(ref Battle.LastEnemyBannerTick) < 2000 ? Battle.LastEnemyBannerActor : 0;
+                nint foe = !party && now - Interlocked.Read(ref Battle.LastEnemyBannerTick) < 2000 ? Battle.EnemyBannerActor() : 0;
                 string? user = party ? Battle.UnitDisplayName(acting) : foe != 0 ? Battle.UnitDisplayName(foe) : null;
                 if (user == null) { _pendingSkill = skill; _pendingMs = now; }   // its user not known yet: wait for the name (below)
                 else SayBanner(user, party, skill, now);
@@ -306,7 +306,7 @@ internal unsafe class BattleFeed
                 nint acting = TurnReader.PartyTurnUnit;
                 if (acting == 0) acting = Battle.ActingUnit();
                 bool party = acting != 0 && Battle.UnitSide(acting) == 0;
-                nint foe = !party && now - Interlocked.Read(ref Battle.LastEnemyBannerTick) < 2000 ? Battle.LastEnemyBannerActor : 0;
+                nint foe = !party && now - Interlocked.Read(ref Battle.LastEnemyBannerTick) < 2000 ? Battle.EnemyBannerActor() : 0;
                 if (foe != 0 && Battle.UnitDisplayName(foe) is { } fname)
                 {
                     _pendingSkill = null;
@@ -322,7 +322,7 @@ internal unsafe class BattleFeed
         // after 3 s the skill alone
         if (_pendingSkill is { } ps)
         {
-            nint foe = Interlocked.Read(ref Battle.LastEnemyBannerTick) >= _pendingMs ? Battle.LastEnemyBannerActor : 0;
+            nint foe = Interlocked.Read(ref Battle.LastEnemyBannerTick) >= _pendingMs ? Battle.EnemyBannerActor() : 0;
             if (foe != 0 && Battle.UnitDisplayName(foe) is { } fn) SayBanner(fn, false, ps, now);
             else if (now - _pendingMs > 6000)   // a Mudoon's result came 5 s after its banner (12-26); a boss alone owns its skill (Battle.SoleEnemy)
                 // (never while a member's turn is in progress: that banner is the member's — review 12-28 #4)

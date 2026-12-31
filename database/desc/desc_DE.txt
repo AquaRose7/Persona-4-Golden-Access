@@ -894,7 +894,6 @@
 0edaf10f6c048ceb	Ihr Gesicht wirkt schwer, die Augen bleiben geschlossen.
 0ee29dcb7ba98f13	Ein Mann mittleren Alters mit zurückgekämmtem dunklem Haar und schweren Lidern, in graugrünem Anzug mit gestreifter oranger Krawatte.
 0eea42890fd9d2b7	Kanji schaut finster, das Kinn tief.
-0ef1a0eb5eb60e47	{player} steht darauf nach vorn gewandt, die Hände locker an den Seiten, in seiner schwarzen Jacke.
 0ef71d33a9ee64c1	Nah auf die Holzschwellen und Schienen, leer, Frühlingsgras am Rand.
 0ef9d2cdc336f427	Igor ist oben kahl, mit weißen Haarbüscheln über den spitzen Ohren. Neben ihm sitzt die Frau in Blau, ein dunkles Buch auf den Knien.
 0efb616ac3ac7695	Kanji zieht eine zweite Puppe hervor und hält sie mit abgewandtem Blick dem Jungen hin.
@@ -1540,6 +1539,7 @@
 19c1c9d35615a4d1	Kanji steht mit schlaff hängenden Armen im Dunst über {player}.
 19c370fe9b4ac42b	Er beißt die Zähne zusammen und senkt den Kopf noch tiefer, die Tränen laufen.
 19d1626e6049abbc	Rise rückt lächelnd an {player}s Seite, die Wangen rosa.
+19da59b678cd01c5	Dichter weißer Nebel wallt über dem Kampfplatz auf, dunkle Flecken treiben darin, bis alles fast im Weiß verschwunden ist.
 19dc287af5cc19e8	Yukikos Brauen ziehen sich zusammen, ihre Augen weit.
 19df1a9459a7ce10	Kanjis Stirn glättet sich, seine Augen leuchten auf.
 19e1a0c7e24c05c9	Das Geplauder verstummt, als zwei Gestalten vor die Klasse treten: ein Mann im blauen Anzug und {player}.
@@ -3643,7 +3643,6 @@
 3bdbc01d5a40fc76	Yosuke steht mit verschränkten Armen und hochgezogenen Brauen da; Chie beugt sich zu ihm, eine Hand an der Hüfte.
 3bdd85d879779e3a	Naoto blickt zu {player} auf und wieder weg, die Lippen zusammengepresst.
 3bddb9e5202ab369	{player} geht hinter zwei Mädchen in Matrosenuniformen her.
-3bdfd4443346baa1	Die Gruppe steht dicht beisammen im dichten weißen Nebel; die Gestalt ist nirgends zu sehen.
 3be043926a5021ea	Dojima lächelt sie warm und gelöst an.
 3becc495bc02cf87	Ai zieht die Schultern hoch und breitet die Hände aus.
 3bedc68a19258c59	Schatten-Yukiko, ein großer Vogel mit karmesinroten Federn und dem Kopf einer Frau, breitet vor dem Käfig die Flügel aus, ein goldenes Herz auf der Brust, rote Federn schweben um sie herab.
@@ -4287,7 +4286,6 @@
 4697fc0d108ff4af	Das Arbeitszimmer der Nakajimas. Die Freunde sind fort; {player} sitzt auf einem Kissen am niedrigen Tisch, Shu ihm gegenüber.
 469963623d6b8bb7	Der Strand ist wieder da. Teddie steht zwischen den Baumstümpfen vor {player}, die Augen groß, eine Pfote erhoben.
 469c0e1009594531	Yosukes Gesicht ist beim Sprechen angespannt vor Sorge, die Brauen zusammengekniffen.
-46a92a8ede76a287	Die Ansicht fährt weit nach oben: Die Gruppe ist nur noch ein winziges Häuflein, vom weißen Nebel verschluckt.
 46aabbc33a174edf	Wieder der Krankenhausflur, vom anderen Ende gesehen.
 46acb8b8b4cc26ec	Schatten-Yukiko reißt auf dem Podest die Arme weit auseinander, blaue Flammen züngeln um sie, den Kopf in den Nacken geworfen.
 46b5abfdcdc71a2b	Yosuke geht nach links davon und lässt Chie bei {player}.
@@ -5015,7 +5013,6 @@
 529be421f0a636f4	Yosuke starrt beim Nachdenken mit noch immer verschränkten Armen zu Boden.
 529dad41b15b9084	{player} sitzt neben einem Ast Treibholz im Sand und blickt aufs Meer hinaus.
 52a1d5e6901d632f	{player} kniet tief im sich lichtenden Nebel, den Kopf gesenkt, einen Unterarm auf dem Knie.
-52a5cc3fe2c9ca29	Ein langer Pfad aus roten quadratischen Fliesen mit dunkel petrolfarbenem Rand führt in blassen Zyandunst, in der Mitte eine dünne schwarze Linie.
 52a5eb161aca756e	Naoto steht vorne, die Brauen tief, den Blick auf Adachi, der weit entfernt mit noch ausgestreckten Armen wartet.
 52aca45cebf0d2b6	Kein Kostüm: die Schuluniform der Jahreszeit.
 52ae2c2f93ba5d8e	Hisano schließt kurz die Augen, und ihr Lächeln füllt sich mit Wärme.
@@ -6655,7 +6652,6 @@
 6eba40bbd74e5005	Eine weiße Seerose treibt auf dunstigem Wasser, dann öffnet sich der Blick auf sanfte grüne Hügel an einem stillen See.
 6ebbcd21966b9bf8	Yukiko wendet sich mit hoffnungsvollem Lächeln {player} zu und streckt ihm eine Hand entgegen.
 6ebcbad7ef2d3780	Kou legt den Kopf in den Nacken und blickt zum Himmel.
-6ebe0197b917670f	Dichter weißer Nebel wallt um die Gruppe auf, dunkle Flecken treiben darin, bis sie fast im Weiß verschwunden ist.
 6ec0cc3268aaec33	Yumi runzelt die Stirn, das rote Gesicht zur Seite gewandt.
 6ecd39a121effaa6	Ein paar Schüler und eine Frau im rosa Kleid schlendern vorn das graue Steinufer entlang.
 6ed038fe40e901c3	Sie legt den Kopf schief und wartet.
@@ -7456,7 +7452,6 @@
 7bb7258a6a5a12b0	Wieder das Fernsehstudio im gelben Dunst: {player}, Yosuke, Chie und Yukiko stehen in einer Reihe auf der karierten Bühne.
 7bb951381f25e990	Auf einer Bank unter hohen Fenstern sitzt Kanji zusammengekauert mit gesenktem Kopf, {player} steht neben ihm.
 7bcb3b13f5ada67f	Kanji steht finster vor Adachi und stößt mit einer Hand in seine Richtung.
-7bce3b3baf83c984	Weißer Nebel verschluckt alles.
 7bd25c79985affd7	Ayane flattert mit den Händen, die Augen weit.
 7bd9d4358b8e813b	Neben dem Kopf von {player} ploppt ein Fragezeichen auf; Hisano lächelt ihn amüsiert an.
 7be337aef552bda6	Weiße Striche zucken über Dojima auf, während Adachi sich über seinen Teller beugt.
@@ -9059,6 +9054,7 @@
 96387e685be7cc96	Adachi geht durch die graue Tür hinaus.
 963ccf6044b7f90d	Marie kehrt {player} den Rücken zu und schaut zur Theke.
 963f9bcf830b3024	Yosuke reißt die Augen auf, und ihm klappt der Mund auf.
+964876825819d1e4	Hinter der verschwommenen Gestalt ist {player} nur eine kleine Silhouette weit weg im Nebel.
 964ba8cb81f2fec3	Ais Wangen sind rosa, ihre Lippen zusammengepresst.
 965186e67e4ab81f	Yosuke winkt genervt ab.
 96530482c3bbdf38	Ihre Wangen werden rot, und sie schaut weg.
@@ -9701,6 +9697,7 @@ a126dab6290ea587	Naoto wendet sich {player} zu und erwidert den Blick.
 a1282a276e39bd47	Chie geht von dem Kasten weg an einem steinernen Fuchs vorbei, und {player} folgt ihr.
 a12c30713bced7ac	Rise zieht die Brauen zusammen, und ihre Lippen öffnen sich unbehaglich.
 a12e66e9c5897b6a	Yosuke und Chie kommen von rechts den Gehweg herauf und bleiben neben Yukiko stehen.
+a133c996c5807290	{player} steht allein im dichten weißen Nebel; die Gestalt ist nirgends zu sehen.
 a13f3c32f24fd840	Ayanes Augen weiten sich, ihr Mund steht offen.
 a142ca491c162b69	Yukiko steht steif da, die Wangen knallrot.
 a144314b35dc6e67	Ein massiger, gebückter Stiermensch mit weißer Haut und riesigen Armen, das Gesicht eine blassgraue Maske mit geschlossenen Augen, gezeichnet mit der Ziffer Zwölf. Eine zottelige weiße Mähne bedeckt Kopf und Schultern, daraus schwingen sich zwei lange gebogene weiße Hörner empor, und von schweren silbernen Manschetten an den Handgelenken schleifen lange silberne Ketten am Boden.
@@ -9762,6 +9759,7 @@ a223762c891f500b	Chie verschränkt die Arme und blickt mit zusammengezogenen Bra
 a2299e0d1df97dbf	Ein Spieler in schwarzem Trikot springt mit beiden Händen nach einem Basketball.
 a2313fdbba334616	Kanjis Wangen sind rot; er schaut zur Seite.
 a232cc9b38afefc1	Chie stemmt beide Hände in die Hüften und grinst.
+a24fa25a442dd319	Die Ansicht fährt weit nach oben: {player} ist nur noch eine winzige Gestalt, vom weißen Nebel verschluckt.
 a253948301364914	Ein Frauenkörper aus triefendem blaugrünem Schleim steigt aus der Öffnung einer grauen Urne mit zwei gedrehten Henkeln, vorne auf der Urne eine pinke Maske. Langes, glattes blaugrünes Haar hängt ihr übers Gesicht, ihre langen Arme strecken sich zur Seite, Schleim tropft von ihren Armen und zieht sich hinter ihr her.
 a25456ca664f9d15	Naoto wartet mit leicht geneigtem Kopf auf eine Antwort.
 a2573007f96b6d99	Neben Rises Kopf erscheint ein kleines orangefarbenes Fragezeichen.
@@ -10043,7 +10041,6 @@ a6c312bce58daa71	Yosuke schaut sich mit gerunzelter Stirn um.
 a6c8a3dcac30d09a	Inoue dreht sich um und geht nach rechts davon.
 a6cb98e0a1495d22	Vom Rand her schließt sich die Dunkelheit, bis nur noch Schwarz bleibt.
 a6cbd78fd99bc9e3	Das Erdgeschoss eines alten hölzernen Familienhauses. An einer Wand entlang zieht sich eine schmale Küche mit rosa Fliesen, Gasherd, Spüle, einer Mikrowelle auf einem cremefarbenen Schrank und einem grauen Kühlschrank voller Zettel und Papiere.
-a6d84d6bbd7ab8cf	Hinter der verschwommenen Gestalt ist eines der Gruppenmitglieder nur eine kleine Silhouette weit weg im Nebel.
 a6d9d24f6ad86261	Wieder die Skipiste, Schnee fällt leicht vor dem orangefarbenen Netzzaun und den Kiefern.
 a6de604fd1b3b078	Dojima sieht Adachi mit verengten Augen an.
 a6e6b22008e2ea90	Adachis Gesicht zerfällt, die Brauen hochgezogen, der Blick gesenkt.

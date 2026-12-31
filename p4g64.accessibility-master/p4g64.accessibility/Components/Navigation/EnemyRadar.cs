@@ -212,7 +212,10 @@ internal class EnemyRadar
             var s = shadows[i];
             float dx = s.x - px, dz = s.z - pz;
             float dist = MathF.Sqrt(dx * dx + dz * dz);
-            if (dist > MaxRange) { _voices[i].TargetVolume = 0f; if (_wavMode) _wavVoices[i].Set(0f, 0f); if (_goldMode) _goldVoices[i].Set(0f, 0f); continue; }
+            // ONLY WHAT THE GAME'S MAP DRAWS (v2.5.1, Haru 12-31: "I want to make it like the game if the red dot is apeering we'll show it
+            // in the scaner and the sound from the destence we've put already"): no red dot = silent (FloorMap.ShadowShown — Rise's Enemy
+            // Radar, the revealed squares, the minimap's window); a dot = heard as before
+            if (dist > MaxRange || !FloorMap.ShadowShown(s.x, s.z)) { _voices[i].TargetVolume = 0f; if (_wavMode) _wavVoices[i].Set(0f, 0f); if (_goldMode) _goldVoices[i].Set(0f, 0f); continue; }
 
             float vol = MasterGain * SoundSettings.RadarVol / (1f + dist / DistanceScale);
             float pan = 0f, openness = 1f;   // openness: 1 = dead ahead, 0 = dead behind

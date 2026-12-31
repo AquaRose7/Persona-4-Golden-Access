@@ -106,6 +106,7 @@ internal partial class OverworldNav : IScanSource
     {
         public List<Target> Targets = new();
         public List<(float x, float z)> FollowPoints = new();   // the game's own stand points (TownNav's reach seeds)
+        public Dictionary<int, (float x, float z)> FollowByIdx = new();   // the same by the game's index (where a teleporter lands, v2.5.1)
     }
 
     // catalog: "008_002" → area

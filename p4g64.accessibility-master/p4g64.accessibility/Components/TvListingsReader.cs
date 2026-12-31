@@ -119,6 +119,13 @@ internal sealed unsafe class TvListingsReader
         }
     }
 
+    /// <summary>TV Listings were opened from the title and no game is loaded (v2.5.1, Haru 12-31: "it read a weird date at start" — the
+    /// Miracle Quiz loads the TV world's Entrance with the game's default day): set while the channel guide is ON SCREEN (state ≥ 5) and
+    /// it was opened from the title (its menu seen in the last 5 s, or already set); cleared when the title's menu is back (TitleMenu).
+    /// Never by the task alone (review 2 #1: it lives on, idle, after the screen closes — a later load stayed silent). FieldTracker says
+    /// no date / time while it is on.</summary>
+    internal static volatile bool Session;
+
     private void Tick()
     {
         if (TickMusic()) return;   // song list open — it owns the announcements
@@ -150,6 +157,7 @@ internal sealed unsafe class TvListingsReader
             _lastId = -1; _lastCh = -1;
             return;
         }
+        if (!Session && Environment.TickCount64 - Interlocked.Read(ref TitleMenu.MenuSeenMs) < 5000) Session = true;   // from the title
 
         if (!_active)
         {
